@@ -66,6 +66,10 @@ public sealed partial class NCTraumaPlanPrototype : IPrototype
     [DataField(required: true)]
     public TimeSpan ResponseTime;
 
+    /// <summary>How long one payment keeps the plan, in active world time.</summary>
+    [DataField]
+    public TimeSpan Duration = TimeSpan.FromHours(24);
+
     /// <summary>Higher ranks are listed first in the dispatcher program.</summary>
     [DataField]
     public int Rank;

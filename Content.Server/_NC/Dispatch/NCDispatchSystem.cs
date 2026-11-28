@@ -318,6 +318,8 @@ public sealed partial class NCDispatchSystem : EntitySystem
             UpdateIncidents(now);
         }
 
+        UpdatePlanExpiry(now);
+
         if (_dirty || now >= _nextCartridgeRefresh)
         {
             _dirty = false;

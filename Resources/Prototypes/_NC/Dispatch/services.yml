@@ -20,8 +20,8 @@
   callResponseTime: 600
   callCooldown: 60
 
-# Trauma Team plans: paid when the subscription starts and on every payday (30 minutes). A crew later than the
-# response time refunds one payment.
+# Trauma Team plans: one payment keeps the plan for its duration (24 hours of active world time by default); paying
+# again extends it. A crew later than the response time refunds one payment.
 - type: ncTraumaPlan
   id: Silver
   name: nc-trauma-plan-silver

@@ -2058,6 +2058,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("integer")
                         .HasColumnName("profile_id");
 
+                    b.Property<long>("PaidUntil")
+                        .HasColumnType("bigint")
+                        .HasColumnName("paid_until");
+
                     b.Property<string>("PlanId")
                         .IsRequired()
                         .HasMaxLength(64)
