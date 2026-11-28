@@ -97,6 +97,8 @@
   - type: NCCavityFluid
     cavity: Cranial
     maximumBloodVolume: 300
+    # Only a wound that breaks through the skull bleeds inside it; lighter head wounds bleed outward.
+    minimumPenetratingSeverity: Severe
     pressureFullScaleVolume: 150
     compressionFullScaleVolume: 100
   - type: NCNerve

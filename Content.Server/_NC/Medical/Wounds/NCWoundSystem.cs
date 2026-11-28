@@ -231,12 +231,16 @@ public sealed partial class NCWoundSystem : EntitySystem
         var vascularDensity = 1f;
         var hasMajorArtery = false;
         var hasBodyCavity = false;
+        var cavityMinimumSeverity = NCWoundSeverity.Minor;
         if (TryComp<NCVascularRegionComponent>(region, out var vascular))
         {
             vascularDensity = MathF.Max(0f, vascular.VascularDensity);
             hasMajorArtery = vascular.HasMajorArtery;
-            hasBodyCavity = vascular.Cavity != NCBodyCavity.None &&
-                            HasComp<NCCavityFluidComponent>(region);
+            if (vascular.Cavity != NCBodyCavity.None && TryComp<NCCavityFluidComponent>(region, out var cavityFluid))
+            {
+                hasBodyCavity = true;
+                cavityMinimumSeverity = cavityFluid.MinimumPenetratingSeverity;
+            }
         }
 
         var entrySurface = ResolveImpactSurface(body, request.ImpactDirection);
@@ -250,7 +254,7 @@ public sealed partial class NCWoundSystem : EntitySystem
             now,
             vascularDensity,
             hasMajorArtery,
-            hasBodyCavity,
+            hasBodyCavity && severity >= cavityMinimumSeverity,
             entrySurface);
 
         NCWoundRecord? exitWound = null;
@@ -271,16 +275,17 @@ public sealed partial class NCWoundSystem : EntitySystem
             var exitTrauma = traumaAmount * Math.Clamp(request.ExitTraumaMultiplier, 0f, 1f);
             if (exitTrauma > 0f)
             {
+                var exitSeverity = ResolveSeverity(exitTrauma, systemProfile.SeverityThresholds);
                 exitWound = CreateWound(
                     request,
                     resolvedWoundPrototypeId,
                     woundPrototype,
                     exitTrauma,
-                    ResolveSeverity(exitTrauma, systemProfile.SeverityThresholds),
+                    exitSeverity,
                     now,
                     vascularDensity,
                     hasMajorArtery,
-                    hasBodyCavity,
+                    hasBodyCavity && exitSeverity >= cavityMinimumSeverity,
                     Opposite(entrySurface),
                     0x80000000u);
                 exitWound.VisualX = (byte) (byte.MaxValue - wound.VisualX);

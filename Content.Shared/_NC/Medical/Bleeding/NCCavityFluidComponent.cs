@@ -36,6 +36,13 @@ public sealed partial class NCCavityFluidComponent : Component
     public float MaximumBloodVolume;
 
     /// <summary>
+    /// Least wound severity that reaches into this cavity. Lighter wounds of the region bleed only outward, so a
+    /// graze of the scalp does not fill the skull while a penetrating wound still does.
+    /// </summary>
+    [DataField]
+    public Wounds.NCWoundSeverity MinimumPenetratingSeverity = Wounds.NCWoundSeverity.Minor;
+
+    /// <summary>
     /// Volume at which normalized cavity pressure reaches one.
     /// </summary>
     [DataField(required: true)]
