@@ -394,6 +394,18 @@ public sealed class NCWorldWoundOverlay : Overlay
         Vector2 canvasSize)
     {
         var color = WoundColor(marker);
+        if (marker.Exit)
+        {
+            // An exit hole is torn wider than the entry: a dark core with a ragged cross around it.
+            var core = ExitColor(color);
+            DrawCell(handle, mask, point, canvasSize, core);
+            DrawCell(handle, mask, point + Vector2.UnitX, canvasSize, color.WithAlpha(0.85f));
+            DrawCell(handle, mask, point - Vector2.UnitX, canvasSize, color.WithAlpha(0.85f));
+            DrawCell(handle, mask, point + Vector2.UnitY, canvasSize, color.WithAlpha(0.85f));
+            DrawCell(handle, mask, point - Vector2.UnitY, canvasSize, core.WithAlpha(0.7f));
+            return;
+        }
+
         switch (marker.Type)
         {
             case NCWoundType.Amputation:
@@ -517,6 +529,11 @@ public sealed class NCWorldWoundOverlay : Overlay
         layout = new WoundLayout(doll.CanvasSize, zones);
         _layouts.Add(profile.TargetDoll, layout);
         return true;
+    }
+
+    private static Color ExitColor(Color color)
+    {
+        return new Color(color.R * 0.5f, color.G * 0.35f, color.B * 0.35f, color.A);
     }
 
     private static Color WoundColor(NCVisibleWoundMarker marker)

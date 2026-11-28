@@ -138,6 +138,12 @@ public sealed partial class NCWoundRecord
     [DataField]
     public Guid? ExitWoundId;
 
+    /// <summary>
+    /// True for the exit half of a through-and-through pair; presentation draws it larger and darker.
+    /// </summary>
+    [DataField]
+    public bool IsExitWound;
+
     [DataField]
     public Guid ForensicResolutionId;
 

@@ -22,7 +22,8 @@ public readonly record struct NCVisibleWoundMarker(
     byte VisualX,
     byte VisualY,
     byte VisualDirection,
-    NCWoundSurface Surface);
+    NCWoundSurface Surface,
+    bool Exit = false);
 
 /// <summary>
 /// Bounded PVS state used by the client world overlay. Authoritative wound records remain server-only.

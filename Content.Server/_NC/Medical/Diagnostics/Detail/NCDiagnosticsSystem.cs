@@ -823,7 +823,8 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
                 hasForeignBody && wound.EmbeddedObjectId != null,
                 wound.VisualX,
                 wound.VisualY,
-                wound.VisualDirection));
+                wound.VisualDirection,
+                wound.IsExitWound));
 
             if (hasForeignBody && wound.EmbeddedObjectId != null)
                 warnings.Add(NCDiagnosticWarning.ForeignBody);

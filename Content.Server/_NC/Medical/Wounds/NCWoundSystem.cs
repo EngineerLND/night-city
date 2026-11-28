@@ -283,7 +283,11 @@ public sealed partial class NCWoundSystem : EntitySystem
                     hasBodyCavity,
                     Opposite(entrySurface),
                     0x80000000u);
+                // Straight through: the exit sits behind the entry, mirrored because the far side is seen
+                // from the other direction.
                 exitWound.VisualX = (byte) (byte.MaxValue - wound.VisualX);
+                exitWound.VisualY = wound.VisualY;
+                exitWound.IsExitWound = true;
                 exitWound.VisualDirection = QuantizeDirection(-request.ImpactDirection);
                 wound.ExitWoundId = exitWound.WoundId;
                 exitWound.ExitWoundId = wound.WoundId;
@@ -553,6 +557,11 @@ public sealed partial class NCWoundSystem : EntitySystem
         NCWoundSurface surface,
         uint identitySalt = 0)
     {
+        // The contact point on the round top-down hitbox only says which side the hit came from, so wounds would
+        // line up along one edge of the zone. Spread them deterministically over the zone instead.
+        var spread = request.ResolutionId
+            .DeriveGuid(request.ProjectileSequence ^ 0x20000000u ^ identitySalt, request.ImpactSequence)
+            .ToByteArray();
         var externalRate = traumaAmount * MathF.Max(0f, prototype.ExternalBleedPerDamage) * vascularDensity;
         var arterial = hasMajorArtery &&
                        prototype.ArterialFromSeverity is { } arterialSeverity &&
@@ -600,8 +609,8 @@ public sealed partial class NCWoundSystem : EntitySystem
             Contamination = Math.Clamp(request.Contamination * prototype.ContaminationMultiplier, 0f, 1f),
             ScarRisk = Math.Clamp(traumaAmount * prototype.ScarRiskPerDamage, 0f, 1f),
             ForensicResolutionId = request.ResolutionId.Value,
-            VisualX = QuantizeSurfaceCoordinate(request.TargetLocalHitPosition.X + 0.5f),
-            VisualY = QuantizeSurfaceCoordinate(0.5f - request.TargetLocalHitPosition.Y),
+            VisualX = SpreadCoordinate(spread[0]),
+            VisualY = SpreadCoordinate(spread[1]),
             VisualDirection = QuantizeDirection(request.ImpactDirection),
             Surface = surface,
             CreatedAt = now,
@@ -645,6 +654,15 @@ public sealed partial class NCWoundSystem : EntitySystem
     {
         value = float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 0.5f;
         return (byte) Math.Clamp((int) MathF.Round(value * byte.MaxValue), 0, byte.MaxValue);
+    }
+
+    /// <summary>
+    /// Maps a hash byte into the inner part of the zone, keeping marks off the silhouette edge.
+    /// </summary>
+    private static byte SpreadCoordinate(byte value)
+    {
+        const int margin = 32;
+        return (byte) (margin + value * (byte.MaxValue - 2 * margin) / byte.MaxValue);
     }
 
     private static byte QuantizeDirection(Vector2 direction)

@@ -377,6 +377,7 @@ public sealed partial class NCWoundRecordSnapshot
     [DataField] public EntProtoId? EmbeddedObjectEntityPrototype;
     [DataField] public EntProtoId? SourceProjectilePrototype;
     [DataField] public Guid? ExitWoundId;
+    [DataField] public bool IsExitWound;
     /// <summary>
     /// Legacy migration slot. New captures always write an empty value and restore ignores it so combat-event
     /// provenance remains round-local instead of entering character storage.

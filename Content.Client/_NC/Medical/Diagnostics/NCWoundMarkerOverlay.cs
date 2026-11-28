@@ -106,6 +106,18 @@ public sealed class NCWoundMarkerOverlay : Control
         Vector2 point)
     {
         var color = WoundColor(wound);
+        if (wound.Exit)
+        {
+            // Exit holes read larger and darker than the entry they pair with.
+            var core = new Color(color.R * 0.5f, color.G * 0.35f, color.B * 0.35f, color.A);
+            DrawCell(handle, bounds, point, core);
+            DrawCell(handle, bounds, point + Vector2.UnitX, color.WithAlpha(0.85f));
+            DrawCell(handle, bounds, point - Vector2.UnitX, color.WithAlpha(0.85f));
+            DrawCell(handle, bounds, point + Vector2.UnitY, color.WithAlpha(0.85f));
+            DrawCell(handle, bounds, point - Vector2.UnitY, core.WithAlpha(0.7f));
+            return;
+        }
+
         switch (wound.Type)
         {
             case NCWoundType.Amputation:

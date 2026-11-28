@@ -188,7 +188,8 @@ public readonly record struct NCMedicalWoundSummary(
     bool ForeignBody,
     byte VisualX,
     byte VisualY,
-    byte VisualDirection);
+    byte VisualDirection,
+    bool Exit = false);
 
 [Serializable, NetSerializable]
 public readonly record struct NCMedicalOrganSummary(
