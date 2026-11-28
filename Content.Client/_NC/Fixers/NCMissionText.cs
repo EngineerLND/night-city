@@ -22,6 +22,21 @@ public static class NCMissionText
             ("owner", owner));
     }
 
+    /// <summary>The mission's difficulty tier as one line, with the tier's colour.</summary>
+    public static bool TryTier(IPrototypeManager prototypes, NCFixerMissionPrototype mission, out string text, out Color color)
+    {
+        text = string.Empty;
+        color = Color.White;
+        if (!prototypes.TryIndex(mission.Tier, out var tier))
+            return false;
+
+        text = Loc.GetString("nc-mission-tier-line",
+            ("tier", Loc.GetString(tier.Name)),
+            ("description", Loc.GetString(tier.Description)));
+        color = tier.Color;
+        return true;
+    }
+
     public static string TimeLeft(TimeSpan left)
     {
         if (left < TimeSpan.Zero)
