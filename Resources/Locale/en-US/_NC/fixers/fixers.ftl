@@ -10,6 +10,7 @@ nc-fixer-mission-abandoned = You dropped the job: {$mission}.
 nc-fixer-mission-paid-transfer = {$mission} done. {$reward} €$ wired to your account.
 nc-fixer-mission-paid-drop = {$mission} done. {$reward} €$ are waiting in the dead drop.
 nc-fixer-mission-come-back = {$mission} done. Come back to the fixer for your money.
+nc-fixer-drop-taken = The drop takes the goods.
 nc-fixer-paid-in-person = The fixer counts out {$reward} €$.
 nc-fixer-map-objective = Job
 nc-fixer-map-drop = Dead drop

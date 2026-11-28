@@ -103,6 +103,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
         /// <summary>The body currently carrying this mission's window and action.</summary>
         public EntityUid? InfoBody;
+
+        /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
+        public int[] Delivered = [];
     }
 
     public override void Initialize()
@@ -117,6 +120,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCMissionTerminalComponent, NCMissionHackDoAfterEvent>(OnTerminalHacked);
         SubscribeLocalEvent<NCBankTransferredEvent>(OnBankTransferred);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        InitializeDrops();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -584,15 +588,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     Complete(active, mission);
                 break;
             case NCFixerMissionKind.Collection:
+                // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
                 if (active.Drop is { } collectionDrop && !Deleted(collectionDrop))
-                {
-                    var match = _goods.Match(mission.Requirements, _goods.GetContents(collectionDrop));
-                    if (match.TrueForAll(entry => entry.Progress.Have >= entry.Progress.Need))
-                    {
-                        _goods.Consume(match);
-                        Complete(active, mission);
-                    }
-                }
+                    TakeCollection(active, mission, collectionDrop, partial: false);
                 break;
         }
     }
