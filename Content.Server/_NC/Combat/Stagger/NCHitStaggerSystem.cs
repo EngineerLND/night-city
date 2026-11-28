@@ -11,7 +11,7 @@ namespace Content.Server._NC.Combat.Stagger;
 /// A heavy confirmed hit makes the victim flinch, which stops attacks for a moment, and stagger, which slows them.
 /// Applies to players and NPCs alike.
 /// </summary>
-public sealed class NCHitStaggerSystem : EntitySystem
+public sealed partial class NCHitStaggerSystem : EntitySystem
 {
     public static readonly EntProtoId StaggerStatusEffect = "NCHitStaggerStatusEffect";
 

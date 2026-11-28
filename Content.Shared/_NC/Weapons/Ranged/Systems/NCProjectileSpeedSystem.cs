@@ -13,7 +13,7 @@ namespace Content.Shared._NC.Weapons.Ranged.Systems;
 /// wield bonuses keep their relative balance and prediction sees the same speed as the server.
 /// This is the one Night City subscriber to the gun refresh, so it also applies the holder's wounded aim.
 /// </summary>
-public sealed class NCProjectileSpeedSystem : EntitySystem
+public sealed partial class NCProjectileSpeedSystem : EntitySystem
 {
     public const float ProjectileSpeedMultiplier = 0.5f;
 

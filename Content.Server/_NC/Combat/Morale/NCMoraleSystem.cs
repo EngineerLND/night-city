@@ -22,7 +22,7 @@ namespace Content.Server._NC.Combat.Morale;
 /// Tracks the fighting spirit of street NPCs and turns it into HTN states: steady NPCs fight, shaken ones fall back
 /// from their attacker, broken ones surrender or run. Broken is permanent.
 /// </summary>
-public sealed class NCMoraleSystem : EntitySystem
+public sealed partial class NCMoraleSystem : EntitySystem
 {
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(0.5);
 
