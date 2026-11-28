@@ -92,7 +92,7 @@
   progressionProfile: NCHumanWoundProgression
   impactBloodProfile: NCHumanImpactBlood
   severanceProfile: NCHumanTraumaticSeverance
-  maxActiveWounds: 32
+  maxActiveWounds: 64
   processedImpactCapacity: 128
   mergeContaminationTolerance: 0.05
   boneStateBySeverity:
