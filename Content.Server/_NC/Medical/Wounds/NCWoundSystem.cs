@@ -317,6 +317,33 @@ public sealed partial class NCWoundSystem : EntitySystem
 
         var capacity = Math.Max(1, systemProfile.MaxActiveWounds);
         var requiredSlots = exitWound == null ? 1 : 2;
+        if (container.Wounds.Count + requiredSlots > capacity &&
+            NCWoundOverflow.PickTarget(container.Wounds.Values, wound.TargetZone, wound.RegionCategory, wound.WoundType)
+                is { } absorbing)
+        {
+            // Over the limit the trauma joins the closest wound instead of an untreatable aggregate.
+            Absorb(body, systemProfile, absorbing, wound);
+            if (exitWound != null &&
+                NCWoundOverflow.PickTarget(container.Wounds.Values, exitWound.TargetZone, exitWound.RegionCategory,
+                    exitWound.WoundType) is { } exitAbsorbing)
+            {
+                Absorb(body, systemProfile, exitAbsorbing, exitWound);
+                _bleeding.SynchronizeWoundSources(body, exitAbsorbing);
+            }
+
+            _bleeding.SynchronizeWoundSources(body, absorbing);
+            MarkChanged(body, medical);
+            return new NCWoundApplicationResult(
+                true,
+                false,
+                true,
+                false,
+                absorbing.WoundId,
+                WoundType: wound.WoundType,
+                Severity: severity,
+                ExternalBleedRate: wound.ExternalBleedRate + (exitWound?.ExternalBleedRate ?? 0f));
+        }
+
         if (container.Wounds.Count + requiredSlots > capacity)
         {
             container.OverflowTraumaByZone[wound.TargetZone] =
@@ -409,6 +436,45 @@ public sealed partial class NCWoundSystem : EntitySystem
         container.ProcessedImpacts.Clear();
         container.ProcessedImpactOrder.Clear();
         return true;
+    }
+
+    /// <summary>Folds a wound that has no slot left into an existing one, keeping all its damage and bleeding.</summary>
+    private void Absorb(
+        EntityUid body,
+        NCWoundSystemProfilePrototype systemProfile,
+        NCWoundRecord target,
+        NCWoundRecord incoming)
+    {
+        var previousSeverity = target.Severity;
+        var oldDamage = MathF.Max(0f, target.IntegrityDamage.Float());
+        var addedDamage = MathF.Max(0f, incoming.IntegrityDamage.Float());
+        target.IntegrityDamage += incoming.IntegrityDamage;
+        target.Area += incoming.Area;
+        target.Pain += incoming.Pain;
+        target.InitialPain += incoming.InitialPain;
+        target.Contamination = MathF.Max(target.Contamination, incoming.Contamination);
+        target.ScarRisk = Math.Clamp(target.ScarRisk + incoming.ScarRisk, 0f, 1f);
+        if (incoming.TissueDepth > target.TissueDepth)
+            target.TissueDepth = incoming.TissueDepth;
+        // The fresh part of the wound has not healed at all.
+        if (oldDamage + addedDamage > 0f)
+            target.HealingProgress *= oldDamage / (oldDamage + addedDamage);
+        if (incoming.PrimaryBleedKind == NCBleedKind.Arterial)
+            target.PrimaryBleedKind = NCBleedKind.Arterial;
+        // A lodged projectile stays extractable when the target wound has none of its own.
+        if (target.EmbeddedObjectId == null && incoming.EmbeddedObjectId != null)
+        {
+            target.EmbeddedObjectId = incoming.EmbeddedObjectId;
+            target.EmbeddedObjectEntityPrototype = incoming.EmbeddedObjectEntityPrototype;
+            target.SourceProjectilePrototype = incoming.SourceProjectilePrototype;
+        }
+        target.Severity = ResolveSeverity(target.IntegrityDamage.Float(), systemProfile.SeverityThresholds);
+        NCWoundOverflow.AddBleeding(target, incoming.ExternalBleedRate, incoming.InternalBleedRate, incoming.ModifiedAt);
+        NCWoundOverflow.Reopen(target);
+        target.ModifiedAt = incoming.ModifiedAt;
+
+        var changed = new NCWoundChangedEvent(target.WoundId, previousSeverity, target.Severity);
+        RaiseLocalEvent(body, ref changed);
     }
 
     private bool TryMerge(

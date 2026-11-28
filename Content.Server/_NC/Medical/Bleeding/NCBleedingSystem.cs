@@ -290,6 +290,47 @@ public sealed partial class NCBleedingSystem : EntitySystem
         return new NCOverflowBleedingExtraction(external, internalRate, internalByRegion);
     }
 
+    /// <summary>
+    /// Removes all aggregate overflow bleeding from the body and hands it back, so it can be attached to real wounds
+    /// where it can be treated. Internal bleeding keeps its body part where one was recorded.
+    /// </summary>
+    public bool TryTakeOverflow(
+        EntityUid body,
+        out float external,
+        out float unattributedInternal,
+        out Dictionary<ProtoId<OrganCategoryPrototype>, float> internalByRegion)
+    {
+        external = 0f;
+        unattributedInternal = 0f;
+        internalByRegion = new Dictionary<ProtoId<OrganCategoryPrototype>, float>();
+        if (!TryComp<NCBleedingComponent>(body, out var bleeding) ||
+            bleeding.OverflowExternalRate <= 0f && bleeding.OverflowInternalRate <= 0f)
+        {
+            return false;
+        }
+
+        external = MathF.Max(0f, bleeding.OverflowExternalRate);
+        var aggregateInternal = MathF.Max(0f, bleeding.OverflowInternalRate);
+        var mapped = 0f;
+        foreach (var (region, rate) in bleeding.OverflowInternalRatesByRegion)
+        {
+            if (!float.IsFinite(rate) || rate <= 0f)
+                continue;
+            var take = MathF.Min(rate, aggregateInternal - mapped);
+            if (take <= 0f)
+                break;
+            internalByRegion[region] = take;
+            mapped += take;
+        }
+
+        unattributedInternal = MathF.Max(0f, aggregateInternal - mapped);
+        bleeding.OverflowExternalRate = 0f;
+        bleeding.OverflowInternalRate = 0f;
+        bleeding.OverflowInternalRatesByRegion.Clear();
+        RecalculateRates(bleeding);
+        return true;
+    }
+
     public void RestoreOverflow(
         EntityUid body,
         float external,

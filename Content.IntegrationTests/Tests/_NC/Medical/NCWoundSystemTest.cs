@@ -450,7 +450,10 @@ public sealed class NCWoundSystemTest : GameTest
         Assert.Multiple(() =>
         {
             Assert.That(container.Wounds, Has.Count.EqualTo(profile.MaxActiveWounds));
-            Assert.That(container.OverflowTraumaByZone["NCZoneHead"], Is.GreaterThan(0f));
+            // Trauma past the limit joins existing wounds, so its bleeding stays treatable.
+            Assert.That(container.OverflowTraumaByZone.ContainsKey("NCZoneHead"), Is.False);
+            Assert.That(SComp<NCBleedingComponent>(body).OverflowExternalRate, Is.Zero);
+            Assert.That(SComp<NCBleedingComponent>(body).OverflowInternalRate, Is.Zero);
             Assert.That(first, Is.EqualTo(second));
             Assert.That(first, Has.Count.EqualTo(expectedZoneCount));
             Assert.That(first.Single(zone => zone.Zone.Id == "NCZoneHead").Severity, Is.EqualTo(8));
