@@ -10,6 +10,7 @@ nc-fixer-mission-abandoned = Ты бросил заказ: «{$mission}».
 nc-fixer-mission-paid-transfer = «{$mission}» выполнен. {$reward} €$ переведены на твой счёт.
 nc-fixer-mission-paid-drop = «{$mission}» выполнен. {$reward} €$ ждут в тайнике.
 nc-fixer-mission-come-back = «{$mission}» выполнен. Возвращайся к фиксеру за деньгами.
+nc-fixer-drop-taken = Тайник принял груз.
 nc-fixer-paid-in-person = Фиксер отсчитывает {$reward} €$.
 nc-fixer-map-objective = Заказ
 nc-fixer-map-drop = Тайник
