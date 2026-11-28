@@ -13,7 +13,7 @@ namespace Content.Client._NC.City.Map;
 /// NC: Opens the city map window from its keybind, feeds it the server's cartography and live position, and
 /// forwards admin markup edits to the server.
 /// </summary>
-public sealed class NCCityMapClientSystem : EntitySystem
+public sealed partial class NCCityMapClientSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
 
@@ -26,8 +26,10 @@ public sealed class NCCityMapClientSystem : EntitySystem
         SubscribeNetworkEvent<NCCityMapTrackingEvent>(OnTracking);
         SubscribeNetworkEvent<NCCityMapEditResultEvent>(OnEditResult);
 
+        // The bind must handle the input: an unhandled key function is sent to the server as a predicted input
+        // command and replayed on every prediction tick until acknowledged, which would toggle the window repeatedly.
         CommandBinds.Builder
-            .Bind(ContentKeyFunctions.NCOpenCityMap, InputCmdHandler.FromDelegate(_ => ToggleWindow(), handle: false))
+            .Bind(ContentKeyFunctions.NCOpenCityMap, InputCmdHandler.FromDelegate(_ => ToggleWindow()))
             .Register<NCCityMapClientSystem>();
     }
 

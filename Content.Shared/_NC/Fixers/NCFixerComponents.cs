@@ -31,7 +31,7 @@ public sealed partial class NCMissionMarkerComponent : Component
     public NCMissionMarkerKind Kind = NCMissionMarkerKind.Objective;
 
     [DataField(required: true)]
-    public ProtoId<NCMissionOwnerPrototype> Owner;
+    public new ProtoId<NCMissionOwnerPrototype> Owner;
 }
 
 /// <summary>Marks an entity spawned for a fixer mission so it can be recognised and cleaned up.</summary>
@@ -59,6 +59,10 @@ public sealed partial class NCMissionGuardComponent : Component
 
     [DataField]
     public TimeSpan Patience = TimeSpan.FromSeconds(6);
+
+    /// <summary>Attacks anyone it sees instead of warning first.</summary>
+    [DataField]
+    public bool Aggressive;
 
     [DataField]
     public List<LocId> Warnings = new();
