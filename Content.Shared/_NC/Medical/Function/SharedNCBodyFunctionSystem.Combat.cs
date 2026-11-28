@@ -26,7 +26,6 @@ public sealed partial class SharedNCBodyFunctionSystem
     private void InitializeCombat()
     {
         SubscribeLocalEvent<NCBodyFunctionComponent, AttackAttemptEvent>(OnAttackAttempt);
-        SubscribeLocalEvent<GunComponent, GunRefreshModifiersEvent>(OnGunRefreshModifiers);
         SubscribeLocalEvent<GunComponent, GotEquippedHandEvent>(OnGunEquipped);
         SubscribeLocalEvent<GunComponent, GotUnequippedHandEvent>(OnGunUnequipped);
     }
@@ -102,7 +101,11 @@ public sealed partial class SharedNCBodyFunctionSystem
         return ClampUnit(ClampUnit(entity.Comp.Steadiness) * GetGrip(entity.Comp, location));
     }
 
-    private void OnGunRefreshModifiers(Entity<GunComponent> gun, ref GunRefreshModifiersEvent args)
+    /// <summary>
+    /// Widens spread and slows the fire rate of a gun held by a shaking or weak-handed body. Called from the single
+    /// Night City <see cref="GunComponent"/> refresh handler, since a component event can have only one subscriber.
+    /// </summary>
+    public void ApplyHolderAim(Entity<GunComponent> gun, ref GunRefreshModifiersEvent args)
     {
         if (!TryGetHolder(gun.Owner, out var holder, out var location) ||
             !TryComp<NCBodyFunctionComponent>(holder, out var function) ||
