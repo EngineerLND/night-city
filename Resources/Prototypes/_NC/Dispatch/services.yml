@@ -22,7 +22,7 @@
 
 # Trauma Team plans: one payment keeps the plan for its duration (24 hours of active world time by default); paying
 # again extends it. A crew later than the response time refunds one payment.
-# Prices follow the Night City of 2045: Silver coverage 500 €$, Executive (Platinum here) 1,000 €$; Gold sits between.
+# Silver keeps the 2045 Silver coverage price; Gold and Platinum buy far faster crews and are priced well above it.
 - type: ncTraumaPlan
   id: Silver
   name: nc-trauma-plan-silver
@@ -35,7 +35,7 @@
   id: Gold
   name: nc-trauma-plan-gold
   description: nc-trauma-plan-gold-desc
-  price: 750
+  price: 5000
   responseTime: 420
   rank: 2
 
@@ -43,7 +43,7 @@
   id: Platinum
   name: nc-trauma-plan-platinum
   description: nc-trauma-plan-platinum-desc
-  price: 1000
+  price: 15000
   responseTime: 300
   rank: 3
 
