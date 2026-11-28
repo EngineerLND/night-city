@@ -34,12 +34,18 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
         NoneLabel.Visible = !known;
         NameLabel.Visible = KindLabel.Visible = GiverLabel.Visible = DescriptionLabel.Visible =
             StatusLabel.Visible = RewardLabel.Visible = known;
-        ObjectiveLabel.Visible = DropLabel.Visible = TargetLabel.Visible = false;
+        ObjectiveLabel.Visible = DropLabel.Visible = TargetLabel.Visible = TierLabel.Visible = false;
         if (info == null || !_prototypes.TryIndex(info.Mission, out var mission))
             return;
 
         NameLabel.Text = Loc.GetString(mission.Name);
         KindLabel.Text = Loc.GetString(NCMissionText.KindName(mission.Kind));
+        if (NCMissionText.TryTier(_prototypes, mission, out var tierText, out var tierColor))
+        {
+            TierLabel.Text = tierText;
+            TierLabel.FontColorOverride = tierColor;
+            TierLabel.Visible = true;
+        }
         var console = false;
         if (_prototypes.TryIndex(info.Fixer, out var fixer))
         {

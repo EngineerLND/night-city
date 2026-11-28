@@ -104,6 +104,8 @@ public sealed partial class NCFixerWindow : FancyWindow
         panel.AddChild(box);
         box.AddChild(new Label { Text = Loc.GetString(mission.Name), StyleClasses = { "LabelHeading" } });
         box.AddChild(new Label { Text = Loc.GetString(NCMissionText.KindName(mission.Kind)), FontColorOverride = Color.FromHex("#FF2A8A") });
+        if (NCMissionText.TryTier(_prototypes, mission, out var tierText, out var tierColor))
+            box.AddChild(new Label { Text = tierText, FontColorOverride = tierColor });
         if (mission.Description is { } description)
             box.AddChild(new Label { Text = Loc.GetString(description), FontColorOverride = Color.FromHex("#AAAAAA") });
         if (mission.Owner is { } ownerId && _prototypes.TryIndex(ownerId, out var owner))

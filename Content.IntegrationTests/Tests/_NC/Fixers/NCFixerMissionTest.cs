@@ -26,6 +26,7 @@ public sealed class NCFixerMissionTest : GameTest
 - type: ncFixerMission
   id: NCTestFixerVladBeating
   fixer: NCFixerVlad
+  tier: NCMissionTierModerate
   kind: Beating
   name: nc-fixer-mission-vlad-debtor
   owner: Neutral
