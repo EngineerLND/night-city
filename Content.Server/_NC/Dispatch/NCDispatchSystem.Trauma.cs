@@ -3,7 +3,9 @@
 using System.Linq;
 using Content.Server._NC.Bank;
 using Content.Server._NC.Identity;
+using Content.Server._NC.LivingCity.Time;
 using Content.Shared._NC.Dispatch;
+using Content.Shared._NC.Persistence.Time;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
 using Robust.Shared.Player;
@@ -12,18 +14,26 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Dispatch;
 
 /// <summary>
-/// Trauma Team subscriptions. A subscription is paid when it starts and on every payday; a subscriber's biomonitor
-/// calls Trauma by itself when they fall critical or die, and a crew arriving after the plan's response time
-/// refunds one payment. Without a subscription a call to Trauma is a paid one-off.
+/// Trauma Team subscriptions. One payment keeps a plan for its duration (24 hours of active world time); paying again
+/// extends it, and it simply runs out when nobody renews it. A subscriber's biomonitor calls Trauma by itself when
+/// they fall critical or die, and a crew arriving after the plan's response time refunds one payment. Without a
+/// subscription a call to Trauma is a paid one-off.
 /// </summary>
 public sealed partial class NCDispatchSystem
 {
-    private readonly Dictionary<int, ProtoId<NCTraumaPlanPrototype>> _plans = new();
+    [Dependency] private NCActiveWorldTimeSystem _worldTime = default!;
+
+    private static readonly TimeSpan PlanExpiryCheckInterval = TimeSpan.FromSeconds(10);
+
+    /// <summary>A character's plan. A null deadline starts counting once active world time is available.</summary>
+    private sealed record TraumaSubscription(ProtoId<NCTraumaPlanPrototype> Plan, NCActiveWorldTime? PaidUntil);
+
+    private readonly Dictionary<int, TraumaSubscription> _plans = new();
+    private TimeSpan _nextPlanExpiryCheck;
 
     private void InitializeTrauma()
     {
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-        SubscribeLocalEvent<NCBankPaydayEvent>(OnPayday);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
     }
 
@@ -35,9 +45,13 @@ public sealed partial class NCDispatchSystem
         var profileId = characterId.Value;
         try
         {
-            var plan = await _db.GetNCTraumaSubscriptionAsync(profileId);
-            if (plan != null && _prototypes.HasIndex<NCTraumaPlanPrototype>(plan))
-                _plans.TryAdd(profileId, plan);
+            var stored = await _db.GetNCTraumaSubscriptionAsync(profileId);
+            // Rows saved before plans expired carry no deadline; they get a full period from now.
+            if (stored != null && _prototypes.HasIndex<NCTraumaPlanPrototype>(stored.PlanId))
+            {
+                _plans.TryAdd(profileId, new TraumaSubscription(stored.PlanId,
+                    stored.PaidUntil > 0 ? new NCActiveWorldTime(stored.PaidUntil) : null));
+            }
         }
         catch (Exception exception)
         {
@@ -67,9 +81,32 @@ public sealed partial class NCDispatchSystem
 
     public NCTraumaPlanPrototype? GetPlan(int profileId)
     {
-        return _plans.TryGetValue(profileId, out var plan) && _prototypes.TryIndex(plan, out var prototype)
+        return _plans.TryGetValue(profileId, out var subscription) && !IsExpired(subscription) &&
+               _prototypes.TryIndex(subscription.Plan, out var prototype)
             ? prototype
             : null;
+    }
+
+    /// <summary>How long the character's paid period still runs, or null without a plan or a running clock.</summary>
+    public TimeSpan? GetPlanRemaining(EntityUid user)
+    {
+        if (!TryGetProfile(user, out var profileId) ||
+            !_plans.TryGetValue(profileId, out var subscription) ||
+            subscription.PaidUntil is not { } paidUntil ||
+            !_worldTime.TryGetCurrentTime(out _, out var now))
+        {
+            return null;
+        }
+
+        var left = paidUntil.Elapsed - now.Elapsed;
+        return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+    }
+
+    private bool IsExpired(TraumaSubscription subscription)
+    {
+        return subscription.PaidUntil is { } paidUntil &&
+               _worldTime.TryGetCurrentTime(out _, out var now) &&
+               paidUntil <= now;
     }
 
     /// <summary>Plans offered to residents, best first.</summary>
@@ -78,7 +115,10 @@ public sealed partial class NCDispatchSystem
         return _prototypes.EnumeratePrototypes<NCTraumaPlanPrototype>().OrderByDescending(plan => plan.Rank);
     }
 
-    /// <summary>Starts or changes a subscription; the first payment is charged now.</summary>
+    /// <summary>
+    /// Pays for one period of a plan. The same plan is extended by a period; another plan replaces the current one
+    /// and starts a fresh period, the rest of the old one is not paid back.
+    /// </summary>
     public bool TrySubscribe(EntityUid user, ProtoId<NCTraumaPlanPrototype> planId, bool quiet = false)
     {
         if (!CanSubscribe(user, planId, quiet) ||
@@ -93,9 +133,21 @@ public sealed partial class NCDispatchSystem
         if (!_bank.TryPayService(account, service.Account!.Value, plan.Price, Loc.GetString(plan.Name), user))
             return false;
 
-        SetPlan(profileId, plan.ID);
+        var renewing = GetPlan(profileId)?.ID == plan.ID;
+        NCActiveWorldTime? paidUntil = null;
+        if (_worldTime.TryGetCurrentTime(out _, out var now))
+        {
+            var from = renewing && _plans[profileId].PaidUntil is { } current && current > now ? current : now;
+            paidUntil = from.Advance(plan.Duration);
+        }
+
+        SetPlan(profileId, plan.ID, paidUntil);
         if (!quiet)
-            _popup.PopupEntity(Loc.GetString("nc-trauma-subscribed", ("plan", Loc.GetString(plan.Name))), user, user);
+        {
+            _popup.PopupEntity(Loc.GetString(renewing ? "nc-trauma-renewed" : "nc-trauma-subscribed",
+                ("plan", Loc.GetString(plan.Name)),
+                ("hours", (int) Math.Round(plan.Duration.TotalHours))), user, user);
+        }
         return true;
     }
 
@@ -109,8 +161,6 @@ public sealed partial class NCDispatchSystem
         }
         else if (!TryGetProfile(user, out _) || !_bank.TryGetCharacterAccount(user, out var account))
             error = "nc-dispatch-call-no-account";
-        else if (GetPlan(user)?.ID == plan.ID)
-            error = "nc-trauma-already-subscribed";
         else if (account.Balance < plan.Price)
             error = "nc-dispatch-call-no-money";
 
@@ -134,23 +184,36 @@ public sealed partial class NCDispatchSystem
         return true;
     }
 
-    /// <summary>Sets a character's plan without any payment. Used by subscriptions, admins and tests.</summary>
-    public void SetPlan(int profileId, ProtoId<NCTraumaPlanPrototype>? plan)
+    /// <summary>
+    /// Sets a character's plan without any payment. Without a deadline the plan runs for one period from now. Used by
+    /// subscriptions, admins and tests.
+    /// </summary>
+    public void SetPlan(int profileId, ProtoId<NCTraumaPlanPrototype>? plan, NCActiveWorldTime? paidUntil = null)
     {
         if (plan is { } value)
-            _plans[profileId] = value;
+        {
+            if (paidUntil == null && _prototypes.TryIndex(value, out var prototype) &&
+                _worldTime.TryGetCurrentTime(out _, out var now))
+            {
+                paidUntil = now.Advance(prototype.Duration);
+            }
+
+            _plans[profileId] = new TraumaSubscription(value, paidUntil);
+        }
         else
+        {
             _plans.Remove(profileId);
+        }
 
         _dirty = true;
-        PersistPlan(profileId, plan?.Id);
+        PersistPlan(profileId, plan?.Id, paidUntil?.Ticks ?? 0);
     }
 
-    private async void PersistPlan(int profileId, string? plan)
+    private async void PersistPlan(int profileId, string? plan, long paidUntil)
     {
         try
         {
-            await _db.SetNCTraumaSubscriptionAsync(profileId, plan);
+            await _db.SetNCTraumaSubscriptionAsync(profileId, plan, paidUntil);
         }
         catch (Exception exception)
         {
@@ -158,31 +221,47 @@ public sealed partial class NCDispatchSystem
         }
     }
 
-    /// <summary>Every payday each subscriber in the city pays their plan; one who cannot pay loses it.</summary>
-    private void OnPayday(ref NCBankPaydayEvent args)
+    /// <summary>
+    /// Starts the clock of plans loaded without a deadline and ends the plans whose paid period ran out, telling the
+    /// subscriber when they are in the city.
+    /// </summary>
+    private void UpdatePlanExpiry(TimeSpan curTime)
     {
-        if (!_prototypes.TryIndex(TraumaService, out var service) || service.Account is not { } department)
+        if (curTime < _nextPlanExpiryCheck || !_worldTime.TryGetCurrentTime(out _, out var now))
+            return;
+        _nextPlanExpiryCheck = curTime + PlanExpiryCheckInterval;
+
+        List<int>? expired = null;
+        foreach (var (profileId, subscription) in _plans.ToList())
+        {
+            if (subscription.PaidUntil == null)
+            {
+                if (_prototypes.TryIndex(subscription.Plan, out var plan))
+                    SetPlan(profileId, subscription.Plan, now.Advance(plan.Duration));
+                continue;
+            }
+
+            if (subscription.PaidUntil <= now)
+                (expired ??= []).Add(profileId);
+        }
+
+        if (expired == null)
             return;
 
+        var players = new Dictionary<int, ICommonSession>();
         var query = EntityQueryEnumerator<ActorComponent>();
         while (query.MoveNext(out var uid, out var actor))
         {
-            if (_mobState.IsDead(uid) || !TryGetProfile(uid, out var profileId) || GetPlan(profileId) is not { } plan ||
-                !_bank.TryGetCharacterAccount(uid, out var account))
-            {
-                continue;
-            }
+            if (TryGetProfile(uid, out var profileId))
+                players[profileId] = actor.PlayerSession;
+        }
 
-            if (_bank.TryPayService(account, department, plan.Price, Loc.GetString(plan.Name), uid))
-            {
-                _chat.DispatchServerMessage(actor.PlayerSession, Loc.GetString("nc-trauma-billed",
-                    ("plan", Loc.GetString(plan.Name)),
-                    ("amount", plan.Price)));
-                continue;
-            }
-
+        foreach (var profileId in expired)
+        {
+            var planId = _plans[profileId].Plan;
             SetPlan(profileId, null);
-            _chat.DispatchServerMessage(actor.PlayerSession, Loc.GetString("nc-trauma-lapsed", ("plan", Loc.GetString(plan.Name))));
+            if (players.TryGetValue(profileId, out var session) && _prototypes.TryIndex(planId, out var plan))
+                _chat.DispatchServerMessage(session, Loc.GetString("nc-trauma-expired", ("plan", Loc.GetString(plan.Name))));
         }
     }
 

@@ -54,7 +54,12 @@ public sealed partial class NCEmergencyCartridgeUiFragment : BoxContainer
         }
 
         PlanLabel.SetMessage(FormattedMessage.FromUnformatted(current is { } active
-            ? Loc.GetString("nc-trauma-current-plan", ("plan", active.Name), ("price", NCBankFormat.Money(active.Price)))
+            ? state.PlanRemaining is { } left
+                ? Loc.GetString("nc-trauma-current-plan",
+                    ("plan", Loc.GetString(active.Name)),
+                    ("hours", (int) left.TotalHours),
+                    ("minutes", left.Minutes))
+                : Loc.GetString("nc-trauma-current-plan-pending", ("plan", Loc.GetString(active.Name)))
             : Loc.GetString("nc-trauma-no-plan")));
         UnsubscribeButton.Visible = current != null;
 
@@ -65,22 +70,25 @@ public sealed partial class NCEmergencyCartridgeUiFragment : BoxContainer
             var header = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 6 };
             var line = new RichTextLabel { HorizontalExpand = true, VerticalAlignment = VAlignment.Center };
             line.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("nc-trauma-plan-line",
-                ("plan", plan.Name),
+                ("plan", Loc.GetString(plan.Name)),
                 ("price", NCBankFormat.Money(plan.Price)),
+                ("hours", plan.DurationHours),
                 ("minutes", plan.ResponseMinutes))));
             header.AddChild(line);
 
             var subscribe = new Button
             {
-                Text = Loc.GetString(plan.Id == state.Plan ? "nc-trauma-plan-active" : "nc-trauma-subscribe"),
-                Disabled = plan.Id == state.Plan || !state.HasAccount,
+                // The current plan is renewed for another period; any other plan replaces it.
+                Text = Loc.GetString(plan.Id == state.Plan ? "nc-trauma-renew" : "nc-trauma-subscribe",
+                    ("hours", plan.DurationHours)),
+                Disabled = !state.HasAccount,
             };
             var id = plan.Id;
             subscribe.OnPressed += _ => OnSubscribe?.Invoke(id);
             header.AddChild(subscribe);
             row.AddChild(header);
             var description = new RichTextLabel { HorizontalExpand = true };
-            description.SetMessage(FormattedMessage.FromUnformatted(plan.Description), null, Color.FromHex("#888888"));
+            description.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString(plan.Description)), null, Color.FromHex("#888888"));
             row.AddChild(description);
             PlansContainer.AddChild(row);
         }
@@ -114,7 +122,7 @@ public sealed partial class NCEmergencyCartridgeUiFragment : BoxContainer
             _rows[service.Id] = row;
         }
 
-        row.Title.Text = service.Name;
+        row.Title.Text = Loc.GetString(service.Name);
         row.Price.Text = service.Price > 0
             ? Loc.GetString("nc-emergency-price", ("price", NCBankFormat.Money(service.Price)))
             : Loc.GetString("nc-emergency-free");

@@ -67,6 +67,7 @@ public sealed class NCDispatchCartridgeCloseMessage(int id) : CartridgeMessageEv
 
 /// <summary>A service the emergency program can call, with the caller's own call to it if one is active.</summary>
 [Serializable, NetSerializable]
+/// <summary>Names are localization ids: the PDA shows them in its own language, not the server's.</summary>
 public sealed record NCEmergencyServiceView(
     string Id,
     string Name,
@@ -77,7 +78,13 @@ public sealed record NCEmergencyServiceView(
     string Responder);
 
 [Serializable, NetSerializable]
-public sealed record NCTraumaPlanView(string Id, string Name, string Description, long Price, int ResponseMinutes);
+public sealed record NCTraumaPlanView(
+    string Id,
+    string Name,
+    string Description,
+    long Price,
+    int ResponseMinutes,
+    int DurationHours);
 
 [Serializable, NetSerializable]
 public sealed class NCEmergencyCartridgeUiState(
@@ -85,7 +92,8 @@ public sealed class NCEmergencyCartridgeUiState(
     long balance,
     List<NCEmergencyServiceView> services,
     List<NCTraumaPlanView> plans,
-    string? plan) : BoundUserInterfaceState
+    string? plan,
+    TimeSpan? planRemaining) : BoundUserInterfaceState
 {
     public readonly bool HasAccount = hasAccount;
     public readonly long Balance = balance;
@@ -94,6 +102,9 @@ public sealed class NCEmergencyCartridgeUiState(
 
     /// <summary>The caller's Trauma plan id, if subscribed.</summary>
     public readonly string? Plan = plan;
+
+    /// <summary>How long the paid period of the plan still runs, when known.</summary>
+    public readonly TimeSpan? PlanRemaining = planRemaining;
 }
 
 [Serializable, NetSerializable]

@@ -1990,6 +1990,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("INTEGER")
                         .HasColumnName("profile_id");
 
+                    b.Property<long>("PaidUntil")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("paid_until");
+
                     b.Property<string>("PlanId")
                         .IsRequired()
                         .HasMaxLength(64)

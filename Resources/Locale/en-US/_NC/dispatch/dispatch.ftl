@@ -76,17 +76,17 @@ nc-emergency-cooldown = Next call in {$seconds} s.
 ## Trauma Team subscription
 
 nc-trauma-subscription-title = Trauma Team subscription
-nc-trauma-current-plan = Your plan: {$plan}, {$price} each payday.
+nc-trauma-current-plan = Your plan: {$plan}, {$hours} h {$minutes} min left.
 nc-trauma-no-plan = No subscription. Trauma Team only answers subscribers for free; a one-off call is paid up front.
 nc-trauma-unsubscribe = Cancel subscription
-nc-trauma-plan-line = {$plan}: {$price}, arrival within {$minutes} min
-nc-trauma-plan-active = Active
-nc-trauma-subscribe = Subscribe
-nc-trauma-subscribed = Trauma Team: {$plan} plan active.
+nc-trauma-plan-line = {$plan}: {$price} for {$hours} h, arrival within {$minutes} min
+nc-trauma-subscribe = Subscribe for {$hours} h
+nc-trauma-subscribed = Trauma Team: {$plan} plan active for {$hours} h.
+nc-trauma-current-plan-pending = Your plan: {$plan}. Its period starts once the city clock runs.
+nc-trauma-renew = Renew for {$hours} h
+nc-trauma-renewed = Trauma Team: {$plan} plan extended by {$hours} h.
+nc-trauma-expired = Trauma Team: your {$plan} plan has run out.
 nc-trauma-unsubscribed = Trauma Team subscription cancelled.
-nc-trauma-already-subscribed = You already have this plan.
-nc-trauma-billed = Trauma Team: {$plan} plan, -{$amount} €$.
-nc-trauma-lapsed = Trauma Team: not enough money for the {$plan} plan. The subscription is cancelled.
 nc-trauma-plan-silver = Silver
 nc-trauma-plan-silver-desc = Biomonitor, crew and stabilization on site.
 nc-trauma-plan-gold = Gold
