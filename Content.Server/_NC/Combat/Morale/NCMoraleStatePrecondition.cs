@@ -11,7 +11,7 @@ namespace Content.Server._NC.Combat.Morale;
 /// </summary>
 public sealed partial class NCMoraleStatePrecondition : HTNPrecondition
 {
-    [Dependency] private IEntityManager _entities = default!;
+    private NCMoraleSystem _morale = default!;
 
     [DataField(required: true)]
     public List<NCMoraleState> States = new();
@@ -19,12 +19,15 @@ public sealed partial class NCMoraleStatePrecondition : HTNPrecondition
     [DataField]
     public bool Invert;
 
+    public override void Initialize(IEntitySystemManager sysManager)
+    {
+        base.Initialize(sysManager);
+        _morale = sysManager.GetEntitySystem<NCMoraleSystem>();
+    }
+
     public override bool IsMet(NPCBlackboard blackboard)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        var state = _entities.TryGetComponent<NCMoraleComponent>(owner, out var morale)
-            ? morale.State
-            : NCMoraleState.Steady;
-        return States.Contains(state) != Invert;
+        return States.Contains(_morale.GetState(owner)) != Invert;
     }
 }

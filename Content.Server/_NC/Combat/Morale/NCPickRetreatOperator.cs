@@ -18,7 +18,6 @@ public sealed partial class NCPickRetreatOperator : HTNOperator
 {
     private static readonly float[] Angles = [0f, 35f, -35f, 70f, -70f, 110f, -110f];
 
-    [Dependency] private IEntityManager _entities = default!;
     private NCMoraleSystem _morale = default!;
     private PathfindingSystem _pathfinding = default!;
     private SharedTransformSystem _transform = default!;
@@ -45,14 +44,14 @@ public sealed partial class NCPickRetreatOperator : HTNOperator
         CancellationToken cancelToken)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        if (!_entities.TryGetComponent<NCMoraleComponent>(owner, out var morale))
+        if (!_morale.TryGetMorale(owner, out var morale))
             return (false, null);
 
-        var distance = morale.RetreatDistance * DistanceMultiplier;
-        if (_morale.GetThreat((owner, morale), distance) is not { } threat)
+        var distance = morale.Comp.RetreatDistance * DistanceMultiplier;
+        if (_morale.GetThreat(morale, distance) is not { } threat)
             return (false, null);
 
-        var start = _entities.GetComponent<TransformComponent>(owner).Coordinates;
+        var start = _transform.GetMoverCoordinates(owner);
         var away = GetAwayDirection(start, threat);
         foreach (var step in new[] { distance, distance * 0.6f })
         {
@@ -79,8 +78,7 @@ public sealed partial class NCPickRetreatOperator : HTNOperator
     /// <summary>The direction from the threat to the NPC, in the NPC's parent frame.</summary>
     private Vector2 GetAwayDirection(EntityCoordinates start, EntityUid threat)
     {
-        var threatCoords = _entities.GetComponent<TransformComponent>(threat).Coordinates;
-        var local = _transform.WithEntityId(threatCoords, start.EntityId);
+        var local = _transform.WithEntityId(_transform.GetMoverCoordinates(threat), start.EntityId);
         var away = start.Position - local.Position;
         return away.LengthSquared() > 0.01f ? Vector2.Normalize(away) : new Vector2(0f, 1f);
     }

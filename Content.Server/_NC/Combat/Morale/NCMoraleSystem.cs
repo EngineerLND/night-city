@@ -100,6 +100,22 @@ public sealed class NCMoraleSystem : EntitySystem
             args.Cancel();
     }
 
+    /// <summary>The NPC's morale state; NPCs without morale count as steady.</summary>
+    public NCMoraleState GetState(EntityUid uid)
+    {
+        return TryComp<NCMoraleComponent>(uid, out var morale) ? morale.State : NCMoraleState.Steady;
+    }
+
+    public bool TryGetMorale(EntityUid uid, out Entity<NCMoraleComponent> morale)
+    {
+        morale = default;
+        if (!TryComp<NCMoraleComponent>(uid, out var component))
+            return false;
+
+        morale = (uid, component);
+        return true;
+    }
+
     /// <summary>Stress from pain, shock, a body that can no longer fight and fallen allies.</summary>
     public int GetStress(Entity<NCMoraleComponent> ent)
     {
