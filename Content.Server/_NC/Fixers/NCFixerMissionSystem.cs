@@ -100,6 +100,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public string? LaunderTarget;
         public long Laundered;
         public readonly List<EntityUid> Spawned = new();
+
+        /// <summary>The body currently carrying this mission's window and action.</summary>
+        public EntityUid? InfoBody;
     }
 
     public override void Initialize()
@@ -137,6 +140,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 if (mission.Status == NCFixerMissionStatus.Active)
                     CheckMission(mission, now);
             }
+
+            foreach (var mission in _active.Values.ToList())
+                SyncMissionInfo(mission);
 
             var fixers = EntityQueryEnumerator<NCFixerComponent>();
             while (fixers.MoveNext(out var uid, out var fixer))
@@ -406,6 +412,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
             list[slot] = null;
         _active[profileId] = active;
+        SyncMissionInfo(active);
         Notify(active, Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
         return true;
     }
@@ -644,6 +651,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         active.Status = NCFixerMissionStatus.AwaitingPayment;
         Notify(active, Loc.GetString("nc-fixer-mission-come-back", ("mission", name)));
         Cleanup(active);
+        SyncMissionInfo(active);
     }
 
     private void Fail(ActiveMission active, NCFixerMissionPrototype mission, string message)
@@ -659,6 +667,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void Finish(ActiveMission active)
     {
         _active.Remove(active.ProfileId);
+        ClearMissionInfo(active);
         Cleanup(active);
     }
 
