@@ -430,7 +430,7 @@ entities:
           ent: 101
           showEnts: False
           occludes: True
-- proto: GeneratorBasic15kW
+- proto: NCAVFuelTank
   entities:
   - uid: 11
     components:

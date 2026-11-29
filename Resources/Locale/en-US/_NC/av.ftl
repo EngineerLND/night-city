@@ -32,3 +32,9 @@ nc-av-console-warning-insufficient-lift = WARNING // LIFT BELOW AIRFRAME WEIGHT
 nc-av-console-warning-landing-blocked = WARNING // SURFACE OR OBSTACLE PREVENTS TOUCHDOWN
 
 nc-av-shutters-denied = The AV's shutters do not open for you.
+
+nc-av-console-fuel = FUEL
+nc-av-console-fans = LIFT FANS
+nc-av-console-avionics = AVIONICS
+nc-av-console-percent = { $value }%
+nc-av-console-fans-value = { $working }/{ $total } · { $value }%

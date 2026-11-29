@@ -143,6 +143,7 @@ public sealed partial class NCAVSystem : EntitySystem
             CompleteLevelTransition(uid, offset);
 
         UpdateAudio();
+        UpdateMechanics();
     }
 
     /// <summary>Updates the vertical input for a pilot only when their console belongs to an AV grid.</summary>
@@ -230,10 +231,11 @@ public sealed partial class NCAVSystem : EntitySystem
             }
 
             var xform = Transform(uid);
-            if (!xform.Anchored || xform.GridUid is not { } grid || !HasComp<NCAVComponent>(grid) || !_power.IsPowered(uid))
+            if (!xform.Anchored || xform.GridUid is not { } grid || !HasComp<NCAVComponent>(grid) || !_power.IsPowered(uid) ||
+                _dry.Contains(grid))
                 continue;
 
-            _availableLift[grid] = _availableLift.GetValueOrDefault(grid) + lifter.Lift;
+            _availableLift[grid] = _availableLift.GetValueOrDefault(grid) + lifter.Lift * FanCondition(uid, lifter);
         }
     }
 
@@ -314,7 +316,9 @@ public sealed partial class NCAVSystem : EntitySystem
         // Horizontal control comes from tilting the powered lift vector. Partial lift provides proportionally
         // weaker control, while a complete power loss leaves the AV ballistic until it lands.
         var hoverLift = Math.Max(body.Mass * ent.Comp.Gravity, 0.001f);
-        var controlAuthority = Math.Clamp(availableLift / hoverLift, 0f, 1f);
+        var avionics = AvionicsFactor(ent);
+        var stabilised = avionics >= StabilisationThreshold;
+        var controlAuthority = Math.Clamp(availableLift / hoverLift, 0f, 1f) * (0.35f + 0.65f * avionics);
         var worldRotation = _transform.GetWorldRotation(ent);
 
         var planarInput = _planarInput.GetValueOrDefault(ent);
@@ -337,7 +341,7 @@ public sealed partial class NCAVSystem : EntitySystem
         var drag = speed > 0f ? -localVelocity * (dragCoefficient * speed) : Vector2.Zero;
         var nextLocalVelocity = localVelocity + (localThrust + drag) * deltaTime;
         // Side slip turns into the heading the faster the AV flies forward.
-        var grip = comp.SideSlipDamping * Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed + 0.25f, 0f, 1f);
+        var grip = (stabilised ? comp.SideSlipDamping : comp.SideSlipDamping * 0.3f) * Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed + 0.25f, 0f, 1f);
         if (planarInput.X == 0f)
         {
             var slip = nextLocalVelocity.X * Math.Min(1f, grip * deltaTime);
@@ -345,7 +349,7 @@ public sealed partial class NCAVSystem : EntitySystem
             nextLocalVelocity.Y += MathF.CopySign(MathF.Abs(slip) * 0.5f, nextLocalVelocity.Y);
         }
 
-        if (planarInput == Vector2.Zero)
+        if (planarInput == Vector2.Zero && stabilised)
             nextLocalVelocity = MoveTowards(nextLocalVelocity, Vector2.Zero, Math.Max(comp.IdleDamping, 0f) * deltaTime);
         if (nextLocalVelocity.Length() > maxSpeed * 1.1f)
             nextLocalVelocity = Vector2.Normalize(nextLocalVelocity) * maxSpeed * 1.1f;
@@ -356,11 +360,14 @@ public sealed partial class NCAVSystem : EntitySystem
         var forwardShare = Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed, 0f, 1f);
         var targetAngularVelocity = -angularInput * Math.Max(comp.MaxAngularSpeed, 0f) * (0.75f + 0.25f * forwardShare);
         var angularRate = angularInput == 0f
-            ? Math.Max(comp.AngularDamping, 0f)
+            ? Math.Max(comp.AngularDamping, 0f) * (stabilised ? 1f : 0.25f)
             : Math.Max(comp.AngularAcceleration, 0f) * controlAuthority;
         var nextAngularVelocity = MoveTowards(body.AngularVelocity, targetAngularVelocity, angularRate * deltaTime);
 
+        var requested = nextWorldVelocity;
         ResolveObstacleVelocity(ent, grid, ref nextWorldVelocity, ref nextAngularVelocity, deltaTime);
+        // Speed the obstacles took away is the crash; past a scrape it damages the AV.
+        Crash(ent, (requested - nextWorldVelocity).Length());
         _physics.SetLinearVelocity(ent, nextWorldVelocity, body: body);
         _physics.SetAngularVelocity(ent, nextAngularVelocity, body: body);
     }
@@ -647,6 +654,7 @@ public sealed partial class NCAVSystem : EntitySystem
 
     private void Land(Entity<NCAVComponent> ent, PhysicsComponent body)
     {
+        HardLanding(ent, -ent.Comp.VerticalVelocity);
         ent.Comp.Airborne = false;
         ent.Comp.Height = 0f;
         ent.Comp.VerticalVelocity = 0f;

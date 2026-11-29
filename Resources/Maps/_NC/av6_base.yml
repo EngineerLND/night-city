@@ -258,7 +258,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,3.5
-- proto: GeneratorBasic15kW
+- proto: NCAVFuelTank
   entities:
   - uid: 36
     components:

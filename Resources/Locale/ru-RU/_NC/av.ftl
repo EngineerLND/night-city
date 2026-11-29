@@ -51,3 +51,11 @@ ent-NCAVMilitech = АВи Милитеха
 ent-NCAVCivilian = гражданский АВи
     .suffix = спавнер
     .desc = Ставит здесь готовый гражданский АВи носом туда, куда повёрнут спавнер.
+
+nc-av-console-fuel = ТОПЛИВО
+nc-av-console-fans = ПОДЪЁМНЫЕ ВЕНТИЛЯТОРЫ
+nc-av-console-avionics = АВИОНИКА
+nc-av-console-percent = { $value }%
+nc-av-console-fans-value = { $working }/{ $total } · { $value }%
+ent-NCAVFuelTank = топливный бак АВи
+    .desc = Подъёмные вентиляторы сжигают его CHOOH₂ в полёте. Долейте топливо, чтобы заправиться; пуль бак не любит.

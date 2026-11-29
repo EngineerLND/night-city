@@ -12,6 +12,27 @@
   components:
   - type: NCAVLifter
     lift: 300000
+  # Wears in flight and takes crashes; lift falls with damage until the fan breaks. A welder mends it.
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 260
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 4
+  - type: Repairable
+    fuelCost: 15
+    doAfterDelay: 6
   - type: ApcPowerReceiver
     powerLoad: 10000
   - type: Sprite
@@ -41,6 +62,11 @@
   name: AV pilot console
   description: An autonomous flight console for piloting an AV.
   components:
+  # The flight computer: damage weakens control and, past half, stabilisation. A welder mends it.
+  - type: NCAVAvionics
+  - type: Repairable
+    fuelCost: 10
+    doAfterDelay: 5
   - type: ShuttleConsole
     zoom: 3, 3
   - type: ApcPowerReceiver
@@ -138,6 +164,41 @@
     layers:
     - state: ProjectionStayAway3x6
       shader: unshaded
+
+- type: entity
+  parent: StorageTank
+  id: NCAVFuelTank
+  name: AV fuel tank
+  description: The lift fans burn its CHOOH₂ in flight. Pour more in to refuel; it does not take kindly to bullets.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/tanks.rsi
+    layers:
+    - state: fueltank-2
+    - state: fueltank-2-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 3
+    fillBaseName: fueltank-2-
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: NCAVFuelTank
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 600
+        reagents:
+        - ReagentId: NCCHOOH2
+          Quantity: 600
+  - type: RefillableSolution
+    solution: tank
+  - type: ExaminableSolution
+    solution: tank
 
 # Ready AVs: a spawner loads the cabin grid centred on itself and facing its way, puts the hull model on it and
 # marks the side shutters. The hull hides its roof from whoever is aboard; clicking it from outside opens or closes

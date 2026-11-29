@@ -33,6 +33,14 @@ public sealed partial class NCAVFlightPanel : BoxContainer
             ("available", $"{av.AvailableLift / 1000f:0.0}"),
             ("required", $"{requiredLift / 1000f:0.0}"));
 
+        FuelValue.Text = Loc.GetString("nc-av-console-percent", ("value", (int) MathF.Round(av.Fuel * 100f)));
+        FuelBar.Value = Math.Clamp(av.Fuel, 0f, 1f);
+        FansValue.Text = Loc.GetString("nc-av-console-fans-value", ("working", av.FansWorking), ("total", av.FansTotal),
+            ("value", (int) MathF.Round(av.FanCondition * 100f)));
+        FansBar.Value = Math.Clamp(av.FanCondition, 0f, 1f);
+        AvionicsValue.Text = Loc.GetString("nc-av-console-percent", ("value", (int) MathF.Round(av.Avionics * 100f)));
+        AvionicsBar.Value = Math.Clamp(av.Avionics, 0f, 1f);
+
         var liftRatio = requiredLift > 0f ? av.AvailableLift / requiredLift : 0f;
         LiftBar.Value = Math.Clamp(liftRatio, 0f, 1f);
 

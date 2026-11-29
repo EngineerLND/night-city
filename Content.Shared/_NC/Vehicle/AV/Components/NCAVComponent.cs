@@ -96,6 +96,53 @@ public sealed partial class NCAVComponent : Component
     [DataField]
     public float AngularDamping = 1.6f;
 
+    /// <summary>Fuel burnt per second of flight at full load, in reagent units.</summary>
+    [DataField]
+    public float FuelPerSecond = 0.35f;
+
+    /// <summary>Structural wear each powered lift fan takes per second of flight.</summary>
+    [DataField]
+    public float FanWearPerSecond = 0.02f;
+
+    /// <summary>Speed lost against an obstacle that starts to damage the AV, in tiles per second.</summary>
+    [DataField]
+    public float CrashSpeed = 5f;
+
+    /// <summary>Structural damage to a lift fan per tile per second of crash speed above <see cref="CrashSpeed"/>.</summary>
+    [DataField]
+    public float CrashFanDamage = 9f;
+
+    /// <summary>Structural damage to the avionics per tile per second of crash speed above <see cref="CrashSpeed"/>.</summary>
+    [DataField]
+    public float CrashAvionicsDamage = 4f;
+
+    /// <summary>Descent rate at touchdown above which the landing is hard, in levels per second.</summary>
+    [DataField]
+    public float HardLandingSpeed = 0.9f;
+
+    /// <summary>Structural damage to every lift fan per level per second of hard-landing speed.</summary>
+    [DataField]
+    public float HardLandingDamage = 70f;
+
+    /// <summary>Fuel left, as a share of the tanks' capacity (1 without a tank).</summary>
+    [AutoNetworkedField]
+    public float Fuel = 1f;
+
+    /// <summary>Average condition of the lift fans, 0 to 1.</summary>
+    [AutoNetworkedField]
+    public float FanCondition = 1f;
+
+    /// <summary>Lift fans still giving lift, and all lift fans aboard.</summary>
+    [AutoNetworkedField]
+    public int FansWorking;
+
+    [AutoNetworkedField]
+    public int FansTotal;
+
+    /// <summary>Condition of the avionics, 0 to 1 (1 without a flight computer).</summary>
+    [AutoNetworkedField]
+    public float Avionics = 1f;
+
     /// <summary>Lift fans and turbine while airborne; louder with speed and climbing.</summary>
     [DataField]
     public SoundSpecifier HoverSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_hover_loop.ogg",

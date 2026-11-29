@@ -139,6 +139,82 @@ public sealed class NCAVFlightTest : GameTest
         });
     }
 
+    private List<EntityUid> Children<T>(EntityUid av) where T : IComponent
+    {
+        var list = new List<EntityUid>();
+        var children = SEntMan.GetComponent<TransformComponent>(av).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (SEntMan.HasComponent<T>(child))
+                list.Add(child);
+        }
+
+        return list;
+    }
+
+    [Test]
+    public async Task DamagedFansLiftLessAndADryTankLiftsNothing()
+    {
+        var av = await SpawnAvOverFloor(new Vector2(10, 10));
+        float fullLift = 0;
+        await Server.WaitRunTicks(70);
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<NCAVComponent>(av);
+            fullLift = comp.AvailableLift;
+            Assert.That(fullLift, Is.GreaterThan(0f));
+            Assert.That(comp.Fuel, Is.EqualTo(1f).Within(0.01f), "The AV starts with a full tank.");
+            Assert.That(comp.FansTotal, Is.EqualTo(2));
+
+            var fan = Children<Content.Server._NC.Vehicle.AV.Components.NCAVLifterComponent>(av).First();
+            var structural = new Content.Shared.Damage.DamageSpecifier(
+                Server.ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Structural"),
+                Content.Shared.FixedPoint.FixedPoint2.New(100));
+            Server.System<Content.Shared.Damage.Systems.DamageableSystem>().TryChangeDamage(fan, structural, ignoreResistances: true);
+        });
+        await Server.WaitRunTicks(70);
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<NCAVComponent>(av);
+            Assert.That(comp.AvailableLift, Is.EqualTo(fullLift * 0.75f).Within(fullLift * 0.02f),
+                "A fan at half condition gives half its lift.");
+
+            var tank = Children<Content.Server._NC.Vehicle.AV.Components.NCAVFuelTankComponent>(av).Single();
+            var solutions = Server.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
+            Assert.That(solutions.TryGetSolution(tank, "tank", out var soln, out _), Is.True);
+            solutions.RemoveAllSolution(soln!.Value);
+        });
+        await Server.WaitRunTicks(70);
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<NCAVComponent>(av);
+            Assert.That(comp.Fuel, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(comp.AvailableLift, Is.EqualTo(0f), "Without fuel the fans give no lift.");
+        });
+    }
+
+    [Test]
+    public async Task HardLandingDamagesTheFans()
+    {
+        var av = await SpawnAvOverFloor(new Vector2(10, 10));
+        await Server.WaitAssertion(() =>
+        {
+            var comp = SEntMan.GetComponent<NCAVComponent>(av);
+            var body = SEntMan.GetComponent<PhysicsComponent>(av);
+            Server.System<NCAVSystem>().TakeOff((av, comp), body);
+            comp.Height = 0.02f;
+            comp.VerticalVelocity = -comp.MaxVerticalSpeed;
+        });
+        await Server.WaitRunTicks(30);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(SEntMan.GetComponent<NCAVComponent>(av).Airborne, Is.False);
+            var damageable = Server.System<Content.Shared.Damage.Systems.DamageableSystem>();
+            foreach (var fan in Children<Content.Server._NC.Vehicle.AV.Components.NCAVLifterComponent>(av))
+                Assert.That(damageable.GetTotalDamage(fan).Float(), Is.GreaterThan(10f), "Slamming down hurts the fans.");
+        });
+    }
+
     private static Matrix3x2 Matrix3x2Invert(Matrix3x2 matrix)
     {
         Matrix3x2.Invert(matrix, out var inverse);
