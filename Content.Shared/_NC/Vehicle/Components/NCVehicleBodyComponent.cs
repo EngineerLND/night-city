@@ -3,9 +3,7 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Numerics;
-using Content.Shared._NC.Combat.Targeting;
-using Content.Shared._NC.Medical.Trauma;
-using Content.Shared.Body;
+using Content.Shared._NC.Combat.Physical;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Robust.Shared.GameStates;
@@ -46,9 +44,47 @@ public sealed partial class NCVehicleBodyComponent : Component
     [DataField(required: true)] public float InjuryThreshold;
     [DataField(required: true)] public float TraumaPerDeltaV;
     [DataField(required: true)] public float MaximumTrauma;
-    [DataField(required: true)] public ProtoId<NCTraumaProfilePrototype> TraumaProfile;
-    [DataField(required: true)] public ProtoId<NCTargetZonePrototype> InjuryZone;
-    [DataField(required: true)] public ProtoId<OrganCategoryPrototype> InjuryRegion;
+
+    /// <summary>How occupants are hurt by a crash into the front of the vehicle.</summary>
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> FrontInjury = "NCCrashFront";
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> RearInjury = "NCCrashRear";
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> LeftInjury = "NCCrashLeft";
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> RightInjury = "NCCrashRight";
+    /// <summary>How occupants are hurt when the vehicle lands from a height.</summary>
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> LandingInjury = "NCCrashLanding";
+    /// <summary>How occupants are hurt when the roof strikes a ceiling.</summary>
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> RoofInjury = "NCCrashRoof";
+
+    /// <summary>Squared landing speed the suspension soaks up without harm; a one-floor drop is about 19.6.</summary>
+    [DataField] public float LandingThreshold = 25;
+    /// <summary>Share of the landing energy taken by the underbody; the rest goes into the suspension.</summary>
+    [DataField] public float LandingUnderbodyShare = 0.4f;
+    /// <summary>Landing energy that wears a suspension part out completely.</summary>
+    [DataField] public float LandingSuspensionCapacity = 4000;
+    /// <summary>Share of a vertical jolt that reaches the occupants; seat belts do not help against it.</summary>
+    [DataField] public float VerticalTransfer = 1.6f;
+    [DataField] public string LandingZone = "underbody";
+    /// <summary>How much harder than a falling person the vehicle hits whoever it lands on.</summary>
+    [DataField] public float FallOnTargetMultiplier = 6;
+    [DataField] public string RoofZone = "roof";
+
+    /// <summary>Delta-V reaching an occupant that leaves them dazed, unable to drive for a moment.</summary>
+    [DataField] public float DazeDeltaV = 9;
+    [DataField] public float DazeSecondsPerDeltaV = 0.25f;
+    [DataField] public float MaximumDazeSeconds = 5;
+
+    /// <summary>How a pedestrian is hurt; the stages climb from the legs to the torso and head with speed.</summary>
+    [DataField] public ProtoId<NCBodyImpactPatternPrototype> PedestrianInjury = "NCPedestrianHit";
+    [DataField] public float PedestrianInjuryThreshold = 1.5f;
+    [DataField] public float PedestrianTraumaPerDeltaV = 4;
+    [DataField] public float PedestrianMaximumTrauma = 120;
+    /// <summary>Delta-V that takes a pedestrian off their feet.</summary>
+    [DataField] public float PedestrianKnockdownDeltaV = 3;
+    [DataField] public float PedestrianKnockdownSecondsPerDeltaV = 0.4f;
+    [DataField] public float PedestrianMaximumKnockdownSeconds = 6;
+    /// <summary>Tiles a pedestrian is thrown along the hit per unit of delta-V.</summary>
+    [DataField] public float PedestrianThrowPerDeltaV = 0.25f;
+    [DataField] public float PedestrianMaximumThrow = 5;
 }
 
 [DataDefinition]

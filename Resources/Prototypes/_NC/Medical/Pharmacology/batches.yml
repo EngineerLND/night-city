@@ -600,6 +600,7 @@
 - type: ncPharmaProductionProfile
   id: NCPharmaProductionManual
   name: nc-pharma-production-manual
+  internal: true
   duration: 1s
   labelPurity: 0.9
   labelSterile: true

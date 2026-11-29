@@ -13,4 +13,6 @@ public sealed partial class NCVehicleOccupantComponent : Component
     [AutoNetworkedField] public EntityUid Vehicle;
     [AutoNetworkedField] public string Seat = string.Empty;
     [AutoNetworkedField] public bool Belted;
+    /// <summary>Until when a crash has left this occupant too dazed to drive.</summary>
+    [AutoNetworkedField] public TimeSpan DazedUntil;
 }

@@ -89,7 +89,8 @@ public sealed partial class NCHumanitySystem
                 strain += .025f * module.Load;
         strain = Math.Min(strain, .65f);
         if (strain > .02f) stable = false;
-        state.Stress = Math.Clamp(state.Stress + strain * seconds * (1f + (100f - state.Current) / 100f), 0f, 100f);
+        state.Stress = Math.Clamp(state.Stress + strain * seconds * (1f + (100f - state.Current) / 100f) *
+            GetProfile().StressGainScale, 0f, 100f);
     }
 
     private void UpdateEpisodePresentation()

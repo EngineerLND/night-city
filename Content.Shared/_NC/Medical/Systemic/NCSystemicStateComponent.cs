@@ -30,6 +30,13 @@ public sealed partial class NCSystemicStateComponent : Component
     public bool ShockableArrestLatched;
 
     /// <summary>
+    /// NC: after a defibrillation a compound cannot throw the heart back into fibrillation until this time, so a
+    /// medic has a window to give an antiarrhythmic while the compound clears.
+    /// </summary>
+    [ViewVariables]
+    public TimeSpan DrugArrestGraceUntil;
+
+    /// <summary>
     /// Runtime replay guard. Action correlations are intentionally excluded from persistence so a saved
     /// character cannot authorize or suppress a future server action after reload.
     /// </summary>

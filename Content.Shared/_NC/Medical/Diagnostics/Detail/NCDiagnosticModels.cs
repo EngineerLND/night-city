@@ -160,7 +160,10 @@ public readonly record struct NCMedicalVitalsSummary(
     NCDiagnosticBand ExternalBleeding,
     NCDiagnosticBand InternalBleeding,
     NCDiagnosticNumericRange? ExternalBleedMilliunits,
-    NCDiagnosticNumericRange? InternalBleedMilliunits);
+    NCDiagnosticNumericRange? InternalBleedMilliunits,
+    int? HeartRateBpm = null,
+    int? SystolicMmHg = null,
+    int? DiastolicMmHg = null);
 
 [Serializable, NetSerializable]
 public readonly record struct NCMedicalRegionSummary(

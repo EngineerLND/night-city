@@ -7,6 +7,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
+using Content.Shared._NC.Medical.Pharmacology;
 using Content.Shared._NC.Medical.Pharmacology.Batch;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Popups;
@@ -111,6 +112,7 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
         if (units < 1 || units > station.Comp.MaximumUnitsPerRun ||
             !_batches.TryGetFormula(formulaId, out var formula) ||
             !_prototypes.TryIndex<NCPharmaProductionProfilePrototype>(profileId, out var profile) ||
+            profile.Internal ||
             formula.RegulatoryStatus is NCPharmaRegulatoryStatus.Banned or NCPharmaRegulatoryStatus.Recalled)
         {
             return NCPharmaStationNotice.InvalidRequest;
@@ -145,6 +147,15 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
             if (_prototypes.TryIndex(modifierId, out var found) && found.RequiredReagent is { } reagent)
                 required[reagent] = required.GetValueOrDefault(reagent) + found.RequiredAmount;
         }
+
+        // NC: the harder the compound, the purer the raw material and the more reagents its synthesis needs.
+        var tier = cores.Max(NCPharmaComplexity.ResolveTier);
+        if (draw.Purity + 0.0001f < NCPharmaComplexity.MinimumInputPurity(tier))
+            return NCPharmaStationNotice.LowPurity;
+        if (NCPharmaComplexity.CatalystUnits(tier) is > 0f and var catalyst)
+            required[NCPharmaComplexity.CatalystReagent] = required.GetValueOrDefault(NCPharmaComplexity.CatalystReagent) + catalyst;
+        if (NCPharmaComplexity.StabilizerUnits(tier) is > 0f and var stabilizer)
+            required[NCPharmaComplexity.StabilizerReagent] = required.GetValueOrDefault(NCPharmaComplexity.StabilizerReagent) + stabilizer;
 
         Entity<SolutionComponent>? additiveSolution = null;
         if (required.Count > 0)
@@ -258,6 +269,8 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
                 _batches.BuildFormulaSummaries(true),
                 hasSource ? source.Feedstock : null,
                 AdditiveContents(station),
-                hasSecond ? new NCPharmaSourceSummary(second.Units, second.Purity, second.Feedstock) : null));
+                hasSecond ? new NCPharmaSourceSummary(second.Units, second.Purity, second.Feedstock) : null,
+                station.Comp.MaximumUnitsPerRun,
+                _batches.TryGetTuning(out var tuning) ? tuning.MaximumExperimentalUnits : 5));
     }
 }

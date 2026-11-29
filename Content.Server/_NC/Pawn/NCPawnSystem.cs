@@ -45,6 +45,7 @@ public sealed partial class NCPawnSystem : EntitySystem
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private Content.Server._NC.Medical.Pharmacology.Batch.NCPharmaBatchSystem _pharma = default!;
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
@@ -122,6 +123,18 @@ public sealed partial class NCPawnSystem : EntitySystem
             return 0;
 
         var count = TryComp<StackComponent>(item, out var stack) ? Math.Max(1, stack.Count) : 1;
+
+        // NC: medicine is priced by what is in it: how hard its compounds are to make, how strong and how clean the
+        // doses left are. It never beats what a shop would charge for the same pack, so buying to resell loses money.
+        if (_pharma.TryGetStreetValue(item, out var medicine))
+        {
+            if (prices.Items.TryGetValue(prototype.ID, out var listed))
+                medicine = Math.Min(medicine, listed);
+            if (_retail.TryGetValue(prototype.ID, out var shopPrice))
+                medicine = Math.Min(medicine, (int) MathF.Floor(shopPrice * prices.RetailShare));
+            return medicine;
+        }
+
         if (prices.Items.TryGetValue(prototype.ID, out var exact))
             return exact * count;
         if (TryComp<NCPrintedItemComponent>(item, out var printed) && printed.Recipe is { } recipe &&

@@ -18,6 +18,7 @@ nc-vehicle-grip-sliding = Grip: lateral slide — reduce steering or speed
 nc-vehicle-impact-light = Light impact. Inspect the body after stopping.
 nc-vehicle-impact-moderate = Hard impact. Handling and modules may be damaged.
 nc-vehicle-impact-severe = Severe collision!
+nc-vehicle-dazed = Your head is ringing — you can barely hold the wheel.
 nc-vehicle-dashboard = Vehicle dashboard
 nc-vehicle-hud-speed-value = { $speed } km/h
 nc-vehicle-hud-rpm-value = { $rpm } RPM

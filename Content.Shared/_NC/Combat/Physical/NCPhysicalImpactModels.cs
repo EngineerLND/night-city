@@ -64,4 +64,10 @@ public sealed partial class NCPhysicalImpactDefinition
 
     [DataField]
     public float Contamination { get; private set; }
+
+    /// <summary>
+    /// Spreads the impact over the body with this pattern instead of delivering it as one hit through armor.
+    /// </summary>
+    [DataField]
+    public ProtoId<NCBodyImpactPatternPrototype>? Pattern { get; private set; }
 }

@@ -129,6 +129,42 @@ public sealed class NCPharmacologySystemTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
+    public void EachCompoundOverdosesItsOwnWayAndMovesTheHeart()
+    {
+        var opioid = SSpawn(HumanMob);
+        var stimulant = SSpawn(HumanMob);
+
+        // Far past the toxic concentration: the overdose builds while each compound clears.
+        _pharmacology.ApplyDose(opioid, "NCDrugTraumaAnalgesic", 28f);
+        _pharmacology.ApplyDose(stimulant, "NCDrugStimulant", 30f);
+        for (var i = 0; i < 20; i++)
+        {
+            _pharmacology.AdvanceBody(opioid, TimeSpan.FromSeconds(1));
+            _pharmacology.AdvanceBody(stimulant, TimeSpan.FromSeconds(1));
+        }
+
+        var opioidWeights = _pharmacology.GetEffects(opioid).Overdose;
+        var stimulantWeights = _pharmacology.GetEffects(stimulant).Overdose;
+        Assert.Multiple(() =>
+        {
+            Assert.That(SComp<NCPharmacologyComponent>(opioid).OverdoseBurden, Is.GreaterThan(0f));
+            Assert.That(opioidWeights.Respiratory, Is.GreaterThan(opioidWeights.Cardiac),
+                "an analgesic overdose stops the breathing first");
+            Assert.That(stimulantWeights.Cardiac, Is.GreaterThan(stimulantWeights.Respiratory),
+                "a stimulant overdose strains the heart first");
+            Assert.That(_pharmacology.GetModifiers(opioid).RespiratoryTransferMultiplier,
+                Is.LessThan(_pharmacology.GetModifiers(stimulant).RespiratoryTransferMultiplier));
+        });
+
+        var awake = SSpawn(HumanMob);
+        _pharmacology.ApplyDose(awake, "NCDrugStimulant", 4f);
+        Assert.That(_scheduler.ProcessNow(awake, TimeSpan.Zero), Is.True);
+        Assert.That(SComp<NCCirculationComponent>(awake).HeartRate, Is.GreaterThan(NCHeartRateMath.RestingHeartRate + 15f),
+            "a therapeutic stimulant dose speeds the heart up");
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
     public void AnalgesiaChangesPerceptionWithoutErasingTrauma()
     {
         var body = SSpawn(HumanMob);

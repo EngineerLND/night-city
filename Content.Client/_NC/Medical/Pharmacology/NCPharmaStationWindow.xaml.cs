@@ -4,6 +4,7 @@
 
 using System.Linq;
 using Content.Client.UserInterface.Controls;
+using Content.Shared._NC.Medical.Pharmacology;
 using Content.Shared._NC.Medical.Pharmacology.Batch;
 using Content.Shared._NC.Medical.Pharmacology.Lab;
 using Content.Shared.Chemistry.Reagent;
@@ -30,6 +31,8 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
     private NCPharmaSourceSummary? _source;
     private NCPharmaSourceSummary? _secondSource;
     private NCPharmaReagentAmount[] _additive = [];
+    private int _maximumUnits = 40;
+    private int _experimentalUnits = 5;
 
     public event Action<string, string, int>? StartRequested;
 
@@ -38,6 +41,7 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
         RobustXamlLoader.Load(this);
 
         _profiles.AddRange(_prototypes.EnumeratePrototypes<NCPharmaProductionProfilePrototype>()
+            .Where(profile => !profile.Internal)
             .OrderByDescending(profile => profile.YieldMultiplier));
 
         foreach (var profile in _profiles)
@@ -64,6 +68,9 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
 
     public void UpdateState(NCPharmaStationState state)
     {
+        _maximumUnits = state.MaximumUnits;
+        _experimentalUnits = state.ExperimentalUnits;
+        _units = Math.Clamp(_units, 1, Math.Max(1, _maximumUnits));
         _source = state.SourcePresent
             ? new NCPharmaSourceSummary(state.SourceUnits, state.SourcePurity, state.SourceFeedstock ?? string.Empty)
             : null;
@@ -76,10 +83,16 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
         SecondSourceLabel.Text = NCPharmaSourceView.Describe(_prototypes, _secondSource, true);
         NoticeLabel.Text = NoticeText(state.Notice);
         if (state.Notice == NCPharmaStationNotice.MissingAdditive && SelectedFormula() is { } needing &&
-            RequiredReagent(needing) is { } missing)
+            RequiredReagents(needing) is { Count: > 0 } missing)
         {
-            NoticeLabel.Text = Loc.GetString("nc-pharma-station-notice-missing-additive",
-                ("amount", missing.Amount.ToString("0.#")), ("item", ReagentName(missing.Id)));
+            NoticeLabel.Text = Loc.GetString("nc-pharma-station-notice-missing-additive-list",
+                ("items", ReagentList(missing)));
+        }
+        else if (state.Notice == NCPharmaStationNotice.LowPurity && SelectedFormula() is { } low)
+        {
+            var tier = FormulaTier(low);
+            NoticeLabel.Text = Loc.GetString("nc-pharma-station-notice-low-purity",
+                ("tier", tier), ("purity", NCPharmaComplexity.MinimumInputPurity(tier).ToString("P0")));
         }
         Refresh();
     }
@@ -109,24 +122,47 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
 
     private string FeedstockName(string? id) => NCPharmaSourceView.FeedstockName(_prototypes, id);
 
-    /// <summary>The reagent a formula uses up from the additive vial when it is produced, if a modifier asks for it.</summary>
-    private (string Id, float Amount)? RequiredReagent(NCPharmaFormulaSummary formula)
+    /// <summary>
+    /// Reagents a formula uses up from the additive vial when it is produced: what its modifiers ask for and what the
+    /// tier of its compounds asks for. Mirrors the server's check.
+    /// </summary>
+    private Dictionary<string, float> RequiredReagents(NCPharmaFormulaSummary formula)
     {
+        var required = new Dictionary<string, float>();
         foreach (var id in formula.Modifiers)
         {
             if (_prototypes.TryIndex<NCPharmaModifierPrototype>(id, out var modifier) &&
                 modifier.RequiredReagent is { } reagent)
             {
-                return (reagent.Id, modifier.RequiredAmount);
+                required[reagent.Id] = required.GetValueOrDefault(reagent.Id) + modifier.RequiredAmount;
             }
         }
 
-        return null;
+        var tier = FormulaTier(formula);
+        if (NCPharmaComplexity.CatalystUnits(tier) is > 0f and var catalyst)
+            required[NCPharmaComplexity.CatalystReagent] = required.GetValueOrDefault(NCPharmaComplexity.CatalystReagent) + catalyst;
+        if (NCPharmaComplexity.StabilizerUnits(tier) is > 0f and var stabilizer)
+            required[NCPharmaComplexity.StabilizerReagent] = required.GetValueOrDefault(NCPharmaComplexity.StabilizerReagent) + stabilizer;
+        return required;
     }
 
+    /// <summary>Tier of the hardest compound in a formula; generated compounds the client does not know count as 1.</summary>
+    private int FormulaTier(NCPharmaFormulaSummary formula)
+    {
+        var tier = NCPharmaComplexity.MinimumTier;
+        if (_prototypes.TryIndex<NCDrugProfilePrototype>(formula.Compound, out var first))
+            tier = Math.Max(tier, NCPharmaComplexity.ResolveTier(first));
+        if (formula.SecondCompound is { } second && _prototypes.TryIndex<NCDrugProfilePrototype>(second, out var other))
+            tier = Math.Max(tier, NCPharmaComplexity.ResolveTier(other));
+        return tier;
+    }
+
+    private string ReagentList(Dictionary<string, float> reagents) => string.Join(", ", reagents.Select(pair =>
+        Loc.GetString("nc-pharma-station-reagent-amount", ("amount", pair.Value.ToString("0.#")), ("item", ReagentName(pair.Key)))));
+
     private bool HasRequiredReagent(NCPharmaFormulaSummary formula) =>
-        RequiredReagent(formula) is not { } needed ||
-        _additive.Any(entry => entry.Id == needed.Id && entry.Amount >= needed.Amount);
+        RequiredReagents(formula).All(needed =>
+            _additive.Any(entry => entry.Id == needed.Key && entry.Amount >= needed.Value));
 
     private string ReagentName(string reagentId) =>
         _prototypes.TryIndex<ReagentPrototype>(reagentId, out var reagent) ? reagent.LocalizedName : reagentId;
@@ -137,7 +173,7 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
 
     private void ChangeUnits(int delta)
     {
-        _units = Math.Clamp(_units + delta, 1, 40);
+        _units = Math.Clamp(_units + delta, 1, Math.Max(1, _maximumUnits));
         Refresh();
     }
 
@@ -201,11 +237,13 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
             ? "\n" + Loc.GetString(key)
             : string.Empty;
         var feedstocks = FeedstockText(formula);
-        var additive = RequiredReagent(formula) is { } needed
-            ? "\n" + Loc.GetString("nc-pharma-station-additive-line",
-                ("amount", needed.Amount.ToString("0.#")), ("item", ReagentName(needed.Id)))
+        var additive = RequiredReagents(formula) is { Count: > 0 } needed
+            ? "\n" + Loc.GetString("nc-pharma-station-additive-list", ("items", ReagentList(needed)))
             : string.Empty;
-        return card + description + feedstocks + additive;
+        var tier = FormulaTier(formula);
+        var tierLine = "\n" + Loc.GetString("nc-pharma-station-tier-line",
+            ("tier", tier), ("purity", NCPharmaComplexity.MinimumInputPurity(tier).ToString("P0")));
+        return card + description + feedstocks + tierLine + additive;
     }
 
     /// <summary>
@@ -240,13 +278,15 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
             : Loc.GetString("nc-pharma-station-feedstock-alternative",
                 ("type", FeedstockName(option.Id)), ("yield", option.Yield.ToString("P0")))));
 
-    private static string NoticeText(NCPharmaStationNotice notice) => notice switch
+    private string NoticeText(NCPharmaStationNotice notice) => notice switch
     {
         NCPharmaStationNotice.NoSource => Loc.GetString("nc-pharma-station-notice-no-source"),
         NCPharmaStationNotice.NotEnoughSource => Loc.GetString("nc-pharma-station-notice-not-enough"),
         NCPharmaStationNotice.InvalidRequest => Loc.GetString("nc-pharma-station-notice-invalid"),
         NCPharmaStationNotice.WrongFeedstock => Loc.GetString("nc-pharma-station-notice-wrong-feedstock"),
         NCPharmaStationNotice.Busy => Loc.GetString("nc-pharma-station-notice-busy"),
+        NCPharmaStationNotice.ExperimentalLimit => Loc.GetString("nc-pharma-station-notice-experimental-limit",
+            ("units", _experimentalUnits)),
         NCPharmaStationNotice.Started => Loc.GetString("nc-pharma-station-notice-started"),
         NCPharmaStationNotice.Finished => Loc.GetString("nc-pharma-station-notice-finished"),
         NCPharmaStationNotice.Failed => Loc.GetString("nc-pharma-station-notice-failed"),

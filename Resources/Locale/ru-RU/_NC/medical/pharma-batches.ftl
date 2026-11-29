@@ -85,6 +85,7 @@ nc-pharma-station-notice-no-source = Сначала вставьте канис�
 nc-pharma-station-notice-not-enough = В нужной канистре не хватает сырья.
 nc-pharma-station-notice-invalid = Запрос отклонён.
 nc-pharma-station-notice-busy = Производство уже идёт.
+nc-pharma-station-notice-experimental-limit = Экспериментальную формулу можно запускать не больше {$units} ед. за раз.
 nc-pharma-station-notice-started = Производство начато.
 nc-pharma-station-notice-finished = Производство завершено.
 nc-pharma-station-notice-failed = Производство не удалось.

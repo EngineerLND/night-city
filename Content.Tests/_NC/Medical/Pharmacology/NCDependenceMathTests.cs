@@ -54,12 +54,42 @@ public sealed class NCDependenceMathTests
     }
 
     [Test]
+    public void PiecesOfOneAbsorbedDoseDoNotWeakenEachOther()
+    {
+        var profile = Profile();
+        var state = new NCDrugDependenceState();
+
+        // A patch hands its dose over once a second; every piece belongs to the same dose.
+        for (var second = 1; second <= 120; second++)
+            NCDependenceMath.RegisterDose(profile, state, 0.05f, Seconds(second));
+
+        Assert.That(state.Tolerance, Is.EqualTo(0f), "a dose being absorbed never feels its own tolerance");
+        Assert.That(state.PendingTolerance, Is.EqualTo(6f * profile.ToleranceGainPerConcentration).Within(0.0001f),
+            "the whole dose earns the same tolerance as one quick injection");
+
+        NCDependenceMath.RegisterDose(profile, state, 0.05f, Seconds(600));
+        Assert.That(state.Tolerance, Is.GreaterThan(0f), "the next dose feels it");
+    }
+
+    [Test]
+    public void UnusedPendingToleranceFades()
+    {
+        var profile = Profile();
+        var state = new NCDrugDependenceState();
+        NCDependenceMath.RegisterDose(profile, state, 6f, Seconds(1));
+
+        NCDependenceMath.Decay(profile, state, 3600f, false);
+
+        Assert.That(state.PendingTolerance, Is.EqualTo(0f), "a single dose an hour ago leaves nothing behind");
+    }
+
+    [Test]
     public void ToleranceNeverRemovesMoreThanItsMaximum()
     {
         var profile = Profile();
         var state = new NCDrugDependenceState();
         for (var dose = 0; dose < 500; dose++)
-            NCDependenceMath.RegisterDose(profile, state, 30f, Seconds(dose));
+            NCDependenceMath.RegisterDose(profile, state, 30f, Seconds(dose * 60));
 
         Assert.That(state.Tolerance, Is.LessThanOrEqualTo(profile.MaximumTolerance));
         Assert.That(NCDependenceMath.EffectFactor(profile, state), Is.GreaterThanOrEqualTo(1f - profile.MaximumTolerance));
@@ -69,7 +99,7 @@ public sealed class NCDependenceMathTests
     {
         var state = new NCDrugDependenceState();
         for (var dose = 0; dose < 40; dose++)
-            NCDependenceMath.RegisterDose(profile, state, 6f, Seconds(dose));
+            NCDependenceMath.RegisterDose(profile, state, 6f, Seconds(dose * 60));
         return state;
     }
 
