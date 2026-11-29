@@ -50,8 +50,12 @@ public sealed class NCPharmaTwoSourceTest : GameTest
         foreach (var a in cores)
         foreach (var b in cores)
         {
-            if (a.ID == b.ID || a.Feedstock is not { } first || b.Feedstock is not { } second || first == second)
+            // Tier 1 only: the split itself is under test here, not the purity a harder compound asks for.
+            if (a.ID == b.ID || a.Feedstock is not { } first || b.Feedstock is not { } second || first == second ||
+                NCPharmaComplexity.ResolveTier(a) != 1 || NCPharmaComplexity.ResolveTier(b) != 1)
+            {
                 continue;
+            }
             if (!_batches.TryComposeFormula(null, "Tester", a.ID, b.ID, Autoinjector, a.TherapeuticConcentration, [],
                     Standard, out var formula, out _))
             {
@@ -82,6 +86,30 @@ public sealed class NCPharmaTwoSourceTest : GameTest
     {
         Assert.That(_sources.TryRead(canister, out var reading), Is.True);
         return reading.Units;
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void AHarderCompoundNeedsPurerMaterialAndItsReagents()
+    {
+        var at = Spot();
+        var user = SEntMan.SpawnEntity("MobHuman", at);
+        var station = SEntMan.SpawnEntity("NCPharmaSynthesizerClinical", at);
+        var entity = (station, SComp<NCPharmaSynthesizerComponent>(station));
+        const string syntheticBlood = "NCPharmaFormulaSyntheticBlood";
+        Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>("NCDrugSyntheticOxygenCarrier")),
+            Is.EqualTo(3));
+
+        var murky = Fill(at, "NCFeedstockHemato", 30f, 0.9f, 0.02f);
+        Assert.That(_slots.TryInsert(station, "source", murky, user), Is.True);
+        Assert.That(_synthesis.TryStartRun(entity, user, syntheticBlood, Standard, 5),
+            Is.EqualTo(NCPharmaStationNotice.LowPurity), "tier 3 needs material purer than 90%");
+
+        Assert.That(_slots.TryEject(station, "source", user, out _), Is.True);
+        var pure = Fill(at, "NCFeedstockHemato", 30f, 0.96f, 0.01f);
+        Assert.That(_slots.TryInsert(station, "source", pure, user), Is.True);
+        Assert.That(_synthesis.TryStartRun(entity, user, syntheticBlood, Standard, 5),
+            Is.EqualTo(NCPharmaStationNotice.MissingAdditive), "and a catalyst in the additive slot");
     }
 
     [Test]

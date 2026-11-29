@@ -55,6 +55,10 @@
   parent: BoxCardboard
   id: NCPharmaKitSampling
   components:
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,3,2
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
@@ -95,6 +99,10 @@
   parent: BoxCardboard
   id: NCPharmaKitUnknownSamples
   components:
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,3,1
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector

@@ -85,6 +85,14 @@
 - type: ncDrugProfile
   id: NCDrugMaintenanceAnalgesic
   category: Analgesic
+  tier: 1
+  heartRateDeltaAtTherapeutic: -4
+  overdose:
+    respiratory: 1.5
+    cardiac: 0.5
+    neurological: 1.0
+    hepatic: 1.2
+    renal: 0.8
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockImmune: 0.5
@@ -156,6 +164,9 @@
 - type: ncDrugProfile
   id: NCDrugComedownFatigue
   category: Withdrawal
+  tier: 1
+  heartRateDeltaAtTherapeutic: -6
+  bloodPressureDeltaAtTherapeutic: -4
   maximumConcentration: 50
   removalConcentration: 0.05
   minimumEffectiveConcentration: 0.3
@@ -172,6 +183,17 @@
 - type: ncDrugProfile
   id: NCDrugEuphoric
   category: Recreational
+  tier: 2
+  heartRateDeltaAtTherapeutic: 8
+  bloodPressureDeltaAtTherapeutic: 5
+  overdose:
+    respiratory: 1.6
+    cardiac: 0.8
+    neurological: 1.2
+    shock: 0.6
+    hepatic: 1.0
+    renal: 0.6
+    psychosis: 0.6
   feedstock: NCFeedstockNeuro
   dependence: NCDependenceEuphoric
   interactionsCharted: false
@@ -203,6 +225,17 @@
 - type: ncDrugProfile
   id: NCDrugSocial
   category: Recreational
+  tier: 1
+  heartRateDeltaAtTherapeutic: 6
+  bloodPressureDeltaAtTherapeutic: 4
+  overdose:
+    respiratory: 0.6
+    cardiac: 1.2
+    neurological: 1.0
+    shock: 0.5
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 0.4
   feedstock: NCFeedstockNeuro
   dependence: NCDependenceSocial
   interactionsCharted: false

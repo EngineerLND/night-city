@@ -34,6 +34,15 @@
 - type: ncDrugProfile
   id: NCDrugTraumaAnalgesic
   category: Analgesic
+  tier: 1
+  heartRateDeltaAtTherapeutic: -6
+  bloodPressureDeltaAtTherapeutic: -5
+  overdose:
+    respiratory: 1.8
+    cardiac: 0.5
+    neurological: 1.2
+    hepatic: 1.0
+    renal: 0.8
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockImmune: 0.5
@@ -61,6 +70,16 @@
 - type: ncDrugProfile
   id: NCDrugSurgicalAnesthetic
   category: Anesthetic
+  tier: 2
+  heartRateDeltaAtTherapeutic: -15
+  bloodPressureDeltaAtTherapeutic: -18
+  overdose:
+    respiratory: 2.0
+    cardiac: 1.2
+    neurological: 1.5
+    shock: 1.3
+    hepatic: 0.8
+    renal: 0.6
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockCardio: 0.4
@@ -90,6 +109,15 @@
 - type: ncDrugProfile
   id: NCDrugSedative
   category: Sedative
+  tier: 1
+  heartRateDeltaAtTherapeutic: -10
+  bloodPressureDeltaAtTherapeutic: -8
+  overdose:
+    respiratory: 1.6
+    cardiac: 0.6
+    neurological: 1.4
+    hepatic: 1.0
+    renal: 0.6
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockImmune: 0.5
@@ -131,6 +159,16 @@
 - type: ncDrugProfile
   id: NCDrugVasopressor
   category: Vasopressor
+  tier: 2
+  heartRateDeltaAtTherapeutic: 18
+  bloodPressureDeltaAtTherapeutic: 35
+  overdose:
+    respiratory: 0.5
+    cardiac: 2.2
+    neurological: 0.6
+    shock: 0.5
+    hepatic: 0.6
+    renal: 1.4
   feedstock: NCFeedstockCardio
   alternateFeedstocks:
     NCFeedstockNeuro: 0.6
@@ -156,6 +194,16 @@
 - type: ncDrugProfile
   id: NCDrugAntiarrhythmic
   category: Antiarrhythmic
+  tier: 2
+  heartRateDeltaAtTherapeutic: -8
+  bloodPressureDeltaAtTherapeutic: -5
+  overdose:
+    respiratory: 0.6
+    cardiac: 1.8
+    neurological: 0.8
+    shock: 0.8
+    hepatic: 1.0
+    renal: 0.6
   feedstock: NCFeedstockCardio
   alternateFeedstocks:
     NCFeedstockNeuro: 0.5
@@ -179,6 +227,16 @@
 - type: ncDrugProfile
   id: NCDrugRespiratoryStimulant
   category: RespiratoryStimulant
+  tier: 2
+  heartRateDeltaAtTherapeutic: 10
+  bloodPressureDeltaAtTherapeutic: 5
+  overdose:
+    respiratory: 0.4
+    cardiac: 1.0
+    neurological: 1.6
+    shock: 0.6
+    hepatic: 0.6
+    renal: 0.6
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockCardio: 0.6
@@ -202,6 +260,14 @@
 - type: ncDrugProfile
   id: NCDrugBroadAntibiotic
   category: Antibiotic
+  tier: 1
+  overdose:
+    respiratory: 0.3
+    cardiac: 0.4
+    neurological: 0.7
+    shock: 0.5
+    hepatic: 1.5
+    renal: 2.0
   feedstock: NCFeedstockMicrobial
   alternateFeedstocks:
     NCFeedstockImmune: 0.5
@@ -220,6 +286,14 @@
 - type: ncDrugProfile
   id: NCDrugAntitoxin
   category: Antitoxin
+  tier: 1
+  overdose:
+    respiratory: 0.5
+    cardiac: 0.5
+    neurological: 0.5
+    shock: 0.5
+    hepatic: 1.5
+    renal: 1.5
   feedstock: NCFeedstockImmune
   alternateFeedstocks:
     NCFeedstockMicrobial: 0.6
@@ -238,6 +312,15 @@
 - type: ncDrugProfile
   id: NCDrugImmunosuppressant
   category: Immunosuppressant
+  tier: 2
+  bloodPressureDeltaAtTherapeutic: 6
+  overdose:
+    respiratory: 0.5
+    cardiac: 0.6
+    neurological: 0.6
+    shock: 0.5
+    hepatic: 1.5
+    renal: 2.0
   feedstock: NCFeedstockImmune
   alternateFeedstocks:
     NCFeedstockMicrobial: 0.6
@@ -256,6 +339,16 @@
 - type: ncDrugProfile
   id: NCDrugProcoagulant
   category: Procoagulant
+  tier: 1
+  heartRateDeltaAtTherapeutic: 4
+  bloodPressureDeltaAtTherapeutic: 6
+  overdose:
+    respiratory: 1.2
+    cardiac: 1.5
+    neurological: 1.0
+    shock: 0.6
+    hepatic: 0.6
+    renal: 0.6
   feedstock: NCFeedstockHemato
   alternateFeedstocks:
     NCFeedstockImmune: 0.6
@@ -278,6 +371,17 @@
 - type: ncDrugProfile
   id: NCDrugStimulant
   category: Stimulant
+  tier: 2
+  heartRateDeltaAtTherapeutic: 30
+  bloodPressureDeltaAtTherapeutic: 15
+  overdose:
+    respiratory: 0.4
+    cardiac: 2.0
+    neurological: 1.4
+    shock: 0.6
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 0.3
   feedstock: NCFeedstockNeuro
   alternateFeedstocks:
     NCFeedstockCardio: 0.5
@@ -309,6 +413,15 @@
 - type: ncDrugProfile
   id: NCDrugAnticoagulant
   category: Anticoagulant
+  tier: 1
+  bloodPressureDeltaAtTherapeutic: -4
+  overdose:
+    respiratory: 0.5
+    cardiac: 0.6
+    neurological: 0.8
+    shock: 2.0
+    hepatic: 0.8
+    renal: 0.8
   feedstock: NCFeedstockHemato
   alternateFeedstocks:
     NCFeedstockImmune: 0.6
@@ -331,6 +444,16 @@
 - type: ncDrugProfile
   id: NCDrugVasodilator
   category: Vasodilator
+  tier: 2
+  heartRateDeltaAtTherapeutic: 10
+  bloodPressureDeltaAtTherapeutic: -25
+  overdose:
+    respiratory: 0.5
+    cardiac: 1.2
+    neurological: 0.6
+    shock: 1.8
+    hepatic: 0.6
+    renal: 0.8
   feedstock: NCFeedstockCardio
   alternateFeedstocks:
     NCFeedstockNeuro: 0.6
@@ -353,6 +476,14 @@
 - type: ncDrugProfile
   id: NCDrugSyntheticOxygenCarrier
   category: SyntheticOxygenCarrier
+  tier: 3
+  overdose:
+    respiratory: 1.0
+    cardiac: 0.8
+    neurological: 0.6
+    shock: 0.6
+    hepatic: 1.2
+    renal: 1.5
   feedstock: NCFeedstockHemato
   alternateFeedstocks:
     NCFeedstockCardio: 0.5

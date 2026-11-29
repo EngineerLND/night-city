@@ -25,6 +25,10 @@ namespace Content.Server._NC.Medical.Pharmacology;
 public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalBodyComponent, NCApplyMedicalDrug>
 {
     private const int AbsoluteDrugCapacityLimit = 64;
+    private const float MaximumHeartRateShift = 160f; // NC
+    private const float MaximumPressureShift = 120f;
+    private const float PsychosisHumanityLossPerSecond = 0.15f;
+    private const float MaximumHumanityLossPerSecond = 0.5f;
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -182,10 +186,13 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
 
             var averageConcentration = (previous + exposure.Concentration) * 0.5f;
             var overdoseFraction = ResolveOverdoseFraction(drug, averageConcentration);
-            overdoseAdded += overdoseFraction *
-                             drug.OverdoseBurdenPerSecondAtMaximum *
-                             ResolveInteractionToxicity(state, profile, drugId, drug) *
-                             seconds;
+            var drugOverdose = overdoseFraction *
+                               drug.OverdoseBurdenPerSecondAtMaximum *
+                               ResolveInteractionToxicity(state, profile, drugId, drug) *
+                               seconds;
+            overdoseAdded += drugOverdose;
+            if (drugOverdose > 0f)
+                state.OverdoseShares[drugId] = state.OverdoseShares.GetValueOrDefault(drugId) + drugOverdose; // NC
 
             if (exposure.Concentration <= drug.RemovalConcentration)
                 state.RemovalBuffer.Add(drugId);
@@ -203,6 +210,7 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             0f,
             profile.MaximumOverdoseBurden);
         changed |= !MathHelper.CloseTo(previousOverdose, state.OverdoseBurden);
+        ScaleOverdoseShares(state); // NC
 
         // NC-Edit-Start: tolerance, dependence and withdrawal advance with the same scheduled interval.
         changed |= AdvanceDependence(body, state, seconds);
@@ -224,10 +232,11 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
                 MathF.Max(float.Epsilon, 1f - profile.OrganDamageThreshold),
                 0f,
                 1f);
+            var weights = state.CachedEffects.Overdose; // NC: the overdose make-up decides which organs suffer
             changed |= DamageOrgans(
                 body,
-                damagingFraction * profile.LiverDamagePerSecondAtMaximum * seconds,
-                damagingFraction * profile.KidneyDamagePerSecondAtMaximum * seconds);
+                damagingFraction * profile.LiverDamagePerSecondAtMaximum * weights.Hepatic * seconds,
+                damagingFraction * profile.KidneyDamagePerSecondAtMaximum * weights.Renal * seconds);
         }
 
         state.LastEvaluation += elapsed;
@@ -526,6 +535,9 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
         var toxinRecovery = 0f;
         var humanityRecovery = 0f;
         var crisisSuppression = 0f;
+        var heartRate = 0f; // NC
+        var bloodPressure = 0f;
+        var humanityLoss = 0f;
 
         BuildEvaluationOrder(state);
         foreach (var drugId in state.EvaluationOrder)
@@ -560,6 +572,11 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             antibiotic += drug.AntibioticPowerAtTherapeutic * fraction * ResolveSusceptibility(state, drugId); // NC
             immunosuppression += drug.ImmunosuppressionAtTherapeutic * fraction;
             toxinRecovery += drug.ToxinRecoveryPerSecondAtTherapeutic * fraction;
+            // NC: tolerance blunts the wanted effect, but the heart and the mind still take the full dose.
+            var rawFraction = ResolveTherapeuticFraction(drug, exposure.Concentration);
+            heartRate += drug.HeartRateDeltaAtTherapeutic * rawFraction;
+            bloodPressure += drug.BloodPressureDeltaAtTherapeutic * rawFraction;
+            humanityLoss += drug.HumanityLossPerSecondAtTherapeutic * rawFraction;
         }
 
         var overdoseFraction = profile.MaximumOverdoseBurden > 0f
@@ -572,42 +589,126 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
                 (1f - profile.OverdoseArrhythmiaThreshold),
                 0f,
                 1f);
+        var weights = ResolveOverdoseWeights(state); // NC
         state.CachedModifiers = new NCPharmacologyModifiers(
             Math.Clamp(analgesia, 0f, 1f),
             Math.Clamp(sedation, 0f, 1f),
             Math.Clamp(anesthesia, 0f, 1f),
             Math.Clamp(arousal, 0f, 1f),
             Math.Clamp(
-                cardiac * (1f - profile.OverdoseCardiacPenaltyAtMaximum * overdoseFraction),
+                cardiac * Penalty(profile.OverdoseCardiacPenaltyAtMaximum * weights.Cardiac, overdoseFraction),
                 profile.MinimumPhysiologyMultiplier,
                 profile.MaximumPhysiologyMultiplier),
             Math.Clamp(
-                respiratory * (1f - profile.OverdoseRespiratoryPenaltyAtMaximum * overdoseFraction),
+                respiratory * Penalty(profile.OverdoseRespiratoryPenaltyAtMaximum * weights.Respiratory, overdoseFraction),
                 profile.MinimumPhysiologyMultiplier,
                 profile.MaximumPhysiologyMultiplier),
             Math.Clamp(
-                oxygenation * (1f - profile.OverdoseRespiratoryPenaltyAtMaximum * overdoseFraction),
+                oxygenation * Penalty(profile.OverdoseRespiratoryPenaltyAtMaximum * weights.Respiratory, overdoseFraction),
                 profile.MinimumPhysiologyMultiplier,
                 profile.MaximumPhysiologyMultiplier),
             Math.Clamp(oxygenCarrier, 0f, 1f),
             Math.Clamp(clotting, profile.MinimumClottingMultiplier, profile.MaximumClottingMultiplier),
             Math.Clamp(rhythmStability, 0f, 1f),
             Math.Clamp(
-                rhythmInstability + profile.OverdoseRhythmInstabilityAtMaximum * arrhythmiaFraction,
+                rhythmInstability + profile.OverdoseRhythmInstabilityAtMaximum * weights.Cardiac * arrhythmiaFraction,
                 0f,
                 1f),
             Math.Clamp(
-                motorControl * (1f - profile.OverdoseMotorControlPenaltyAtMaximum * overdoseFraction),
+                motorControl * Penalty(profile.OverdoseMotorControlPenaltyAtMaximum * weights.Neurological, overdoseFraction),
                 0f,
                 1f),
             Math.Clamp(antibiotic, 0f, 1f),
             Math.Clamp(immunosuppression, 0f, 1f),
             Math.Clamp(toxinRecovery, 0f, profile.MaximumToxinRecoveryPerSecond),
-            Math.Clamp(profile.OverdoseShockAtMaximum * overdoseFraction, 0f, 1f),
-            Math.Clamp(1f - profile.OverdoseBrainPenaltyAtMaximum * overdoseFraction, 0f, 1f),
+            Math.Clamp(profile.OverdoseShockAtMaximum * weights.Shock * overdoseFraction, 0f, 1f),
+            Penalty(profile.OverdoseBrainPenaltyAtMaximum * weights.Neurological, overdoseFraction),
             overdoseFraction,
             Math.Clamp(humanityRecovery, 0f, profile.MaximumHumanityRecoveryPerSecond) * (1f - overdoseFraction),
             Math.Clamp(crisisSuppression, 0f, profile.MaximumCrisisSuppressionPerSecond) * (1f - overdoseFraction));
+
+        // NC: an overdose that breaks the mind takes humanity on top of what the compounds themselves cost.
+        state.CachedEffects = new NCDrugEffects(
+            Math.Clamp(heartRate, -MaximumHeartRateShift, MaximumHeartRateShift),
+            Math.Clamp(bloodPressure, -MaximumPressureShift, MaximumPressureShift),
+            weights,
+            Math.Clamp(humanityLoss + PsychosisHumanityLossPerSecond * weights.Psychosis * overdoseFraction,
+                0f,
+                MaximumHumanityLossPerSecond));
+    }
+
+    /// <summary>Multiplier left after a weighted overdose penalty; never below zero however heavy the weight.</summary>
+    private static float Penalty(float penaltyAtMaximum, float overdoseFraction) =>
+        Math.Clamp(1f - penaltyAtMaximum * overdoseFraction, 0f, 1f);
+
+    /// <summary>Overdose make-up of the body: each compound's profile weighted by how much of the overdose it caused.</summary>
+    private NCOverdoseWeights ResolveOverdoseWeights(NCPharmacologyComponent state)
+    {
+        var total = 0f;
+        float respiratory = 0f, cardiac = 0f, neurological = 0f, shock = 0f, hepatic = 0f, renal = 0f, psychosis = 0f;
+        foreach (var (drugId, share) in state.OverdoseShares)
+        {
+            if (share <= 0f || !_prototypes.TryIndex(drugId, out NCDrugProfilePrototype? drug))
+                continue;
+
+            var overdose = drug.Overdose is { } custom && custom.IsValid() ? custom : NCDrugOverdoseProfile.Generic;
+            total += share;
+            respiratory += overdose.Respiratory * share;
+            cardiac += overdose.Cardiac * share;
+            neurological += overdose.Neurological * share;
+            shock += overdose.Shock * share;
+            hepatic += overdose.Hepatic * share;
+            renal += overdose.Renal * share;
+            psychosis += overdose.Psychosis * share;
+        }
+
+        if (total <= 0f)
+            return NCOverdoseWeights.Generic;
+
+        return new NCOverdoseWeights(
+            respiratory / total,
+            cardiac / total,
+            neurological / total,
+            shock / total,
+            hepatic / total,
+            renal / total,
+            psychosis / total);
+    }
+
+    /// <summary>
+    /// Keeps the shares in proportion to the overdose: recovery lowers every share alike, and a share too small to
+    /// matter is dropped so a long-cleared compound stops shaping the next overdose.
+    /// </summary>
+    private static void ScaleOverdoseShares(NCPharmacologyComponent state)
+    {
+        if (state.OverdoseShares.Count == 0)
+            return;
+
+        var total = 0f;
+        foreach (var share in state.OverdoseShares.Values)
+            total += share;
+
+        if (state.OverdoseBurden <= 0.001f || total <= 0f)
+        {
+            state.OverdoseShares.Clear();
+            return;
+        }
+
+        var scale = state.OverdoseBurden / total;
+        foreach (var drugId in state.OverdoseShares.Keys.ToArray())
+        {
+            var scaled = state.OverdoseShares[drugId] * scale;
+            if (scaled < 0.001f)
+                state.OverdoseShares.Remove(drugId);
+            else
+                state.OverdoseShares[drugId] = scaled;
+        }
+    }
+
+    /// <summary>Extended effects of the active compounds: heart rate, blood pressure, overdose make-up, mental cost.</summary>
+    public NCDrugEffects GetEffects(EntityUid body)
+    {
+        return TryComp<NCPharmacologyComponent>(body, out var state) ? state.CachedEffects : NCDrugEffects.Neutral;
     }
 
     private void BuildEvaluationOrder(NCPharmacologyComponent state)
@@ -935,7 +1036,12 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             !IsFiniteNonNegative(drug.ToxinRecoveryPerSecondAtTherapeutic) ||
             !IsFiniteNonNegative(drug.OverdoseBurdenPerSecondAtMaximum) ||
             !IsFiniteNonNegative(drug.HumanityRecoveryPerSecondAtTherapeutic) ||
-            !IsFiniteNonNegative(drug.CrisisSuppressionPerSecondAtTherapeutic))
+            !IsFiniteNonNegative(drug.CrisisSuppressionPerSecondAtTherapeutic) ||
+            !IsFiniteRange(drug.HeartRateDeltaAtTherapeutic, -MaximumHeartRateShift, MaximumHeartRateShift) || // NC
+            !IsFiniteRange(drug.BloodPressureDeltaAtTherapeutic, -MaximumPressureShift, MaximumPressureShift) ||
+            !IsFiniteRange(drug.HumanityLossPerSecondAtTherapeutic, 0f, MaximumHumanityLossPerSecond) ||
+            drug.Tier is < 0 or > NCPharmaComplexity.MaximumTier ||
+            drug.Overdose is { } overdose && !overdose.IsValid())
         {
             return false;
         }

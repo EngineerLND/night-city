@@ -11,6 +11,7 @@ using Content.Shared._NC.Medical.Anatomy;
 using Content.Shared._NC.Medical.Cyberware;
 using Content.Shared._NC.Medical.Cyberware.Borg;
 using Content.Shared._NC.Medical.Emergency;
+using Content.Shared._NC.Medical.Pharmacology;
 using Content.Shared._NC.Medical.Physiology;
 using Content.Shared._NC.Medical.Systemic;
 using Content.Shared._NC.Medical.Wounds;
@@ -235,6 +236,7 @@ public sealed partial class NCPhysiologySystem : EntitySystem
             var vitalFunctions = GetVitalFunctions(body);
             var systemic = _systemic.GetPhysiologyEffects(body);
             var pharmacology = _pharmacology.GetModifiers(body);
+            var drugEffects = _pharmacology.GetEffects(body); // NC
             var cavity = _cavityFluid.GetPhysiologyEffects(body, profile);
             var volumeCardiacOutput = effectiveVolumeFraction <= profile.ArrestPerfusionThreshold
                 ? 0f
@@ -243,7 +245,8 @@ public sealed partial class NCPhysiologySystem : EntitySystem
                                          vitalFunctions.Circulation *
                                          systemic.CardiacOutputMultiplier *
                                          pharmacology.CardiacOutputMultiplier *
-                                         cavity.CardiacOutputMultiplier;
+                                         cavity.CardiacOutputMultiplier *
+                                         NCHeartRateMath.BradycardiaOutputFactor(drugEffects.HeartRateDelta); // NC
             if (systemic.ShockableArrest && vitalFunctions.Circulation > 0f)
                 circulation.CardiacOutput = 0f;
             var naturalPerfusion = circulation.CardiacOutput <= 0f
@@ -279,11 +282,20 @@ public sealed partial class NCPhysiologySystem : EntitySystem
                     pharmacology.OxygenationMultiplier,
                     0f,
                     1f);
+            // NC: a heart driven far too fast by a compound fibrillates; only a defibrillator brings it back.
+            var drugInstability = pharmacology.RhythmInstability +
+                                  NCHeartRateMath.TachycardiaInstability(drugEffects.HeartRateDelta);
+            if (vitalFunctions.Circulation > 0f &&
+                drugInstability - pharmacology.RhythmStability >= NCHeartRateMath.DrugArrestInstability)
+            {
+                _systemic.TryInduceShockableArrest(body);
+            }
+
             UpdatePressureAndRhythm(
                 circulation,
                 profile,
                 systemic,
-                pharmacology.RhythmInstability,
+                drugInstability,
                 pharmacology.RhythmStability,
                 vitalFunctions.Circulation > 0f);
 
@@ -301,6 +313,7 @@ public sealed partial class NCPhysiologySystem : EntitySystem
                 0f,
                 1f);
             physiology.ShockStage = ResolveShock(physiology.Shock, profile.ShockThresholds);
+            UpdateVitalNumbers(circulation, physiology, profile, drugEffects); // NC
 
             UpdateBrainState(
                 physiology,
@@ -474,6 +487,49 @@ public sealed partial class NCPhysiologySystem : EntitySystem
             brainNonFunctional || !hasBrain);
     }
 
+    /// <summary>
+    /// NC: heart rate and blood pressure in numbers, and the rhythm and pressure states they imply when nothing worse
+    /// is going on: a compound can make a heart race, crawl or push the pressure up.
+    /// </summary>
+    private static void UpdateVitalNumbers(
+        NCCirculationComponent circulation,
+        NCPhysiologyComponent physiology,
+        NCPhysiologyProfilePrototype profile,
+        NCDrugEffects drugs)
+    {
+        var arrest = circulation.HeartRhythm is NCHeartRhythm.ShockableArrest or NCHeartRhythm.NonShockableArrest;
+        var pain = profile.PainThresholds.Count > 0
+            ? Math.Clamp(physiology.TotalPain / profile.PainThresholds[^1], 0f, 1f)
+            : 0f;
+        var (heartRate, systolic, diastolic) = NCHeartRateMath.Resolve(
+            arrest,
+            circulation.Perfusion,
+            circulation.CardiacOutput,
+            physiology.Shock,
+            pain,
+            drugs.HeartRateDelta,
+            drugs.BloodPressureDelta);
+        circulation.HeartRate = heartRate;
+        circulation.SystolicPressure = systolic;
+        circulation.DiastolicPressure = diastolic;
+        if (arrest)
+            return;
+
+        if (circulation.HeartRhythm == NCHeartRhythm.Normal)
+        {
+            if (heartRate >= NCHeartRateMath.TachycardiaRate)
+                circulation.HeartRhythm = NCHeartRhythm.Tachycardia;
+            else if (heartRate <= NCHeartRateMath.BradycardiaRate)
+                circulation.HeartRhythm = NCHeartRhythm.Bradycardia;
+        }
+
+        if (circulation.BloodPressureState == NCBloodPressureState.Normal &&
+            systolic >= NCHeartRateMath.HypertensiveSystolic)
+        {
+            circulation.BloodPressureState = NCBloodPressureState.Hypertensive;
+        }
+    }
+
     private static void UpdatePressureAndRhythm(
         NCCirculationComponent circulation,
         NCPhysiologyProfilePrototype profile,
@@ -565,6 +621,9 @@ public sealed partial class NCPhysiologySystem : EntitySystem
         circulation.Perfusion = 0f;
         circulation.BloodPressureState = NCBloodPressureState.Absent;
         circulation.HeartRhythm = NCHeartRhythm.NonShockableArrest;
+        circulation.HeartRate = 0f; // NC
+        circulation.SystolicPressure = 0f;
+        circulation.DiastolicPressure = 0f;
     }
 
     private static MobState ToMobState(NCPhysiologyComponent physiology)

@@ -5,6 +5,15 @@
 - type: ncDrugProfile
   id: NCDrugNeuralRestorative
   category: NeuralRestorative
+  tier: 3
+  overdose:
+    respiratory: 0.5
+    cardiac: 0.6
+    neurological: 1.6
+    shock: 0.5
+    hepatic: 1.0
+    renal: 0.8
+    psychosis: 0.6
   maximumConcentration: 30
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -27,6 +36,15 @@
 - type: ncDrugProfile
   id: NCDrugNeuralStabilizer
   category: NeuralStabilizer
+  tier: 3
+  heartRateDeltaAtTherapeutic: -4
+  overdose:
+    respiratory: 0.8
+    cardiac: 0.6
+    neurological: 1.4
+    shock: 0.5
+    hepatic: 1.0
+    renal: 0.8
   maximumConcentration: 24
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -50,6 +68,16 @@
 - type: ncDrugProfile
   id: NCDrugCombinedNeuralSupport
   category: NeuralRestorative
+  tier: 4
+  heartRateDeltaAtTherapeutic: -4
+  overdose:
+    respiratory: 0.8
+    cardiac: 0.8
+    neurological: 1.6
+    shock: 0.6
+    hepatic: 1.2
+    renal: 1.0
+    psychosis: 0.4
   maximumConcentration: 24
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
