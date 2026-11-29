@@ -8,8 +8,10 @@
   sources:
     Fall:
       damageProfile: NCProjectileBluntStandard
+      pattern: NCFallLanding
     FallingBody:
       damageProfile: NCProjectileBluntStandard
+      pattern: NCFallenOn
     ThrownObject: {}
     Collision:
       damageProfile: NCProjectileBluntStandard

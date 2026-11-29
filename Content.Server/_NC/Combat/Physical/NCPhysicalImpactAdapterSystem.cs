@@ -25,6 +25,7 @@ public sealed partial class NCPhysicalImpactAdapterSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCCombatTraumaDeliverySystem _delivery = default!;
+    [Dependency] private NCBodyImpactSystem _bodyImpact = default!;
     [Dependency] private NCMedicalDamageRoutingSystem _routing = default!;
 
     private ProtoId<NCPhysicalImpactProfilePrototype>? _defaultProfile;
@@ -84,6 +85,18 @@ public sealed partial class NCPhysicalImpactAdapterSystem : EntitySystem
 
         if (!partition.LocalTrauma.AnyPositive())
             return;
+
+        // Whole-body impacts spread over the body by zone and are not stopped by worn armor.
+        if (definition.Pattern is { } pattern)
+        {
+            if (!_bodyImpact.TryApply(target.Owner, pattern, partition.LocalTrauma.GetTotal().Float(),
+                    request.ImpactDirection, request.Instigator, resolution))
+            {
+                Log.Warning($"NC physical impact {request.SourceKind} pattern {pattern} produced no wound on {ToPrettyString(target.Owner)}.");
+            }
+
+            return;
+        }
 
         var damageProfile = definition.DamageProfile;
         if (damageProfile is not { } resolvedProfile &&

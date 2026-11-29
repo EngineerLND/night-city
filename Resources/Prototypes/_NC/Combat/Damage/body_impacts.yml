@@ -1,0 +1,68 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Whole-body blunt impacts: falls, crashes and people hit by vehicles. Each spreads its trauma over several
+# zones (share of the total per wound) and skips worn armor. Stages are picked by the total trauma.
+# Fall trauma by height with the default CVars: one floor ~5, two ~24, three ~43, four ~61.
+
+- type: ncBodyImpactPattern
+  id: NCFallLanding
+  reinforcedFactor: 0.65 # a muscle-bone lace or a linear frame takes the landing
+  cyberLegFactor: 0.8 # per cyberleg
+  stages:
+  - minimum: 0 # one floor: feet and shins, bruises and sprains
+    hits:
+    - { zone: NCZoneFootLeft, share: 0.3 }
+    - { zone: NCZoneFootRight, share: 0.3 }
+    - { zone: NCZoneLegLeft, share: 0.2 }
+    - { zone: NCZoneLegRight, share: 0.2 }
+  - minimum: 15 # two floors: legs and pelvis take it, hands try to catch the fall
+    hits:
+    - { zone: NCZoneFootLeft, share: 0.18 }
+    - { zone: NCZoneFootRight, share: 0.18 }
+    - { zone: NCZoneLegLeft, share: 0.2 }
+    - { zone: NCZoneLegRight, share: 0.2 }
+    - { zone: NCZoneGroin, share: 0.12 }
+    - { zone: NCZoneAbdomen, share: 0.06 }
+    - { zone: NCZoneHandLeft, share: 0.08, chance: 0.5 }
+    - { zone: NCZoneHandRight, share: 0.08, chance: 0.5 }
+  - minimum: 35 # three floors: the whole lower body, often the chest and head too
+    hits:
+    - { zone: NCZoneFootLeft, share: 0.12 }
+    - { zone: NCZoneFootRight, share: 0.12 }
+    - { zone: NCZoneLegLeft, share: 0.15 }
+    - { zone: NCZoneLegRight, share: 0.15 }
+    - { zone: NCZoneGroin, share: 0.12 }
+    - { zone: NCZoneAbdomen, share: 0.08 }
+    - { zone: NCZoneChest, share: 0.1 }
+    - { zone: NCZoneHandLeft, share: 0.07, chance: 0.7 }
+    - { zone: NCZoneHandRight, share: 0.07, chance: 0.7 }
+    - { zone: NCZoneArmLeft, share: 0.05, chance: 0.5 }
+    - { zone: NCZoneArmRight, share: 0.05, chance: 0.5 }
+    - { zone: NCZoneHead, share: 0.1, chance: 0.6 }
+  - minimum: 55 # four floors and more: the body hits the ground all at once
+    hits:
+    - { zone: NCZoneFootLeft, share: 0.08 }
+    - { zone: NCZoneFootRight, share: 0.08 }
+    - { zone: NCZoneLegLeft, share: 0.13 }
+    - { zone: NCZoneLegRight, share: 0.13 }
+    - { zone: NCZoneGroin, share: 0.12 }
+    - { zone: NCZoneAbdomen, share: 0.1 }
+    - { zone: NCZoneChest, share: 0.15 }
+    - { zone: NCZoneHead, share: 0.15 }
+    - { zone: NCZoneArmLeft, share: 0.05 }
+    - { zone: NCZoneArmRight, share: 0.05 }
+    - { zone: NCZoneHandLeft, share: 0.04 }
+    - { zone: NCZoneHandRight, share: 0.04 }
+
+# Somebody landed on you: head, shoulders and chest.
+- type: ncBodyImpactPattern
+  id: NCFallenOn
+  stages:
+  - minimum: 0
+    hits:
+    - { zone: NCZoneHead, share: 0.3 }
+    - { zone: NCZoneChest, share: 0.4 }
+    - { zone: NCZoneArmLeft, share: 0.15, chance: 0.6 }
+    - { zone: NCZoneArmRight, share: 0.15, chance: 0.6 }
