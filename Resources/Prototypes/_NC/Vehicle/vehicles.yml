@@ -93,11 +93,8 @@
     beltTransfer: 0.55
     unbeltedTransfer: 1
     injuryThreshold: 3
-    traumaPerDeltaV: 2.5
-    maximumTrauma: 60
-    traumaProfile: BluntImpact
-    injuryZone: NCZoneChest
-    injuryRegion: Thorax
+    traumaPerDeltaV: 3.5
+    maximumTrauma: 90
     zones:
       front-left:
         name: nc-vehicle-zone-front-left

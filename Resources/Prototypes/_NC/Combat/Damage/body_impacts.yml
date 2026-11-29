@@ -66,3 +66,167 @@
     - { zone: NCZoneChest, share: 0.4 }
     - { zone: NCZoneArmLeft, share: 0.15, chance: 0.6 }
     - { zone: NCZoneArmRight, share: 0.15, chance: 0.6 }
+
+# Crash occupants. Trauma with the default sedan numbers: belted at 15 m/s ~18 (~11 with an airbag),
+# unbelted ~42; belted at 25 m/s ~37, unbelted ~77. A landing: two floors ~11, three ~22, four ~30.
+
+- type: ncBodyImpactPattern
+  id: NCCrashFront
+  stages:
+  - minimum: 0 # the belt bites into the chest and the lap
+    hits:
+    - { zone: NCZoneChest, share: 0.55 }
+    - { zone: NCZoneAbdomen, share: 0.3 }
+    - { zone: NCZoneGroin, share: 0.15 }
+  - minimum: 15 # the head whips forward, knees hit the dash
+    hits:
+    - { zone: NCZoneChest, share: 0.35 }
+    - { zone: NCZoneAbdomen, share: 0.15 }
+    - { zone: NCZoneHead, share: 0.2 }
+    - { zone: NCZoneLegLeft, share: 0.1 }
+    - { zone: NCZoneLegRight, share: 0.1 }
+    - { zone: NCZoneArmLeft, share: 0.05, chance: 0.5 }
+    - { zone: NCZoneArmRight, share: 0.05, chance: 0.5 }
+  - minimum: 40 # the wheel, the windscreen, the footwell
+    hits:
+    - { zone: NCZoneChest, share: 0.3 }
+    - { zone: NCZoneHead, share: 0.3 }
+    - { zone: NCZoneAbdomen, share: 0.1 }
+    - { zone: NCZoneLegLeft, share: 0.1 }
+    - { zone: NCZoneLegRight, share: 0.1 }
+    - { zone: NCZoneArmLeft, share: 0.05 }
+    - { zone: NCZoneArmRight, share: 0.05 }
+
+- type: ncBodyImpactPattern
+  id: NCCrashRear
+  stages:
+  - minimum: 0 # whiplash: the neck and the back against the seat
+    hits:
+    - { zone: NCZoneHead, share: 0.35 }
+    - { zone: NCZoneChest, share: 0.45 }
+    - { zone: NCZoneAbdomen, share: 0.2 }
+  - minimum: 30
+    hits:
+    - { zone: NCZoneHead, share: 0.4 }
+    - { zone: NCZoneChest, share: 0.35 }
+    - { zone: NCZoneAbdomen, share: 0.15 }
+    - { zone: NCZoneGroin, share: 0.1 }
+
+- type: ncBodyImpactPattern
+  id: NCCrashLeft
+  stages:
+  - minimum: 0 # the door comes in: ribs, arm and hip on the near side
+    hits:
+    - { zone: NCZoneChest, share: 0.45 }
+    - { zone: NCZoneArmLeft, share: 0.3 }
+    - { zone: NCZoneLegLeft, share: 0.25 }
+  - minimum: 15 # the head strikes the pillar
+    hits:
+    - { zone: NCZoneChest, share: 0.35 }
+    - { zone: NCZoneArmLeft, share: 0.2 }
+    - { zone: NCZoneHead, share: 0.25 }
+    - { zone: NCZoneLegLeft, share: 0.15 }
+    - { zone: NCZoneAbdomen, share: 0.05 }
+  - minimum: 40
+    hits:
+    - { zone: NCZoneChest, share: 0.3 }
+    - { zone: NCZoneHead, share: 0.35 }
+    - { zone: NCZoneArmLeft, share: 0.15 }
+    - { zone: NCZoneLegLeft, share: 0.1 }
+    - { zone: NCZoneGroin, share: 0.1 }
+
+- type: ncBodyImpactPattern
+  id: NCCrashRight
+  stages:
+  - minimum: 0
+    hits:
+    - { zone: NCZoneChest, share: 0.45 }
+    - { zone: NCZoneArmRight, share: 0.3 }
+    - { zone: NCZoneLegRight, share: 0.25 }
+  - minimum: 15
+    hits:
+    - { zone: NCZoneChest, share: 0.35 }
+    - { zone: NCZoneArmRight, share: 0.2 }
+    - { zone: NCZoneHead, share: 0.25 }
+    - { zone: NCZoneLegRight, share: 0.15 }
+    - { zone: NCZoneAbdomen, share: 0.05 }
+  - minimum: 40
+    hits:
+    - { zone: NCZoneChest, share: 0.3 }
+    - { zone: NCZoneHead, share: 0.35 }
+    - { zone: NCZoneArmRight, share: 0.15 }
+    - { zone: NCZoneLegRight, share: 0.1 }
+    - { zone: NCZoneGroin, share: 0.1 }
+
+- type: ncBodyImpactPattern
+  id: NCCrashLanding
+  stages:
+  - minimum: 0 # the seat drives up into the pelvis and the lower back
+    hits:
+    - { zone: NCZoneGroin, share: 0.35 }
+    - { zone: NCZoneAbdomen, share: 0.35 }
+    - { zone: NCZoneChest, share: 0.3 }
+  - minimum: 25 # the spine takes it, the legs jam in the footwell
+    hits:
+    - { zone: NCZoneGroin, share: 0.25 }
+    - { zone: NCZoneAbdomen, share: 0.25 }
+    - { zone: NCZoneChest, share: 0.25 }
+    - { zone: NCZoneLegLeft, share: 0.1 }
+    - { zone: NCZoneLegRight, share: 0.1 }
+    - { zone: NCZoneHead, share: 0.05, chance: 0.5 }
+  - minimum: 50 # the head meets the roof lining
+    hits:
+    - { zone: NCZoneGroin, share: 0.2 }
+    - { zone: NCZoneAbdomen, share: 0.2 }
+    - { zone: NCZoneChest, share: 0.25 }
+    - { zone: NCZoneHead, share: 0.15 }
+    - { zone: NCZoneLegLeft, share: 0.1 }
+    - { zone: NCZoneLegRight, share: 0.1 }
+
+- type: ncBodyImpactPattern
+  id: NCCrashRoof
+  stages:
+  - minimum: 0
+    hits:
+    - { zone: NCZoneHead, share: 0.5 }
+    - { zone: NCZoneChest, share: 0.3 }
+    - { zone: NCZoneAbdomen, share: 0.2 }
+
+# People struck by a vehicle. Trauma with the default sedan: 5 m/s ~13, 10 m/s ~34, 15 m/s ~54, 20 m/s ~74.
+- type: ncBodyImpactPattern
+  id: NCPedestrianHit
+  stages:
+  - minimum: 0 # the bumper takes the shins
+    hits:
+    - { zone: NCZoneLegLeft, share: 0.4 }
+    - { zone: NCZoneLegRight, share: 0.4 }
+    - { zone: NCZoneGroin, share: 0.2 }
+  - minimum: 25 # thrown onto the bonnet
+    hits:
+    - { zone: NCZoneLegLeft, share: 0.25 }
+    - { zone: NCZoneLegRight, share: 0.25 }
+    - { zone: NCZoneGroin, share: 0.15 }
+    - { zone: NCZoneAbdomen, share: 0.1 }
+    - { zone: NCZoneChest, share: 0.1 }
+    - { zone: NCZoneArmLeft, share: 0.075 }
+    - { zone: NCZoneArmRight, share: 0.075 }
+  - minimum: 45 # the head goes into the windscreen
+    hits:
+    - { zone: NCZoneLegLeft, share: 0.2 }
+    - { zone: NCZoneLegRight, share: 0.2 }
+    - { zone: NCZoneGroin, share: 0.1 }
+    - { zone: NCZoneAbdomen, share: 0.1 }
+    - { zone: NCZoneChest, share: 0.15 }
+    - { zone: NCZoneHead, share: 0.15 }
+    - { zone: NCZoneArmLeft, share: 0.05 }
+    - { zone: NCZoneArmRight, share: 0.05 }
+  - minimum: 70 # over the roof and down onto the road
+    hits:
+    - { zone: NCZoneHead, share: 0.25 }
+    - { zone: NCZoneChest, share: 0.2 }
+    - { zone: NCZoneLegLeft, share: 0.15 }
+    - { zone: NCZoneLegRight, share: 0.15 }
+    - { zone: NCZoneAbdomen, share: 0.1 }
+    - { zone: NCZoneGroin, share: 0.05 }
+    - { zone: NCZoneArmLeft, share: 0.05 }
+    - { zone: NCZoneArmRight, share: 0.05 }

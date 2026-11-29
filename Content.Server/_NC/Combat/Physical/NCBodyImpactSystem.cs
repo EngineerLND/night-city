@@ -51,14 +51,7 @@ public sealed partial class NCBodyImpactSystem : EntitySystem
         }
 
         trauma *= Cushion(target, pattern);
-        NCBodyImpactStage? stage = null;
-        foreach (var candidate in pattern.Stages)
-        {
-            if (trauma >= candidate.Minimum && (stage == null || candidate.Minimum >= stage.Minimum))
-                stage = candidate;
-        }
-
-        if (stage == null)
+        if (pattern.StageFor(trauma) is not { } stage)
             return false;
 
         var id = resolution is { IsValid: true } trusted ? trusted : NCActionResolutionId.New();

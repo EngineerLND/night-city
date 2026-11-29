@@ -37,6 +37,21 @@ public sealed partial class NCBodyImpactPatternPrototype : IPrototype
     /// <summary>Trauma multiplier for each cyberleg, which absorbs the shock instead of flesh and bone.</summary>
     [DataField]
     public float CyberLegFactor { get; private set; } = 1f;
+
+    /// <summary>The stage this much trauma reaches, or null when it reaches none.</summary>
+    public NCBodyImpactStage? StageFor(float trauma) => StageFor(Stages, trauma);
+
+    public static NCBodyImpactStage? StageFor(IEnumerable<NCBodyImpactStage> stages, float trauma)
+    {
+        NCBodyImpactStage? stage = null;
+        foreach (var candidate in stages)
+        {
+            if (trauma >= candidate.Minimum && (stage == null || candidate.Minimum >= stage.Minimum))
+                stage = candidate;
+        }
+
+        return stage;
+    }
 }
 
 [DataDefinition]
@@ -44,7 +59,7 @@ public sealed partial class NCBodyImpactStage
 {
     /// <summary>Total trauma from which this stage applies.</summary>
     [DataField]
-    public float Minimum { get; private set; }
+    public float Minimum { get; set; }
 
     [DataField(required: true)]
     public List<NCBodyImpactHit> Hits { get; private set; } = new();

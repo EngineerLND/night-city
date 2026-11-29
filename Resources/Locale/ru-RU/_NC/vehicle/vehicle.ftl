@@ -18,6 +18,7 @@ nc-vehicle-grip-sliding = Сцепление: боковое скольжени�
 nc-vehicle-impact-light = Лёгкий удар. Проверь кузов после остановки.
 nc-vehicle-impact-moderate = Сильный удар. Управляемость и агрегаты могли пострадать.
 nc-vehicle-impact-severe = Тяжёлое столкновение!
+nc-vehicle-dazed = В голове звенит — руль почти не держится в руках.
 nc-vehicle-dashboard = Приборная панель
 nc-vehicle-hud-speed-value = { $speed } км/ч
 nc-vehicle-hud-rpm-value = { $rpm } об/мин

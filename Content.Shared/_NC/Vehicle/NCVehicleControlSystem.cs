@@ -33,7 +33,7 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
     private void OnInput(Entity<NCVehicleDriveComponent> ent, ref NCVehicleInputMessage args)
     {
         if (ent.Comp.Driver != args.Actor || ent.Comp.Authority != args.Authority ||
-            !_blocker.CanConsciouslyPerformAction(args.Actor) || !float.IsFinite(args.Steering) ||
+            !CanDrive(args.Actor) || !float.IsFinite(args.Steering) ||
             args.Steering is < -1 or > 1 || !Newer(args.Sequence, ent.Comp.LastInput))
             return;
         ent.Comp.LastInput = args.Sequence;
@@ -58,7 +58,7 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
             return false;
         var ent = new Entity<NCVehicleDriveComponent>(uid, drive);
         if (drive.Driver != user || drive.Authority != authority ||
-            !_blocker.CanConsciouslyPerformAction(user) ||
+            !CanDrive(user) ||
             !_prototypes.TryIndex(ent.Comp.Handling, out var tuning))
             return false;
         if (tuning.Automatic && action is NCVehicleDriverAction.GearUp or NCVehicleDriverAction.GearDown or NCVehicleDriverAction.Neutral or NCVehicleDriverAction.Reverse)
@@ -137,7 +137,7 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
     {
         reason = null;
         if (!TryComp<NCVehicleDriveComponent>(uid, out var drive) ||
-            drive.Driver != user || !_blocker.CanConsciouslyPerformAction(user) ||
+            drive.Driver != user || !CanDrive(user) ||
             !_prototypes.TryIndex(drive.Handling, out var tuning))
             reason = "nc-vehicle-start-driver";
         else if (TryComp<NCVehicleRecoveryComponent>(uid, out var recovery) && recovery.Cargo != null && !recovery.Secured)
@@ -232,7 +232,7 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
             return false;
         // Releasing the pedal, losing the driver, or incapacitation cancels the request. All checks
         // run in shared physics so prediction and the authoritative server complete the same shift.
-        if (!drive.ClutchHeld || drive.Driver is not { } driver || !_blocker.CanConsciouslyPerformAction(driver))
+        if (!drive.ClutchHeld || drive.Driver is not { } driver || !CanDrive(driver))
         {
             drive.PendingShift = null;
             drive.ShiftStatus = NCVehicleShiftStatus.None;
@@ -258,6 +258,13 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
             selected is NCVehicleSelector.Drive or NCVehicleSelector.Low ? 1 : 0;
         Dirty(uid, drive);
         return true;
+    }
+
+    /// <summary>A conscious driver who is not still dazed by a crash.</summary>
+    public bool CanDrive(EntityUid user)
+    {
+        return _blocker.CanConsciouslyPerformAction(user) &&
+               !(TryComp<NCVehicleOccupantComponent>(user, out var seat) && seat.DazedUntil > _timing.CurTime);
     }
 
     /// <summary>Serial-number arithmetic accepts wraparound and rejects duplicate/reordered frames.</summary>
