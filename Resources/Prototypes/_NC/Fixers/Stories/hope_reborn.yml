@@ -84,7 +84,6 @@
 - type: ncFixerEncounter
   id: HopeRipperLair
   extraPerLevel: 1
-  aggressive: true
   alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
   entries:
   - mob: NCMobDiggerGuard
@@ -422,6 +421,16 @@
   owner: AshcroftHotel
   item: NCMobBossRipper
   encounter: HopeRipperLair
+  props:
+  - spawn: NCRipperEscapeHatch
+  - spawn: NCRipperLaptop
+  - spawn: NCRipperCageKey
+  - spawn: NCMobPrisonerLago
+  - spawn: NCMobPrisonerDustbunny
+  - spawn: NCLootPreWarConsole
+  - spawn: NCLootNaniteIncubator
+  - spawn: NCLootRipperSalvage
+    count: 6
   reward: 4000
   reputationGain: 10
   reputationLoss: 5

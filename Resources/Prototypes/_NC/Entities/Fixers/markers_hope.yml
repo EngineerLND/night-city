@@ -201,3 +201,69 @@
   - type: NCMissionMarker
     kind: Guard
     owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropRedlineBar
+  suffix: Prop, RedlineBar
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: RedlineBar
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropZiggurat
+  suffix: Prop, Ziggurat
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: Ziggurat
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropHeywoodPort
+  suffix: Prop, HeywoodPort
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: HeywoodPort
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropMarinaOffice
+  suffix: Prop, MarinaOffice
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: MarinaOffice
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropRocklinDepot
+  suffix: Prop, RocklinDepot
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: RocklinDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropAshcroftHotel
+  suffix: Prop, AshcroftHotel
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: AshcroftHotel

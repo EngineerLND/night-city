@@ -81,6 +81,8 @@
     retreatStress: 8
     breakStress: 99
     surrenders: false
+  - type: Stealth
+    lastVisibility: 1
   - type: NCBoss
     aggroRange: 12
     endurance: 260
@@ -90,6 +92,9 @@
     - NCKerenzikovImplant
     - NCArmClawsImplant
     abilities:
+    - kind: Ambush # waits in the dark of his den until somebody is close
+      range: 4
+      line: nc-boss-ripper-ambush
     - kind: Bark
       line: nc-boss-ripper-engage
     - kind: Cyberware
@@ -130,6 +135,10 @@
     - kind: Bark
       thresholds: [ 0.15 ]
       line: nc-boss-ripper-desperate
+    - kind: Detonate # cornered, he brings the tower down on everyone
+      thresholds: [ 0.15 ]
+      radius: 25
+      line: nc-boss-ripper-detonate
 
 # Skippy: Ripper's guard dog. Kills the lights, hunts in the dark, never gives up.
 - type: entity
@@ -210,3 +219,44 @@
         Blunt: 12
     soundHit:
       path: /Audio/Effects/gen_hit.ogg
+
+# Ripper's prisoners. Nobody makes them walk: they are dragged out alive or not at all.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobRipperPrisonerBase
+  components:
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+
+- type: entity
+  parent: NCMobRipperPrisonerBase
+  id: NCMobPrisonerLago
+  name: Lago
+  description: A wasted, scarred man strapped into a wheeled rig of life support and surgical arms. Ripper's medtech, a prisoner in all but name. He cannot move by himself.
+  components:
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0
+    baseSprintSpeed: 0
+  - type: NCMissionBonus
+    kind: Rescue
+    reward: 1000
+    flag: hope-lago-rescued
+    message: nc-hope-bonus-lago
+
+- type: entity
+  parent: NCMobRipperPrisonerBase
+  id: NCMobPrisonerDustbunny
+  name: Dustbunny
+  description: A painfully thin young nomad with a metal collar and chain, bandaged hands and chrome fingers. Drugged, barely there.
+  components:
+  - type: NCShackled
+    key: NCRipperCageKey
+  - type: NCMissionBonus
+    kind: Rescue
+    reward: 1000
+    flag: hope-dustbunny-rescued
+    message: nc-hope-bonus-dustbunny

@@ -159,6 +159,7 @@ public sealed partial class NCFixerMissionSystem
         active.Invited.Remove(profileId);
         active.Crew.Add(new CrewMember(profileId, mindId));
         _crewOf[profileId] = leaderProfile;
+        ShareBonuses(active, profileId);
         ReinforceForCrew(active);
         SyncMissionInfo(active);
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0, leader: false));

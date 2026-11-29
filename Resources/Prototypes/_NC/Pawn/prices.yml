@@ -35,6 +35,11 @@
     NCMissionHotZoneTechCrate: 800
     NCMissionMilitaryPrototype: 2000
     NCMissionCorporateFiles: 700
+    # Hope Reborn loot
+    NCLootRipperSalvage: 800
+    NCLootRocklinPartsBin: 800
+    NCLootPreWarConsole: 1000
+    NCLootNaniteIncubator: 10000
     # combat and heavy cyberware the city's shops never sell
     NCSandevistanImplant: 4000
     NCKerenzikovImplant: 3000
