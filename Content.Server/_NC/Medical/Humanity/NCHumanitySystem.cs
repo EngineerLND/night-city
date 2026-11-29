@@ -260,7 +260,7 @@ public sealed partial class NCHumanitySystem : EntitySystem
         var profile = GetProfile();
         var previousStage = state.Stage;
         state.Stress = Math.Clamp(state.Stress + stimulus.Impulse *
-            (1f + profile.VulnerabilityScale * (1f - state.Current / NCHumanityMath.Base)), 0f, 100f);
+            (1f + profile.VulnerabilityScale * (1f - state.Current / NCHumanityMath.Base)) * profile.StressGainScale, 0f, 100f);
         NCHumanityMath.UpdateStage(state, profile, 0f);
         MarkChanged(body, previousStage != state.Stage);
         if (TryCollectPackages(body, new(StringComparer.Ordinal), out var modules))

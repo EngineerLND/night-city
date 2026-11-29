@@ -19,6 +19,7 @@ public static partial class NCHumanityMath
             !FiniteRange(profile.MaximumAcuteSeconds, 1f, 3600f) || !FiniteRange(profile.RecoverySeconds, 1f, 3600f) ||
             !FiniteRange(profile.SafeRecoveryPerSecond, 0f, 100f) || !FiniteRange(profile.OverloadPerSecond, 0f, 100f) ||
             !FiniteRange(profile.OverburdenPerSecond, 0f, 100f) || !FiniteRange(profile.VulnerabilityScale, 0f, 100f) ||
+            !FiniteRange(profile.StressGainScale, 0f, 10f) ||
             !FiniteRange(profile.StableMinimumPerfusion, 0f, 1f) || !FiniteRange(profile.StableMinimumOxygenation, 0f, 1f) ||
             !FiniteRange(profile.StableMaximumShock, 0f, 1f) || !FiniteRange(profile.NeuralTraumaThreshold, 0f, 1f) ||
             !FiniteRange(profile.StressHysteresis, 0f, 100f) || !FiniteRange(profile.HumanityHysteresis, 0f, 100f) ||
@@ -99,8 +100,8 @@ public static partial class NCHumanityMath
             return;
         state.Current = MathF.Min(Maximum(state.Burden), state.Current + recoveryPerSecond * seconds);
         var vulnerability = 1f + profile.VulnerabilityScale * (1f - state.Current / Base);
-        var increase = (overloaded ? profile.OverloadPerSecond * vulnerability : 0f) +
-                       profile.OverburdenPerSecond * MathF.Max(0f, state.Burden - Base);
+        var increase = ((overloaded ? profile.OverloadPerSecond * vulnerability : 0f) +
+                        profile.OverburdenPerSecond * MathF.Max(0f, state.Burden - Base)) * profile.StressGainScale;
         var decrease = suppressionPerSecond + (stable && !overloaded ? profile.SafeRecoveryPerSecond : 0f);
         state.Stress = Math.Clamp(state.Stress + (increase - decrease) * seconds, 0f, 100f);
         foreach (var memory in state.RecentImpulses)

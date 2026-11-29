@@ -19,14 +19,20 @@ public sealed class NCCyberEpisodeOverlay : Overlay
     public NCCyberEpisodeOverlay(NCCyberEpisodeClientSystem system, IResourceCache resources)
     {
         _system = system;
-        _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 13);
-        _title = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 17);
+        _font = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
+        _title = new VectorFont(resources.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 12);
         _stages = new[] { "stable", "warning", "crisis", "acute", "recovery" }.Select(name =>
             resources.GetResource<RSIResource>("/Textures/_NC/Interface/Cyberpsychosis/episodes.rsi").RSI[name].GetFrame(Robust.Shared.Graphics.RSI.RsiDirection.South, 0)).ToArray();
     }
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (_system.View is not { } view || view.Status.Burden <= 0f && view.Status.Stage == NCCyberCrisisStage.Stable) return;
+        // A calm link stays out of the way: the panel only shows once stress or exhaustion builds up or an episode starts.
+        if (_system.View is not { } view || view.Status.Stage == NCCyberCrisisStage.Stable &&
+            (view.Status.Burden <= 0f || view.Status.Stress < 1f && view.Status.Exhaustion < 1f))
+        {
+            return;
+        }
+
         var h = args.ScreenHandle;
         var bounds = args.ViewportBounds;
         var stage = view.Status.Stage;
@@ -37,15 +43,15 @@ public sealed class NCCyberEpisodeOverlay : Overlay
             NCCyberCrisisStage.Acute => Color.FromHex("#ED5268"),
             _ => Color.FromHex("#62CEB9"),
         };
-        var origin = new Vector2(bounds.Left + 74, bounds.Bottom - 230);
-        h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(466, 96)), Color.FromHex("#08141C").WithAlpha(.9f));
-        h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(3, 96)), color);
-        h.DrawString(_title, origin + new Vector2(68, 24), Loc.GetString(NCCyberEpisodeClientSystem.StageKey(stage)), color);
-        h.DrawString(_font, origin + new Vector2(68, 60), Loc.GetString("nc-psychosis-hud", ("stress", MathF.Round(view.Status.Stress)),
+        var origin = new Vector2(bounds.Left + 74, bounds.Bottom - 190);
+        h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(250, 46)), Color.FromHex("#08141C").WithAlpha(.85f));
+        h.DrawRect(UIBox2.FromDimensions(origin, new Vector2(2, 46)), color);
+        h.DrawTextureRect(_stages[(int) stage], UIBox2.FromDimensions(origin + new Vector2(6, 7), new Vector2(32)));
+        h.DrawString(_title, origin + new Vector2(44, 6), Loc.GetString(NCCyberEpisodeClientSystem.StageKey(stage)), color);
+        h.DrawString(_font, origin + new Vector2(44, 24), Loc.GetString("nc-psychosis-hud", ("stress", MathF.Round(view.Status.Stress)),
             ("exhaustion", MathF.Round(view.Status.Exhaustion))), Color.LightGray);
-        h.DrawRect(UIBox2.FromDimensions(origin + new Vector2(68, 84), new Vector2(380, 4)), Color.FromHex("#263B46"));
-        h.DrawRect(UIBox2.FromDimensions(origin + new Vector2(68, 84), new Vector2(3.8f * view.Status.Stress, 4)), color);
-        h.DrawTextureRect(_stages[(int) stage], UIBox2.FromDimensions(origin + new Vector2(9, 9), new Vector2(52)));
+        h.DrawRect(UIBox2.FromDimensions(origin + new Vector2(44, 39), new Vector2(196, 3)), Color.FromHex("#263B46"));
+        h.DrawRect(UIBox2.FromDimensions(origin + new Vector2(44, 39), new Vector2(1.96f * view.Status.Stress, 3)), color);
         if (!_system.ReducedEffects && stage is NCCyberCrisisStage.Crisis or NCCyberCrisisStage.Acute)
         {
             var thickness = stage == NCCyberCrisisStage.Acute ? 12f : 5f;
@@ -55,7 +61,7 @@ public sealed class NCCyberEpisodeOverlay : Overlay
         if (_system.Symptom is not { } symptom || _system.SymptomRemaining <= 0f) return;
         var center = new Vector2(bounds.Left + bounds.Width * .5f, bounds.Top + bounds.Height * .5f);
         // No flashing, camera shake, full-screen blackout or UI input interception.
-        h.DrawString(_font, new Vector2(bounds.Left + 90, bounds.Bottom - 247), Loc.GetString(symptom.Message), color);
+        h.DrawString(_font, new Vector2(bounds.Left + 78, bounds.Bottom - 206), Loc.GetString(symptom.Message), color);
         if (_system.ReducedEffects) return;
     }
 }
