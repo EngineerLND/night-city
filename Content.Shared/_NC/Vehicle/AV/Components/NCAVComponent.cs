@@ -6,6 +6,8 @@ using System.Numerics;
 using Content.Shared.Physics;
 using Robust.Shared.GameStates;
 
+using Robust.Shared.Audio;
+
 namespace Content.Shared._NC.Vehicle.AV.Components;
 
 /// <summary>
@@ -73,6 +75,47 @@ public sealed partial class NCAVComponent : Component
     /// <summary>Maximum opacity of the lift wash.</summary>
     [DataField, AutoNetworkedField]
     public float FlightGlowAlpha = 0.14f;
+
+    /// <summary>Share of forward thrust available sideways (vectored lift is weaker across the hull).</summary>
+    [DataField]
+    public float StrafeFactor = 0.55f;
+
+    /// <summary>Share of forward thrust available backwards.</summary>
+    [DataField]
+    public float ReverseFactor = 0.45f;
+
+    /// <summary>How quickly sideways drift turns into the heading, per second; lower slides more in turns.</summary>
+    [DataField]
+    public float SideSlipDamping = 1.1f;
+
+    /// <summary>Light stabilisation with the stick released, in tiles per second squared.</summary>
+    [DataField]
+    public float IdleDamping = 1.2f;
+
+    /// <summary>How quickly yaw dies down with the rudder released, in radians per second squared.</summary>
+    [DataField]
+    public float AngularDamping = 1.6f;
+
+    /// <summary>Lift fans and turbine while airborne; louder with speed and climbing.</summary>
+    [DataField]
+    public SoundSpecifier HoverSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_hover_loop.ogg",
+        AudioParams.Default.WithVolume(-3f).WithMaxDistance(28f).WithLoop(true));
+
+    [DataField]
+    public SoundSpecifier SpoolUpSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_spool_up.ogg",
+        AudioParams.Default.WithVolume(-1f).WithMaxDistance(28f));
+
+    [DataField]
+    public SoundSpecifier SpoolDownSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_spool_down.ogg",
+        AudioParams.Default.WithVolume(-2f).WithMaxDistance(28f));
+
+    [DataField]
+    public SoundSpecifier TouchdownSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_touchdown.ogg",
+        AudioParams.Default.WithMaxDistance(18f));
+
+    /// <summary>Trauma dealt to someone the AV sets down on.</summary>
+    [DataField]
+    public float CrushTrauma = 55f;
 
     /// <summary>Whether the grid is currently using flight physics.</summary>
     [AutoNetworkedField]

@@ -4,6 +4,7 @@
 
 using System.Numerics;
 using Content.Shared._NC.Vehicle.AV.Components;
+using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -60,6 +61,17 @@ public sealed class NCAVFlightOverlay : Overlay
             if (!shadowWorldBounds.Intersects(args.WorldAABB))
                 continue;
 
+            // With a hull model, the shadow is the hull's own silhouette sliding away from it with altitude.
+            if (TryGetHull(uid, out var hullTexture, out var hullCenter))
+            {
+                var hullShadow = worldMatrix * Matrix3x2.CreateTranslation(shadowOffset);
+                handle.SetTransform(hullShadow);
+                var size = new Vector2(hullTexture.Width, hullTexture.Height) / 32f * (1f + 0.05f * height);
+                handle.DrawTextureRect(hullTexture, Box2.CenteredAround(hullCenter, size),
+                    Color.Black.WithAlpha(av.FlightShadowColor.A * (0.3f + 0.45f * height)));
+                continue;
+            }
+
             // The wash remains attached to the AV while its shadow separates from it as altitude increases.
             var glowAlpha = Math.Clamp(av.FlightGlowAlpha, 0f, 1f) * (0.4f + 0.6f * height);
             handle.SetTransform(worldMatrix);
@@ -72,6 +84,30 @@ public sealed class NCAVFlightOverlay : Overlay
         }
 
         handle.SetTransform(Matrix3x2.Identity);
+    }
+
+    private bool TryGetHull(EntityUid grid, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out Texture? texture,
+        out Vector2 center)
+    {
+        texture = null;
+        center = Vector2.Zero;
+        var children = _entities.GetComponent<TransformComponent>(grid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (!_entities.HasComponent<NCAVHullComponent>(child) ||
+                !_entities.TryGetComponent<SpriteComponent>(child, out var sprite) ||
+                sprite.BaseRSI is not { } rsi ||
+                !rsi.TryGetState("roof", out var state))
+            {
+                continue;
+            }
+
+            texture = state.Frame0;
+            center = _entities.GetComponent<TransformComponent>(child).LocalPosition;
+            return true;
+        }
+
+        return false;
     }
 
     private void DrawFootprint(DrawingHandleWorld handle, Entity<MapGridComponent> grid, Color color)

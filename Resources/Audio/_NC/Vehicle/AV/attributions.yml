@@ -1,0 +1,8 @@
+- files:
+  - av_hover_loop.ogg
+  - av_spool_up.ogg
+  - av_spool_down.ogg
+  - av_touchdown.ogg
+  copyright: "Ducted lift fans, turbine and touchdown synthesized from scratch for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city

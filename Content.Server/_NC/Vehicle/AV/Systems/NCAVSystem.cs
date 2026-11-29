@@ -11,6 +11,7 @@ using Content.Shared._NC.Vehicle.AV.Components;
 using Content.Shared._NC.ZLevels.Core.Components;
 using Content.Shared._NC.ZLevels.Core.EntitySystems;
 using Content.Shared.Camera;
+using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Shuttles.Components;
@@ -140,6 +141,8 @@ public sealed partial class NCAVSystem : EntitySystem
         }
         foreach (var (uid, offset) in _transitionScratch)
             CompleteLevelTransition(uid, offset);
+
+        UpdateAudio();
     }
 
     /// <summary>Updates the vertical input for a pilot only when their console belongs to an AV grid.</summary>
@@ -318,18 +321,44 @@ public sealed partial class NCAVSystem : EntitySystem
         if (planarInput.LengthSquared() > 1f)
             planarInput = Vector2.Normalize(planarInput);
 
+        // An AV flies on vectored lift and air, not on thrusters in vacuum: thrust is strongest forward, the hull
+        // carries its momentum against quadratic drag, sideways drift bleeds into the heading through the turns, and a
+        // released stick only stabilises it gently.
+        var comp = ent.Comp;
+        var maxSpeed = Math.Max(comp.MaxPlanarSpeed, 0.01f);
+        var thrust = Math.Max(comp.PlanarAcceleration, 0f) * controlAuthority;
         var localVelocity = (-worldRotation).RotateVec(body.LinearVelocity);
-        var targetVelocity = planarInput * Math.Max(ent.Comp.MaxPlanarSpeed, 0f);
-        var acceleration = planarInput == Vector2.Zero
-            ? Math.Max(ent.Comp.PlanarDeceleration, 0f)
-            : Math.Max(ent.Comp.PlanarAcceleration, 0f) * controlAuthority;
-        var nextLocalVelocity = MoveTowards(localVelocity, targetVelocity, acceleration * deltaTime);
+        var localThrust = new Vector2(
+            planarInput.X * thrust * comp.StrafeFactor,
+            planarInput.Y * thrust * (planarInput.Y < 0 ? comp.ReverseFactor : 1f));
+        // Drag balances full forward thrust exactly at the top speed.
+        var dragCoefficient = Math.Max(comp.PlanarAcceleration, 0.01f) / (maxSpeed * maxSpeed);
+        var speed = localVelocity.Length();
+        var drag = speed > 0f ? -localVelocity * (dragCoefficient * speed) : Vector2.Zero;
+        var nextLocalVelocity = localVelocity + (localThrust + drag) * deltaTime;
+        // Side slip turns into the heading the faster the AV flies forward.
+        var grip = comp.SideSlipDamping * Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed + 0.25f, 0f, 1f);
+        if (planarInput.X == 0f)
+        {
+            var slip = nextLocalVelocity.X * Math.Min(1f, grip * deltaTime);
+            nextLocalVelocity.X -= slip;
+            nextLocalVelocity.Y += MathF.CopySign(MathF.Abs(slip) * 0.5f, nextLocalVelocity.Y);
+        }
+
+        if (planarInput == Vector2.Zero)
+            nextLocalVelocity = MoveTowards(nextLocalVelocity, Vector2.Zero, Math.Max(comp.IdleDamping, 0f) * deltaTime);
+        if (nextLocalVelocity.Length() > maxSpeed * 1.1f)
+            nextLocalVelocity = Vector2.Normalize(nextLocalVelocity) * maxSpeed * 1.1f;
         var nextWorldVelocity = worldRotation.RotateVec(nextLocalVelocity);
 
+        // Yaw builds up and dies down slowly; a moving AV turns a little quicker, as its fins bite into the air.
         var angularInput = Math.Clamp(_angularInput.GetValueOrDefault(ent), -1f, 1f);
-        var targetAngularVelocity = -angularInput * Math.Max(ent.Comp.MaxAngularSpeed, 0f);
-        var angularStep = Math.Max(ent.Comp.AngularAcceleration, 0f) * controlAuthority * deltaTime;
-        var nextAngularVelocity = MoveTowards(body.AngularVelocity, targetAngularVelocity, angularStep);
+        var forwardShare = Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed, 0f, 1f);
+        var targetAngularVelocity = -angularInput * Math.Max(comp.MaxAngularSpeed, 0f) * (0.75f + 0.25f * forwardShare);
+        var angularRate = angularInput == 0f
+            ? Math.Max(comp.AngularDamping, 0f)
+            : Math.Max(comp.AngularAcceleration, 0f) * controlAuthority;
+        var nextAngularVelocity = MoveTowards(body.AngularVelocity, targetAngularVelocity, angularRate * deltaTime);
 
         ResolveObstacleVelocity(ent, grid, ref nextWorldVelocity, ref nextAngularVelocity, deltaTime);
         _physics.SetLinearVelocity(ent, nextWorldVelocity, body: body);
@@ -474,7 +503,7 @@ public sealed partial class NCAVSystem : EntitySystem
         return current + MathF.CopySign(maxDelta, target - current);
     }
 
-    private void TakeOff(Entity<NCAVComponent> ent, PhysicsComponent body)
+    internal void TakeOff(Entity<NCAVComponent> ent, PhysicsComponent body)
     {
         ent.Comp.Airborne = true;
         ent.Comp.Height = Math.Max(ent.Comp.Height, HeightEpsilon);
@@ -535,7 +564,6 @@ public sealed partial class NCAVSystem : EntitySystem
             if (CanEnterAdjacentLevel(grid, 1))
             {
                 ent.Comp.Height = 1f - HeightEpsilon;
-                ent.Comp.VerticalVelocity = 0f;
                 ent.Comp.LandingBlocked = false;
                 _pendingTransitions[ent] = 1;
             }
@@ -551,10 +579,9 @@ public sealed partial class NCAVSystem : EntitySystem
             {
                 Land(ent, body);
             }
-            else if (CanEnterAdjacentLevel(grid, -1))
+            else if (!HasAnySupport(grid) && CanEnterAdjacentLevel(grid, -1))
             {
                 ent.Comp.Height = HeightEpsilon;
-                ent.Comp.VerticalVelocity = 0f;
                 ent.Comp.LandingBlocked = false;
                 _pendingTransitions[ent] = -1;
             }
@@ -577,6 +604,7 @@ public sealed partial class NCAVSystem : EntitySystem
             !CanEnterAdjacentLevel((uid, grid), offset) ||
             !_gridMotion.TryStart(uid, offset, TimeSpan.FromSeconds(0.35)))
         {
+            // Failed: hold height at the boundary instead of slipping through it.
             if (av != null)
             {
                 av.VerticalVelocity = 0f;
@@ -585,6 +613,13 @@ public sealed partial class NCAVSystem : EntitySystem
             }
 
             return;
+        }
+
+        // The grid is unsimulated between maps; it must not drift there unchecked.
+        if (_physicsQuery.TryComp(uid, out var body))
+        {
+            _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+            _physics.SetAngularVelocity(uid, 0f, body: body);
         }
     }
 
@@ -625,11 +660,12 @@ public sealed partial class NCAVSystem : EntitySystem
             shuttle.Enabled = false;
             _shuttles.Disable(ent, component: body);
         }
+        CrushUnder(ent);
     }
 
     /// <summary>
-    /// A landed AV needs a solid tile below every filled tile of its own grid and no hard anchored obstacle.
-    /// This is the entire landing contract; no docking entity or landing-pad component is involved.
+    /// A landed AV needs floor below every tile of its own grid, and no wall, window, door or other AV there.
+    /// Smaller things in the way (lamps, benches, people) do not stop it: they are crushed when it sets down.
     /// </summary>
     private bool CanLand(Entity<MapGridComponent> avGrid)
     {
@@ -654,18 +690,62 @@ public sealed partial class NCAVSystem : EntitySystem
         var supported = false;
         foreach (var candidate in _gridScratch)
         {
-            if (candidate.Owner == av || !_maps.TryGetTileRef(candidate, candidate.Comp, worldPosition, out var tile) || tile.Tile.IsEmpty)
+            if (candidate.Owner == av)
+                continue;
+
+            // Never set down on top of another AV.
+            if (HasComp<NCAVComponent>(candidate))
+                return false;
+
+            if (!_maps.TryGetTileRef(candidate, candidate.Comp, worldPosition, out var tile) || tile.Tile.IsEmpty)
                 continue;
 
             supported = true;
-            if (HasHardAnchoredObstacle(candidate, tile.GridIndices))
+            if (HasTallObstacle(candidate, tile.GridIndices))
                 return false;
         }
 
         return supported;
     }
 
-    private bool CanEnterAdjacentLevel(Entity<MapGridComponent> avGrid, int offset)
+    /// <summary>Whether any tile of the AV's footprint is over floor on its own level.</summary>
+    private bool HasAnySupport(Entity<MapGridComponent> avGrid)
+    {
+        var mapId = Transform(avGrid).MapID;
+        foreach (var tile in _maps.GetAllTiles(avGrid, avGrid.Comp))
+        {
+            var world = _transform.ToMapCoordinates(_maps.GridTileToLocal(avGrid, avGrid.Comp, tile.GridIndices)).Position;
+            if (HasFloorAt(avGrid, world, mapId))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool HasFloorAt(EntityUid av, Vector2 worldPosition, MapId mapId)
+    {
+        _gridScratch.Clear();
+        var probe = new Box2(worldPosition - new Vector2(TileProbeHalfSize), worldPosition + new Vector2(TileProbeHalfSize));
+        _maps.FindGridsIntersecting(mapId, probe, ref _gridScratch, includeMap: true);
+        foreach (var candidate in _gridScratch)
+        {
+            if (candidate.Owner != av && !HasComp<NCAVComponent>(candidate) &&
+                _maps.TryGetTileRef(candidate, candidate.Comp, worldPosition, out var tile) && !tile.Tile.IsEmpty)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Climbing passes through the floor of the level above, so any floor there over the footprint is a ceiling.
+    /// Descending passes through this level's floor, which must be open under the whole footprint. On the level it
+    /// enters, the AV hovers just under its ceiling or just over its floor, so only walls, windows, doors and other
+    /// AVs are in its way.
+    /// </summary>
+    internal bool CanEnterAdjacentLevel(Entity<MapGridComponent> avGrid, int offset)
     {
         var currentMap = Transform(avGrid).MapUid;
         if (currentMap is null ||
@@ -676,9 +756,13 @@ public sealed partial class NCAVSystem : EntitySystem
             return false;
         }
 
+        var currentMapId = Transform(avGrid).MapID;
         foreach (var tile in _maps.GetAllTiles(avGrid, avGrid.Comp))
         {
             var world = _transform.ToMapCoordinates(_maps.GridTileToLocal(avGrid, avGrid.Comp, tile.GridIndices)).Position;
+            if (offset < 0 && HasFloorAt(avGrid, world, currentMapId))
+                return false;
+
             _gridScratch.Clear();
             var probe = new Box2(world - new Vector2(TileProbeHalfSize), world + new Vector2(TileProbeHalfSize));
             _maps.FindGridsIntersecting(targetMapComponent.MapId, probe, ref _gridScratch, includeMap: true);
@@ -691,12 +775,31 @@ public sealed partial class NCAVSystem : EntitySystem
                 if (!_maps.TryGetTileRef(candidate, candidate.Comp, world, out var targetTile) || targetTile.Tile.IsEmpty)
                     continue;
 
-                if (HasHardAnchoredObstacle(candidate, targetTile.GridIndices))
+                if (offset > 0 || HasTallObstacle(candidate, targetTile.GridIndices))
                     return false;
             }
         }
 
         return true;
+    }
+
+    private bool HasTallObstacle(Entity<MapGridComponent> grid, Vector2i tile)
+    {
+        var anchored = _maps.GetAnchoredEntitiesEnumerator(grid, grid.Comp, tile);
+        while (anchored.MoveNext(out var uid))
+        {
+            if (IsTall(uid.Value))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Walls, windows and doors stand floor to ceiling; everything else is low enough to crush.</summary>
+    private bool IsTall(EntityUid uid)
+    {
+        return _physicsQuery.TryComp(uid, out var physics) && physics.CanCollide && physics.Hard &&
+               (HasComp<OccluderComponent>(uid) || HasComp<DoorComponent>(uid) || _tags.HasAnyTag(uid, WallTag, WindowTag));
     }
 
     private bool HasHardAnchoredObstacle(Entity<MapGridComponent> grid, Vector2i tile)
