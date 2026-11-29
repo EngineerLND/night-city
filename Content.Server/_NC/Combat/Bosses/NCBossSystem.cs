@@ -4,6 +4,8 @@
 
 using System.Numerics;
 using Content.Server._NC.Combat.Damage;
+using Content.Server._NC.Combat.Hazards;
+using Content.Shared._NC.Combat.Hazards;
 using Content.Server._NC.Medical.Cyberware.Abilities;
 using Content.Server._NC.Medical.Cyberware.AutoInstall;
 using Content.Server.Chat.Systems;
@@ -55,6 +57,7 @@ public sealed partial class NCBossSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private NCCyberwareAutoInstallSystem _autoInstall = default!;
     [Dependency] private NCCyberwareAbilitySystem _cyberware = default!;
+    [Dependency] private NCHazardSystem _hazards = default!;
 
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
     private readonly HashSet<Entity<PoweredLightComponent>> _lightsNearby = new();
@@ -103,6 +106,9 @@ public sealed partial class NCBossSystem : EntitySystem
         }
 
         var target = PickTarget(ent);
+        if (!ent.Comp.Engaged && target is { } spotted && Lurking(ent, spotted))
+            target = null;
+
         ent.Comp.Target = target;
         if (target is { } victim && !ent.Comp.Engaged)
             Engage(ent, victim);
@@ -131,6 +137,9 @@ public sealed partial class NCBossSystem : EntitySystem
                 case NCBossAbilityKind.Swarm or NCBossAbilityKind.Summon or NCBossAbilityKind.Bark
                     when ent.Comp.Engaged && TryPassThreshold(ent, i, ability, remaining):
                     Trigger(ent, ability, target);
+                    break;
+                case NCBossAbilityKind.Detonate when ent.Comp.Engaged && TryPassThreshold(ent, i, ability, remaining):
+                    Detonate(ent, ability);
                     break;
             }
         }
@@ -181,6 +190,28 @@ public sealed partial class NCBossSystem : EntitySystem
         return distance >= ability.MinRange && distance <= ability.Range;
     }
 
+    /// <summary>
+    /// An ambusher stays hidden and lets intruders come close; it only strikes once someone is within reach
+    /// or has hurt it.
+    /// </summary>
+    private bool Lurking(Entity<NCBossComponent> ent, EntityUid target)
+    {
+        foreach (var ability in ent.Comp.Abilities)
+        {
+            if (ability.Kind != NCBossAbilityKind.Ambush)
+                continue;
+
+            if (ent.Comp.DamageTaken > 0f || Distance(ent, target) <= ability.Range)
+                return false;
+
+            if (TryComp<StealthComponent>(ent, out var stealth))
+                _stealth.SetVisibility(ent, -0.8f, stealth);
+            return true;
+        }
+
+        return false;
+    }
+
     /// <summary>The fight starts: the boss marks the target hostile and fires its opening abilities.</summary>
     private void Engage(Entity<NCBossComponent> ent, EntityUid target)
     {
@@ -192,7 +223,37 @@ public sealed partial class NCBossSystem : EntitySystem
                 LightsOut(ent, ability);
             else if (ability.Kind == NCBossAbilityKind.Bark && ability.Thresholds.Count == 0)
                 Say(ent, ability);
+            else if (ability.Kind == NCBossAbilityKind.Ambush)
+            {
+                if (TryComp<StealthComponent>(ent, out var stealth))
+                    _stealth.SetVisibility(ent, 1f, stealth);
+                Say(ent, ability);
+                _audio.PlayPvs(ability.Sound, ent);
+            }
         }
+    }
+
+    /// <summary>A cornered boss would rather bring the building down on everyone.</summary>
+    private void Detonate(Entity<NCBossComponent> ent, NCBossAbility ability)
+    {
+        EntityUid? nearest = null;
+        var best = float.MaxValue;
+        var query = EntityQueryEnumerator<NCSelfDestructComponent>();
+        while (query.MoveNext(out var uid, out var charge))
+        {
+            if (charge.Spent || charge.DetonatesAt != null)
+                continue;
+
+            var distance = Distance(ent, uid);
+            if (distance <= ability.Radius && distance < best)
+            {
+                nearest = uid;
+                best = distance;
+            }
+        }
+
+        if (nearest is { } found && _hazards.TryArm(found, ent))
+            Say(ent, ability);
     }
 
     #endregion

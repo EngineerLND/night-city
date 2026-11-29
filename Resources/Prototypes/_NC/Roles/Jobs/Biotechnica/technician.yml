@@ -12,7 +12,7 @@
   startingGear: BiotechnicaTechGear
   icon: NCJobIconBiotechnicaTech
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_Tech ]
+  access: [ Biotech_Tech, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaTechGear

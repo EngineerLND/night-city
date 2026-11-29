@@ -7,6 +7,7 @@ nc-mission-owner-ziggurat = Ziggurat
 nc-mission-owner-heywood-port = Heywood port
 nc-mission-owner-marina-office = an Upper Marina office
 nc-mission-owner-rocklin-depot = Rocklin Augmentics
+nc-mission-owner-ashcroft-maze = the Ashcroft maze
 nc-mission-owner-ashcroft-hotel = the Ashcroft Hotel
 
 ## Guards
@@ -135,3 +136,106 @@ nc-conv-ripper-deal-lost = Ripper is out of his chair. "I smell a rat. Stay away
 
 ent-NCMobPitFighter = pit gladiator
     .desc = A Wild Things pit fighter with a sledgehammer and skin like a tyre. Fights for the crowd, not for keeps.
+
+## Ripper's den
+
+nc-boss-ripper-ambush = Found my little home, did you? Let's play.
+nc-boss-ripper-detonate = If I go, we ALL go! Thirty seconds — no, sixty — run, rats, RUN!
+nc-hope-bonus-laptop = Ripper's laptop reached Marianne. His deals with Rocklin will bury what's left of him. Bonus: { $reward } €$.
+nc-hope-bonus-lago = Lago is out of the Ashcroft alive. Bonus: { $reward } €$.
+nc-hope-bonus-dustbunny = Dustbunny is out of the cage and out of the Ashcroft. Bonus: { $reward } €$.
+nc-mission-shackled = [color=orange]Chained by the neck. It needs a key.[/color]
+nc-mission-shackles-open = The key turns and the chain drops.
+nc-hazard-self-destruct-arm = Arm the self-destruct
+nc-hazard-self-destruct-idle = A charge is wired to it. It is not armed.
+nc-hazard-self-destruct-armed = [color=red]The charge is armed: { $seconds } seconds left.[/color]
+nc-hazard-self-destruct-countdown = The building will come down in { $seconds } seconds!
+nc-hazard-self-destruct-disarmed = You pull the wires. The countdown stops.
+ent-NCRipperLaptop = Ripper's laptop
+    .desc = A battered laptop with a Maelstrom sticker. Notes on his "experiments", and every deal he cut with Rocklin behind Maelstrom's back.
+ent-NCRipperCageKey = cage key
+    .desc = A big rusty key on a little bone skull. It fits the cage in Ripper's workshop.
+ent-NCLootRipperSalvage = skimmed salvage
+    .desc = Hot Zone tech Ripper kept back from Maelstrom to sell to Rocklin. A carryall's worth.
+ent-NCLootRocklinPartsBin = labelled parts bin
+    .desc = A bin of reverse-engineered pre-war parts from Rocklin's shelves. Tidy labels, no dust.
+ent-NCLootPreWarConsole = pre-war console
+    .desc = A beige computer from before the war, still working. Collectors pay real money for these.
+ent-NCLootNaniteIncubator = nanite incubator
+    .desc = An armoured cylinder full of red swarm. The thing that fed the fog in Ripper's blood. Worth a fortune to the right buyer.
+ent-NCRipperEscapeHatch = escape hatch
+    .desc = A floor hatch with an aerial lift below, and a charge wired to it with plenty of tape. Ripper's way out, and a way to take everyone with him.
+ent-NCMobPrisonerLago = Lago
+    .desc = A wasted, scarred man strapped into a wheeled rig of life support and surgical arms. Ripper's medtech, a prisoner in all but name. He cannot move by himself.
+ent-NCMobPrisonerDustbunny = Dustbunny
+    .desc = A painfully thin young nomad with a metal collar and chain, bandaged hands and chrome fingers. Drugged, barely there.
+
+## The Rocklin break-in
+
+nc-heist-network-open = The Diggers are halfway through. The vault network is in reach now: hack the terminal to kill the silent alarm and aim the camera.
+nc-heist-network-closed = The vault network is still behind the wall. Wait until the Diggers are halfway through.
+nc-heist-breach-almost = The wall is nearly cut through.
+nc-heist-breached = The wall is down! The Diggers and Ripper climb into the vault. A silent alarm has started counting.
+nc-heist-breached-silent = The wall is down! The Diggers and Ripper climb into the vault. The alarm stays quiet — for now.
+nc-heist-silenced = Silent alarm killed and the camera is yours: it will catch Ripper wherever he goes.
+nc-heist-alarm = The alarm has gone through. A Rocklin squad will be here in about { $minutes } min.
+nc-heist-squad = Rocklin's squad storms the vault! Flashbangs, then rifles.
+nc-heist-no-witness = The footage is empty. Ripper has to be in front of the camera — wait for him.
+ent-NCHeistBreachWall = reinforced wall panel
+    .desc = A corporate-grade wall panel. Somebody on the other side is cutting a door into it.
+
+## The Sting
+
+nc-fixer-escort-joined = { $partner } and the Diggers fall in behind you. Lead the way.
+nc-fixer-escort-moment = { $partner } stops and stares at something. Talk, fast.
+nc-conv-sting-walk = Ripper shuffles along behind you, muttering, the Diggers' carryalls scraping the walls.
+nc-conv-sting-lost = Ripper's arm unfolds with a click. "Ziggurat. ZIGGURAT. You set me up!" The Diggers drop their bags and reach for steel.
+nc-conv-sting-logo = Ripper squints at a stencilled logo on the tunnel wall. "That's a corp mark. Whose is that?"
+nc-conv-sting-logo-graffiti = "Some kid's tag. They paint everything down here."
+nc-conv-sting-logo-graffiti-ok = He snorts and walks on.
+nc-conv-sting-logo-graffiti-bad = "That's not a tag. That's a stencil."
+nc-conv-sting-logo-noise = Kick a can down the tunnel and shout that something moved.
+nc-conv-sting-logo-noise-ok = He spins, rifle up, and forgets the wall entirely.
+nc-conv-sting-logo-noise-bad = He doesn't even turn. "Nice try."
+nc-conv-sting-logo-block = Step between him and the wall and hand him the manifest.
+nc-conv-sting-logo-block-ok = He buries his nose in the manifest, grinning.
+nc-conv-sting-logo-block-bad = He shoves you aside. "Move."
+nc-conv-sting-cables = Live cables hum along the ceiling, neatly clipped. "This tunnel's maintained. Who maintains it?"
+nc-conv-sting-cables-old = "Pre-war lines. Somebody forgot to switch them off."
+nc-conv-sting-cables-old-ok = "Pre-war." He likes that word. He walks on.
+nc-conv-sting-cables-old-bad = "Pre-war, with new clips?"
+nc-conv-sting-cables-warn = "Don't touch them — they'll cook you. Eyes on the floor."
+nc-conv-sting-cables-warn-ok = He pulls his hand back and watches his feet after that.
+nc-conv-sting-cables-warn-bad = "I'm not a child."
+nc-conv-sting-cables-chems = Offer him something from your pocket for the walk.
+nc-conv-sting-cables-chems-ok = He takes it gladly. The cables are suddenly very interesting colours and nothing more.
+nc-conv-sting-cables-chems-bad = "I don't take candy from strangers in tunnels."
+nc-conv-sting-workers = Voices ahead: a work crew in coveralls, eating lunch beside a junction box. Ripper stops dead.
+nc-conv-sting-workers-bribe = Slip the crew boss some eddies to look the other way.
+nc-conv-sting-workers-bribe-ok = The crew boss pockets it and suddenly finds his sandwich fascinating.
+nc-conv-sting-workers-ours = "They're ours. Diggers for the other half of the haul."
+nc-conv-sting-workers-ours-ok = Ripper eyes them and nods. "Lazy diggers."
+nc-conv-sting-workers-ours-bad = "Ours? In clean coveralls?"
+nc-conv-sting-workers-hurry = "Keep moving. We're late and the window closes."
+nc-conv-sting-workers-hurry-ok = He grumbles but picks up the pace.
+nc-conv-sting-workers-hurry-bad = "Then why are they in no hurry?"
+nc-conv-sting-signal = Ripper's Agent buzzes. "No signal down here. Funny. My Agent works everywhere."
+nc-conv-sting-signal-deep = "We're under three metres of concrete. Nothing gets through."
+nc-conv-sting-signal-deep-ok = "Concrete. Right." He pockets it.
+nc-conv-sting-signal-deep-bad = "Concrete doesn't kill a mesh relay."
+nc-conv-sting-signal-story = Tell him about the old blast that fried every relay in this sector.
+nc-conv-sting-signal-story-ok = He listens, entranced. "The Zone eats everything. I love it."
+nc-conv-sting-signal-story-bad = "You're making that up."
+nc-conv-sting-signal-occult = "Dead zones are where the old powers sleep. You know that."
+nc-conv-sting-signal-occult-ok = His eyes go wide and reverent. He walks on in silence.
+nc-conv-sting-signal-occult-bad = "Don't mock the powers."
+nc-conv-sting-suspicious = Ripper stops. The Diggers stop. His fingers twitch. "Something stinks here. Talk me out of it."
+nc-conv-sting-calm-money = "Ninety percent of a warehouse, and you're worried about a tunnel?"
+nc-conv-sting-calm-money-ok = Greed wins. "...Fine. Walk."
+nc-conv-sting-calm-money-bad = "Money's no good to a dead man."
+nc-conv-sting-calm-crate = Remind him of the crate he touched with his own hands.
+nc-conv-sting-calm-crate-ok = "Real. It was real." He relaxes.
+nc-conv-sting-calm-crate-bad = "One crate. Could be bait."
+nc-conv-sting-calm-dare = "Turn back then. We'll split it without you."
+nc-conv-sting-calm-dare-ok = "Without me? Like hell." He pushes past you.
+nc-conv-sting-calm-dare-bad = "Without me?" His arm clicks. "Say that again."

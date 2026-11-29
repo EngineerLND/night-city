@@ -85,6 +85,14 @@ public enum NCBossAbilityKind : byte
 
     /// <summary>Say a line when the fight starts or at each threshold.</summary>
     Bark,
+
+    /// <summary>
+    /// Wait hidden until someone comes within range (or hurts the boss), then strike first.
+    /// </summary>
+    Ambush,
+
+    /// <summary>At each threshold, arm the nearest self-destruct charge within the radius.</summary>
+    Detonate,
 }
 
 [DataDefinition]

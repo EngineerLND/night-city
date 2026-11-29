@@ -4,8 +4,8 @@ meta:
   engineVersion: 284.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/28/2026 11:45:12
-  entityCount: 518
+  time: 11/29/2026 09:24:38
+  entityCount: 561
 maps:
 - 1
 grids:
@@ -197,125 +197,6 @@ entities:
     - type: RadiationGridResistance
     - type: NCZLevelsLaddersCache
     - type: NavMap
-- proto: Airlock
-  entities:
-  - uid: 172
-    components:
-    - type: Transform
-      parent: 1
-      pos: -151.5,114.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 174
-    components:
-    - type: Transform
-      parent: 1
-      pos: -151.5,116.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 243
-    components:
-    - type: Transform
-      parent: 1
-      pos: -126.5,119.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 244
-    components:
-    - type: Transform
-      parent: 1
-      pos: -119.5,116.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 245
-    components:
-    - type: Transform
-      parent: 1
-      pos: -129.5,115.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 246
-    components:
-    - type: Transform
-      parent: 1
-      pos: -129.5,114.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 247
-    components:
-    - type: Transform
-      parent: 1
-      pos: -127.5,113.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 248
-    components:
-    - type: Transform
-      parent: 1
-      pos: -129.5,116.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 249
-    components:
-    - type: Transform
-      parent: 1
-      pos: -128.5,113.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 250
-    components:
-    - type: Transform
-      parent: 1
-      pos: -126.5,113.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 251
-    components:
-    - type: Transform
-      parent: 1
-      pos: -151.5,115.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 252
-    components:
-    - type: Transform
-      parent: 1
-      pos: -125.5,119.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 254
-    components:
-    - type: Transform
-      parent: 1
-      pos: -116.5,127.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
 - proto: Barricade
   entities:
   - uid: 597
@@ -323,6 +204,112 @@ entities:
     - type: Transform
       parent: 1
       pos: 54.5,120.5
+- proto: ClothingHeadHatMilitechCap
+  entities:
+  - uid: 50
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.32247,124.58409
+  - uid: 51
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.59591,124.58409
+  - uid: 52
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.642784,124.51378
+  - uid: 53
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.18185,124.44347
+  - uid: 54
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.22872,124.44347
+- proto: ClothingOuterArmorMilitechBulletproof
+  entities:
+  - uid: 44
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.486534,123.59972
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+  - uid: 45
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.736534,123.57628
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+  - uid: 46
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.97091,123.3419
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+  - uid: 47
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.57247,123.62315
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+  - uid: 48
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.66622,123.22472
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+  - uid: 49
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.486534,123.41222
+    - type: NCArmor
+      sections:
+      - section: NCArmorSectionPlateCarrierTorso
+        maxSp: 13
+        currentSp: 13
+- proto: ClothingUniformMilitech
+  entities:
+  - uid: 55
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.22091,124.37315
+  - uid: 56
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.40841,124.23253
+  - uid: 57
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.85372,124.18565
 - proto: ComputerBroken
   entities:
   - uid: 608
@@ -382,11 +369,49 @@ entities:
     - type: Transform
       parent: 1
       pos: -126.5,127.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 15
+          - 16
+          - 17
+          - 18
+          - 19
+          - 20
+          - 21
+          - 22
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
   - uid: 414
     components:
     - type: Transform
       parent: 1
       pos: -125.5,127.5
+    - type: ContainerContainer
+      containers:
+        entity_storage: !type:Container
+          ents:
+          - 23
+          - 24
+          - 25
+          - 26
+          - 27
+          - 28
+          - 29
+          - 30
+          - 31
+          - 32
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
   - uid: 598
     components:
     - type: Transform
@@ -424,6 +449,273 @@ entities:
     - type: Transform
       parent: 1
       pos: -115.51973,122.53775
+- proto: NCAirlockMilitechGeneralGlassLocked
+  entities:
+  - uid: 2
+    components:
+    - type: Transform
+      parent: 1
+      pos: -151.5,114.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 3
+    components:
+    - type: Transform
+      parent: 1
+      pos: -151.5,116.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 4
+    components:
+    - type: Transform
+      parent: 1
+      pos: -126.5,119.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 5
+    components:
+    - type: Transform
+      parent: 1
+      pos: -119.5,116.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 6
+    components:
+    - type: Transform
+      parent: 1
+      pos: -129.5,115.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 7
+    components:
+    - type: Transform
+      parent: 1
+      pos: -129.5,114.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 8
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.5,113.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 9
+    components:
+    - type: Transform
+      parent: 1
+      pos: -129.5,116.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 10
+    components:
+    - type: Transform
+      parent: 1
+      pos: -128.5,113.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 11
+    components:
+    - type: Transform
+      parent: 1
+      pos: -126.5,113.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 12
+    components:
+    - type: Transform
+      parent: 1
+      pos: -151.5,115.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 13
+    components:
+    - type: Transform
+      parent: 1
+      pos: -125.5,119.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 14
+    components:
+    - type: Transform
+      parent: 1
+      pos: -116.5,127.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCMagazine11mmPistol
+  entities:
+  - uid: 23
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 24
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 25
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 26
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 27
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 28
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 29
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 30
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 31
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+  - uid: 32
+    components:
+    - type: Transform
+      parent: 414
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 414
+- proto: NCMagazine9x19SMG
+  entities:
+  - uid: 15
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 16
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 17
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 18
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 19
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 20
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 21
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
+  - uid: 22
+    components:
+    - type: Transform
+      parent: 413
+    - type: Physics
+      canCollide: False
+    - type: InsideEntityStorage
+      storage: 413
 - proto: NCMissionMarkerGuardHotZone
   entities:
   - uid: 647
@@ -862,6 +1154,55 @@ entities:
     - type: Transform
       parent: 1
       pos: 51.5,116.5
+- proto: NCWeaponPistolAvenger
+  entities:
+  - uid: 33
+    components:
+    - type: Transform
+      parent: 1
+      pos: -128.37717,127.56065
+  - uid: 36
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.392784,127.51378
+  - uid: 37
+    components:
+    - type: Transform
+      parent: 1
+      pos: -124.392784,127.44347
+  - uid: 38
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.68966,127.67784
+  - uid: 39
+    components:
+    - type: Transform
+      parent: 1
+      pos: -123.5256,127.42003
+- proto: NCWeaponSMGSaratoga
+  entities:
+  - uid: 40
+    components:
+    - type: Transform
+      parent: 1
+      pos: -128.18967,124.6544
+  - uid: 41
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.74435,124.56065
+  - uid: 42
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.74435,124.39659
+  - uid: 43
+    components:
+    - type: Transform
+      parent: 1
+      pos: -128.25998,123.69347
 - proto: Rack
   entities:
   - uid: 173
@@ -1341,6 +1682,16 @@ entities:
       needsPower: True
 - proto: WallReinforced
   entities:
+  - uid: 34
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,117.5
+  - uid: 35
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,117.5
   - uid: 457
     components:
     - type: Transform

@@ -12,7 +12,7 @@
   startingGear: MilitechQuartermasterGear
   icon: NCJobIconMilitechQuartermaster
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Armory ]
+  access: [ Militech_Armory, Militech_General ]
 
 - type: startingGear
   id: MilitechQuartermasterGear

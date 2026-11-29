@@ -65,6 +65,64 @@ public enum NCMissionMarkerKind : byte
 
     /// <summary>Where a guard of the place's owner stands.</summary>
     Guard,
+
+    /// <summary>Where a mission dresses the place: prisoners, evidence, loot, a hatch, a vault terminal.</summary>
+    Prop,
+}
+
+/// <summary>
+/// A break-in on a timeline: the breach takes a while, the vault network can be hacked from halfway through
+/// (which silences the alarm and lets the crew aim the camera), the alarm goes off soon after the wall is down,
+/// and a squad storms the place a few minutes later. The footage only counts if the witness is in the frame.
+/// </summary>
+[DataDefinition]
+public sealed partial class NCHeistSettings
+{
+    /// <summary>The wall section the Diggers cut through, spawned on the objective marker.</summary>
+    [DataField(required: true)]
+    public EntProtoId Breach;
+
+    [DataField]
+    public TimeSpan BreachTime = TimeSpan.FromMinutes(4);
+
+    /// <summary>Share of the breach after which the vault network is in reach.</summary>
+    [DataField]
+    public float HackOpensAt = 0.5f;
+
+    [DataField]
+    public TimeSpan AlarmDelay = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public TimeSpan SquadDelayMin = TimeSpan.FromMinutes(2);
+
+    [DataField]
+    public TimeSpan SquadDelayMax = TimeSpan.FromMinutes(3.5);
+
+    /// <summary>Who answers the alarm.</summary>
+    [DataField(required: true)]
+    public ProtoId<NCFixerEncounterPrototype> Squad;
+
+    /// <summary>Who climbs through once the wall is down, placed at the vault's prop markers.</summary>
+    [DataField]
+    public List<EntProtoId> Inside = new();
+
+    /// <summary>The one who has to be on the footage; none means any footage will do.</summary>
+    [DataField]
+    public EntProtoId? Witness;
+
+    [DataField]
+    public float WitnessRange = 6f;
+}
+
+/// <summary>Something a mission places at the prop markers of its objective's building when it is taken.</summary>
+[DataDefinition]
+public sealed partial class NCMissionProp
+{
+    [DataField(required: true)]
+    public EntProtoId Spawn;
+
+    [DataField]
+    public int Count = 1;
 }
 
 /// <summary>
@@ -305,6 +363,32 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     /// </summary>
     [DataField]
     public ProtoId<NCFixerPrototype>? DropFixer;
+
+    /// <summary>
+    /// Placed at the prop markers of the objective's building (in order, wrapping round) when the job is taken.
+    /// Props carrying <see cref="NCMissionBonusComponent"/> are side objectives that pay the crew extra.
+    /// </summary>
+    [DataField]
+    public List<NCMissionProp> Props = new();
+
+    /// <summary>
+    /// Retrieval with a terminal only: turns the job into a break-in. Diggers cut through a wall at the
+    /// objective, the vault terminal sits at a prop marker behind it, and a corporate squad answers the alarm.
+    /// </summary>
+    [DataField]
+    public NCHeistSettings? Heist;
+
+    /// <summary>
+    /// Recon only: somebody the crew has to lead past every point, with their escort following the leader.
+    /// Each point the partner reaches raises the next of <see cref="Moments"/> in its conversation, and the
+    /// job only ends once every moment has been talked past; a fight or a dead partner fails it.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Partner;
+
+    /// <summary>Recon with a partner: the conversation node raised at each point, in the order they are reached.</summary>
+    [DataField]
+    public List<string> Moments = new();
 
     /// <summary>Talk only: the conversation the NPC at the objective holds.</summary>
     [DataField]

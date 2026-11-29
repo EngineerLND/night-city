@@ -41,6 +41,10 @@ public sealed partial class NCConversationPrototype : IPrototype
     [DataField]
     public LocId? Lost;
 
+    /// <summary>What sinking to the rapport floor does: the talk is lost, or it turns into a fight.</summary>
+    [DataField]
+    public NCConversationEffect LostEffect = NCConversationEffect.Lose;
+
     public NCConversationNode? GetNode(string id)
     {
         foreach (var node in Nodes)
@@ -63,7 +67,14 @@ public sealed partial class NCConversationNode
     [DataField(required: true)]
     public LocId Line;
 
-    [DataField(required: true)]
+    /// <summary>
+    /// A pause with nothing to say: the talk waits here until something outside moves it on, and having no
+    /// lines left does not lose it.
+    /// </summary>
+    [DataField]
+    public bool Wait;
+
+    [DataField]
     public List<NCConversationOption> Options = new();
 }
 

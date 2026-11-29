@@ -4,8 +4,8 @@ meta:
   engineVersion: 284.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/28/2026 11:45:11
-  entityCount: 1537
+  time: 11/29/2026 09:24:37
+  entityCount: 1540
 maps:
 - 1
 grids:
@@ -228,51 +228,6 @@ entities:
     - type: NCZLevelsLaddersCache
 - proto: Airlock
   entities:
-  - uid: 180
-    components:
-    - type: Transform
-      parent: 1
-      pos: -119.5,124.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 187
-    components:
-    - type: Transform
-      parent: 1
-      pos: -125.5,126.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 188
-    components:
-    - type: Transform
-      parent: 1
-      pos: -125.5,125.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 189
-    components:
-    - type: Transform
-      parent: 1
-      pos: -125.5,127.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 276
-    components:
-    - type: Transform
-      parent: 1
-      pos: -119.5,128.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 930
     components:
     - type: Transform
@@ -3078,6 +3033,53 @@ entities:
     - type: Transform
       parent: 1
       pos: -121.02279,135.52089
+- proto: NCAirlockMilitechGeneralGlassLocked
+  entities:
+  - uid: 10
+    components:
+    - type: Transform
+      parent: 1
+      pos: -119.5,124.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 11
+    components:
+    - type: Transform
+      parent: 1
+      pos: -125.5,126.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 12
+    components:
+    - type: Transform
+      parent: 1
+      pos: -125.5,125.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 13
+    components:
+    - type: Transform
+      parent: 1
+      pos: -125.5,127.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 14
+    components:
+    - type: Transform
+      parent: 1
+      pos: -119.5,128.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: NCArmorFabricator
   entities:
   - uid: 2
@@ -3122,6 +3124,35 @@ entities:
     - type: Transform
       parent: 1
       pos: -122.95581,118.55697
+- proto: NCCyberwareWorkbench
+  entities:
+  - uid: 15
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -122.5,132.5
+    - type: ContainerContainer
+      containers:
+        nc_cyberware_workpiece: !type:ContainerSlot {}
+        nc_bench_cell: !type:ContainerSlot {}
+  - uid: 16
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -122.5,131.5
+    - type: ContainerContainer
+      containers:
+        nc_cyberware_workpiece: !type:ContainerSlot {}
+        nc_bench_cell: !type:ContainerSlot {}
+- proto: NCCyberwareWorkbenchFlatpack
+  entities:
+  - uid: 17
+    components:
+    - type: Transform
+      parent: 1
+      pos: -119.03453,132.71173
 - proto: NCImplantFabricator
   entities:
   - uid: 4

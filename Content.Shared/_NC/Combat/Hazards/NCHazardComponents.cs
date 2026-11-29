@@ -169,3 +169,51 @@ public sealed partial class NCTrapDisarmDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
 public sealed partial class NCTrapControlHackDoAfterEvent : SimpleDoAfterEvent;
+
+/// <summary>
+/// A rigged charge that brings a building down: once armed it counts down, warning everyone around, then hits
+/// everything in the radius with falling floors. It can be armed by hand (or by its owner) and disarmed with a
+/// multitool before it goes.
+/// </summary>
+[RegisterComponent]
+public sealed partial class NCSelfDestructComponent : Component
+{
+    [DataField]
+    public TimeSpan Countdown = TimeSpan.FromSeconds(60);
+
+    [DataField]
+    public float Radius = 14f;
+
+    [DataField(required: true)]
+    public DamageSpecifier Damage = new();
+
+    [DataField]
+    public TimeSpan Knockdown = TimeSpan.FromSeconds(4);
+
+    [DataField]
+    public EntProtoId? Rubble;
+
+    [DataField]
+    public int RubbleCount = 12;
+
+    [DataField]
+    public TimeSpan DisarmTime = TimeSpan.FromSeconds(10);
+
+    [DataField]
+    public SoundSpecifier? AlarmSound;
+
+    [DataField]
+    public SoundSpecifier? BlastSound;
+
+    [ViewVariables]
+    public TimeSpan? DetonatesAt;
+
+    [ViewVariables]
+    public TimeSpan NextWarning;
+
+    [ViewVariables]
+    public bool Spent;
+}
+
+[Serializable, NetSerializable]
+public sealed partial class NCSelfDestructDisarmDoAfterEvent : SimpleDoAfterEvent;

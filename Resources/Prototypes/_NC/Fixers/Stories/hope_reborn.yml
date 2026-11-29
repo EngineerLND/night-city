@@ -84,7 +84,6 @@
 - type: ncFixerEncounter
   id: HopeRipperLair
   extraPerLevel: 1
-  aggressive: true
   alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
   entries:
   - mob: NCMobDiggerGuard
@@ -241,6 +240,134 @@
       effect: Hostile
       success: nc-conv-ripper-deal-threat-ok
 
+# The Sting: lead Ripper through the tunnels without him noticing what the "warehouse" really is.
+- type: ncConversation
+  id: NCConvRipperSting
+  goal: 99
+  failAt: -3
+  lostEffect: Hostile
+  start: walk
+  lost: nc-conv-sting-lost
+  nodes:
+  - id: walk
+    line: nc-conv-sting-walk
+    wait: true
+  - id: logo
+    line: nc-conv-sting-logo
+    options:
+    - text: nc-conv-sting-logo-graffiti
+      chance: 0.65
+      rapport: 0
+      success: nc-conv-sting-logo-graffiti-ok
+      failure: nc-conv-sting-logo-graffiti-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-logo-noise
+      chance: 0.55
+      rapport: 0
+      success: nc-conv-sting-logo-noise-ok
+      failure: nc-conv-sting-logo-noise-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-logo-block
+      chance: 0.7
+      rapport: 0
+      success: nc-conv-sting-logo-block-ok
+      failure: nc-conv-sting-logo-block-bad
+      next: walk
+      failNext: suspicious
+  - id: cables
+    line: nc-conv-sting-cables
+    options:
+    - text: nc-conv-sting-cables-old
+      chance: 0.6
+      rapport: 0
+      success: nc-conv-sting-cables-old-ok
+      failure: nc-conv-sting-cables-old-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-cables-warn
+      chance: 0.65
+      rapport: 0
+      success: nc-conv-sting-cables-warn-ok
+      failure: nc-conv-sting-cables-warn-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-cables-chems
+      chance: 0.5
+      rapport: 0
+      success: nc-conv-sting-cables-chems-ok
+      failure: nc-conv-sting-cables-chems-bad
+      next: walk
+      failNext: suspicious
+  - id: workers
+    line: nc-conv-sting-workers
+    options:
+    - text: nc-conv-sting-workers-bribe
+      cost: 200
+      rapport: 0
+      success: nc-conv-sting-workers-bribe-ok
+      next: walk
+    - text: nc-conv-sting-workers-ours
+      chance: 0.6
+      rapport: 0
+      success: nc-conv-sting-workers-ours-ok
+      failure: nc-conv-sting-workers-ours-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-workers-hurry
+      chance: 0.5
+      rapport: 0
+      success: nc-conv-sting-workers-hurry-ok
+      failure: nc-conv-sting-workers-hurry-bad
+      next: walk
+      failNext: suspicious
+  - id: signal
+    line: nc-conv-sting-signal
+    options:
+    - text: nc-conv-sting-signal-deep
+      chance: 0.65
+      rapport: 0
+      success: nc-conv-sting-signal-deep-ok
+      failure: nc-conv-sting-signal-deep-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-signal-story
+      chance: 0.55
+      rapport: 0
+      success: nc-conv-sting-signal-story-ok
+      failure: nc-conv-sting-signal-story-bad
+      next: walk
+      failNext: suspicious
+    - text: nc-conv-sting-signal-occult
+      chance: 0.5
+      rapport: 0
+      success: nc-conv-sting-signal-occult-ok
+      failure: nc-conv-sting-signal-occult-bad
+      next: walk
+      failNext: suspicious
+  - id: suspicious
+    line: nc-conv-sting-suspicious
+    options:
+    - text: nc-conv-sting-calm-money
+      chance: 0.6
+      rapport: 1
+      success: nc-conv-sting-calm-money-ok
+      failure: nc-conv-sting-calm-money-bad
+      next: walk
+    - text: nc-conv-sting-calm-crate
+      chance: 0.5
+      rapport: 1
+      success: nc-conv-sting-calm-crate-ok
+      failure: nc-conv-sting-calm-crate-bad
+      next: walk
+    - text: nc-conv-sting-calm-dare
+      chance: 0.4
+      rapport: 1
+      success: nc-conv-sting-calm-dare-ok
+      failure: nc-conv-sting-calm-dare-bad
+      next: walk
+
 # ---------- Missions ----------
 
 - type: ncFixerMission
@@ -340,6 +467,9 @@
   reconPoints: 4
   failOnHostile: true
   encounter: HopeDiggerWorkers
+  partner: NCMobRipperTalk
+  conversation: NCConvRipperSting
+  moments: [ logo, cables, workers, signal ]
   reward: 1000
   reputationGain: 4
   reputationLoss: 4
@@ -356,8 +486,24 @@
   owner: RocklinDepot
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
-  encounter: HopeRocklinResponse
+  encounter: HopeDiggerWorkers
   dropFixer: NCFixerMarianne
+  heist:
+    breach: NCHeistBreachWall
+    breachTime: 240
+    hackOpensAt: 0.5
+    alarmDelay: 60
+    squadDelayMin: 120
+    squadDelayMax: 210
+    squad: HopeRocklinResponse
+    inside:
+    - NCMobRipperTalk
+    - NCMobDiggerWorker
+    - NCMobDiggerWorker
+    witness: NCMobRipperTalk
+  props:
+  - spawn: NCLootRocklinPartsBin
+    count: 4
   reward: 4000
   reputationGain: 8
   reputationLoss: 5
@@ -403,7 +549,7 @@
   name: nc-hope-mission-ashcroft
   description: nc-hope-mission-ashcroft-desc
   weight: 0
-  owner: AshcroftHotel
+  owner: AshcroftMaze
   item: NCMobBossSkippy
   encounter: HopeAshcroftWing
   reward: 1500
@@ -422,6 +568,16 @@
   owner: AshcroftHotel
   item: NCMobBossRipper
   encounter: HopeRipperLair
+  props:
+  - spawn: NCRipperEscapeHatch
+  - spawn: NCRipperLaptop
+  - spawn: NCRipperCageKey
+  - spawn: NCMobPrisonerLago
+  - spawn: NCMobPrisonerDustbunny
+  - spawn: NCLootPreWarConsole
+  - spawn: NCLootNaniteIncubator
+  - spawn: NCLootRipperSalvage
+    count: 6
   reward: 4000
   reputationGain: 10
   reputationLoss: 5

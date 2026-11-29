@@ -190,7 +190,11 @@ public sealed partial class NCConversationSystem : EntitySystem
 
         if (ent.Comp.Rapport >= conversation.Goal)
             End(ent, conversation, user, NCConversationOutcome.Won);
-        else if (ent.Comp.Rapport <= conversation.FailAt || !HasChoices(ent.Comp, conversation))
+        else if (ent.Comp.Rapport <= conversation.FailAt)
+            End(ent, conversation, user, conversation.LostEffect == NCConversationEffect.Hostile
+                ? NCConversationOutcome.Hostile
+                : NCConversationOutcome.Lost);
+        else if (!HasChoices(ent.Comp, conversation))
             End(ent, conversation, user, NCConversationOutcome.Lost);
         else
             RefreshAll(ent);
@@ -220,6 +224,9 @@ public sealed partial class NCConversationSystem : EntitySystem
         if (conversation.GetNode(talk.Node) is not { } node)
             return false;
 
+        if (node.Wait)
+            return true;
+
         for (var i = 0; i < node.Options.Count; i++)
         {
             if (node.Options[i].Repeatable || !talk.Used.Contains((node.Id, i)))
@@ -227,6 +234,36 @@ public sealed partial class NCConversationSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>Moves an open talk to another node from outside, such as a job reaching its next step.</summary>
+    public bool TrySetNode(Entity<NCConversationComponent?> ent, string node)
+    {
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Outcome != NCConversationOutcome.Open ||
+            !_prototypes.TryIndex(ent.Comp.Conversation, out var conversation) || conversation.GetNode(node) == null)
+        {
+            return false;
+        }
+
+        ent.Comp.Node = node;
+        ent.Comp.Reply = null;
+        RefreshAll((ent.Owner, ent.Comp));
+        return true;
+    }
+
+    /// <summary>Whether the talk is paused at a node that waits for something outside.</summary>
+    public bool IsWaiting(Entity<NCConversationComponent?> ent)
+    {
+        return Resolve(ent, ref ent.Comp, false) &&
+               _prototypes.TryIndex(ent.Comp.Conversation, out var conversation) &&
+               conversation.GetNode(ent.Comp.Node) is { Wait: true };
+    }
+
+    /// <summary>Opens the talk for a user without the verb, when the NPC itself starts talking.</summary>
+    public void OpenFor(Entity<NCConversationComponent?> ent, EntityUid user)
+    {
+        if (Resolve(ent, ref ent.Comp, false) && ent.Comp.Outcome == NCConversationOutcome.Open)
+            TryOpen((ent.Owner, ent.Comp), user);
     }
 
     #region Challenges

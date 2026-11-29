@@ -12,7 +12,7 @@
   startingGear: BiotechnicaParamedicGear
   icon: NCJobIconBiotechnicaParamedic
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_MedTech, Biotech_Operative ]
+  access: [ Biotech_MedTech, Biotech_Operative, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaParamedicGear

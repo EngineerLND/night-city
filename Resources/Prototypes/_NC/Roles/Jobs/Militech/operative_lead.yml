@@ -12,7 +12,7 @@
   startingGear: MilitechOperativeLeadGear
   icon: NCJobIconMilitechOperativeLead
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Command, Militech_Operative, Militech_Armory ]
+  access: [ Militech_Command, Militech_Operative, Militech_Armory, Militech_General ]
 
 - type: startingGear
   id: MilitechOperativeLeadGear
