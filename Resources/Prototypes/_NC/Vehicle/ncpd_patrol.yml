@@ -45,6 +45,19 @@
     maxSize: 1.05
     capacity: 2
     enteringOffset: 0, -1.45
+  # The police horn is the short "quack" of a patrol siren; the light bar runs the full siren.
+  - type: NCVehicleAccessories
+    hornSound:
+      path: /Audio/_NC/Vehicle/ncpd_quack.ogg
+      params:
+        volume: 2
+        maxDistance: 20
+  - type: NCVehicleSiren
+    sound:
+      path: /Audio/_NC/Vehicle/ncpd_siren.ogg
+      params:
+        volume: 2
+        maxDistance: 30
   - type: Sprite
     sprite: _NC/Vehicle/ncpd_patrol_2045.rsi
   - type: Fixtures

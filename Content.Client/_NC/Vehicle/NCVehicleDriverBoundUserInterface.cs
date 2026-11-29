@@ -76,6 +76,15 @@ public sealed partial class NCVehicleDriverBoundUserInterface(EntityUid owner, E
             return;
         if (_timing.RealTime < _nextInput)
             return;
+        if (EntMan.TryGetComponent<NCVehicleSirenComponent>(Owner, out var siren))
+        {
+            _hud.SirenAvailable = true;
+            _hud.SirenActive = siren.Active;
+        }
+        else
+        {
+            _hud.SirenAvailable = false;
+        }
         var speed = EntMan.TryGetComponent<PhysicsComponent>(Owner, out var body) ? body.LinearVelocity.Length() : 0;
         var gear = GetGearLabel(drive, tuning);
         _hud.TelemetryText = Loc.GetString("nc-vehicle-telemetry", ("speed", MathF.Round(speed * 3.6f)),

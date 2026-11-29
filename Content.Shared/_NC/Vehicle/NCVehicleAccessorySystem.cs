@@ -31,8 +31,9 @@ public sealed partial class NCVehicleAccessorySystem : EntitySystem
             !_blocker.CanConsciouslyPerformAction(user) ||
             !TryComp<NCVehicleConditionComponent>(uid, out var condition))
             return false;
-        // A powerless lamp must still be switchable off before a replacement battery is connected.
-        if (condition.BatteryCharge <= 0 && !(action == NCVehicleDriverAction.Lights && state.Headlights))
+        // A powerless lamp or siren must still be switchable off before a replacement battery is connected.
+        if (condition.BatteryCharge <= 0 && !(action == NCVehicleDriverAction.Lights && state.Headlights) &&
+            !(action == NCVehicleDriverAction.Siren && CompOrNull<NCVehicleSirenComponent>(uid)?.Active == true))
             return false;
         switch (action)
         {
@@ -47,6 +48,11 @@ public sealed partial class NCVehicleAccessorySystem : EntitySystem
                 state.NextHorn = _timing.CurTime + TimeSpan.FromSeconds(state.HornCooldown);
                 _audio.PlayPredicted(state.HornSound, uid, user);
                 break;
+            case NCVehicleDriverAction.Siren:
+                if (!TryComp<NCVehicleSirenComponent>(uid, out var siren))
+                    return false;
+                SetSiren((uid, siren), !siren.Active);
+                return true;
             case NCVehicleDriverAction.Wash:
                 if (state.WasherCapacity <= 0 || state.WasherVolume <= 0 ||
                     condition.WasherFraction * state.WasherCapacity < state.WasherVolume ||
@@ -65,6 +71,17 @@ public sealed partial class NCVehicleAccessorySystem : EntitySystem
         return true;
     }
 
+    /// <summary>Switches the light bar and siren; the server starts or stops the looping sound on the change event.</summary>
+    public void SetSiren(Entity<NCVehicleSirenComponent> ent, bool active)
+    {
+        if (ent.Comp.Active == active)
+            return;
+        ent.Comp.Active = active;
+        Dirty(ent);
+        var changed = new NCVehicleSirenChangedEvent(active);
+        RaiseLocalEvent(ent, ref changed);
+    }
+
     public void PlayStartup(EntityUid uid, EntityUid user)
     {
         if (TryComp<NCVehicleAccessoriesComponent>(uid, out var state))
@@ -79,6 +96,13 @@ public sealed partial class NCVehicleAccessorySystem : EntitySystem
             drive.PreviousVelocity.Length() * ent.Comp.DirtPerMeter * args.Seconds, 0, 1);
         if (ent.Comp.Headlights)
             condition.BatteryCharge = Math.Max(0, condition.BatteryCharge - ent.Comp.HeadlightAmps * args.Seconds / 3600);
+        if (TryComp<NCVehicleSirenComponent>(ent, out var siren) && siren.Active)
+        {
+            condition.BatteryCharge = Math.Max(0, condition.BatteryCharge - siren.Amps * args.Seconds / 3600);
+            // A flat battery silences the siren; it has to be switched on again once power is back.
+            if (condition.BatteryCharge <= 0)
+                SetSiren((ent.Owner, siren), false);
+        }
         RefreshLights(ent, ent.Comp, drive, condition);
         Dirty(ent);
         Dirty(ent.Owner, condition);

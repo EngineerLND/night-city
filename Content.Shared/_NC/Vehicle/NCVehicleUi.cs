@@ -30,7 +30,7 @@ public sealed class NCVehicleInputMessage(uint authority, uint sequence, float s
 }
 
 [Serializable, NetSerializable]
-public enum NCVehicleDriverAction : byte { Ignition, GearUp, GearDown, Reverse, Neutral, Exit, GearLeft, GearRight, Lights, Horn, Wash }
+public enum NCVehicleDriverAction : byte { Ignition, GearUp, GearDown, Reverse, Neutral, Exit, GearLeft, GearRight, Lights, Horn, Wash, Siren }
 
 [Serializable, NetSerializable]
 public sealed class NCVehicleDriverActionMessage(uint authority, NCVehicleDriverAction action) : BoundUserInterfaceMessage

@@ -15,6 +15,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -42,6 +43,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     [Dependency] private NCVehicleAccessSystem _access = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedContentEyeSystem _contentEye = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     /// <summary>The driver sees this much farther than on foot: the view is zoomed out by half.</summary>
     public const float DriverZoom = 1.5f;
@@ -179,8 +181,10 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     {
         if (!CanPullOut(uid, user, occupant))
             return false;
+        // No do-after target: the occupant sits in a seat container that the generic range/access check cannot
+        // reach. CanPullOut re-checks range to the vehicle when the pull finishes.
         return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, PullOutDelay,
-            new NCVehiclePullOutDoAfterEvent(), uid, target: occupant)
+            new NCVehiclePullOutDoAfterEvent(GetNetEntity(occupant)), uid)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
@@ -190,10 +194,14 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
 
     private void OnPullOutDoAfter(Entity<NCVehicleDriveComponent> ent, ref NCVehiclePullOutDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || args.Target is not { } occupant || !CanPullOut(ent, args.User, occupant))
+        if (args.Handled || args.Cancelled || GetEntity(args.Occupant) is not { Valid: true } occupant ||
+            !CanPullOut(ent, args.User, occupant))
             return;
-        // The ordinary exit keeps its speed limit and door clearance checks.
-        args.Handled = TryExit(ent, occupant);
+        // The ordinary exit keeps its speed limit and door clearance checks; the puller standing at the door
+        // does not count as an obstacle.
+        args.Handled = TryExit(ent, occupant, ignore: args.User);
+        if (!args.Handled)
+            _popup.PopupEntity(Loc.GetString("nc-vehicle-pull-out-blocked"), ent, args.User);
     }
 
     private IEnumerable<EntityUid> GetOccupants(EntityUid uid)
@@ -275,7 +283,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         return true;
     }
 
-    public bool TryExit(EntityUid uid, EntityUid user, bool force = false)
+    public bool TryExit(EntityUid uid, EntityUid user, bool force = false, EntityUid? ignore = null)
     {
         if (!TryComp<NCVehicleDriveComponent>(uid, out var drive))
             return false;
@@ -296,12 +304,12 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         if (hasLink && TryGetChassis(uid, out var chassis) && chassis!.Seats.TryGetValue(occupant!.Seat, out var definition))
             exitOffset = definition.Exit;
         var exit = _transform.ToMapCoordinates(new EntityCoordinates(uid, exitOffset));
-        if (!force && !CanUseExit(uid, user, exit, tuning!.ExitClearance))
+        if (!force && !CanUseExit(uid, user, exit, tuning!.ExitClearance, ignore))
         {
             // If a wall blocks the assigned door, try the matching door on the other side.
             var mirrored = new Vector2(-exitOffset.X, exitOffset.Y);
             exit = _transform.ToMapCoordinates(new EntityCoordinates(uid, mirrored));
-            if (!CanUseExit(uid, user, exit, tuning.ExitClearance))
+            if (!CanUseExit(uid, user, exit, tuning.ExitClearance, ignore))
                 return false;
         }
         var destination = _transform.ToCoordinates(xform.ParentUid, exit);
@@ -324,14 +332,14 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         return true;
     }
 
-    private bool CanUseExit(EntityUid vehicle, EntityUid user, MapCoordinates exit, float clearance)
+    private bool CanUseExit(EntityUid vehicle, EntityUid user, MapCoordinates exit, float clearance, EntityUid? ignore = null)
     {
         // Query only the two door-sized areas, never all entities on the map.
         var radius = new Vector2(clearance);
         var bounds = new Box2(exit.Position - radius, exit.Position + radius);
         foreach (var candidate in _lookup.GetEntitiesIntersecting(exit.MapId, bounds))
         {
-            if (candidate == vehicle || candidate == user || !TryComp<PhysicsComponent>(candidate, out var obstacle) ||
+            if (candidate == vehicle || candidate == user || candidate == ignore || !TryComp<PhysicsComponent>(candidate, out var obstacle) ||
                 !obstacle.CanCollide || !TryComp<FixturesComponent>(candidate, out var fixtures))
                 continue;
             foreach (var fixture in fixtures.Fixtures.Values)

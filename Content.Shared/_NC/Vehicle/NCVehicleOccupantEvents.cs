@@ -11,6 +11,24 @@ namespace Content.Shared._NC.Vehicle;
 [Serializable, NetSerializable]
 public sealed partial class NCVehicleForceEnterDoAfterEvent : SimpleDoAfterEvent;
 
-/// <summary>Someone outside finished pulling an occupant out of the vehicle.</summary>
+/// <summary>
+/// Someone outside finished pulling an occupant out of the vehicle. The occupant travels in the event instead of
+/// the do-after target: a seated body is inside a seat container, which the do-after access check never reaches.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed partial class NCVehiclePullOutDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class NCVehiclePullOutDoAfterEvent : DoAfterEvent
+{
+    [DataField]
+    public NetEntity Occupant;
+
+    private NCVehiclePullOutDoAfterEvent()
+    {
+    }
+
+    public NCVehiclePullOutDoAfterEvent(NetEntity occupant)
+    {
+        Occupant = occupant;
+    }
+
+    public override DoAfterEvent Clone() => this;
+}

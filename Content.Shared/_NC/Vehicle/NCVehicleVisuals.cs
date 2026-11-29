@@ -18,4 +18,5 @@ public enum NCVehicleVisualLayers : byte
     Wheels,
     Tuning,
     Smoke,
+    Siren,
 }

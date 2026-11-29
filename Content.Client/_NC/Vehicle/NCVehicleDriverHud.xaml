@@ -34,6 +34,8 @@ SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY
             <Button Name="Reverse" Text="R" SetSize="44 36" ToolTip="{Loc 'nc-vehicle-reverse'}" />
             <Button Name="Lights" Text="&#x2600;" SetSize="44 36" ToolTip="{Loc 'nc-vehicle-lights'}" />
             <Button Name="Horn" Text="!" SetSize="44 36" ToolTip="{Loc 'nc-vehicle-horn'}" />
+            <Button Name="Siren" Text="&#x1F6A8;" SetSize="44 36" ToggleMode="True" Visible="False"
+                ToolTip="{Loc 'nc-vehicle-siren'}" />
             <Button Name="Seatbelt" Text="&#x25A3;" SetSize="44 36" ToolTip="{Loc 'nc-vehicle-seatbelt-fasten'}" />
             <Button Name="Exit" Text="&#x2197;" SetSize="44 36" ToolTip="{Loc 'nc-vehicle-exit'}" />
             <Button Name="More" Text="..." SetSize="44 36" ToolTip="{Loc 'nc-vehicle-hud-more-tooltip'}" />
