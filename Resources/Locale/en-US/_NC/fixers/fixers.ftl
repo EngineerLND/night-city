@@ -456,3 +456,20 @@ nc-fixer-crew-invite-sent = Invitation sent to {$member}.
 nc-fixer-crew-joined = {$member} joined the crew. Expect more company on the job.
 nc-fixer-crew-left = {$member} left the crew.
 nc-fixer-crew-you-left = You left the crew. The job goes on without you.
+
+## Talks
+
+nc-fixer-kind-talk = Talk
+nc-fixer-mission-talk-partner-lost = {$mission}: the person you had to talk to is down. The talks are over.
+nc-fixer-mission-talk-lost = {$mission}: the talk went nowhere. They are done with you.
+nc-fixer-talk-stranger = They don't know you and don't want to.
+nc-conversation-verb = Talk
+nc-conversation-rapport = Impression: {$rapport} of {$goal}
+nc-conversation-no-money = You need {$cost} eb on your account for that.
+nc-conversation-challenge = Somebody steps up to fight you!
+nc-conversation-choice-cost = {$text} ({$cost} eb)
+nc-conversation-choice-challenge = {$text} (a fight)
+nc-conversation-status-challenge = The fight is on. The talk waits for its outcome.
+nc-conversation-status-won = You won them over.
+nc-conversation-status-lost = The talk is over, and not in your favour.
+nc-conversation-status-hostile = Words are over. Weapons are out.

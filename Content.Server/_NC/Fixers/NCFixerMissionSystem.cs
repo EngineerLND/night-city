@@ -10,6 +10,7 @@ using Content.Server.GameTicking;
 using Content.Shared._NC.City.Map;
 using Content.Shared._NC.Coordinates.Systems;
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.DoAfter;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
@@ -132,6 +133,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCFixerComponent, NCFixerCollectPaymentMessage>(OnCollectPayment);
         SubscribeLocalEvent<NCFixerComponent, NCFixerInviteMessage>(OnInvite);
         SubscribeLocalEvent<NCFixerComponent, NCFixerJoinCrewMessage>(OnJoinCrew);
+        SubscribeLocalEvent<NCConversationComponent, NCConversationAttemptEvent>(OnConversationAttempt);
+        SubscribeLocalEvent<NCConversationComponent, NCConversationEndedEvent>(OnConversationEnded);
         SubscribeLocalEvent<MobStateComponent, NCCityMapCollectMarkersEvent>(OnCollectMarkers);
         SubscribeLocalEvent<NCMissionTerminalComponent, ActivateInWorldEvent>(OnTerminalActivated);
         SubscribeLocalEvent<NCMissionTerminalComponent, NCMissionHackDoAfterEvent>(OnTerminalHacked);
@@ -543,7 +546,17 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
             active.Objective = objective;
             active.Item = SpawnMissionEntity(active, item, Transform(objective).Coordinates);
-            if (mission.Kind is NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating)
+            if (mission.Kind == NCFixerMissionKind.Talk)
+            {
+                if (mission.Conversation is not { } conversation)
+                    return false;
+
+                active.Target = active.Item;
+                AddComp(active.Item.Value, new NCConversationComponent { Conversation = conversation });
+                _guards.MakeGuard(active.Item.Value, active.Id,
+                    mission.Encounter is { } talkEncounter ? _prototypes.Index(talkEncounter) : null);
+            }
+            else if (mission.Kind is NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating)
             {
                 active.Target = active.Item;
                 _guards.MakeGuard(active.Item.Value, active.Id,
@@ -622,7 +635,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return;
         }
 
-        if (mission.FailOnHostile && AnyGuardHostile(active))
+        if ((mission.FailOnHostile || mission.Kind == NCFixerMissionKind.Talk) && AnyGuardHostile(active))
         {
             Fail(active, mission, Loc.GetString("nc-fixer-mission-hostile", ("mission", Loc.GetString(mission.Name))));
             return;
@@ -659,6 +672,11 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     Fail(active, mission, Loc.GetString("nc-fixer-mission-target-killed", ("mission", Loc.GetString(mission.Name))));
                 else if (_mobState.IsCritical(victim))
                     Complete(active, mission);
+                break;
+            case NCFixerMissionKind.Talk:
+                // The conversation decides the outcome; a dead or downed partner ends the talks.
+                if (active.Target is not { } partner || TerminatingOrDeleted(partner) || _mobState.IsIncapacitated(partner))
+                    Fail(active, mission, Loc.GetString("nc-fixer-mission-talk-partner-lost", ("mission", Loc.GetString(mission.Name))));
                 break;
             case NCFixerMissionKind.Collection:
                 // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
