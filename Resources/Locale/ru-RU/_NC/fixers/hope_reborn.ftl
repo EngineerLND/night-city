@@ -7,6 +7,7 @@ nc-mission-owner-ziggurat = Ziggurat
 nc-mission-owner-heywood-port = порт Хейвуда
 nc-mission-owner-marina-office = офис в Аппер-Марине
 nc-mission-owner-rocklin-depot = Rocklin Augmentics
+nc-mission-owner-ashcroft-maze = лабиринт «Эшкрофта»
 nc-mission-owner-ashcroft-hotel = отель «Эшкрофт»
 
 ## Охрана

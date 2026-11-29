@@ -7,6 +7,7 @@ nc-mission-owner-ziggurat = Ziggurat
 nc-mission-owner-heywood-port = Heywood port
 nc-mission-owner-marina-office = an Upper Marina office
 nc-mission-owner-rocklin-depot = Rocklin Augmentics
+nc-mission-owner-ashcroft-maze = the Ashcroft maze
 nc-mission-owner-ashcroft-hotel = the Ashcroft Hotel
 
 ## Guards
