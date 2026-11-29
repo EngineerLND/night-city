@@ -267,3 +267,47 @@
   - type: NCMissionMarker
     kind: Prop
     owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveAshcroftMaze
+  suffix: Objective, AshcroftMaze
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropAshcroftMaze
+  suffix: DeadDrop, AshcroftMaze
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardAshcroftMaze
+  suffix: Guard, AshcroftMaze
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropAshcroftMaze
+  suffix: Prop, AshcroftMaze
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: AshcroftMaze

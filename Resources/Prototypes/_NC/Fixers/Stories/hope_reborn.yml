@@ -549,7 +549,7 @@
   name: nc-hope-mission-ashcroft
   description: nc-hope-mission-ashcroft-desc
   weight: 0
-  owner: AshcroftHotel
+  owner: AshcroftMaze
   item: NCMobBossSkippy
   encounter: HopeAshcroftWing
   reward: 1500

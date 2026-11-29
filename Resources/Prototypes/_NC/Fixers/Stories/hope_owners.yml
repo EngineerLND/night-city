@@ -27,3 +27,7 @@
 - type: ncMissionOwner
   id: AshcroftHotel
   name: nc-mission-owner-ashcroft-hotel
+
+- type: ncMissionOwner
+  id: AshcroftMaze
+  name: nc-mission-owner-ashcroft-maze
