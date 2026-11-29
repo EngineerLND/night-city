@@ -44,6 +44,7 @@ nc-vehicle-reverse-locked = Защёлка заднего хода закрыт�
 nc-vehicle-exit = Выйти
 nc-vehicle-force-enter = Усадить в машину: { $target }
 nc-vehicle-pull-out = Вытащить из машины: { $target }
+nc-vehicle-pull-out-blocked = Дверь заблокирована или машина едет — вытащить не получается.
 nc-vehicle-controls = W: газ · S: тормоз · A/D: руль · Shift: сцепление · Space: ручник · Стрелки: рычаг КПП
 nc-vehicle-pedals = Газ { $gas }% · Тормоз { $brake }% · Сцепление выжато { $clutch }%
 nc-vehicle-pedals-automatic = Газ { $gas }% · Тормоз { $brake }%

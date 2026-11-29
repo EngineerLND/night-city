@@ -9,17 +9,40 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._NC.Vehicle;
 
-/// <summary>One PVS-scoped engine loop per running chassis, released on shutdown or component removal.</summary>
+/// <summary>
+/// One PVS-scoped engine loop per running chassis and one siren loop per switched-on light bar, released on
+/// shutdown or component removal.
+/// </summary>
 public sealed partial class NCVehicleAudioSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     private readonly Dictionary<EntityUid, EntityUid> _loops = new();
+    private readonly Dictionary<EntityUid, EntityUid> _sirens = new();
 
     public override void Initialize()
     {
         SubscribeLocalEvent<NCVehicleDriveComponent, NCVehicleMaintenanceEvent>(OnMaintenance);
         SubscribeLocalEvent<NCVehicleAccessoriesComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<NCVehicleAccessoriesComponent, NCVehicleDriveShutdownEvent>(OnDriveShutdown);
+        SubscribeLocalEvent<NCVehicleSirenComponent, NCVehicleSirenChangedEvent>(OnSirenChanged);
+        SubscribeLocalEvent<NCVehicleSirenComponent, ComponentShutdown>(OnSirenShutdown);
+    }
+
+    private void OnSirenChanged(Entity<NCVehicleSirenComponent> ent, ref NCVehicleSirenChangedEvent args)
+    {
+        StopSiren(ent);
+        if (!args.Active)
+            return;
+        if (_audio.PlayPvs(ent.Comp.Sound, ent.Owner, ent.Comp.Sound.Params.WithLoop(true)) is { } played)
+            _sirens[ent] = played.Entity;
+    }
+
+    private void OnSirenShutdown(Entity<NCVehicleSirenComponent> ent, ref ComponentShutdown args) => StopSiren(ent);
+
+    private void StopSiren(EntityUid uid)
+    {
+        if (_sirens.Remove(uid, out var loop))
+            _audio.Stop(loop);
     }
 
     private void OnMaintenance(Entity<NCVehicleDriveComponent> ent, ref NCVehicleMaintenanceEvent args)

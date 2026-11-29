@@ -148,5 +148,3 @@ JobVisitor = Посетитель
 JobWarden = Смотритель
 JobZookeeper = Зоотехник
 
-job-name-militech-rigger = Риггер Militech
-job-name-biotechnica-rigger = Риггер Biotechnica

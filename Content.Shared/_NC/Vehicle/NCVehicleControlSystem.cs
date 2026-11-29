@@ -68,6 +68,7 @@ public sealed partial class NCVehicleControlSystem : EntitySystem
             case NCVehicleDriverAction.Lights:
             case NCVehicleDriverAction.Horn:
             case NCVehicleDriverAction.Wash:
+            case NCVehicleDriverAction.Siren:
                 return _accessories.TryUse(uid, user, action);
             case NCVehicleDriverAction.Ignition:
                 if (ent.Comp.EngineRunning || ent.Comp.Cranking)

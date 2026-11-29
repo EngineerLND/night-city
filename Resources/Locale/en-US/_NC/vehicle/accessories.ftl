@@ -18,5 +18,6 @@ nc-vehicle-switch-off = off
 nc-vehicle-overturned = Overturned: use workshop recovery equipment.
 nc-vehicle-service-right = Right vehicle
 nc-vehicle-horn = Horn
+nc-vehicle-siren = Siren and light bar
 nc-vehicle-wash = Wash windshield
 nc-vehicle-accessories = Starter: { $cranking } | Lights: { $lights } | Windshield dirt: { $dirt }%

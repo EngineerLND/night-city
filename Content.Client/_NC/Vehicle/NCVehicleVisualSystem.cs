@@ -6,6 +6,7 @@ using Content.Shared._NC.Vehicle.Assembly;
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared._NC.Vehicle;
 using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 
 namespace Content.Client._NC.Vehicle;
 
@@ -25,7 +26,25 @@ public sealed partial class NCVehicleVisualSystem : EntitySystem
         SubscribeLocalEvent<NCVehicleBodyComponent, AfterAutoHandleStateEvent>(OnBodyState);
         SubscribeLocalEvent<NCVehicleAccessoriesComponent, AfterAutoHandleStateEvent>(OnAccessoriesState);
         SubscribeLocalEvent<NCVehicleConditionComponent, AfterAutoHandleStateEvent>(OnConditionState);
+        SubscribeLocalEvent<NCVehicleSirenComponent, ComponentStartup>(OnSirenStartup);
+        SubscribeLocalEvent<NCVehicleSirenComponent, AfterAutoHandleStateEvent>(OnSirenState);
     }
+
+    /// <summary>Light-bar vehicles reuse the shared layer list; the flashing lamps are added on top of it here.</summary>
+    private void OnSirenStartup(Entity<NCVehicleSirenComponent> ent, ref ComponentStartup args)
+    {
+        if (!TryComp<SpriteComponent>(ent, out var sprite) ||
+            _sprites.LayerMapTryGet((ent.Owner, sprite), NCVehicleVisualLayers.Siren, out _, false))
+            return;
+        var index = _sprites.AddRsiLayer((ent.Owner, sprite), new RSI.StateId(ent.Comp.State));
+        _sprites.LayerMapSet((ent.Owner, sprite), NCVehicleVisualLayers.Siren, index);
+        sprite.LayerSetShader(index, "unshaded");
+        _sprites.LayerSetVisible((ent.Owner, sprite), index, false);
+        _cached.Remove(ent);
+        Refresh(ent);
+    }
+
+    private void OnSirenState(Entity<NCVehicleSirenComponent> ent, ref AfterAutoHandleStateEvent args) => Refresh(ent.Owner);
 
     private void OnMapInit(Entity<NCVehicleComponent> ent, ref MapInitEvent args) => Refresh(ent);
     private void OnVehicleState(Entity<NCVehicleComponent> ent, ref AfterAutoHandleStateEvent args) => Refresh(ent);
@@ -64,6 +83,8 @@ public sealed partial class NCVehicleVisualSystem : EntitySystem
         var powered = !TryComp<NCVehicleConditionComponent>(uid, out var condition) || condition.BatteryCharge > 0;
         if (TryComp<NCVehicleAccessoriesComponent>(uid, out var accessories) && accessories.Headlights && powered)
             mask |= VisualMask.Headlights;
+        if (TryComp<NCVehicleSirenComponent>(uid, out var siren) && siren.Active && powered)
+            mask |= VisualMask.Siren;
         if (condition != null && (condition.EngineTemperature >= condition.OverheatTemperature || condition.EngineWear >= 0.65f))
             mask |= VisualMask.Smoke;
 
@@ -96,6 +117,7 @@ public sealed partial class NCVehicleVisualSystem : EntitySystem
         SetVisible(uid, sprite, NCVehicleVisualLayers.Wheels, mask.HasFlag(VisualMask.Wheels));
         SetVisible(uid, sprite, NCVehicleVisualLayers.Tuning, mask.HasFlag(VisualMask.Tuning));
         SetVisible(uid, sprite, NCVehicleVisualLayers.Smoke, mask.HasFlag(VisualMask.Smoke));
+        SetVisible(uid, sprite, NCVehicleVisualLayers.Siren, mask.HasFlag(VisualMask.Siren));
     }
 
     private void SetVisible(EntityUid uid, SpriteComponent sprite, NCVehicleVisualLayers key, bool visible)
@@ -117,5 +139,6 @@ public sealed partial class NCVehicleVisualSystem : EntitySystem
         Wheels = 1 << 6,
         Tuning = 1 << 7,
         Smoke = 1 << 8,
+        Siren = 1 << 9,
     }
 }

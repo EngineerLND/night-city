@@ -44,6 +44,7 @@ nc-vehicle-reverse-locked = Reverse latch closed
 nc-vehicle-exit = Exit
 nc-vehicle-force-enter = Put { $target } in the vehicle
 nc-vehicle-pull-out = Pull { $target } out
+nc-vehicle-pull-out-blocked = The door is blocked or the vehicle is moving; you cannot drag them out.
 nc-vehicle-controls = W: throttle · S: brake · A/D: steer · Shift: clutch · Space: handbrake · Arrow keys: shifter
 nc-vehicle-pedals = Throttle { $gas }% · Brake { $brake }% · Clutch pressed { $clutch }%
 nc-vehicle-pedals-automatic = Throttle { $gas }% · Brake { $brake }%

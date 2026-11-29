@@ -44,6 +44,16 @@
     front-right-shaft: NCVehicleFrontRightShaft
     transfer-case: NCVehicleTransferCase
   seats:
+    # A child seat map replaces the parent's, so the cab seats are repeated here.
+    driver:
+      name: nc-vehicle-seat-driver
+      position: -0.35, 0
+      exit: -1.45, 0
+      driver: true
+    passenger:
+      name: nc-vehicle-seat-passenger
+      position: 0.35, 0
+      exit: 1.45, 0
     rear-left:
       name: nc-vehicle-seat-passenger
       position: -0.45, -0.25

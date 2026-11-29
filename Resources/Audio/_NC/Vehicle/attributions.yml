@@ -1,0 +1,6 @@
+- files:
+  - ncpd_siren.ogg
+  - ncpd_quack.ogg
+  copyright: "Electronic siren and quack synthesized from scratch for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city

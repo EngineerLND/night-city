@@ -12,7 +12,7 @@
   startingGear: BiotechnicaOperativeLeadGear
   icon: NCJobIconBiotechnicaOperativeLead
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_HeadOfDepartment, Biotech_Operative ]
+  access: [ Biotech_HeadOfDepartment, Biotech_Operative, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaOperativeLeadGear

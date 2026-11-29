@@ -12,7 +12,7 @@
   startingGear: MilitechCombatMedicGear
   icon: NCJobIconMilitechCombatMedic
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Operative, Militech_Medical ]
+  access: [ Militech_Operative, Militech_Medical, Militech_General ]
 
 - type: startingGear
   id: MilitechCombatMedicGear

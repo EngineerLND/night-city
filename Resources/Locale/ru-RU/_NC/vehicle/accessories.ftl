@@ -18,5 +18,6 @@ nc-vehicle-switch-off = выкл.
 nc-vehicle-overturned = Машина перевёрнута: требуется оборудование для восстановления.
 nc-vehicle-service-right = Поставить на колёса
 nc-vehicle-horn = Сигнал
+nc-vehicle-siren = Спецсигнал и мигалки
 nc-vehicle-wash = Омыть стекло
 nc-vehicle-accessories = Стартер: { $cranking } | Фары: { $lights } | Загрязнение стекла: { $dirt }%

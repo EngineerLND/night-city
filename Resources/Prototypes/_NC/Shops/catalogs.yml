@@ -171,6 +171,313 @@
   - item: ClothingBackpackDuffel
     price: 90
     stock: 3
+  # Street colors of the city's gangs: jackets, tops, trousers and masks (their armored vests stay off the shelf).
+  - item: NCGangTygerClawsJacket
+    price: 320
+    stock: 2
+  - item: NCGangTygerClawsTop
+    price: 70
+    stock: 3
+  - item: NCGangTygerClawsPants
+    price: 80
+    stock: 3
+  - item: NCGangTygerClawsMask
+    price: 60
+    stock: 2
+  - item: NCGangMaelstromJacket
+    price: 320
+    stock: 2
+  - item: NCGangMaelstromTop
+    price: 70
+    stock: 3
+  - item: NCGangMaelstromPants
+    price: 80
+    stock: 3
+  - item: NCGangMaelstromMask
+    price: 60
+    stock: 2
+  - item: NCGangValentinosJacket
+    price: 350
+    stock: 2
+  - item: NCGangValentinosTop
+    price: 70
+    stock: 3
+  - item: NCGangValentinosPants
+    price: 80
+    stock: 3
+  - item: NCGangValentinosMask
+    price: 60
+    stock: 2
+  - item: NCGangBozosJacket
+    price: 280
+    stock: 2
+  - item: NCGangBozosTop
+    price: 70
+    stock: 3
+  - item: NCGangBozosPants
+    price: 80
+    stock: 3
+  - item: NCGangBozosMask
+    price: 60
+    stock: 2
+  - item: NCGangInquisitorsJacket
+    price: 300
+    stock: 2
+  - item: NCGangInquisitorsTop
+    price: 70
+    stock: 3
+  - item: NCGangInquisitorsPants
+    price: 80
+    stock: 3
+  - item: NCGangInquisitorsMask
+    price: 60
+    stock: 2
+  - item: NCGangPhilharmonicVampyresJacket
+    price: 340
+    stock: 2
+  - item: NCGangPhilharmonicVampyresTop
+    price: 70
+    stock: 3
+  - item: NCGangPhilharmonicVampyresPants
+    price: 80
+    stock: 3
+  - item: NCGangPhilharmonicVampyresMask
+    price: 60
+    stock: 2
+  - item: NCGangScavengersJacket
+    price: 260
+    stock: 2
+  - item: NCGangScavengersTop
+    price: 70
+    stock: 3
+  - item: NCGangScavengersPants
+    price: 80
+    stock: 3
+  - item: NCGangScavengersMask
+    price: 60
+    stock: 2
+  # Sixth Street surplus and veteran streetwear.
+  - item: NCSixthStreetBomber
+    price: 260
+    stock: 2
+  - item: NCSixthStreetFieldJacket
+    price: 240
+    stock: 2
+  - item: NCSixthStreetTshirt
+    price: 50
+    stock: 4
+  - item: NCSixthStreetFieldShirt
+    price: 70
+    stock: 3
+  - item: NCSixthStreetTankTop
+    price: 40
+    stock: 4
+  - item: NCSixthStreetOliveCargo
+    price: 70
+    stock: 3
+  - item: NCSixthStreetTanCargo
+    price: 70
+    stock: 3
+  - item: NCSixthStreetJeans
+    price: 70
+    stock: 4
+  - item: NCSixthStreetCombatBoots
+    price: 110
+    stock: 3
+  - item: NCSixthStreetFingerlessGloves
+    price: 35
+    stock: 4
+  - item: NCSixthStreetFieldCap
+    price: 35
+    stock: 3
+  - item: NCSixthStreetBandana
+    price: 25
+    stock: 4
+  - item: NCSixthStreetBallisticGoggles
+    price: 80
+    stock: 2
+  - item: NCSixthStreetUtilityBelt
+    price: 60
+    stock: 3
+  - item: NCSixthStreetPatrolBackpack
+    price: 90
+    stock: 2
+  # Edgerunner and evening wear.
+  - item: NCClothingOuterJacketEdgerunnerBlack
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerMaroon
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerRed
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerTurquoise
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerViolet
+    price: 450
+    stock: 2
+  - item: ClothingHandsGlovesEdgeRunners
+    price: 120
+    stock: 2
+  - item: ClothingOuterCoatCloakBlack
+    price: 150
+    stock: 2
+  - item: ClothingOuterCoatCloakWhite
+    price: 150
+    stock: 2
+  - item: ClothingOuterCoatExpensive
+    price: 400
+    stock: 1
+  - item: ClothingOuterCoatDetective
+    price: 200
+    stock: 2
+  - item: ClothingUniformJumpsuitTacticool
+    price: 90
+    stock: 3
+  - item: ClothingUniformJumpskirtTacticool
+    price: 90
+    stock: 3
+  # Everyday basics.
+  - item: ClothingOuterFlannelBlue
+    price: 80
+    stock: 3
+  - item: ClothingOuterFlannelGreen
+    price: 80
+    stock: 3
+  - item: ClothingOuterPoncho
+    price: 70
+    stock: 2
+  - item: ClothingOuterWinterColorBlack
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorGray
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorRed
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorWhite
+    price: 160
+    stock: 2
+  - item: ClothingUniformJumpsuitCasualBlue
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitCasualPurple
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitCasualRed
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpskirtCasualBlue
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitColorPurple
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorGreen
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorDarkBlue
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorOrange
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorPink
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorYellow
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorTeal
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpskirtColorWhite
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpskirtColorRed
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitFlannel
+    price: 60
+    stock: 3
+  - item: ClothingUniformJumpsuitLoungewear
+    price: 50
+    stock: 3
+  - item: ClothingShoesBootsCombat
+    price: 110
+    stock: 3
+  - item: ClothingShoesBootsCowboyBlack
+    price: 120
+    stock: 2
+  - item: ClothingShoesBootsLaceup
+    price: 90
+    stock: 3
+  - item: ClothingShoesColorRed
+    price: 40
+    stock: 4
+  - item: ClothingShoesLeather
+    price: 80
+    stock: 3
+  - item: ClothingShoesSlippers
+    price: 20
+    stock: 4
+  - item: ClothingShoesBootsWinter
+    price: 90
+    stock: 3
+  - item: ClothingHandsGlovesLeather
+    price: 50
+    stock: 4
+  - item: ClothingHandsGlovesColorWhite
+    price: 25
+    stock: 4
+  - item: ClothingHeadHatFedoraBrown
+    price: 60
+    stock: 2
+  - item: ClothingHeadHatCowboyBlack
+    price: 70
+    stock: 2
+  - item: ClothingHeadHatBowlerHat
+    price: 50
+    stock: 2
+  - item: ClothingHeadHatTophat
+    price: 90
+    stock: 1
+  - item: ClothingHeadBandBlack
+    price: 20
+    stock: 4
+  - item: ClothingHeadBandRed
+    price: 20
+    stock: 4
+  - item: ClothingNeckScarfStripedBlack
+    price: 25
+    stock: 4
+  - item: ClothingNeckScarfStripedBlue
+    price: 25
+    stock: 4
+  - item: ClothingNeckTieRed
+    price: 30
+    stock: 3
+  - item: ClothingEyesGlassesCheapSunglasses
+    price: 15
+    stock: 5
+  - item: ClothingEyesGlassesJensen
+    price: 120
+    stock: 2
+  - item: ClothingEyesGlassesOutlawGlasses
+    price: 60
+    stock: 2
+  - item: ClothingMaskBandBlack
+    price: 20
+    stock: 4
+  - item: ClothingMaskBandRed
+    price: 20
+    stock: 4
+  - item: ClothingMaskNeckGaiter
+    price: 30
+    stock: 4
 
 - type: ncShopCatalog
   id: NCShopGroceries

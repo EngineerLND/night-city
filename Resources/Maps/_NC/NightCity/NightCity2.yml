@@ -4,8 +4,8 @@ meta:
   engineVersion: 284.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/28/2026 11:45:34
-  entityCount: 8251
+  time: 11/29/2026 09:24:59
+  entityCount: 8376
 maps:
 - 1
 grids:
@@ -755,7 +755,7 @@ entities:
           version: 7
         6,11:
           ind: 6,11
-          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAA==
+          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAAgAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAIAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAAIAAAAAAAACAAAAAAAAAgAAAAAAAA==
           version: 7
         6,12:
           ind: 6,12
@@ -776,6 +776,10 @@ entities:
         -1,-5:
           ind: -1,-5
           tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAAAAAAAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAAAAAAAAAAAAAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAACUAAAAAAAAlAAAAAAAAJQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          version: 7
+        9,11:
+          ind: 9,11
+          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAAAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAAAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAAAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAAAAAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAcAAAAAAAAHAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
     - type: SpreaderGrid
       updateAccumulator: 0.93349075
@@ -897,11 +901,11 @@ entities:
         -15,-8: 54255129628565728
         -14,-8: 8759942804619263
         -13,-8: 18229723434464640255
-        -13,-7: 278163506396412
+        -13,-7: 1086576196860
         -14,-9: 18446744073696903168
         -13,-9: 18446744073709289472
         -12,-8: 5136213538016069383
-        -12,-7: 7726764097351
+        -12,-7: 30182702919
         -12,-9: 506381209866534912
         17,6: 211934100069918
         18,6: 3311470313472
@@ -1558,7 +1562,7 @@ entities:
       pos: -13.5,-22.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -111189.664
+      secondsUntilStateChange: -119013.375
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -1590,78 +1594,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -7.5,-44.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1881
-    components:
-    - type: Transform
-      parent: 1
-      pos: 112.5,191.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1882
-    components:
-    - type: Transform
-      parent: 1
-      pos: 111.5,191.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1887
-    components:
-    - type: Transform
-      parent: 1
-      pos: 108.5,187.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1888
-    components:
-    - type: Transform
-      parent: 1
-      pos: 110.5,189.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1891
-    components:
-    - type: Transform
-      parent: 1
-      pos: 117.5,195.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1892
-    components:
-    - type: Transform
-      parent: 1
-      pos: 117.5,194.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1913
-    components:
-    - type: Transform
-      parent: 1
-      pos: 120.5,186.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1963
-    components:
-    - type: Transform
-      parent: 1
-      pos: 114.5,196.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -7821,40 +7753,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 109.654854,195.97081
-- proto: ClothingHeadHatHoodBioGeneral
-  entities:
-  - uid: 1939
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.240456,188.74368
-  - uid: 1940
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.82639,188.67337
-  - uid: 1941
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.40452,188.46243
-- proto: ClothingOuterBioGeneral
-  entities:
-  - uid: 1936
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.40452,189.82181
-  - uid: 1937
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.77952,189.44681
-  - uid: 1938
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.19358,189.32962
 - proto: ComfyChair
   entities:
   - uid: 286
@@ -8532,11 +8430,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 109.5,184.5
-  - uid: 1933
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.5,186.5
   - uid: 2810
     components:
     - type: Transform
@@ -8817,17 +8710,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 134.75594,11.813136
-- proto: DiseaseDiagnoser
-  entities:
-  - uid: 1894
-    components:
-    - type: Transform
-      parent: 1
-      pos: 113.5,187.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
 - proto: Dresser
   entities:
   - uid: 2501
@@ -9175,6 +9057,11 @@ entities:
       pos: 26.5,14.5
 - proto: filingCabinetTall
   entities:
+  - uid: 770
+    components:
+    - type: Transform
+      parent: 1
+      pos: 13.5,21.5
   - uid: 2233
     components:
     - type: Transform
@@ -9185,11 +9072,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 8.5,20.5
-  - uid: 2240
-    components:
-    - type: Transform
-      parent: 1
-      pos: 13.5,21.5
   - uid: 2258
     components:
     - type: Transform
@@ -9693,17 +9575,12 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: 134.31844,12.938136
+      pos: 134.50366,13.782124
   - uid: 2013
     components:
     - type: Transform
       parent: 1
-      pos: 134.63094,12.985011
-  - uid: 2014
-    components:
-    - type: Transform
-      parent: 1
-      pos: 134.44344,12.328761
+      pos: 134.40991,13.524311
 - proto: Hemostat
   entities:
   - uid: 1957
@@ -11564,28 +11441,80 @@ entities:
       parent: 2287
       rot: 1.5707963267948966 rad
       pos: -0.5,-0.5
+- proto: NCAirlockBiotechGeneralLocked
+  entities:
+  - uid: 79
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 112.5,191.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 167
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 111.5,191.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 174
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 110.5,189.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 177
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 117.5,195.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 295
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 117.5,194.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 678
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 120.5,186.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 689
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 114.5,196.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: NCAirlockNCPDCommandGlassLocked
   entities:
-  - uid: 2090
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 9.5,17.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 2110
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 9.5,14.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 2205
     components:
     - type: Transform
@@ -11596,82 +11525,8 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-- proto: NCAirlockNCPDInvestigationsGlassLocked
-  entities:
-  - uid: 2108
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 25.5,18.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 2198
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 25.5,17.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-- proto: NCAirlockNCPDInvestigationsLocked
-  entities:
-  - uid: 2111
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 22.5,16.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 2140
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 12.5,19.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 2228
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 17.5,16.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
 - proto: NCAirlockNCPDPatrolGlassLocked
   entities:
-  - uid: 167
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 34.5,20.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 177
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 34.5,21.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 260
     components:
     - type: Transform
@@ -11682,7 +11537,99 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-  - uid: 2196
+- proto: NCAirlockNCPDPatrolLocked
+  entities:
+  - uid: 772
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 9.5,17.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 773
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 9.5,14.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 774
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 25.5,18.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 775
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 25.5,17.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 776
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 22.5,16.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 777
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 12.5,19.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 778
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 17.5,16.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 779
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 34.5,20.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 780
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 34.5,21.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 781
     components:
     - type: Transform
       parent: 1
@@ -11767,6 +11714,29 @@ entities:
     - type: Transform
       parent: 2287
       pos: 0.5,4.5
+- proto: NCBankTerminalNCPD
+  entities:
+  - uid: 1875
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 5.5,13.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCBloodCentrifuge
+  entities:
+  - uid: 1999
+    components:
+    - type: Transform
+      parent: 1
+      pos: 113.5,187.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: NCComputerPoliceRecords
   entities:
   - uid: 2117
@@ -11928,6 +11898,24 @@ entities:
       pos: 185.5,72.5
     - type: NCElevatorCallButton
       elevatorId: ojt29thTower
+- proto: NCHazardBladeArm
+  entities:
+  - uid: 953
+    components:
+    - type: Transform
+      parent: 1
+      pos: -7.5182095,139.64197
+    - type: Physics
+      canCollide: False
+    - type: Fixtures
+      fixtures: {}
+- proto: NCHazardTrapPanel
+  entities:
+  - uid: 1881
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.545553,137.32166
 - proto: NCLabCultureStation
   entities:
   - uid: 2032
@@ -11950,6 +11938,17 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
+- proto: NCLabTissueIncubator
+  entities:
+  - uid: 1963
+    components:
+    - type: Transform
+      parent: 1
+      pos: 119.5,184.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: NCLabVivarium
   entities:
   - uid: 1802
@@ -11968,6 +11967,28 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.5,-68.5
+- proto: NCMissionMarkerGuardAshcroftHotel
+  entities:
+  - uid: 1825
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,137.5
+  - uid: 1826
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,142.5
+  - uid: 1882
+    components:
+    - type: Transform
+      parent: 1
+      pos: -6.5,142.5
+  - uid: 1887
+    components:
+    - type: Transform
+      parent: 1
+      pos: -25.5,141.5
 - proto: NCMissionMarkerGuardBiotechnica
   entities:
   - uid: 7319
@@ -12016,6 +12037,20 @@ entities:
     - type: Transform
       parent: 1
       pos: -151.5,-65.5
+- proto: NCMissionMarkerGuardNCPD
+  entities:
+  - uid: 2014
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 19.5,17.5
+  - uid: 2024
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 29.5,17.5
 - proto: NCMissionMarkerGuardNetwork54
   entities:
   - uid: 4518
@@ -12096,6 +12131,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 116.5,-57.5
+- proto: NCMissionMarkerObjectiveAshcroftHotel
+  entities:
+  - uid: 1604
+    components:
+    - type: Transform
+      parent: 1
+      pos: -14.5,148.5
 - proto: NCMissionMarkerObjectiveBiotechnica
   entities:
   - uid: 7321
@@ -12129,6 +12171,14 @@ entities:
     - type: Transform
       parent: 1
       pos: -156.5,-66.5
+- proto: NCMissionMarkerObjectiveNCPD
+  entities:
+  - uid: 2006
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 6.5,19.5
 - proto: NCMissionMarkerObjectiveNetwork54
   entities:
   - uid: 4520
@@ -12197,6 +12247,134 @@ entities:
     - type: Transform
       parent: 1
       pos: 110.5,-58.5
+- proto: NCMissionMarkerPropAshcroftHotel
+  entities:
+  - uid: 1892
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,134.5
+  - uid: 1893
+    components:
+    - type: Transform
+      parent: 1
+      pos: -27.5,137.5
+  - uid: 1894
+    components:
+    - type: Transform
+      parent: 1
+      pos: -27.5,139.5
+  - uid: 1913
+    components:
+    - type: Transform
+      parent: 1
+      pos: -27.5,140.5
+  - uid: 1933
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,148.5
+  - uid: 1934
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,147.5
+  - uid: 1935
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,147.5
+  - uid: 1936
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,147.5
+  - uid: 1937
+    components:
+    - type: Transform
+      parent: 1
+      pos: -15.5,142.5
+  - uid: 1938
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,143.5
+  - uid: 1939
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,142.5
+  - uid: 1940
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,138.5
+  - uid: 1941
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,134.5
+- proto: NCPharmaBloodBag
+  entities:
+  - uid: 2035
+    components:
+    - type: Transform
+      parent: 1
+      pos: 108.67907,184.53938
+  - uid: 2067
+    components:
+    - type: Transform
+      parent: 1
+      pos: 108.61657,184.64876
+- proto: NCPharmaCatalystVial
+  entities:
+  - uid: 2076
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.507195,184.57063
+  - uid: 2077
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.36657,184.72688
+  - uid: 2081
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.39782,184.86751
+  - uid: 2090
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.475945,184.89876
+  - uid: 2108
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.507195,184.91438
+- proto: NCPharmaColdStorage
+  entities:
+  - uid: 788
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.5,189.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCPharmaExtractor
+  entities:
+  - uid: 712
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.5,188.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: NCPharmaFillingStation
   entities:
   - uid: 2042
@@ -12215,6 +12393,94 @@ entities:
     - type: Transform
       parent: 1
       pos: 112.5,184.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCPharmaKitBrewing
+  entities:
+  - uid: 769
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.5,186.5
+- proto: NCPharmaKitImplantPrep
+  entities:
+  - uid: 2033
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.569695,184.50813
+- proto: NCPharmaKitSampling
+  entities:
+  - uid: 790
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.663445,184.47688
+- proto: NCPharmaKitUnknownSamples
+  entities:
+  - uid: 782
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.413445,184.52376
+  - uid: 786
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.663445,184.41438
+- proto: NCPharmaNutrientJug
+  entities:
+  - uid: 767
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.12562,187.39107
+  - uid: 771
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.64124,187.37544
+  - uid: 787
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.54749,187.3442
+  - uid: 2028
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.45374,187.3442
+- proto: NCPharmaProteinJug
+  entities:
+  - uid: 729
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.73499,187.67232
+  - uid: 734
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.35999,187.75044
+  - uid: 766
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.81312,187.6567
+  - uid: 785
+    components:
+    - type: Transform
+      parent: 1
+      pos: 112.06312,187.68794
+- proto: NCPharmaPurifier
+  entities:
+  - uid: 768
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.5,187.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -12241,6 +12507,42 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
+- proto: NCPharmaResearchChipStock
+  entities:
+  - uid: 789
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.35543,184.43794
+- proto: NCPharmaSourceCanisterClinical
+  entities:
+  - uid: 783
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.77774,184.51607
+- proto: NCPharmaStabilizerVial
+  entities:
+  - uid: 2110
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.569695,184.68001
+  - uid: 2111
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.569695,184.83626
+  - uid: 2140
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.538445,184.96126
+  - uid: 2196
+    components:
+    - type: Transform
+      parent: 1
+      pos: 107.538445,185.11751
 - proto: NCPharmaSterileCabinet
   entities:
   - uid: 2072
@@ -12259,6 +12561,17 @@ entities:
     - type: Transform
       parent: 1
       pos: 118.5,184.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCPharmaWasteBin
+  entities:
+  - uid: 784
+    components:
+    - type: Transform
+      parent: 1
+      pos: 109.5,187.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -15946,16 +16259,6 @@ entities:
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-  - uid: 174
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 132.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 262
     components:
     - type: Transform
@@ -15982,16 +16285,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 140.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 295
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 134.5,12.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -18112,16 +18405,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -117.5,-65.5
-  - uid: 1934
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.5,188.5
-  - uid: 1935
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.5,189.5
   - uid: 2064
     components:
     - type: Transform
@@ -18137,11 +18420,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 132.5,13.5
-  - uid: 2067
-    components:
-    - type: Transform
-      parent: 1
-      pos: 132.5,12.5
   - uid: 2068
     components:
     - type: Transform
@@ -22942,11 +23220,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 134.5,13.5
-  - uid: 2006
-    components:
-    - type: Transform
-      parent: 1
-      pos: 134.5,12.5
   - uid: 2007
     components:
     - type: Transform
@@ -28674,6 +28947,116 @@ entities:
     - type: Transform
       parent: 1
       pos: -122.5,-23.5
+  - uid: 792
+    components:
+    - type: Transform
+      parent: 1
+      pos: -15.5,139.5
+  - uid: 793
+    components:
+    - type: Transform
+      parent: 1
+      pos: -13.5,139.5
+  - uid: 794
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,139.5
+  - uid: 795
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,139.5
+  - uid: 796
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,139.5
+  - uid: 797
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,139.5
+  - uid: 798
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,139.5
+  - uid: 799
+    components:
+    - type: Transform
+      parent: 1
+      pos: -14.5,139.5
+  - uid: 800
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,142.5
+  - uid: 801
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,144.5
+  - uid: 802
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,145.5
+  - uid: 803
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,146.5
+  - uid: 804
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,147.5
+  - uid: 805
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,142.5
+  - uid: 806
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,143.5
+  - uid: 807
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,144.5
+  - uid: 808
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,145.5
+  - uid: 809
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,146.5
+  - uid: 810
+    components:
+    - type: Transform
+      parent: 1
+      pos: -17.5,147.5
+  - uid: 811
+    components:
+    - type: Transform
+      parent: 1
+      pos: -16.5,143.5
+  - uid: 812
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,146.5
+  - uid: 813
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,145.5
   - uid: 814
     components:
     - type: Transform
@@ -28734,11 +29117,26 @@ entities:
     - type: Transform
       parent: 1
       pos: -21.5,-50.5
+  - uid: 826
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,146.5
+  - uid: 827
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,145.5
   - uid: 828
     components:
     - type: Transform
       parent: 1
       pos: -79.5,-20.5
+  - uid: 829
+    components:
+    - type: Transform
+      parent: 1
+      pos: -22.5,146.5
   - uid: 830
     components:
     - type: Transform
@@ -28749,11 +29147,26 @@ entities:
     - type: Transform
       parent: 1
       pos: -79.5,-19.5
+  - uid: 832
+    components:
+    - type: Transform
+      parent: 1
+      pos: -22.5,145.5
+  - uid: 833
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,146.5
   - uid: 834
     components:
     - type: Transform
       parent: 1
       pos: -73.5,-16.5
+  - uid: 835
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,145.5
   - uid: 836
     components:
     - type: Transform
@@ -28779,11 +29192,31 @@ entities:
     - type: Transform
       parent: 1
       pos: -72.5,-20.5
+  - uid: 841
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,146.5
   - uid: 842
     components:
     - type: Transform
       parent: 1
       pos: -73.5,-20.5
+  - uid: 843
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,145.5
+  - uid: 844
+    components:
+    - type: Transform
+      parent: 1
+      pos: -19.5,146.5
+  - uid: 845
+    components:
+    - type: Transform
+      parent: 1
+      pos: -19.5,145.5
   - uid: 846
     components:
     - type: Transform
@@ -29176,6 +29609,16 @@ entities:
     - type: Transform
       parent: 1
       pos: -95.5,-14.5
+  - uid: 924
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,146.5
+  - uid: 925
+    components:
+    - type: Transform
+      parent: 1
+      pos: -18.5,145.5
   - uid: 926
     components:
     - type: Transform
@@ -29241,6 +29684,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -96.5,-19.5
+  - uid: 939
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,142.5
   - uid: 940
     components:
     - type: Transform
@@ -29346,6 +29794,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -85.5,-11.5
+  - uid: 963
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,139.5
   - uid: 964
     components:
     - type: Transform
@@ -29361,6 +29814,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -85.5,-6.5
+  - uid: 967
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,142.5
   - uid: 968
     components:
     - type: Transform
@@ -29376,11 +29834,46 @@ entities:
     - type: Transform
       parent: 1
       pos: -88.5,-6.5
+  - uid: 971
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,141.5
   - uid: 972
     components:
     - type: Transform
       parent: 1
       pos: -89.5,-6.5
+  - uid: 973
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,140.5
+  - uid: 974
+    components:
+    - type: Transform
+      parent: 1
+      pos: -20.5,139.5
+  - uid: 975
+    components:
+    - type: Transform
+      parent: 1
+      pos: -25.5,138.5
+  - uid: 976
+    components:
+    - type: Transform
+      parent: 1
+      pos: -25.5,137.5
+  - uid: 977
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,138.5
+  - uid: 978
+    components:
+    - type: Transform
+      parent: 1
+      pos: -24.5,137.5
   - uid: 979
     components:
     - type: Transform
@@ -29436,6 +29929,16 @@ entities:
     - type: Transform
       parent: 1
       pos: -98.5,-11.5
+  - uid: 990
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,138.5
+  - uid: 991
+    components:
+    - type: Transform
+      parent: 1
+      pos: -23.5,137.5
   - uid: 992
     components:
     - type: Transform
@@ -29531,6 +30034,16 @@ entities:
     - type: Transform
       parent: 1
       pos: -98.5,-20.5
+  - uid: 1013
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,138.5
+  - uid: 1014
+    components:
+    - type: Transform
+      parent: 1
+      pos: -21.5,137.5
   - uid: 1015
     components:
     - type: Transform
@@ -30129,12 +30642,27 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -93.5,-53.5
       anchored: False
+  - uid: 1126
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,141.5
   - uid: 1127
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -93.5,-57.5
+  - uid: 1128
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,142.5
+  - uid: 1129
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,143.5
   - uid: 1130
     components:
     - type: Transform
@@ -31021,11 +31549,71 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.5,-48.5
+  - uid: 1406
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,144.5
+  - uid: 1407
+    components:
+    - type: Transform
+      parent: 1
+      pos: -9.5,145.5
+  - uid: 1408
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,141.5
   - uid: 1409
     components:
     - type: Transform
       parent: 1
       pos: 20.5,-51.5
+  - uid: 1410
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,142.5
+  - uid: 1411
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,143.5
+  - uid: 1412
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,144.5
+  - uid: 1413
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,145.5
+  - uid: 1414
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,141.5
+  - uid: 1415
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,142.5
+  - uid: 1416
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,143.5
+  - uid: 1417
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,144.5
+  - uid: 1418
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,145.5
   - uid: 1419
     components:
     - type: Transform
@@ -32036,16 +32624,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 110.5,187.5
-  - uid: 1825
-    components:
-    - type: Transform
-      parent: 1
-      pos: 109.5,187.5
-  - uid: 1826
-    components:
-    - type: Transform
-      parent: 1
-      pos: 107.5,187.5
   - uid: 1827
     components:
     - type: Transform
@@ -32086,11 +32664,21 @@ entities:
     - type: Transform
       parent: 1
       pos: 120.5,189.5
+  - uid: 1888
+    components:
+    - type: Transform
+      parent: 1
+      pos: -15.5,143.5
   - uid: 1890
     components:
     - type: Transform
       parent: 1
       pos: 106.5,192.5
+  - uid: 1891
+    components:
+    - type: Transform
+      parent: 1
+      pos: -14.5,143.5
   - uid: 1978
     components:
     - type: Transform
@@ -32196,11 +32784,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 133.5,13.5
-  - uid: 1999
-    components:
-    - type: Transform
-      parent: 1
-      pos: 133.5,12.5
   - uid: 2000
     components:
     - type: Transform
@@ -45189,6 +45772,121 @@ entities:
       pos: -67.5,180.5
 - proto: WallSolidRust
   entities:
+  - uid: 791
+    components:
+    - type: Transform
+      parent: 1
+      pos: 40.5,117.5
+  - uid: 956
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,112.5
+  - uid: 1009
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,114.5
+  - uid: 1010
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,117.5
+  - uid: 1445
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,111.5
+  - uid: 1446
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,110.5
+  - uid: 1447
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,113.5
+  - uid: 1448
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,112.5
+  - uid: 1449
+    components:
+    - type: Transform
+      parent: 1
+      pos: 40.5,112.5
+  - uid: 1450
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,112.5
+  - uid: 1464
+    components:
+    - type: Transform
+      parent: 1
+      pos: 42.5,112.5
+  - uid: 1465
+    components:
+    - type: Transform
+      parent: 1
+      pos: 43.5,112.5
+  - uid: 1466
+    components:
+    - type: Transform
+      parent: 1
+      pos: 44.5,112.5
+  - uid: 1505
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,118.5
+  - uid: 1509
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,117.5
+  - uid: 1511
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,116.5
+  - uid: 1512
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,115.5
+  - uid: 1515
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,114.5
+  - uid: 1545
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,118.5
+  - uid: 1550
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,117.5
+  - uid: 1592
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,116.5
+  - uid: 1594
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,115.5
+  - uid: 1595
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,114.5
   - uid: 4648
     components:
     - type: Transform

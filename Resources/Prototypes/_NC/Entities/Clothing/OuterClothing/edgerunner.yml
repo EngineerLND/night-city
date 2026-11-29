@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# Sprites by Nick_Wick (discord) for Night City 2045, CC-BY-SA-4.0.
+
+# Edgerunner jackets: a kevlar-lined street jacket with a glowing collar that can be switched off. The coloured
+# ones also unzip. Kevlar lining (NCArmorKevlar) protects the chest, abdomen and groin and stacks with armor worn
+# beneath, as any other armor layer.
+- type: entity
+  abstract: true
+  parent: ClothingOuterStorageBase
+  id: NCClothingOuterJacketEdgerunnerBase
+  components:
+  - type: Clothing
+  - type: NCArmor
+    profile: NCArmorKevlar
+  - type: Appearance
+  - type: ItemToggle
+    activated: true
+    predictable: false
+    verbToggleOn: nc-edgerunner-jacket-lights-on
+    verbToggleOff: nc-edgerunner-jacket-lights-off
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-light
+        shader: unshaded
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.6
+    energy: 0.8
+  - type: StaticPrice
+    price: 350
+
+- type: entity
+  parent: NCClothingOuterJacketEdgerunnerBase
+  id: NCClothingOuterJacketEdgerunnerBlack
+  name: black edgerunner jacket
+  description: A kevlar-lined street jacket with a glowing collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_black.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_black.rsi
+  - type: PointLight
+    color: "#D5AB06"
+
+- type: entity
+  parent: [ NCClothingOuterJacketEdgerunnerBase, ClothingOuterStorageFoldableBase ]
+  id: NCClothingOuterJacketEdgerunnerMaroon
+  name: maroon edgerunner jacket
+  description: A kevlar-lined street jacket with a glowing collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_maroon.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-open
+      map: [ "foldedLayer" ]
+      visible: false
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_maroon.rsi
+  - type: PointLight
+    color: "#1698D4"
+
+- type: entity
+  parent: [ NCClothingOuterJacketEdgerunnerBase, ClothingOuterStorageFoldableBase ]
+  id: NCClothingOuterJacketEdgerunnerRed
+  name: red edgerunner jacket
+  description: A kevlar-lined street jacket with a glowing collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_red.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-open
+      map: [ "foldedLayer" ]
+      visible: false
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_red.rsi
+  - type: PointLight
+    color: "#D0771E"
+
+- type: entity
+  parent: [ NCClothingOuterJacketEdgerunnerBase, ClothingOuterStorageFoldableBase ]
+  id: NCClothingOuterJacketEdgerunnerTurquoise
+  name: turquoise edgerunner jacket
+  description: A kevlar-lined street jacket with a glowing collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_turquoise.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-open
+      map: [ "foldedLayer" ]
+      visible: false
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_turquoise.rsi
+  - type: PointLight
+    color: "#2DD2D2"
+
+- type: entity
+  parent: [ NCClothingOuterJacketEdgerunnerBase, ClothingOuterStorageFoldableBase ]
+  id: NCClothingOuterJacketEdgerunnerViolet
+  name: violet edgerunner jacket
+  description: A kevlar-lined street jacket with a glowing collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_violet.rsi
+    layers:
+    - state: icon
+      map: [ "unfoldedLayer" ]
+    - state: icon-open
+      map: [ "foldedLayer" ]
+      visible: false
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Coats/edgerunner_violet.rsi
+  - type: PointLight
+    color: "#CE44D2"
