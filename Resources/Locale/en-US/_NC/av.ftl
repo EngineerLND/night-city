@@ -30,3 +30,5 @@ nc-av-console-status-lift-critical = LIFT CRITICAL
 nc-av-console-status-landing-blocked = LANDING BLOCKED
 nc-av-console-warning-insufficient-lift = WARNING // LIFT BELOW AIRFRAME WEIGHT
 nc-av-console-warning-landing-blocked = WARNING // SURFACE OR OBSTACLE PREVENTS TOUCHDOWN
+
+nc-av-shutters-denied = The AV's shutters do not open for you.

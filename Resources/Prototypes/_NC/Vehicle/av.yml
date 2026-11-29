@@ -138,3 +138,123 @@
     layers:
     - state: ProjectionStayAway3x6
       shader: unshaded
+
+# Ready AVs: a spawner loads the cabin grid centred on itself and facing its way, puts the hull model on it and
+# marks the side shutters. The hull hides its roof from whoever is aboard; clicking it from outside opens or closes
+# the shutters for the AV's crew (its access reader).
+- type: entity
+  abstract: true
+  id: NCAVHullBase
+  name: AV
+  description: An aerodyne. Its side shutters open for the crew it belongs to.
+  components:
+  - type: NCAVHull
+  - type: Sprite
+    drawdepth: Overdoors
+    noRot: false
+    layers:
+    - state: roof
+      map: ["enum.NCAVHullLayers.Roof"]
+    - state: door-left-open
+      map: ["enum.NCAVHullLayers.DoorLeft"]
+      visible: false
+    - state: door-right-open
+      map: ["enum.NCAVHullLayers.DoorRight"]
+      visible: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      hull:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-2.45,-4.95,2.45,4.95"
+        hard: false
+        layer: []
+        mask: []
+
+- type: entity
+  parent: NCAVHullBase
+  id: NCAVHullTraumaTeam
+  name: Trauma Team AV
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/trauma_team.rsi
+  - type: AccessReader
+    access: [["Trauma_Operative"], ["Trauma_Medical"], ["Trauma_Morgue"], ["Trauma_Command"]]
+
+- type: entity
+  parent: NCAVHullBase
+  id: NCAVHullMilitech
+  name: Militech AV
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/militech.rsi
+  - type: AccessReader
+    access: [["Militech_General"]]
+
+- type: entity
+  parent: NCAVHullBase
+  id: NCAVHullCivilian
+  name: civilian AV
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/civilian.rsi
+
+- type: entity
+  abstract: true
+  id: NCAVSpawnerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    noRot: false
+    drawdepth: Overdoors
+    state: roof
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+
+- type: entity
+  parent: NCAVSpawnerBase
+  id: NCAVTraumaTeam
+  categories: [ ]
+  name: Trauma Team AV
+  suffix: spawner
+  description: Puts a ready Trauma Team AV here, nose toward the spawner's facing.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/trauma_team.rsi
+  - type: NCAVSpawner
+    grid: /Maps/_NC/av_trauma_team.yml
+    hull: NCAVHullTraumaTeam
+
+- type: entity
+  parent: NCAVSpawnerBase
+  id: NCAVMilitech
+  categories: [ ]
+  name: Militech AV
+  suffix: spawner
+  description: Puts a ready Militech AV here, nose toward the spawner's facing.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/militech.rsi
+  - type: NCAVSpawner
+    grid: /Maps/_NC/av_operative.yml
+    hull: NCAVHullMilitech
+
+- type: entity
+  parent: NCAVSpawnerBase
+  id: NCAVCivilian
+  categories: [ ]
+  name: civilian AV
+  suffix: spawner
+  description: Puts a ready civilian AV here, nose toward the spawner's facing.
+  components:
+  - type: Sprite
+    sprite: _NC/Vehicle/AV/civilian.rsi
+  - type: NCAVSpawner
+    grid: /Maps/_NC/av6_base.yml
+    hull: NCAVHullCivilian
+    center: 0.5, 1.5

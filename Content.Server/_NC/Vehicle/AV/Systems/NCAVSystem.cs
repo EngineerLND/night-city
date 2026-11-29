@@ -240,30 +240,40 @@ public sealed partial class NCAVSystem : EntitySystem
         _planarInput.Clear();
         _angularInput.Clear();
 
+        // Stale vertical input of people who left an AV console.
         foreach (var uid in _pilots)
         {
-            if (!TryComp<NCAVPilotComponent>(uid, out var input))
+            if (!TryComp<NCAVPilotComponent>(uid, out var stale))
                 continue;
 
-            // PilotComponent is removed when shuttle piloting ends. Clear the cached input here instead of
-            // adding a second exclusive ComponentShutdown subscription for the inherited pilot component.
-            if (!TryComp<PilotComponent>(uid, out var pilot) ||
-                pilot.Console is not { } console ||
+            if (!TryComp<PilotComponent>(uid, out var seated) || seated.Console is not { } seatedConsole ||
+                Transform(seatedConsole).GridUid != stale.AV)
+            {
+                stale.AV = null;
+                stale.HeldButtons = NCAVButtons.None;
+            }
+        }
+
+        // Every pilot at an AV console steers it, whether or not they have touched the vertical keys yet.
+        var pilots = EntityQueryEnumerator<PilotComponent>();
+        while (pilots.MoveNext(out var uid, out var pilot))
+        {
+            if (pilot.Console is not { } console ||
                 Transform(console).GridUid is not { } currentGrid ||
-                input.AV != currentGrid ||
                 !HasComp<NCAVComponent>(currentGrid))
             {
-                input.AV = null;
-                input.HeldButtons = NCAVButtons.None;
                 continue;
             }
 
             var av = currentGrid;
+            var held = TryComp<NCAVPilotComponent>(uid, out var input) && input.AV == av
+                ? input.HeldButtons
+                : NCAVButtons.None;
 
             var direction = 0;
-            if ((input.HeldButtons & NCAVButtons.Ascend) != 0)
+            if ((held & NCAVButtons.Ascend) != 0)
                 direction++;
-            if ((input.HeldButtons & NCAVButtons.Descend) != 0)
+            if ((held & NCAVButtons.Descend) != 0)
                 direction--;
 
             _verticalInput[av] = _verticalInput.GetValueOrDefault(av) + direction;

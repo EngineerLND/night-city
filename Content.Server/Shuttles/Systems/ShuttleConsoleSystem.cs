@@ -342,6 +342,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         pilotComponent.Console = null;
         pilotComponent.Position = null;
         _eyeSystem.ResetZoom(pilotUid);
+        _eyeSystem.UpdatePvsScale(pilotUid); // NC
 
         if (!helm.SubscribedPilots.Remove(pilotUid))
             return;
