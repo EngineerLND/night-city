@@ -16,6 +16,7 @@ using Content.Shared.Popups;
 using Content.Shared.StepTrigger.Systems;
 using Content.Shared.Stunnable;
 using Content.Shared.Tools.Systems;
+using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Shared.Timing;
 
@@ -55,6 +56,10 @@ public sealed partial class NCHazardSystem : EntitySystem
         SubscribeLocalEvent<NCTrapComponent, ExaminedEvent>(OnTrapExamined);
         SubscribeLocalEvent<NCTrapControlComponent, ActivateInWorldEvent>(OnControlActivated);
         SubscribeLocalEvent<NCTrapControlComponent, NCTrapControlHackDoAfterEvent>(OnControlHacked);
+        SubscribeLocalEvent<NCSelfDestructComponent, GetVerbsEvent<InteractionVerb>>(OnSelfDestructVerbs);
+        SubscribeLocalEvent<NCSelfDestructComponent, InteractUsingEvent>(OnSelfDestructInteractUsing);
+        SubscribeLocalEvent<NCSelfDestructComponent, NCSelfDestructDisarmDoAfterEvent>(OnSelfDestructDisarmed);
+        SubscribeLocalEvent<NCSelfDestructComponent, ExaminedEvent>(OnSelfDestructExamined);
     }
 
     public override void Update(float frameTime)
@@ -64,6 +69,7 @@ public sealed partial class NCHazardSystem : EntitySystem
         UpdateZones(now);
         UpdateCollapses(now);
         UpdateBlades(now);
+        UpdateSelfDestructs(now);
     }
 
     #region Air
@@ -221,6 +227,118 @@ public sealed partial class NCHazardSystem : EntitySystem
             {
                 if (!_mobState.IsDead(mob))
                     _damageable.TryChangeDamage(mob.Owner, blade.Damage, origin: uid);
+            }
+        }
+    }
+
+    #endregion
+
+    #region Self-destruct
+
+    private void OnSelfDestructVerbs(Entity<NCSelfDestructComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.Spent || ent.Comp.DetonatesAt != null)
+            return;
+
+        var user = args.User;
+        args.Verbs.Add(new InteractionVerb
+        {
+            Text = Loc.GetString("nc-hazard-self-destruct-arm"),
+            Act = () => TryArm(ent.Owner, user),
+            Priority = -1,
+        });
+    }
+
+    /// <summary>Starts the countdown. Whoever arms it had better be fast on their feet.</summary>
+    public bool TryArm(Entity<NCSelfDestructComponent?> ent, EntityUid? user)
+    {
+        if (!Resolve(ent, ref ent.Comp) || ent.Comp.Spent || ent.Comp.DetonatesAt != null)
+            return false;
+
+        var now = _timing.CurTime;
+        ent.Comp.DetonatesAt = now + ent.Comp.Countdown;
+        ent.Comp.NextWarning = now;
+        _audio.PlayPvs(ent.Comp.AlarmSound, ent);
+        return true;
+    }
+
+    private void OnSelfDestructExamined(Entity<NCSelfDestructComponent> ent, ref ExaminedEvent args)
+    {
+        if (!args.IsInDetailsRange || ent.Comp.Spent)
+            return;
+
+        args.PushMarkup(ent.Comp.DetonatesAt is { } at
+            ? Loc.GetString("nc-hazard-self-destruct-armed", ("seconds", (int) Math.Max(0, (at - _timing.CurTime).TotalSeconds)))
+            : Loc.GetString("nc-hazard-self-destruct-idle"));
+    }
+
+    private void OnSelfDestructInteractUsing(Entity<NCSelfDestructComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || ent.Comp.Spent || ent.Comp.DetonatesAt == null ||
+            !_tools.HasQuality(args.Used, SharedToolSystem.PulseQuality))
+        {
+            return;
+        }
+
+        args.Handled = _tools.UseTool(args.Used, args.User, ent, ent.Comp.DisarmTime, DisarmQualities,
+            new NCSelfDestructDisarmDoAfterEvent(), out _);
+    }
+
+    private void OnSelfDestructDisarmed(Entity<NCSelfDestructComponent> ent, ref NCSelfDestructDisarmDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled || ent.Comp.Spent)
+            return;
+
+        args.Handled = true;
+        ent.Comp.DetonatesAt = null;
+        _popup.PopupEntity(Loc.GetString("nc-hazard-self-destruct-disarmed"), ent, args.User, PopupType.Large);
+    }
+
+    private void UpdateSelfDestructs(TimeSpan now)
+    {
+        var query = EntityQueryEnumerator<NCSelfDestructComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var charge, out var xform))
+        {
+            if (charge.Spent || charge.DetonatesAt is not { } at)
+                continue;
+
+            _mobs.Clear();
+            _lookup.GetEntitiesInRange(xform.Coordinates, charge.Radius, _mobs);
+            if (now >= charge.NextWarning && now < at)
+            {
+                charge.NextWarning = now + TimeSpan.FromSeconds(10);
+                var seconds = (int) Math.Ceiling((at - now).TotalSeconds);
+                foreach (var mob in _mobs)
+                {
+                    _popup.PopupEntity(Loc.GetString("nc-hazard-self-destruct-countdown", ("seconds", seconds)),
+                        mob, mob, PopupType.LargeCaution);
+                }
+            }
+
+            if (now < at)
+                continue;
+
+            // Both wings come down: everyone still inside is crushed, whoever armed it included.
+            charge.Spent = true;
+            charge.DetonatesAt = null;
+            _audio.PlayPvs(charge.BlastSound, uid);
+            foreach (var mob in _mobs)
+            {
+                _damageable.TryChangeDamage(mob.Owner, charge.Damage, origin: uid);
+                _stun.TryKnockdown(mob.Owner, charge.Knockdown);
+                _popup.PopupEntity(Loc.GetString("nc-hazard-collapse-hit"), mob, mob, PopupType.LargeCaution);
+            }
+
+            if (charge.Rubble is { } rubble)
+            {
+                var random = new System.Random(uid.Id);
+                for (var i = 0; i < charge.RubbleCount; i++)
+                {
+                    var angle = random.NextDouble() * Math.Tau;
+                    var distance = random.NextDouble() * charge.Radius * 0.8;
+                    Spawn(rubble, xform.Coordinates.Offset(new System.Numerics.Vector2(
+                        (float) (Math.Cos(angle) * distance), (float) (Math.Sin(angle) * distance))));
+                }
             }
         }
     }

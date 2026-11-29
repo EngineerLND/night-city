@@ -327,10 +327,12 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
 
     private bool IsMapOrGrid(EntityUid uid) => HasComp<MapComponent>(uid) || HasComp<MapGridComponent>(uid);
 
+    // Mission entities belong to a job of this round; loot leaves the job once somebody picks it up.
     private bool IsOwnedElsewhere(EntityUid uid) =>
         HasComp<ActorComponent>(uid) ||
         HasComp<NCElevatorCabinPartComponent>(uid) ||
-        HasComp<MobStateComponent>(uid);
+        HasComp<MobStateComponent>(uid) ||
+        HasComp<Content.Shared._NC.Fixers.NCMissionEntityComponent>(uid);
 
     private bool IsWall(EntityUid uid) => _tags.HasTag(uid, WallTag);
 

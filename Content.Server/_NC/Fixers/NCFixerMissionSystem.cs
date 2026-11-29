@@ -141,6 +141,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCBankTransferredEvent>(OnBankTransferred);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         InitializeDrops();
+        InitializeProps();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -584,6 +585,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (mission.Kind != NCFixerMissionKind.Recon && mission.Encounter is { } encounter && active.Objective is { } place)
             SpawnEncounter(active, encounter, place, taker);
 
+        SpawnProps(active, mission);
         return true;
     }
 
@@ -794,6 +796,13 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         {
             var uid = _cleanup[i];
             if (TerminatingOrDeleted(uid))
+            {
+                _cleanup.RemoveAt(i);
+                continue;
+            }
+
+            // Loot somebody picked up is theirs now; it stays wherever they leave it.
+            if (TryComp<NCMissionLootComponent>(uid, out var loot) && loot.Taken)
             {
                 _cleanup.RemoveAt(i);
                 continue;

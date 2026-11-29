@@ -65,6 +65,20 @@ public enum NCMissionMarkerKind : byte
 
     /// <summary>Where a guard of the place's owner stands.</summary>
     Guard,
+
+    /// <summary>Where a mission dresses the place: prisoners, evidence, loot, a hatch, a vault terminal.</summary>
+    Prop,
+}
+
+/// <summary>Something a mission places at the prop markers of its objective's building when it is taken.</summary>
+[DataDefinition]
+public sealed partial class NCMissionProp
+{
+    [DataField(required: true)]
+    public EntProtoId Spawn;
+
+    [DataField]
+    public int Count = 1;
 }
 
 /// <summary>
@@ -305,6 +319,13 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     /// </summary>
     [DataField]
     public ProtoId<NCFixerPrototype>? DropFixer;
+
+    /// <summary>
+    /// Placed at the prop markers of the objective's building (in order, wrapping round) when the job is taken.
+    /// Props carrying <see cref="NCMissionBonusComponent"/> are side objectives that pay the crew extra.
+    /// </summary>
+    [DataField]
+    public List<NCMissionProp> Props = new();
 
     /// <summary>Talk only: the conversation the NPC at the objective holds.</summary>
     [DataField]

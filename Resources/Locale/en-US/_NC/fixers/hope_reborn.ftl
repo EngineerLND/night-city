@@ -135,3 +135,36 @@ nc-conv-ripper-deal-lost = Ripper is out of his chair. "I smell a rat. Stay away
 
 ent-NCMobPitFighter = pit gladiator
     .desc = A Wild Things pit fighter with a sledgehammer and skin like a tyre. Fights for the crowd, not for keeps.
+
+## Ripper's den
+
+nc-boss-ripper-ambush = Found my little home, did you? Let's play.
+nc-boss-ripper-detonate = If I go, we ALL go! Thirty seconds — no, sixty — run, rats, RUN!
+nc-hope-bonus-laptop = Ripper's laptop reached Marianne. His deals with Rocklin will bury what's left of him. Bonus: { $reward } €$.
+nc-hope-bonus-lago = Lago is out of the Ashcroft alive. Bonus: { $reward } €$.
+nc-hope-bonus-dustbunny = Dustbunny is out of the cage and out of the Ashcroft. Bonus: { $reward } €$.
+nc-mission-shackled = [color=orange]Chained by the neck. It needs a key.[/color]
+nc-mission-shackles-open = The key turns and the chain drops.
+nc-hazard-self-destruct-arm = Arm the self-destruct
+nc-hazard-self-destruct-idle = A charge is wired to it. It is not armed.
+nc-hazard-self-destruct-armed = [color=red]The charge is armed: { $seconds } seconds left.[/color]
+nc-hazard-self-destruct-countdown = The building will come down in { $seconds } seconds!
+nc-hazard-self-destruct-disarmed = You pull the wires. The countdown stops.
+ent-NCRipperLaptop = Ripper's laptop
+    .desc = A battered laptop with a Maelstrom sticker. Notes on his "experiments", and every deal he cut with Rocklin behind Maelstrom's back.
+ent-NCRipperCageKey = cage key
+    .desc = A big rusty key on a little bone skull. It fits the cage in Ripper's workshop.
+ent-NCLootRipperSalvage = skimmed salvage
+    .desc = Hot Zone tech Ripper kept back from Maelstrom to sell to Rocklin. A carryall's worth.
+ent-NCLootRocklinPartsBin = labelled parts bin
+    .desc = A bin of reverse-engineered pre-war parts from Rocklin's shelves. Tidy labels, no dust.
+ent-NCLootPreWarConsole = pre-war console
+    .desc = A beige computer from before the war, still working. Collectors pay real money for these.
+ent-NCLootNaniteIncubator = nanite incubator
+    .desc = An armoured cylinder full of red swarm. The thing that fed the fog in Ripper's blood. Worth a fortune to the right buyer.
+ent-NCRipperEscapeHatch = escape hatch
+    .desc = A floor hatch with an aerial lift below, and a charge wired to it with plenty of tape. Ripper's way out, and a way to take everyone with him.
+ent-NCMobPrisonerLago = Lago
+    .desc = A wasted, scarred man strapped into a wheeled rig of life support and surgical arms. Ripper's medtech, a prisoner in all but name. He cannot move by himself.
+ent-NCMobPrisonerDustbunny = Dustbunny
+    .desc = A painfully thin young nomad with a metal collar and chain, bandaged hands and chrome fingers. Drugged, barely there.

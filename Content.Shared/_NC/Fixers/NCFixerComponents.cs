@@ -90,3 +90,66 @@ public sealed partial class NCMissionTerminalComponent : Component
 
 [Serializable, NetSerializable]
 public sealed partial class NCMissionHackDoAfterEvent : SimpleDoAfterEvent;
+
+public enum NCMissionBonusKind : byte
+{
+    /// <summary>A person gets out alive: they end up far enough from where they were held.</summary>
+    Rescue,
+
+    /// <summary>A thing reaches the dead drop of the fixer who gave the job.</summary>
+    Deliver,
+}
+
+/// <summary>
+/// A side objective of a mission prop: rescue a prisoner or bring back evidence. It pays the crew leader and
+/// sets story flags for the whole crew, even after the main job is done.
+/// </summary>
+[RegisterComponent]
+public sealed partial class NCMissionBonusComponent : Component
+{
+    [DataField]
+    public NCMissionBonusKind Kind = NCMissionBonusKind.Rescue;
+
+    [DataField]
+    public long Reward;
+
+    /// <summary>Story flag every crew member gets.</summary>
+    [DataField]
+    public string? Flag;
+
+    /// <summary>Rescue: how far from where they were held the person has to get.</summary>
+    [DataField]
+    public float RescueDistance = 15f;
+
+    [DataField]
+    public LocId? Message;
+
+    [ViewVariables]
+    public int Leader;
+
+    [ViewVariables]
+    public List<int> Crew = new();
+
+    [ViewVariables]
+    public ProtoId<NCFixerPrototype>? Fixer;
+
+    [ViewVariables]
+    public Robust.Shared.Map.MapCoordinates? Origin;
+}
+
+/// <summary>Mission loot: once somebody picks it up it is theirs and no longer cleared away with the mission.</summary>
+[RegisterComponent]
+public sealed partial class NCMissionLootComponent : Component
+{
+    [ViewVariables]
+    public bool Taken;
+}
+
+/// <summary>A chained prisoner: nobody can drag them off until the key is used on them.</summary>
+[RegisterComponent]
+public sealed partial class NCShackledComponent : Component
+{
+    /// <summary>The key that opens the shackles.</summary>
+    [DataField(required: true)]
+    public EntProtoId Key;
+}
