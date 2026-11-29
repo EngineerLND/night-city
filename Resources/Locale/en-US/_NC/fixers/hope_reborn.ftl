@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+## Places
+
+nc-mission-owner-redline = the Redline
+nc-mission-owner-ziggurat = Ziggurat
+nc-mission-owner-heywood-port = Heywood port
+nc-mission-owner-marina-office = an Upper Marina office
+nc-mission-owner-rocklin-depot = Rocklin Augmentics
+nc-mission-owner-ashcroft-hotel = the Ashcroft Hotel
+
+## Guards
+
+nc-hope-redline-warning-1 = Ripper's table. You got business, or you got a death wish?
+nc-hope-redline-warning-2 = Keep your hands off your iron, choom. The boss is drinking.
+nc-hope-ziggurat-warning-1 = Ziggurat maintenance. Move along, this junction is closed.
+nc-hope-port-warning-1 = Restricted cargo area. Turn around.
+nc-hope-escort-warning-1 = Boss is inside. Nobody touches nothing.
+nc-hope-diggers-warning-1 = ...who're you? Ripper said we're carrying, not talking.
+nc-hope-rocklin-warning-1 = Rocklin security. You are trespassing on corporate property.
+
+## Story
+
+nc-story-hope-ripper-name = Hope Reborn: Ripping the Ripper
+nc-story-hope-ripper-desc = Somebody blew up The Forlorn Hope. Marianne knows who, and she wants him gone.
+nc-story-hope-chapter-intro = An introduction
+nc-story-hope-chapter-choice = The dossier on Ripper
+nc-story-hope-choice-con = Harry's con: let Rocklin and Maelstrom do it
+nc-story-hope-choice-bullets = The hard way: Valence leads you to his hideout
+nc-story-hope-chapter-sewermap = The sewer map
+nc-story-hope-chapter-parts = Parts for the bait
+nc-story-hope-chapter-deal = The Hook
+nc-story-hope-chapter-sting = The Sting
+nc-story-hope-chapter-vault = The Flip
+nc-story-hope-chapter-crossing = Bullets are simpler
+nc-story-hope-chapter-ashcroft = The Ashcroft
+nc-story-hope-chapter-reckoning = Ripper's reckoning
+nc-story-hope-con-blown = Hope Reborn: Ripper smelled the con. Harry shrugs — Valence will take you the hard way.
+nc-story-hope-ending-flip = Hope Reborn: Rocklin's squad caught Ripper with his hands in their vault, and the footage reached Maelstrom too. Nobody will ever trace it to the Hope. Marianne pours you something real. Welcome home.
+nc-story-hope-ending-reckoning = Hope Reborn: Ripper is dead in the ruins he ruled. The Diggers are free. Marianne pours you something real and The Professor raises his glass. Welcome home.
+
+## Missions
+
+nc-hope-mission-intro = An introduction
+nc-hope-mission-intro-desc = Feng: "An old friend of mine runs an edgerunner bar — The Forlorn Hope. Somebody burned it down and she needs people she can trust. Take her this bottle from me and tell Marianne I sent you."
+nc-hope-mission-meet = The Meet
+nc-hope-mission-meet-desc = Harry: "Ripper drinks at the Redline, upstairs by the pit. Get his attention, make him like you, and walk away with a way to reach him. Flatter him, buy the rounds, win a fight — whatever he enjoys. No guns."
+nc-hope-mission-sewer-map = The sewer map
+nc-hope-mission-sewer-map-desc = Harry: "Our story needs a road under the city, and Ziggurat maps every tunnel they lay cable through. Crack their junction terminal and bring me the map. Their crew does not stay long — be quick."
+nc-hope-mission-parts = Parts for the bait
+nc-hope-mission-parts-desc = Harry: "A con needs one true thing in it. A crate of pre-war tech is sitting in a cargo bay at the Heywood port. Bring it to me — that is what Ripper will see first."
+nc-hope-mission-deal = The Hook
+nc-hope-mission-deal-desc = Harry: "I borrowed an office in the Upper Marina. Ripper comes alone, more or less. Haggle like you mean it — a man who agrees too fast is a man with a knife — then sell him the warehouse full of pre-war tech."
+nc-hope-mission-sting = The Sting
+nc-hope-mission-sting-desc = Harry: "Lead Ripper's Diggers through the tunnels to the 'warehouse'. Keep them calm, keep them moving, and never let them see a Ziggurat logo. If anyone starts shooting, the whole thing is off."
+nc-hope-mission-vault = The Flip
+nc-hope-mission-vault-desc = Harry: "The warehouse is Rocklin's secret depot. Ripper loots it, Rocklin's response squad arrives, and the camera terminal sees everything. Pull the footage and bring it to Marianne. Do not be in the room when the squad comes in."
+nc-hope-mission-crossing = Through the Hot Zone
+nc-hope-mission-crossing-desc = Valence: "His hideout is deep in the Hot Zone. Masks on, cuffs taped, walk where I walk — the ground lies and the air bites. Three places to check on the way, then we're at the Ashcroft."
+nc-hope-mission-crossing-fallback = Through the Hot Zone
+nc-hope-mission-crossing-fallback-desc = Valence: "So the con is dead. Fine. I know the way to the Ashcroft through the tunnels and the ruins. Masks on, walk where I walk."
+nc-hope-mission-ashcroft = The Ashcroft
+nc-hope-mission-ashcroft-desc = Valence: "Ripper lives in the split tower of the Ashcroft. His dog guards the way — Skippy. She kills the lights and hunts in the dark. There are traps all over the maze; find their panel or go slow. Put her down and he is alone."
+nc-hope-mission-reckoning = Ripper's reckoning
+nc-hope-mission-reckoning-desc = Marianne: "He's in his den on the sixth floor. Claws, a shotgun in his arm, grenades, and nanites in his blood. I don't care how. End him."
+
+## The Meet
+
+nc-conv-ripper-meet-table = Ripper looks up from his glass, eyes bloodshot and wide. "Who let you up here? Talk fast, I'm in a good mood and it never lasts."
+nc-conv-ripper-meet-flatter = "Word is you pull more out of the Hot Zone than the rest of Maelstrom put together."
+nc-conv-ripper-meet-flatter-ok = "Heh. Word is right. Sit, sit."
+nc-conv-ripper-meet-flatter-bad = "Everybody says that when they want something. What do you want?"
+nc-conv-ripper-meet-occult = "Those marks on your crew — I've heard what they mean."
+nc-conv-ripper-meet-occult-ok = His grin goes wide. "Someone who reads the signs. Rare. Very rare."
+nc-conv-ripper-meet-occult-bad = "You've heard nothing. Don't pretend."
+nc-conv-ripper-meet-superior = "I usually deal with people above your pay grade."
+nc-conv-ripper-meet-superior-ok = He laughs, surprised. "Balls. I like balls."
+nc-conv-ripper-meet-superior-bad = The table goes quiet. "Say that again and you go in the pit without a hammer."
+nc-conv-ripper-meet-round = Buy the whole table a round.
+nc-conv-ripper-meet-round-ok = "Now we're talking! A toast to — to whatever!"
+nc-conv-ripper-meet-booth = Pay for a private booth with the good stuff.
+nc-conv-ripper-meet-booth-ok = He slides into the booth like a king. "You know how to treat a man. Business, then?"
+nc-conv-ripper-meet-drink = Challenge him to a drinking contest.
+nc-conv-ripper-meet-drink-ok = Glass after glass — and it's him who blinks first. He roars with laughter.
+nc-conv-ripper-meet-drink-bad = You lose count before he does. He's laughing at you, not with you.
+nc-conv-ripper-meet-pit = Step into the pit and fight his gladiator.
+nc-conv-ripper-meet-pit-ok = The crowd screams. Ripper is on his feet, howling and clapping.
+nc-conv-ripper-meet-pit-bad = You go down in the sand. Ripper looks bored.
+nc-conv-ripper-meet-business = Ripper leans in, smelling of rust and chems. "Alright. You've got my attention. What's the business?"
+nc-conv-ripper-meet-cargo = "A construction crew dug up a nuke-era truck. Crates of pre-war cybertech, and a manifest to a warehouse in the Hot Zone."
+nc-conv-ripper-meet-cargo-ok = His pupils go wide. "Pre-war. Untouched. Go on."
+nc-conv-ripper-meet-cargo-bad = "Everybody's got a lost truck story."
+nc-conv-ripper-meet-share = "We need someone who can get it out of the Zone. You get a cut of everything."
+nc-conv-ripper-meet-share-ok = "A cut. I like cuts."
+nc-conv-ripper-meet-share-bad = "A cut? I take what I want. Try again."
+nc-conv-ripper-meet-flirt = Lean in close and smile at him.
+nc-conv-ripper-meet-flirt-ok = He grins with every yellow tooth. "Well, aren't you sweet."
+nc-conv-ripper-meet-flirt-bad = He recoils. "Back off."
+nc-conv-ripper-meet-press = "Take it or leave it. We can find someone else."
+nc-conv-ripper-meet-press-ok = He snorts. "Fine, fine, nobody else, I'm in."
+nc-conv-ripper-meet-press-bad = "Someone else?" His arm unfolds with a click. "Diggers!"
+nc-conv-ripper-meet-won = Ripper scrawls a burner number on a napkin and pushes it across. "Call me. Don't waste my time."
+nc-conv-ripper-meet-lost = Ripper waves you off. "Get out of my sight. Come back when you're worth talking to."
+
+## The Hook
+
+nc-conv-ripper-deal-bargain = Ripper sits down sober, impatient, eyes on the door. "My Diggers, my muscle, my way out of the Zone. Ninety percent to me."
+nc-conv-ripper-deal-accept = "Deal."
+nc-conv-ripper-deal-accept-ok = His eyes narrow. "That easy? Nobody's that easy."
+nc-conv-ripper-deal-sixty = "Sixty-forty. Ours is the map and the manifest."
+nc-conv-ripper-deal-sixty-ok = He chews it over. "Seventy... no. Sixty. Fine. Sixty."
+nc-conv-ripper-deal-sixty-bad = "You're dreaming."
+nc-conv-ripper-deal-half = "Fifty-fifty, partners."
+nc-conv-ripper-deal-half-ok = "Partners." He tastes the word. "Alright. Partners."
+nc-conv-ripper-deal-half-bad = "Partners? You don't even have Diggers."
+nc-conv-ripper-deal-walk = Stand up and head for the door.
+nc-conv-ripper-deal-walk-ok = "Wait, wait. Sit down. We'll work it out."
+nc-conv-ripper-deal-walk-bad = "Go then. Door's right there." He doesn't call you back.
+nc-conv-ripper-deal-story = "So. Tell me again about this warehouse. Slowly."
+nc-conv-ripper-deal-photos = Show him the crate from the port and the photos from the truck.
+nc-conv-ripper-deal-photos-ok = He runs a finger over the stamped casing. "That's real. That's really real."
+nc-conv-ripper-deal-photos-bad = "Photos lie. Everybody has photos."
+nc-conv-ripper-deal-tech = Walk him through the manifest: models, serials, where it sells.
+nc-conv-ripper-deal-tech-ok = He's nodding along, already counting.
+nc-conv-ripper-deal-tech-bad = "You're reading that off a card. Who wrote it?"
+nc-conv-ripper-deal-sob = Tell him the crew boss needs the money for a sick kid.
+nc-conv-ripper-deal-sob-ok = He snorts. "Sentimental idiot. Fine. Good for me."
+nc-conv-ripper-deal-sob-bad = "Nobody in this city has a sick kid when they're selling something."
+nc-conv-ripper-deal-threat = "Take the deal or the Diggers outside won't see you come home."
+nc-conv-ripper-deal-threat-ok = Ripper's arm unfolds into claws. "DIGGERS!"
+nc-conv-ripper-deal-won = Ripper stands and offers his hand — the human one. "Tomorrow. Tunnels. My Diggers carry."
+nc-conv-ripper-deal-lost = Ripper is out of his chair. "I smell a rat. Stay away from my Zone."
+
+## Entities
+
+ent-NCMobPitFighter = pit gladiator
+    .desc = A Wild Things pit fighter with a sledgehammer and skin like a tyre. Fights for the crowd, not for keeps.
