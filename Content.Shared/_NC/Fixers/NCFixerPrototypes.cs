@@ -294,6 +294,12 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     [DataField]
     public ProtoId<NCBankDepartmentPrototype>? LaunderAccount;
 
+    /// <summary>
+    /// Whose dead drop the goods go to, when not the giving fixer's own: one fixer sending the taker to another.
+    /// </summary>
+    [DataField]
+    public ProtoId<NCFixerPrototype>? DropFixer;
+
     /// <summary>Deliveries only: true sends the package to a dead drop marker instead of the fixer's drop.</summary>
     [DataField]
     public bool DropAtMarker;
