@@ -19,7 +19,7 @@ nc-dermal-surgery-check = Check plates
 nc-dermal-surgery-incomplete = Complete regional distribution and fixation first.
 nc-dermal-surgery-prerequisites = Complete the preceding dermal installation stage.
 nc-dermal-surgery-damaged = The regional tissue must be repaired before integration.
-nc-dermal-diagnostics = Passive dermal armor: Skinweave protects the torso; subdermal plates protect the entire body, including the head, hands and feet. Protection starts after all installation stages; penetrating hits reduce integrity and SP. Armor layers use the highest SP, without adding them.
+nc-dermal-diagnostics = Passive dermal armor: Skinweave protects the torso; subdermal plates protect the entire body, including the head, hands and feet. Protection starts after all installation stages; penetrating hits reduce integrity and SP. Up to three armor layers add up: a hit loses damage on each layer in turn.
 ent-NCImplantSkinweaveTorso = Skinweave torso implant
 ent-NCImplantSubdermalArmorTorso = subdermal armor
 ent-NCImplantSkinweaveTorsoUnprepared = Skinweave torso implant
@@ -33,5 +33,5 @@ nc-guide-dermal-3 = [head=2]Installation[/head]
     Stabilize the patient, prepare a sterile field and provide anesthesia. Make and retract local incisions at the dermal bay position (right side of the diagram) in the chest, abdomen and groin. Skinweave requires depth 0.28; plates require 0.38. Do not open bone.
     Mount the prepared implant in the chest dermal bay with the cyberware service tool. Distribute protection in order: chest, abdomen, groin. Return to the chest and secure the matrix. Plates additionally require an alignment check. Use the highlighted stage targets; a generic incision elsewhere is insufficient.
 nc-guide-dermal-4 = [head=2]Completion and maintenance[/head]
-    Protection remains inactive until every stage is complete. Close all incisions, check bleeding and infection, and inspect the cyberware tab of the body scanner. No neural calibration is required. Penetrations reduce SP and implant integrity; removal does not restore them. Use clinical cyberware servicing for repair. Worn armor and dermal armor use the highest applicable SP, never their sum.
+    Protection remains inactive until every stage is complete. Close all incisions, check bleeding and infection, and inspect the cyberware tab of the body scanner. No neural calibration is required. Penetrations reduce SP and implant integrity; removal does not restore them. Use clinical cyberware servicing for repair. Worn armor and dermal armor stack as layers whose SP add up, up to the three strongest layers. A bullet meets the outermost layer first, and only the layers it goes through lose SP.
 nc-dermal-map-skin = SKIN

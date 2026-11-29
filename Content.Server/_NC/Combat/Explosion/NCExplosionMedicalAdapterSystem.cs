@@ -260,12 +260,12 @@ public sealed partial class NCExplosionMedicalAdapterSystem : EntitySystem
         IReadOnlySet<NCArmorSectionHandle>? exclusions,
         Dictionary<NCArmorSectionHandle, int> counts)
     {
-        if (!result.Applied || !result.Armor.Penetrated || result.Armor.AblationApplied <= 0)
+        if (!result.Applied || result.Armor.AblationApplied <= 0)
             return;
 
         foreach (var section in result.Armor.ParticipatingSections)
         {
-            if (exclusions?.Contains(section.Handle) == true)
+            if (exclusions?.Contains(section.Handle) == true || section.CurrentSpAfter >= section.CurrentSpBefore)
                 continue;
 
             counts[section.Handle] = counts.GetValueOrDefault(section.Handle) + 1;
