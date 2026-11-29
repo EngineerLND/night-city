@@ -303,6 +303,21 @@
     price: 90
     stock: 2
   # Edgerunner and evening wear.
+  - item: NCClothingOuterJacketEdgerunnerBlack
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerMaroon
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerRed
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerTurquoise
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerViolet
+    price: 450
+    stock: 2
   - item: ClothingHandsGlovesEdgeRunners
     price: 120
     stock: 2
