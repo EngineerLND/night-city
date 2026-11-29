@@ -259,4 +259,51 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     /// <summary>Humanity lost per second at the therapeutic concentration, for compounds that erode the mind.</summary>
     [DataField]
     public float HumanityLossPerSecondAtTherapeutic { get; private set; }
+
+    // Fight effects. One (or zero for the resistance) leaves the body as it is; a combat stimulant pushes past it.
+
+    [DataField]
+    public float MovementSpeedMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float MeleeDamageMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float MeleeAttackRateMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Gun spread multiplier; below one aims tighter, above one shakier.</summary>
+    [DataField]
+    public float GunSpreadMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float FireRateMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Share of a hit's trauma that does not make the body flinch, 0 to 0.9.</summary>
+    [DataField]
+    public float StaggerResistanceAtTherapeutic { get; private set; }
+
+    /// <summary>Multiplier on the trauma that gets past the armor; below one the body takes less.</summary>
+    [DataField]
+    public float IncomingTraumaMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    // Recovery. Compounds that heal the body instead of only easing it.
+
+    /// <summary>Multiplier on how fast wounds heal; from 2.5 even an open wound closes by itself.</summary>
+    [DataField]
+    public float WoundHealingMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Organ capacity restored per second, as a share of the organ, to every damaged organ.</summary>
+    [DataField]
+    public float OrganRepairPerSecondAtTherapeutic { get; private set; }
+
+    /// <summary>Neural integrity restored per second to every installed implant.</summary>
+    [DataField]
+    public float CyberwareRepairPerSecondAtTherapeutic { get; private set; }
+
+    /// <summary>
+    /// Poisons: organ capacity destroyed per second at the therapeutic concentration, by organ function. Unlike an
+    /// overdose this harm comes with an ordinary dose.
+    /// </summary>
+    [DataField]
+    public Dictionary<Content.Shared._NC.Medical.Anatomy.NCOrganFunctionType, float> OrganToxicityPerSecondAtTherapeutic { get; private set; } = new();
 }

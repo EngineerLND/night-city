@@ -262,6 +262,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         var ev = new GetMeleeDamageEvent(uid, new(component.Damage * Damageable.UniversalMeleeDamageModifier), new(), user, component.ResistanceBypass);
         RaiseLocalEvent(uid, ref ev);
 
+        // NC-Edit-Start: compounds in the attacker's body can make it hit harder.
+        var userDamage = new Content.Shared._NC.Medical.Pharmacology.NCGetUserMeleeDamageMultiplierEvent(1f);
+        RaiseLocalEvent(user, ref userDamage);
+        if (!MathHelper.CloseTo(userDamage.Multiplier, 1f))
+            ev.Damage *= userDamage.Multiplier;
+        // NC-Edit-End
+
         return DamageSpecifier.ApplyModifierSets(ev.Damage, ev.Modifiers);
     }
 
@@ -273,7 +280,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         var ev = new GetMeleeAttackRateEvent(uid, component.AttackRate, 1, user);
         RaiseLocalEvent(uid, ref ev);
 
-        return ev.Rate * ev.Multipliers;
+        // NC-Edit-Start: compounds in the attacker's body can make it strike faster.
+        var userRate = new Content.Shared._NC.Medical.Pharmacology.NCGetUserMeleeAttackRateMultiplierEvent(1f);
+        RaiseLocalEvent(user, ref userRate);
+        // NC-Edit-End
+
+        return ev.Rate * ev.Multipliers * userRate.Multiplier; // NC
     }
 
     public FixedPoint2 GetHeavyDamageModifier(EntityUid uid, EntityUid user, MeleeWeaponComponent? component = null)
