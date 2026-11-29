@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 using Content.Server.Database;
-using Content.Server.GameTicking;
+using Content.Shared.GameTicking;
 using Content.Server.GameTicking.Events;
 using Content.Server._NC.LivingCity.Time;
 using Robust.Shared.Asynchronous;
