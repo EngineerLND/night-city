@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Shared._NC.Fixers.Story;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -41,6 +42,7 @@ public sealed class NCFixerUiState(
     int reputation,
     int level,
     List<NCFixerOffer> offers,
+    List<NCFixerStoryOffer> story,
     NCFixerActiveMission? active,
     bool activeHere) : BoundUserInterfaceState
 {
@@ -49,6 +51,9 @@ public sealed class NCFixerUiState(
     public readonly int Reputation = reputation;
     public readonly int Level = level;
     public readonly List<NCFixerOffer> Offers = offers;
+
+    /// <summary>Story chapters this fixer can give the character now, shown above the regular jobs.</summary>
+    public readonly List<NCFixerStoryOffer> Story = story;
     public readonly NCFixerActiveMission? Active = active;
 
     /// <summary>The active mission was given by this fixer, so it can be abandoned or paid out here.</summary>

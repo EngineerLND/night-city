@@ -2036,6 +2036,23 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.ToTable("nc_round_snapshot_section", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.NCStoryState", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("integer")
+                        .HasColumnName("profile_id");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("payload");
+
+                    b.HasKey("ProfileId")
+                        .HasName("PK_nc_story_state");
+
+                    b.ToTable("nc_story_state", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.NCStreetReputation", b =>
                 {
                     b.Property<int>("ProfileId")
@@ -3179,6 +3196,16 @@ namespace Content.Server.Database.Migrations.Postgres
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_nc_round_snapshot_section_nc_round_snapshot_snapshot_id");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCStoryState", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.NCStoryState", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_nc_story_state_profile_profile_id");
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCStreetReputation", b =>

@@ -1,0 +1,132 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Test story: Jay needs eyes on Valentinos ground, then a shard out of their terminal. Whoever gets the shard
+# decides the ending: Jay uses it for a truce, the Insider pays more and Vance has to wash the money.
+# Story missions have weight 0 so they never appear in a fixer's random pool.
+
+- type: ncFixerMission
+  id: NCStoryQuietShardScout
+  fixer: NCFixerTabitha
+  tier: NCMissionTierLow
+  kind: Recon
+  name: nc-story-quiet-shard-scout
+  description: nc-story-quiet-shard-scout-desc
+  weight: 0
+  owner: Valentinos
+  reconPoints: 3
+  encounter: GangValentinosPost
+  reward: 1500
+  reputationGain: 3
+  reputationLoss: 2
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCStoryQuietShardForJay
+  fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-story-quiet-shard-for-jay
+  description: nc-story-quiet-shard-for-jay-desc
+  weight: 0
+  owner: Valentinos
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: GangValentinosPost
+  reward: 2500
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCStoryQuietShardForInsider
+  fixer: NCFixerInsider
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-story-quiet-shard-for-insider
+  description: nc-story-quiet-shard-for-insider-desc
+  weight: 0
+  owner: Valentinos
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: GangValentinosPost
+  reward: 4000
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCStoryQuietShardTruce
+  fixer: NCFixerTabitha
+  tier: NCMissionTierModerate
+  kind: Delivery
+  name: nc-story-quiet-shard-truce
+  description: nc-story-quiet-shard-truce-desc
+  weight: 0
+  itemFromFixer: true
+  dropAtMarker: true
+  failOnHostile: true
+  owner: Valentinos
+  item: NCMissionPeaceOffering
+  encounter: GangValentinosPost
+  reward: 3000
+  reputationGain: 6
+  reputationLoss: 4
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCStoryQuietShardLaunder
+  fixer: NCFixerVance
+  tier: NCMissionTierLow
+  kind: Laundering
+  name: nc-story-quiet-shard-launder
+  description: nc-story-quiet-shard-launder-desc
+  weight: 0
+  launderAmount: 4000
+  launderAccount: NCFixerVanceShell
+  reward: 600
+  reputationGain: 4
+  reputationLoss: 6
+  timeLimit: 1200
+
+- type: ncStoryline
+  id: NCStoryQuietShard
+  name: nc-story-quiet-shard-name
+  description: nc-story-quiet-shard-desc
+  chapters:
+  - id: scout
+    title: nc-story-quiet-shard-chapter-scout
+    options:
+    - mission: NCStoryQuietShardScout
+      next: shard
+  - id: shard
+    title: nc-story-quiet-shard-chapter-shard
+    delay: 1800 # half an hour of active world time: Jay checks what you saw
+    options:
+    - mission: NCStoryQuietShardForJay
+      choice: nc-story-quiet-shard-choice-jay
+      next: truce
+      retryDelay: 600
+    - mission: NCStoryQuietShardForInsider
+      choice: nc-story-quiet-shard-choice-insider
+      next: launder
+      setFlags: [ quiet-shard-sold-jay ]
+      retryDelay: 600
+  - id: truce
+    title: nc-story-quiet-shard-chapter-truce
+    delay: 3600
+    options:
+    - mission: NCStoryQuietShardTruce
+      ending: nc-story-quiet-shard-ending-truce
+      onFail: End
+      failText: nc-story-quiet-shard-ending-war
+      failFlags: [ quiet-shard-war ]
+  - id: launder
+    title: nc-story-quiet-shard-chapter-launder
+    delay: 1800
+    options:
+    - mission: NCStoryQuietShardLaunder
+      ending: nc-story-quiet-shard-ending-insider
+      onFail: End
+      failText: nc-story-quiet-shard-ending-broke
