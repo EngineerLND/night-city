@@ -473,3 +473,18 @@ nc-conversation-status-challenge = The fight is on. The talk waits for its outco
 nc-conversation-status-won = You won them over.
 nc-conversation-status-lost = The talk is over, and not in your favour.
 nc-conversation-status-hostile = Words are over. Weapons are out.
+
+## Hazards and traps
+
+nc-hazard-ash-warning = The ash burns your throat. A mask would help.
+nc-hazard-splinter-warning = Every breath is full of black glitter, and it cuts.
+nc-hazard-nanite-warning = The red haze crawls over your skin and starts to eat.
+nc-hazard-collapse-warning = Something above you creaks and groans — get clear!
+nc-hazard-collapse-hit = The ruin comes down on you!
+nc-hazard-pitfall = The ground gives way under your feet!
+nc-hazard-trap-live = [color=red]It looks live.[/color]
+nc-hazard-trap-disarmed = [color=green]It has been made safe.[/color]
+nc-hazard-trap-disarm-done = You make the trap safe.
+nc-hazard-control-hacking = You start rewiring the trap panel...
+nc-hazard-control-hacked = The panel goes dark. Every trap on it is off.
+nc-hazard-control-already = The panel is already dead.
