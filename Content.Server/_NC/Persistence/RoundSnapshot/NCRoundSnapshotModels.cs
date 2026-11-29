@@ -22,8 +22,16 @@ public sealed record NCRoundSnapshotSectionCapture(
     string Checksum);
 
 /// <summary>
+/// One owner, or one section type of one owner, whose state could not be captured this round.
+/// </summary>
+public sealed record NCRoundSnapshotFailedSection(string OwnerType, string OwnerId, string? SectionType);
+
+/// <summary>
 /// Synchronous collection event. Providers must read ECS state here and add immutable payloads only;
 /// the coordinator owns the single database write performed after all handlers return.
+/// A provider that cannot capture one owner or one of its sections reports it with <see cref="FailOwner"/> or
+/// <see cref="FailSection"/>: that part keeps its state from the previous committed snapshot while the rest of the
+/// world is written. <see cref="Fail"/> is reserved for errors that make the whole snapshot untrustworthy.
 /// </summary>
 public sealed class NCRoundSnapshotCaptureEvent(
     Guid snapshotId,
@@ -34,6 +42,8 @@ public sealed class NCRoundSnapshotCaptureEvent(
     private readonly List<string> _errors = [];
     private readonly HashSet<(string SectionType, string OwnerType, string OwnerId, int ChunkIndex)> _keys = [];
     private readonly HashSet<int> _deletedCharacterIds = [];
+    private readonly List<NCRoundSnapshotFailedSection> _failedSections = [];
+    private readonly List<string> _sectionErrors = [];
 
     public Guid SnapshotId { get; } = snapshotId;
     public NCSessionEpoch Epoch { get; } = epoch;
@@ -41,6 +51,8 @@ public sealed class NCRoundSnapshotCaptureEvent(
     public IReadOnlyList<NCRoundSnapshotSectionCapture> Sections => _sections;
     public IReadOnlyList<string> Errors => _errors;
     public IReadOnlySet<int> DeletedCharacterIds => _deletedCharacterIds;
+    public IReadOnlyList<NCRoundSnapshotFailedSection> FailedSections => _failedSections;
+    public IReadOnlyList<string> SectionErrors => _sectionErrors;
 
     /// <summary>
     /// Marks a profile for deletion in the same transaction that publishes this snapshot.
@@ -75,6 +87,10 @@ public sealed class NCRoundSnapshotCaptureEvent(
             return false;
         }
 
+        // A failed part is carried from the previous snapshot as a whole and never mixed with fresh chunks.
+        if (IsFailed(sectionType, ownerType, ownerId))
+            return false;
+
         _sections.Add(new NCRoundSnapshotSectionCapture(
             sectionType,
             ownerType,
@@ -91,6 +107,56 @@ public sealed class NCRoundSnapshotCaptureEvent(
     {
         if (!string.IsNullOrWhiteSpace(error))
             _errors.Add(error);
+    }
+
+    /// <summary>
+    /// Keeps every section of one owner from the previous committed snapshot. Use it when the owner's sections
+    /// depend on each other, such as a character's body and belongings, so old and new state never mix.
+    /// </summary>
+    public void FailOwner(string ownerType, string ownerId, string error)
+    {
+        AddFailure(new NCRoundSnapshotFailedSection(ownerType, ownerId, null), error);
+    }
+
+    /// <summary>
+    /// Keeps one section type of one owner, every chunk of it, from the previous committed snapshot.
+    /// </summary>
+    public void FailSection(string sectionType, string ownerType, string ownerId, string error)
+    {
+        AddFailure(new NCRoundSnapshotFailedSection(ownerType, ownerId, sectionType), error);
+    }
+
+    private void AddFailure(NCRoundSnapshotFailedSection failure, string error)
+    {
+        if (string.IsNullOrWhiteSpace(failure.OwnerType) || failure.OwnerType.Length > 64 ||
+            string.IsNullOrWhiteSpace(failure.OwnerId) || failure.OwnerId.Length > 128 ||
+            failure.SectionType is { } type && (string.IsNullOrWhiteSpace(type) || type.Length > 64))
+        {
+            Fail($"Invalid failed snapshot section {failure.SectionType}/{failure.OwnerType}/{failure.OwnerId}: {error}");
+            return;
+        }
+
+        _sectionErrors.Add(error);
+        if (!_failedSections.Contains(failure))
+            _failedSections.Add(failure);
+        _sections.RemoveAll(section => Matches(failure, section.SectionType, section.OwnerType, section.OwnerId));
+    }
+
+    private bool IsFailed(string sectionType, string ownerType, string ownerId)
+    {
+        foreach (var failure in _failedSections)
+        {
+            if (Matches(failure, sectionType, ownerType, ownerId))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool Matches(NCRoundSnapshotFailedSection failure, string sectionType, string ownerType, string ownerId)
+    {
+        return failure.OwnerType == ownerType && failure.OwnerId == ownerId &&
+               (failure.SectionType == null || failure.SectionType == sectionType);
     }
 
     public static string Hash(string value) =>

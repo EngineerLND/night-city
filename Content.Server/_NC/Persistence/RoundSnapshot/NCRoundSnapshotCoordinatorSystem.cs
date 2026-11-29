@@ -94,6 +94,14 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
             return;
         }
 
+        // Parts that could not be captured keep their previous committed state instead of voiding the world.
+        if (capture.SectionErrors.Count != 0)
+        {
+            LastError = string.Join(" ", capture.SectionErrors);
+            Log.Error($"Round snapshot {LastSnapshotId} keeps {capture.FailedSections.Count} part(s) from the " +
+                      $"previous snapshot: {LastError}");
+        }
+
         State = NCRoundSnapshotCoordinatorState.Writing;
         var sections = capture.Sections
             .Select(value => new NCRoundSnapshotSectionWrite(
@@ -120,7 +128,10 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
             sections,
             capture.DeletedCharacterIds.ToArray(),
             RetainedSnapshots,
-            CharacterOwnerType);
+            CharacterOwnerType,
+            capture.FailedSections
+                .Select(value => new NCRoundSnapshotCarry(value.OwnerType, value.OwnerId, value.SectionType))
+                .ToArray());
         _pendingCommit = CommitAsync(request);
         args.AddPendingWrite(_pendingCommit);
     }
