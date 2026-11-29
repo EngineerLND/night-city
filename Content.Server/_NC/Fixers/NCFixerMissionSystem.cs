@@ -10,6 +10,7 @@ using Content.Server.GameTicking;
 using Content.Shared._NC.City.Map;
 using Content.Shared._NC.Coordinates.Systems;
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.DoAfter;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
@@ -71,14 +72,20 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     [Dependency] private NCMissionGuardSystem _guards = default!;
     [Dependency] private NCAmbientDefenseSystem _ambient = default!;
 
-    private readonly Dictionary<string, List<ProtoId<NCFixerMissionPrototype>?>> _offers = new();
-    private readonly Dictionary<string, TimeSpan> _nextRefresh = new();
+    private readonly Dictionary<(ProtoId<NCFixerPrototype> Fixer, int Profile), OfferList> _offers = new();
     private readonly Dictionary<int, ActiveMission> _active = new();
     private readonly Dictionary<EntityUid, int> _greetings = new();
     private readonly List<EntityUid> _cleanup = new();
     private int _nextMissionId = 1;
     private TimeSpan _nextCheck;
     private TimeSpan _nextCleanup;
+
+    /// <summary>One character's pool of jobs at one fixer.</summary>
+    private sealed class OfferList
+    {
+        public readonly List<ProtoId<NCFixerMissionPrototype>?> Missions = new();
+        public TimeSpan NextRefresh;
+    }
 
     private sealed class ActiveMission
     {
@@ -102,7 +109,16 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public readonly List<EntityUid> Spawned = new();
 
         /// <summary>The body currently carrying this mission's window and action.</summary>
-        public EntityUid? InfoBody;
+        /// <summary>Mind to the body that carries the job window, for the leader and every member.</summary>
+        public readonly Dictionary<EntityUid, EntityUid> InfoBodies = new();
+
+        public readonly List<CrewMember> Crew = new();
+
+        /// <summary>Profiles the leader invited who have not joined yet.</summary>
+        public readonly HashSet<int> Invited = new();
+
+        /// <summary>Every place the job guards, so joining members can bring reinforcements there.</summary>
+        public readonly List<(ProtoId<NCFixerEncounterPrototype> Encounter, EntityUid Place)> EncounterPlaces = new();
 
         /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
         public int[] Delivered = [];
@@ -115,6 +131,10 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCFixerComponent, NCFixerAcceptMessage>(OnAccept);
         SubscribeLocalEvent<NCFixerComponent, NCFixerAbandonMessage>(OnAbandon);
         SubscribeLocalEvent<NCFixerComponent, NCFixerCollectPaymentMessage>(OnCollectPayment);
+        SubscribeLocalEvent<NCFixerComponent, NCFixerInviteMessage>(OnInvite);
+        SubscribeLocalEvent<NCFixerComponent, NCFixerJoinCrewMessage>(OnJoinCrew);
+        SubscribeLocalEvent<NCConversationComponent, NCConversationAttemptEvent>(OnConversationAttempt);
+        SubscribeLocalEvent<NCConversationComponent, NCConversationEndedEvent>(OnConversationEnded);
         SubscribeLocalEvent<MobStateComponent, NCCityMapCollectMarkersEvent>(OnCollectMarkers);
         SubscribeLocalEvent<NCMissionTerminalComponent, ActivateInWorldEvent>(OnTerminalActivated);
         SubscribeLocalEvent<NCMissionTerminalComponent, NCMissionHackDoAfterEvent>(OnTerminalHacked);
@@ -126,8 +146,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _offers.Clear();
-        _nextRefresh.Clear();
         _active.Clear();
+        _crewOf.Clear();
         _greetings.Clear();
         _cleanup.Clear();
     }
@@ -165,42 +185,75 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     #region Offers
 
-    /// <summary>The missions a fixer offers now; taken slots are null until the next refresh.</summary>
-    public IReadOnlyList<ProtoId<NCFixerMissionPrototype>?> GetOffers(ProtoId<NCFixerPrototype> fixer)
+    /// <summary>
+    /// The missions a fixer offers this character: a pool of up to the fixer's offer count, drawn only from jobs
+    /// the character can take now (staff of the employer, enough street reputation, and a map that has what the
+    /// job needs). An empty slot is filled on the next look; a completed job, or the fixer's refresh interval,
+    /// draws the whole pool again.
+    /// </summary>
+    public IReadOnlyList<ProtoId<NCFixerMissionPrototype>?> GetOffers(ProtoId<NCFixerPrototype> fixer, EntityUid user)
     {
-        var now = _timing.CurTime;
-        if (_offers.TryGetValue(fixer, out var offers) && now < _nextRefresh.GetValueOrDefault(fixer))
-            return offers;
+        if (!_reputation.TryGetProfile(user, out var profileId) || !CanWorkFor(fixer, user))
+            return [];
 
-        var prototype = _prototypes.Index(fixer);
-        offers = new List<ProtoId<NCFixerMissionPrototype>?>();
-        for (var i = 0; i < prototype.Offers; i++)
-            offers.Add(Draw(fixer, offers));
+        var offers = GetOfferList(fixer, profileId);
+        var reputation = _reputation.GetReputation(profileId);
+        ProtoId<NCFixerMissionPrototype>? current = TryGetMission(profileId, out var active) ? (ProtoId<NCFixerMissionPrototype>?) active.Mission : null;
+        for (var slot = 0; slot < offers.Missions.Count; slot++)
+        {
+            offers.Missions[slot] ??= Draw(fixer, offers.Missions, current, user, reputation);
+        }
 
-        _offers[fixer] = offers;
-        _nextRefresh[fixer] = now + prototype.RefreshInterval;
-        return offers;
+        return offers.Missions;
     }
 
-    /// <summary>Puts a specific mission of the fixer into an offer slot.</summary>
-    public bool TrySetOffer(ProtoId<NCFixerPrototype> fixer, int slot, ProtoId<NCFixerMissionPrototype> mission)
+    /// <summary>Puts a specific mission of the fixer into one of the character's offer slots.</summary>
+    public bool TrySetOffer(ProtoId<NCFixerPrototype> fixer, EntityUid user, int slot, ProtoId<NCFixerMissionPrototype> mission)
     {
-        GetOffers(fixer);
-        if (!_offers.TryGetValue(fixer, out var offers) || slot < 0 || slot >= offers.Count ||
+        if (!_reputation.TryGetProfile(user, out var profileId) ||
             !_prototypes.TryIndex(mission, out var prototype) || prototype.Fixer != fixer)
         {
             return false;
         }
 
-        offers[slot] = mission;
+        var offers = GetOfferList(fixer, profileId);
+        if (slot < 0 || slot >= offers.Missions.Count)
+            return false;
+
+        offers.Missions[slot] = mission;
         return true;
     }
 
-    private ProtoId<NCFixerMissionPrototype>? Draw(string fixer, List<ProtoId<NCFixerMissionPrototype>?> taken)
+    private OfferList GetOfferList(ProtoId<NCFixerPrototype> fixer, int profileId)
+    {
+        var now = _timing.CurTime;
+        var prototype = _prototypes.Index(fixer);
+        if (!_offers.TryGetValue((fixer, profileId), out var offers) || now >= offers.NextRefresh)
+        {
+            offers = new OfferList { NextRefresh = now + prototype.RefreshInterval };
+            _offers[(fixer, profileId)] = offers;
+        }
+
+        while (offers.Missions.Count < prototype.Offers)
+        {
+            offers.Missions.Add(null);
+        }
+
+        return offers;
+    }
+
+    private ProtoId<NCFixerMissionPrototype>? Draw(
+        ProtoId<NCFixerPrototype> fixer,
+        List<ProtoId<NCFixerMissionPrototype>?> taken,
+        ProtoId<NCFixerMissionPrototype>? current,
+        EntityUid user,
+        int reputation)
     {
         var pool = _prototypes.EnumeratePrototypes<NCFixerMissionPrototype>()
-            .Where(mission => mission.Fixer == fixer && mission.Weight > 0 && !taken.Contains(mission.ID) &&
-                              IsAvailable(mission, null))
+            .Where(mission => mission.Fixer == fixer && mission.Weight > 0 &&
+                              reputation >= mission.MinimumReputation &&
+                              !taken.Contains(mission.ID) && current?.Id != mission.ID &&
+                              IsAvailable(mission, user))
             .ToList();
         if (pool.Count == 0)
             return null;
@@ -249,7 +302,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         {
             NCFixerMissionKind.Delivery when mission.DropAtMarker => PickMarker(NCMissionMarkerKind.DeadDrop, DropOwner(mission), null) != null,
             NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection =>
-                FindFixerDrop(mission.Fixer) != null,
+                FindFixerDrop(mission.DropFixer ?? mission.Fixer) != null,
             _ => true,
         };
     }
@@ -365,13 +418,42 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     /// <summary>Gives the user the mission in an offer slot of this fixer.</summary>
     public bool TryAccept(Entity<NCFixerComponent> fixer, int slot, EntityUid user)
     {
-        if (!_reputation.TryGetProfile(user, out var profileId) ||
-            !_minds.TryGetMind(user, out var mindId, out _))
+        if (!_reputation.TryGetProfile(user, out var profileId))
+            return false;
+
+        // Outsiders have no pool at a corporate board; say why instead of failing silently.
+        if (!CanWorkFor(fixer.Comp.Fixer, user))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            return false;
+        }
+
+        var offers = GetOffers(fixer.Comp.Fixer, user);
+        if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
+            !TryAcceptMission(fixer, missionId, user))
         {
             return false;
         }
 
-        if (_active.ContainsKey(profileId))
+        if (_offers.TryGetValue((fixer.Comp.Fixer, profileId), out var list))
+            list.Missions[slot] = null;
+        return true;
+    }
+
+    /// <summary>
+    /// Gives the user one specific mission of this fixer, whether it comes from the offer pool or from a story.
+    /// </summary>
+    public bool TryAcceptMission(Entity<NCFixerComponent> fixer, ProtoId<NCFixerMissionPrototype> missionId, EntityUid user)
+    {
+        if (!_reputation.TryGetProfile(user, out var profileId) ||
+            !_minds.TryGetMind(user, out var mindId, out _) ||
+            !_prototypes.TryIndex(missionId, out var mission) ||
+            mission.Fixer != fixer.Comp.Fixer)
+        {
+            return false;
+        }
+
+        if (TryGetMission(profileId, out _))
         {
             _popup.PopupEntity(Loc.GetString("nc-fixer-already-busy"), fixer, user);
             return false;
@@ -380,13 +462,6 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
             _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
-            return false;
-        }
-
-        var offers = GetOffers(fixer.Comp.Fixer);
-        if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
-            !_prototypes.TryIndex(missionId, out var mission))
-        {
             return false;
         }
 
@@ -413,8 +488,6 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return false;
         }
 
-        if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
-            list[slot] = null;
         _active[profileId] = active;
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
@@ -473,7 +546,17 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
             active.Objective = objective;
             active.Item = SpawnMissionEntity(active, item, Transform(objective).Coordinates);
-            if (mission.Kind is NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating)
+            if (mission.Kind == NCFixerMissionKind.Talk)
+            {
+                if (mission.Conversation is not { } conversation)
+                    return false;
+
+                active.Target = active.Item;
+                AddComp(active.Item.Value, new NCConversationComponent { Conversation = conversation });
+                _guards.MakeGuard(active.Item.Value, active.Id,
+                    mission.Encounter is { } talkEncounter ? _prototypes.Index(talkEncounter) : null);
+            }
+            else if (mission.Kind is NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating)
             {
                 active.Target = active.Item;
                 _guards.MakeGuard(active.Item.Value, active.Id,
@@ -492,7 +575,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     SpawnEncounter(active, buyers, dropMarker, taker);
                 break;
             case NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection:
-                active.Drop = FindFixerDrop(mission.Fixer);
+                active.Drop = FindFixerDrop(mission.DropFixer ?? mission.Fixer);
                 if (active.Drop == null)
                     return false;
                 break;
@@ -517,6 +600,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         if (!_prototypes.TryIndex(encounterId, out var encounter))
             return;
+
+        active.EncounterPlaces.Add((encounterId, objective));
 
         // People already standing at the place without a mission become the mission's defenders.
         if (_ambient.TryAdopt(objective, active.Id, active.Spawned))
@@ -550,7 +635,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return;
         }
 
-        if (mission.FailOnHostile && AnyGuardHostile(active))
+        if ((mission.FailOnHostile || mission.Kind == NCFixerMissionKind.Talk) && AnyGuardHostile(active))
         {
             Fail(active, mission, Loc.GetString("nc-fixer-mission-hostile", ("mission", Loc.GetString(mission.Name))));
             return;
@@ -588,6 +673,11 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 else if (_mobState.IsCritical(victim))
                     Complete(active, mission);
                 break;
+            case NCFixerMissionKind.Talk:
+                // The conversation decides the outcome; a dead or downed partner ends the talks.
+                if (active.Target is not { } partner || TerminatingOrDeleted(partner) || _mobState.IsIncapacitated(partner))
+                    Fail(active, mission, Loc.GetString("nc-fixer-mission-talk-partner-lost", ("mission", Loc.GetString(mission.Name))));
+                break;
             case NCFixerMissionKind.Collection:
                 // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
                 if (active.Drop is { } collectionDrop && !Deleted(collectionDrop))
@@ -616,8 +706,16 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
-        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Completed, mission.Reward));
-        _reputation.AddReputation(active.ProfileId, mission.ReputationGain);
+        // The whole crew earns the reputation and a fresh pool drawn with it; the money goes to the leader.
+        foreach (var profile in Profiles(active).ToList())
+        {
+            var leader = profile == active.ProfileId;
+            RaiseLocalEvent(new NCFixerMissionEvent(profile, active.Fixer, mission.ID, NCFixerMissionOutcome.Completed,
+                leader ? mission.Reward : 0, leader));
+            _reputation.AddReputation(profile, mission.ReputationGain);
+            _offers.Remove((active.Fixer, profile));
+        }
+
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
 
@@ -656,8 +754,13 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Fail(ActiveMission active, NCFixerMissionPrototype mission, string message)
     {
-        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Failed, 0));
-        _reputation.AddReputation(active.ProfileId, -mission.ReputationLoss);
+        foreach (var profile in Profiles(active).ToList())
+        {
+            RaiseLocalEvent(new NCFixerMissionEvent(profile, active.Fixer, mission.ID, NCFixerMissionOutcome.Failed, 0,
+                profile == active.ProfileId));
+            _reputation.AddReputation(profile, -mission.ReputationLoss);
+        }
+
         Notify(active, message);
         if (mission.Kind == NCFixerMissionKind.Laundering && active.LaunderTarget != null)
             TakeBackLaundering(active, mission);
@@ -669,6 +772,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         _active.Remove(active.ProfileId);
         ClearMissionInfo(active);
+        ForgetCrew(active);
         Cleanup(active);
     }
 
@@ -734,10 +838,13 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Notify(ActiveMission active, string message)
     {
-        if (TryComp<MindComponent>(active.Mind, out var mind) && mind.UserId is { } userId &&
-            _players.TryGetSessionById(userId, out var session))
+        foreach (var mindId in Minds(active))
         {
-            _chat.DispatchServerMessage(session, message);
+            if (TryComp<MindComponent>(mindId, out var mind) && mind.UserId is { } userId &&
+                _players.TryGetSessionById(userId, out var session))
+            {
+                _chat.DispatchServerMessage(session, message);
+            }
         }
     }
 
@@ -819,7 +926,15 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void OnAbandon(Entity<NCFixerComponent> ent, ref NCFixerAbandonMessage args)
     {
-        if (_reputation.TryGetProfile(args.Actor, out var profileId) &&
+        // A member walks away alone; only the leader can call the whole job off.
+        if (_reputation.TryGetProfile(args.Actor, out var memberProfile) &&
+            _crewOf.TryGetValue(memberProfile, out var leaderProfile) &&
+            _active.TryGetValue(leaderProfile, out var crewJob) &&
+            crewJob.Fixer == ent.Comp.Fixer)
+        {
+            TryLeaveCrew(memberProfile, args.Actor);
+        }
+        else if (_reputation.TryGetProfile(args.Actor, out var profileId) &&
             _active.TryGetValue(profileId, out var active) &&
             active.Fixer == ent.Comp.Fixer &&
             active.Status == NCFixerMissionStatus.Active &&
@@ -860,7 +975,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         mission = default;
         status = default;
-        if (!_active.TryGetValue(profileId, out var active))
+        if (!TryGetMission(profileId, out var active))
             return false;
 
         mission = active.Mission;
@@ -871,7 +986,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     /// <summary>Entities spawned for a character's current mission: the item or target first, then defenders.</summary>
     public IReadOnlyList<EntityUid> GetMissionEntities(int profileId)
     {
-        return _active.TryGetValue(profileId, out var active) ? active.Spawned : [];
+        return TryGetMission(profileId, out var active) ? active.Spawned : [];
     }
 
     private void OnUiOpened(Entity<NCFixerComponent> ent, ref BoundUIOpenedEvent args)
@@ -881,26 +996,36 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void UpdateUi(Entity<NCFixerComponent> ent)
+    public void UpdateUi(Entity<NCFixerComponent> ent)
     {
         foreach (var actor in _ui.GetActors(ent.Owner, NCFixerUiKey.Key).ToList())
         {
             _reputation.TryGetProfile(actor, out var profileId);
             var reputation = _reputation.GetReputation(profileId);
-            var offers = GetOffers(ent.Comp.Fixer);
-            var employee = CanWorkFor(ent.Comp.Fixer, actor);
+            var offers = GetOffers(ent.Comp.Fixer, actor);
             var lines = new List<NCFixerOffer>();
             for (var slot = 0; slot < offers.Count; slot++)
             {
+                // Reputation lost after the pool was drawn locks a job until the next draw.
                 if (offers[slot] is { } id && _prototypes.TryIndex(id, out var prototype))
-                    lines.Add(new NCFixerOffer(slot, id, !employee || reputation < prototype.MinimumReputation));
+                    lines.Add(new NCFixerOffer(slot, id, reputation < prototype.MinimumReputation));
             }
+
+            var story = new NCFixerCollectStoryOffersEvent(ent.Comp.Fixer, actor);
+            RaiseLocalEvent(story);
 
             NCFixerActiveMission? current = null;
             var here = false;
-            if (_active.TryGetValue(profileId, out var active))
+            var candidates = new List<NCFixerCrewCandidate>();
+            if (TryGetMission(profileId, out var active))
             {
                 here = active.Fixer == ent.Comp.Fixer;
+                var leader = active.ProfileId == profileId;
+                var crew = Minds(active)
+                    .Select(mind => CompOrNull<MindComponent>(mind)?.OwnedEntity)
+                    .OfType<EntityUid>()
+                    .Select(Name)
+                    .ToList();
                 current = new NCFixerActiveMission(
                     active.Mission,
                     active.Fixer,
@@ -908,17 +1033,27 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     active.Status == NCFixerMissionStatus.Active ? active.Deadline - _timing.CurTime : TimeSpan.Zero,
                     Describe(active.Objective),
                     Describe(active.Drop),
-                    active.TargetName);
+                    active.TargetName,
+                    leader,
+                    crew);
+                if (here && leader)
+                    candidates = GetCandidates(ent, actor, active);
             }
 
-            _ui.SetUiState(ent.Owner, NCFixerUiKey.Key, new NCFixerUiState(
+            var invites = current == null ? GetInvites(ent, actor, profileId) : new List<NCFixerCrewInvite>();
+
+            // The pool, reputation and crew are personal, so each viewer gets its own window.
+            _ui.ServerSendUiMessage(ent.Owner, NCFixerUiKey.Key, new NCFixerUiState(
                 ent.Comp.Fixer,
                 _greetings.GetValueOrDefault(ent.Owner),
                 reputation,
                 _reputation.GetLevel(reputation),
                 lines,
+                story.Offers,
                 current,
-                here));
+                here,
+                candidates,
+                invites), actor);
         }
     }
 
@@ -926,7 +1061,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void OnCollectMarkers(Entity<MobStateComponent> ent, ref NCCityMapCollectMarkersEvent args)
     {
         if (!_reputation.TryGetProfile(ent, out var profileId) ||
-            !_active.TryGetValue(profileId, out var active) ||
+            !TryGetMission(profileId, out var active) ||
             active.Status != NCFixerMissionStatus.Active)
         {
             return;

@@ -442,3 +442,120 @@ nc-fixer-mission-vlad-reclamation-rent = Аренда в Reclamation Zone
 nc-fixer-mission-vlad-reclamation-rent-desc = 6th Street ведёт книгу тех, кто платит им за жильё в пустых домах Reclamation Zone. Уничтожь её, и половина зоны перестанет платить.
 nc-fixer-mission-botha-reclamation-arms = Оружие ополчения
 nc-fixer-mission-botha-reclamation-arms-desc = 6th Street спрятали военный прототип в одном из своих пустых кварталов в Reclamation Zone. Покупатель хочет получить его раньше, чем они разберутся, как им пользоваться.
+
+## Команды
+
+nc-fixer-crew-members = Команда: {$members}
+nc-fixer-crew-invite-title = Позвать в команду (до 4 человек, с каждым охраны больше):
+nc-fixer-crew-invite = Позвать
+nc-fixer-crew-invitation = {$leader} зовёт тебя в дело: {$mission}
+nc-fixer-crew-join = Вступить
+nc-fixer-crew-leave = Покинуть команду
+nc-fixer-crew-invited = {$leader} зовёт тебя в команду. Поговори с фиксером, чтобы вступить.
+nc-fixer-crew-invite-sent = Приглашение отправлено: {$member}.
+nc-fixer-crew-joined = {$member} в команде. Ждите на деле больше гостей.
+nc-fixer-crew-left = {$member} больше не в команде.
+nc-fixer-crew-you-left = Ты больше не в команде. Дело продолжается без тебя.
+
+## Разговоры
+
+nc-fixer-kind-talk = Разговор
+nc-fixer-mission-talk-partner-lost = {$mission}: тот, с кем надо было говорить, лежит. Разговор окончен.
+nc-fixer-mission-talk-lost = {$mission}: разговор ни к чему не привёл. С тобой больше не говорят.
+nc-fixer-talk-stranger = Тебя тут не знают и знать не хотят.
+nc-conversation-verb = Поговорить
+nc-conversation-rapport = Впечатление: {$rapport} из {$goal}
+nc-conversation-no-money = Для этого на счёте нужно {$cost} эдди.
+nc-conversation-challenge = Кто-то выходит драться с тобой!
+nc-conversation-choice-cost = {$text} ({$cost} эдди)
+nc-conversation-choice-challenge = {$text} (драка)
+nc-conversation-status-challenge = Идёт драка. Разговор ждёт, чем она кончится.
+nc-conversation-status-won = Удалось их убедить.
+nc-conversation-status-lost = Разговор окончен, и не в твою пользу.
+nc-conversation-status-hostile = Слова кончились. В ход идёт оружие.
+
+## Опасности и ловушки
+
+nc-hazard-ash-warning = Пепел дерёт горло. Маска бы не помешала.
+nc-hazard-splinter-warning = Каждый вдох полон чёрных блёсток, и они режут.
+nc-hazard-nanite-warning = Красная дымка ползёт по коже и начинает её есть.
+nc-hazard-collapse-warning = Над головой что-то трещит и стонет — уходи оттуда!
+nc-hazard-collapse-hit = Руины обрушиваются прямо на тебя!
+nc-hazard-pitfall = Земля проваливается под ногами!
+nc-hazard-trap-live = [color=red]Похоже, оно под напряжением.[/color]
+nc-hazard-trap-disarmed = [color=green]Обезврежено.[/color]
+nc-hazard-trap-disarm-done = Ловушка обезврежена.
+nc-hazard-control-hacking = Ты начинаешь перекидывать провода в пульте ловушек...
+nc-hazard-control-hacked = Пульт гаснет. Все ловушки на нём выключены.
+nc-hazard-control-already = Пульт уже мёртв.
+ent-NCHazardAshCloud = токсичный пепел
+    .desc = Медленный серый занос из всего, что когда-то сгорело. Режет глаза и лёгкие.
+ent-NCHazardSplinterDust = углеволоконная пыль
+    .desc = Блестящая чёрная пыль из разбитого композита. Каждый вдох режет.
+ent-NCHazardNaniteFog = нанитовый туман
+    .desc = Красная дымка, что движется против ветра. Ест кожу, ткань и хром одинаково.
+ent-NCHazardCollapse = неустойчивые руины
+    .desc = Над этим местом руины вот-вот рухнут.
+ent-NCHazardRubble = обломки
+    .desc = Бетон, арматура и чья-то кухня, только что упавшие сверху.
+ent-NCHazardPitfall = треснувшая земля
+    .desc = Земля здесь в трещинах. Иди шагом, не беги.
+ent-NCHazardShockPlate = плита на полу
+    .desc = Стальная плита, прикрученная к полу, под ней тянутся кабели.
+ent-NCHazardBladeArm = лезвие-манипулятор
+    .desc = Списанная промышленная рука с заточенным лезвием, крутится по датчику движения.
+ent-NCHazardTrapPanel = пульт ловушек
+    .desc = Самодельный пульт, от которого кабели идут к каждой ловушке. Их можно выключить.
+
+## Боссы
+
+nc-boss-ripper-engage = Свежее мясо для Копателей! Иди сюда, СЮДА!
+nc-boss-ripper-shotgun = Хлоп — и рука раскрылась!
+nc-boss-ripper-grenade = Лови!
+nc-boss-ripper-swarm = Чуешь? Это мои красные дружочки. Они ГОЛОДНЫЕ.
+nc-boss-ripper-summon = Копатели! Ко мне, бесполезные крысы!
+nc-boss-ripper-desperate = Нет... нет-нет, я не закончил, я ещё НЕ ЗАКОНЧИЛ!
+nc-boss-skippy-lights = *щиток искрит, и свет гаснет*
+nc-boss-skippy-pounce = *низкое рычание из темноты*
+nc-boss-skippy-hurt = *Скиппи воет*
+ent-NCMobDiggerWorker = копатель
+    .desc = Тощая уличная крыса в грязной коже. Риппера боится больше, чем тебя.
+ent-NCMobDiggerGuard = копатель-охранник
+    .desc = Копатель, который прожил достаточно, чтобы получить бронепластины и винтовку. Всё ещё боится, но уже другого.
+ent-NCMobRipperTalk = Риппер
+    .desc = Тощий, бритоголовый, весь из локтей и дёргающихся пальцев, в чёрно-красной коже Maelstrom. Хромированная рука, в которой что-то сложено.
+ent-NCMobBossRipper = Риппер
+    .desc = Босс мусорщиков Maelstrom в Хот-зоне: на взводе, под кайфом и опасен. Когти в хромированной руке и рой в крови.
+ent-NCMobBossSkippy = Скиппи
+    .desc = Высокая, тяжёлая женщина в коже в собачьих пятнах, с дешёвыми собачьими ушами, шипастым ошейником-цепью и подпиленными зубами. Её глаза светятся в темноте.
+ent-NCBossBowlingBall = шар для боулинга
+    .desc = Семь килограммов смолы, брошенные изо всех сил.
+
+## The Forlorn Hope
+
+nc-fixer-marianne-name = Марианна Фримен
+nc-fixer-marianne-desc = Управляющая и барменша The Forlorn Hope — бара наёмников для ветеранов и уличных соло. Крепкая как гвоздь, за словом в карман не лезет и опекает каждого молодого раннера, переступившего её порог. В её баре строгий запрет на грязный брейнданс и долгая память на тех, кто угрожает её семье.
+nc-fixer-marianne-greeting-1 = «Садись, чумба. Кухня открыта, и я тоже слушаю.»
+nc-fixer-marianne-greeting-2 = «По тебе видно: нужна выпивка и повод. Есть и то, и другое.»
+nc-fixer-marianne-greeting-3 = «Семья заботится о семье. Сегодня — это ты.»
+nc-fixer-harry-name = Гарри по прозвищу Креветка
+nc-fixer-harry-desc = Маленькая женщина с цепким взглядом, тростью и очками в роговой оправе, с самой опасной улыбкой в Найт-Сити. Легенда среди аферистов, клянётся, что давно на пенсии. Никто не верит, и меньше всех — её жертвы.
+nc-fixer-harry-greeting-1 = «О, новое лицо. Прелестно. Лица так полезны.»
+nc-fixer-harry-greeting-2 = «Весь фокус, дорогуша, в том, чтобы они думали, будто это их идея.»
+nc-fixer-harry-greeting-3 = «На пенсии? Конечно, на пенсии. Присаживайся.»
+nc-fixer-valence-name = Валенс
+nc-fixer-valence-desc = Худой, бледный бывший Копатель, когда-то таскавший лом через Хот-зону для Риппера. Теперь разносит напитки в Hope и знает каждый тоннель под руинами.
+nc-fixer-valence-greeting-1 = «...вы те, кому доверяет Марианна? Ладно. Ладно.»
+nc-fixer-valence-greeting-2 = «Маска на лице, манжеты в изоленте, глаза открыты. Только так там и живут.»
+ent-NCFixerMarianne = Марианна Фримен
+    .desc = Высокая женщина со светящимися розовыми волосами, зелёными глазами и хромированной рукой, которая не прольёт ни капли.
+ent-NCFixerHarry = Гарри по прозвищу Креветка
+    .desc = Маленькая женщина в тёмно-синем пиджаке, опирается на стальную трость и улыбается так, будто знает то, чего не знаешь ты.
+ent-NCFixerValence = Валенс
+    .desc = Очень худой, бледный официант с противосмоговой маской на шее.
+ent-NCFixerDeadDropMarianne = шкафчик в подсобке Hope
+    .desc = Шкафчик в подсобке The Forlorn Hope. Оставленное здесь попадает к Марианне.
+ent-NCFixerDeadDropHarry = сумка для документов Гарри
+    .desc = Потёртая сумка из синтокожи. Гарри знает, что в неё кладут.
+ent-NCHopeProfessor = Джон «Профессор» Фримен
+    .desc = Пожилой мужчина с седыми волосами и кабелем от виска к четырёхногому кибер-креслу. Тихий, стальной, осторожный.

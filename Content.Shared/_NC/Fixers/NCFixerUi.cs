@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Shared._NC.Fixers.Story;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -32,8 +33,22 @@ public sealed record NCFixerActiveMission(
     TimeSpan TimeLeft,
     NCMissionPlace? Objective,
     NCMissionPlace? Drop,
-    string? TargetName);
+    string? TargetName,
+    bool Leader,
+    List<string> Crew);
 
+/// <summary>A player standing at the fixer whom the leader can invite into the crew.</summary>
+[Serializable, NetSerializable]
+public sealed record NCFixerCrewCandidate(NetEntity Entity, string Name);
+
+/// <summary>An invitation into another player's crew for a job of this fixer.</summary>
+[Serializable, NetSerializable]
+public sealed record NCFixerCrewInvite(int Leader, string LeaderName, ProtoId<NCFixerMissionPrototype> Mission);
+
+/// <summary>
+/// The fixer window of one player. Sent to each viewer on its own, because the job pool, reputation and crew
+/// are personal.
+/// </summary>
 [Serializable, NetSerializable]
 public sealed class NCFixerUiState(
     ProtoId<NCFixerPrototype> fixer,
@@ -41,18 +56,30 @@ public sealed class NCFixerUiState(
     int reputation,
     int level,
     List<NCFixerOffer> offers,
+    List<NCFixerStoryOffer> story,
     NCFixerActiveMission? active,
-    bool activeHere) : BoundUserInterfaceState
+    bool activeHere,
+    List<NCFixerCrewCandidate> candidates,
+    List<NCFixerCrewInvite> invites) : BoundUserInterfaceMessage
 {
     public readonly ProtoId<NCFixerPrototype> Fixer = fixer;
     public readonly int Greeting = greeting;
     public readonly int Reputation = reputation;
     public readonly int Level = level;
     public readonly List<NCFixerOffer> Offers = offers;
+
+    /// <summary>Story chapters this fixer can give the character now, shown above the regular jobs.</summary>
+    public readonly List<NCFixerStoryOffer> Story = story;
     public readonly NCFixerActiveMission? Active = active;
 
     /// <summary>The active mission was given by this fixer, so it can be abandoned or paid out here.</summary>
     public readonly bool ActiveHere = activeHere;
+
+    /// <summary>Leader only: players at the fixer who can be invited into the crew.</summary>
+    public readonly List<NCFixerCrewCandidate> Candidates = candidates;
+
+    /// <summary>Crews of this fixer's jobs the viewer was invited into.</summary>
+    public readonly List<NCFixerCrewInvite> Invites = invites;
 }
 
 [Serializable, NetSerializable]
@@ -66,3 +93,17 @@ public sealed class NCFixerAbandonMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class NCFixerCollectPaymentMessage : BoundUserInterfaceMessage;
+
+/// <summary>The leader invites a player standing at the fixer into the crew of the current job.</summary>
+[Serializable, NetSerializable]
+public sealed class NCFixerInviteMessage(NetEntity target) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Target = target;
+}
+
+/// <summary>Joins the crew the viewer was invited into.</summary>
+[Serializable, NetSerializable]
+public sealed class NCFixerJoinCrewMessage(int leader) : BoundUserInterfaceMessage
+{
+    public readonly int Leader = leader;
+}

@@ -1,0 +1,320 @@
+// SPDX-FileCopyrightText: 2026 Astro
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+using System.Linq;
+using Content.Server._NC.Bank;
+using Content.Shared._NC.Fixers.Conversation;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.NPC.Systems;
+using Content.Shared.Popups;
+using Content.Shared.Verbs;
+using Robust.Server.GameObjects;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Timing;
+
+namespace Content.Server._NC.Fixers.Conversation;
+
+/// <summary>
+/// Runs <see cref="NCConversationPrototype"/> talks. A player opens the talk with the "Talk" verb; every line
+/// they pick lands or falls flat by chance, better for a known street name, and moves the rapport counter.
+/// Gestures can cost money from the speaker's bank account or call somebody out to fight. The outcome is raised
+/// as <see cref="NCConversationEndedEvent"/> so missions can win, fail or start a fight from it.
+/// </summary>
+public sealed partial class NCConversationSystem : EntitySystem
+{
+    private const string UiName = "NCConversationBoundUserInterface";
+    private static readonly TimeSpan ChallengeCheckInterval = TimeSpan.FromSeconds(0.5);
+
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private NpcFactionSystem _factions = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private NCStreetReputationSystem _reputation = default!;
+
+    private TimeSpan _nextChallengeCheck;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<NCConversationComponent, ComponentStartup>(OnStartup);
+        SubscribeLocalEvent<NCConversationComponent, GetVerbsEvent<InteractionVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<NCConversationComponent, BoundUIOpenedEvent>(OnUiOpened);
+        SubscribeLocalEvent<NCConversationComponent, NCConversationChooseMessage>(OnChoose);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_timing.CurTime < _nextChallengeCheck)
+            return;
+
+        _nextChallengeCheck = _timing.CurTime + ChallengeCheckInterval;
+        var query = EntityQueryEnumerator<NCConversationComponent>();
+        while (query.MoveNext(out var uid, out var talk))
+        {
+            if (talk.Opponent != null)
+                CheckChallenge((uid, talk));
+        }
+    }
+
+    private void OnStartup(Entity<NCConversationComponent> ent, ref ComponentStartup args)
+    {
+        if (_prototypes.TryIndex(ent.Comp.Conversation, out var conversation))
+            ent.Comp.Node = conversation.Start;
+
+        _ui.SetUi(ent.Owner, NCConversationUiKey.Key, new InterfaceData(UiName));
+    }
+
+    private void OnGetVerbs(Entity<NCConversationComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.Outcome != NCConversationOutcome.Open)
+            return;
+
+        var user = args.User;
+        args.Verbs.Add(new InteractionVerb
+        {
+            Text = Loc.GetString("nc-conversation-verb"),
+            Act = () => TryOpen(ent, user),
+            Priority = 2,
+        });
+    }
+
+    /// <summary>Opens the talk window for the user, if the NPC is willing and able to talk.</summary>
+    public bool TryOpen(Entity<NCConversationComponent> ent, EntityUid user)
+    {
+        if (ent.Comp.Outcome != NCConversationOutcome.Open || _mobState.IsIncapacitated(ent))
+            return false;
+
+        var attempt = new NCConversationAttemptEvent(user);
+        RaiseLocalEvent(ent, ref attempt);
+        if (attempt.Cancelled)
+        {
+            if (attempt.Reason != null)
+                _popup.PopupEntity(attempt.Reason, ent, user);
+            return false;
+        }
+
+        _ui.OpenUi(ent.Owner, NCConversationUiKey.Key, user);
+        return true;
+    }
+
+    private void OnUiOpened(Entity<NCConversationComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        SendState(ent, args.Actor);
+    }
+
+    private void OnChoose(Entity<NCConversationComponent> ent, ref NCConversationChooseMessage args)
+    {
+        TryChoose(ent, args.Actor, args.Option);
+    }
+
+    /// <summary>The user says one line of the current node.</summary>
+    public bool TryChoose(Entity<NCConversationComponent> ent, EntityUid user, int index)
+    {
+        if (ent.Comp.Outcome != NCConversationOutcome.Open || ent.Comp.Opponent != null ||
+            _mobState.IsIncapacitated(ent) ||
+            !_prototypes.TryIndex(ent.Comp.Conversation, out var conversation) ||
+            conversation.GetNode(ent.Comp.Node) is not { } node ||
+            index < 0 || index >= node.Options.Count)
+        {
+            return false;
+        }
+
+        var option = node.Options[index];
+        if (!option.Repeatable && ent.Comp.Used.Contains((node.Id, index)))
+            return false;
+
+        if (option.Cost > 0 &&
+            (!_bank.TryGetCharacterAccount(user, out var account) ||
+             !_bank.TryPayPurchase(account, option.Cost, $"talk:{conversation.ID}", user)))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-conversation-no-money", ("cost", option.Cost)), ent, user);
+            return false;
+        }
+
+        ent.Comp.Used.Add((node.Id, index));
+        if (option.Opponent is { } opponent)
+        {
+            StartChallenge(ent, user, index, opponent);
+            return true;
+        }
+
+        var level = _reputation.TryGetProfile(user, out var profile)
+            ? _reputation.GetLevel(_reputation.GetReputation(profile))
+            : 0;
+        var chance = Math.Clamp(option.Chance + level * option.ChancePerLevel, 0f, 1f);
+        Resolve(ent, conversation, option, user, _random.Prob(chance));
+        return true;
+    }
+
+    private void Resolve(
+        Entity<NCConversationComponent> ent,
+        NCConversationPrototype conversation,
+        NCConversationOption option,
+        EntityUid user,
+        bool landed)
+    {
+        if (landed)
+        {
+            ent.Comp.Rapport += option.Rapport;
+            ent.Comp.Reply = option.Success;
+            ent.Comp.Node = option.Next ?? ent.Comp.Node;
+        }
+        else
+        {
+            ent.Comp.Rapport -= option.Penalty;
+            ent.Comp.Reply = option.Failure;
+            ent.Comp.Node = option.FailNext ?? ent.Comp.Node;
+        }
+
+        var effect = landed ? option.Effect : option.FailEffect;
+        switch (effect)
+        {
+            case NCConversationEffect.Win:
+                End(ent, conversation, user, NCConversationOutcome.Won);
+                return;
+            case NCConversationEffect.Lose:
+                End(ent, conversation, user, NCConversationOutcome.Lost);
+                return;
+            case NCConversationEffect.Hostile:
+                End(ent, conversation, user, NCConversationOutcome.Hostile);
+                return;
+        }
+
+        if (ent.Comp.Rapport >= conversation.Goal)
+            End(ent, conversation, user, NCConversationOutcome.Won);
+        else if (ent.Comp.Rapport <= conversation.FailAt || !HasChoices(ent.Comp, conversation))
+            End(ent, conversation, user, NCConversationOutcome.Lost);
+        else
+            RefreshAll(ent);
+    }
+
+    private void End(
+        Entity<NCConversationComponent> ent,
+        NCConversationPrototype conversation,
+        EntityUid user,
+        NCConversationOutcome outcome)
+    {
+        ent.Comp.Outcome = outcome;
+        ent.Comp.Reply = outcome switch
+        {
+            NCConversationOutcome.Won => conversation.Won ?? ent.Comp.Reply,
+            NCConversationOutcome.Lost => conversation.Lost ?? ent.Comp.Reply,
+            _ => ent.Comp.Reply,
+        };
+
+        var ev = new NCConversationEndedEvent(user, outcome);
+        RaiseLocalEvent(ent, ref ev);
+        RefreshAll(ent);
+    }
+
+    private static bool HasChoices(NCConversationComponent talk, NCConversationPrototype conversation)
+    {
+        if (conversation.GetNode(talk.Node) is not { } node)
+            return false;
+
+        for (var i = 0; i < node.Options.Count; i++)
+        {
+            if (node.Options[i].Repeatable || !talk.Used.Contains((node.Id, i)))
+                return true;
+        }
+
+        return false;
+    }
+
+    #region Challenges
+
+    private void StartChallenge(Entity<NCConversationComponent> ent, EntityUid user, int index, EntProtoId opponent)
+    {
+        var coordinates = Transform(ent).Coordinates.Offset(new System.Numerics.Vector2(1.5f, 0f));
+        var fighter = Spawn(opponent, coordinates);
+        _factions.AggroEntity(fighter, user);
+        ent.Comp.Opponent = fighter;
+        ent.Comp.Challenger = user;
+        ent.Comp.ChallengeOption = index;
+        ent.Comp.Reply = null;
+        _popup.PopupEntity(Loc.GetString("nc-conversation-challenge"), fighter, user, PopupType.Medium);
+        RefreshAll(ent);
+    }
+
+    /// <summary>A challenge ends when one side goes down or leaves.</summary>
+    private void CheckChallenge(Entity<NCConversationComponent> ent)
+    {
+        if (ent.Comp.Opponent is not { } opponent || ent.Comp.Challenger is not { } challenger)
+            return;
+
+        var opponentDown = TerminatingOrDeleted(opponent) || _mobState.IsIncapacitated(opponent);
+        var challengerDown = TerminatingOrDeleted(challenger) || _mobState.IsIncapacitated(challenger) ||
+                             !_transform.InRange(Transform(challenger).Coordinates, Transform(ent).Coordinates, 12f);
+        if (!opponentDown && !challengerDown)
+            return;
+
+        var index = ent.Comp.ChallengeOption;
+        ent.Comp.Opponent = null;
+        ent.Comp.Challenger = null;
+        ent.Comp.ChallengeOption = -1;
+        if (!TerminatingOrDeleted(opponent))
+            _factions.DeAggroEntity(opponent, challenger);
+
+        if (!_prototypes.TryIndex(ent.Comp.Conversation, out var conversation) ||
+            conversation.GetNode(ent.Comp.Node) is not { } node ||
+            index < 0 || index >= node.Options.Count)
+        {
+            RefreshAll(ent);
+            return;
+        }
+
+        Resolve(ent, conversation, node.Options[index], challenger, opponentDown && !challengerDown);
+    }
+
+    #endregion
+
+    #region Window
+
+    private void RefreshAll(Entity<NCConversationComponent> ent)
+    {
+        foreach (var actor in _ui.GetActors(ent.Owner, NCConversationUiKey.Key).ToList())
+        {
+            SendState(ent, actor);
+        }
+    }
+
+    private void SendState(Entity<NCConversationComponent> ent, EntityUid actor)
+    {
+        if (!_prototypes.TryIndex(ent.Comp.Conversation, out var conversation) ||
+            conversation.GetNode(ent.Comp.Node) is not { } node)
+        {
+            return;
+        }
+
+        var choices = new List<NCConversationChoice>();
+        if (ent.Comp.Outcome == NCConversationOutcome.Open && ent.Comp.Opponent == null)
+        {
+            for (var i = 0; i < node.Options.Count; i++)
+            {
+                var option = node.Options[i];
+                if (option.Repeatable || !ent.Comp.Used.Contains((node.Id, i)))
+                    choices.Add(new NCConversationChoice(i, option.Text.Id, option.Cost, option.Opponent != null));
+            }
+        }
+
+        _ui.ServerSendUiMessage(ent.Owner, NCConversationUiKey.Key, new NCConversationUpdateMessage(
+            Name(ent),
+            node.Line.Id,
+            ent.Comp.Reply?.Id,
+            ent.Comp.Rapport,
+            conversation.Goal,
+            choices,
+            ent.Comp.Opponent != null,
+            ent.Comp.Outcome), actor);
+    }
+
+    #endregion
+}

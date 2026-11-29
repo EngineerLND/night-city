@@ -16,9 +16,20 @@ public sealed class NCStreetReputation
     public int Value { get; set; }
 }
 
+/// <summary>Story progress and story flags of one character, as one versioned JSON document.</summary>
+[Table("nc_story_state")]
+public sealed class NCStoryState
+{
+    [Key]
+    public int ProfileId { get; set; }
+
+    public string Payload { get; set; } = string.Empty;
+}
+
 public abstract partial class ServerDbContext
 {
     public DbSet<NCStreetReputation> NCStreetReputations => Set<NCStreetReputation>();
+    public DbSet<NCStoryState> NCStoryStates => Set<NCStoryState>();
 
     private static void ConfigureNCFixerModels(ModelBuilder modelBuilder)
     {
@@ -27,6 +38,13 @@ public abstract partial class ServerDbContext
             .WithOne()
             .HasForeignKey<NCStreetReputation>(reputation => reputation.ProfileId)
             .HasConstraintName("FK_nc_street_reputation_profile_profile_id")
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<NCStoryState>()
+            .HasOne<Profile>()
+            .WithOne()
+            .HasForeignKey<NCStoryState>(state => state.ProfileId)
+            .HasConstraintName("FK_nc_story_state_profile_profile_id")
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

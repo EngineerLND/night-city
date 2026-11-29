@@ -3,11 +3,13 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Content.Server.Database;
 using Content.Server.Maps;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.ZLevels.Core.Components;
 using Content.Shared._NC.Coordinates;
 using Content.Shared._NC.ZLevels.Elevators;
 using Content.Shared._NC.Coordinates.Systems;
@@ -16,18 +18,23 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Tag;
 using Robust.Server.GameObjects;
 using Robust.Shared.Asynchronous;
+using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Server._NC.Persistence.RoundSnapshot;
 
 /// <summary>
 /// Replaces the non-wall roots of the mapper-authored city with the last committed round state.
 /// Mapper walls remain untouched, so destroyed walls return from the baseline map every round.
+/// The delta is only applied onto the exact map files it was captured from: once a mapper changes any level of the
+/// city, the snapshot's roots (doors, property markers, furniture) would land on the wrong layout, so the new
+/// baseline is used instead.
 /// </summary>
 public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
 {
@@ -50,6 +57,8 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private NCRoundRestoreContextSystem _restore = default!;
+    [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private readonly List<EntityUid> _roots = [];
     private bool _serializing;
@@ -72,12 +81,28 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
     {
         // Round start is already a loading boundary. Blocking here prevents players or simulations from observing
         // the clean baseline between deletion of its dynamic roots and application of the committed delta.
-        NCRoundSnapshotManifestData? manifest;
+        var manifest = _restore.Manifest;
+        if (manifest == null)
+            return;
+
+        var selectedMap = _gameMaps.GetSelectedMap()?.ID ?? string.Empty;
+        if (!string.Equals(manifest.MapId, selectedMap, StringComparison.Ordinal))
+        {
+            Log.Warning($"Skipped city delta for map '{manifest.MapId}' while '{selectedMap}' is loaded.");
+            return;
+        }
+
+        var mapHash = GetSelectedMapHash();
+        if (mapHash.Length == 0 || !string.Equals(manifest.MapHash, mapHash, StringComparison.Ordinal))
+        {
+            Log.Warning($"Skipped city delta {manifest.SnapshotId}: the map files changed since it was captured " +
+                        $"('{manifest.MapHash}' -> '{mapHash}'); the mapper baseline will be used.");
+            return;
+        }
+
         IReadOnlyList<NCRoundSnapshotSectionData> sections;
         try
         {
-            manifest = _restore.Manifest;
-            if (manifest == null) return;
             var sectionsTask = _database.GetNCRoundSnapshotSectionsAsync(manifest.SnapshotId, SectionType, OwnerType, OwnerId);
             _tasks.BlockWaitOnTask(sectionsTask);
             sections = sectionsTask.GetAwaiter().GetResult();
@@ -89,25 +114,60 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
             return;
         }
 
-        if (manifest == null || sections.Count == 0)
+        if (sections.Count == 0)
             return;
-
-        var selectedMap = _gameMaps.GetSelectedMap()?.ID ?? string.Empty;
-        if (!string.Equals(manifest.MapId, selectedMap, StringComparison.Ordinal))
-        {
-            Log.Warning($"Skipped city delta for map '{manifest.MapId}' while '{selectedMap}' is loaded.");
-            return;
-        }
 
         if (!TryReadSections(sections, out var entries, out var error) || !TryApply(entries, out error))
             Log.Error($"City map delta {manifest.SnapshotId} was not applied: {error}");
+    }
+
+    /// <summary>
+    /// SHA-256 over every map file of the selected game map: the depth-0 map and each Z-level above and below,
+    /// in load order. Empty when no map is selected or a file cannot be read, which never matches a snapshot.
+    /// </summary>
+    public string GetSelectedMapHash()
+    {
+        if (_gameMaps.GetSelectedMap() is not { } map)
+            return string.Empty;
+
+        var paths = new List<ResPath> { map.MapPath };
+        foreach (var station in map.Stations.Values)
+        {
+            if (!station.StationComponentOverrides.TryGetComponent<NCStationZLevelsComponent>(_componentFactory,
+                    out var zLevels))
+                continue;
+
+            paths.AddRange(zLevels.MapsBelow);
+            paths.AddRange(zLevels.MapsAbove);
+        }
+
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        var buffer = new byte[81_920];
+        foreach (var path in paths)
+        {
+            if (!_resources.TryContentFileRead(path, out var stream))
+            {
+                Log.Warning($"Could not read map file '{path}' to hash map '{map.ID}'.");
+                return string.Empty;
+            }
+
+            using (stream)
+            {
+                hash.AppendData(Encoding.UTF8.GetBytes($"{path}\0"));
+                int read;
+                while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+                    hash.AppendData(buffer, 0, read);
+            }
+        }
+
+        return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
 
     private void OnRoundSnapshotCapture(NCRoundSnapshotCaptureEvent args)
     {
         if (!TryCapture(out var entries, out var entityCount, out var error))
         {
-            args.Fail($"City map delta capture failed: {error}");
+            args.FailSection(SectionType, OwnerType, OwnerId, $"City map delta capture failed: {error}");
             return;
         }
 
@@ -118,7 +178,8 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
             var payload = JsonSerializer.Serialize(document);
             if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
             {
-                args.Fail($"City map delta chunk {chunkIndex} exceeds {MaximumChunkBytes} bytes.");
+                args.FailSection(SectionType, OwnerType, OwnerId,
+                    $"City map delta chunk {chunkIndex} exceeds {MaximumChunkBytes} bytes.");
                 return;
             }
 

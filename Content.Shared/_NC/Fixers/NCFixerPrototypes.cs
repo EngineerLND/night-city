@@ -2,6 +2,7 @@
 
 using Content.Shared._NC.Bank;
 using Content.Shared._NC.Corporations;
+using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -32,6 +33,11 @@ public enum NCFixerMissionKind : byte
 
     /// <summary>Dirty money lands on the taker's account and has to be wired on to a shell company in time.</summary>
     Laundering,
+
+    /// <summary>
+    /// Talk an NPC at the objective round: win its conversation without anyone drawing a weapon.
+    /// </summary>
+    Talk,
 }
 
 public enum NCFixerPayment : byte
@@ -191,9 +197,9 @@ public sealed partial class NCFixerPrototype : IPrototype
     [DataField]
     public NCFixerPayment Payment = NCFixerPayment.DeadDrop;
 
-    /// <summary>How many missions the fixer offers at once.</summary>
+    /// <summary>How many missions the fixer offers each character at once, drawn from the jobs it can take.</summary>
     [DataField]
-    public int Offers = 3;
+    public int Offers = 5;
 
     [DataField]
     public TimeSpan RefreshInterval = TimeSpan.FromMinutes(15);
@@ -293,6 +299,16 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     /// <summary>Laundering only: the shell company account the money has to reach.</summary>
     [DataField]
     public ProtoId<NCBankDepartmentPrototype>? LaunderAccount;
+
+    /// <summary>
+    /// Whose dead drop the goods go to, when not the giving fixer's own: one fixer sending the taker to another.
+    /// </summary>
+    [DataField]
+    public ProtoId<NCFixerPrototype>? DropFixer;
+
+    /// <summary>Talk only: the conversation the NPC at the objective holds.</summary>
+    [DataField]
+    public ProtoId<NCConversationPrototype>? Conversation;
 
     /// <summary>Deliveries only: true sends the package to a dead drop marker instead of the fixer's drop.</summary>
     [DataField]

@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# The people of The Forlorn Hope, an edgerunner bar. They give story jobs only.
+
+# Marianne Freeman: the bar's manager and den mother to young edgerunners.
+- type: ncFixer
+  id: NCFixerMarianne
+  name: nc-fixer-marianne-name
+  description: nc-fixer-marianne-desc
+  payment: InPerson
+  greetings:
+  - nc-fixer-marianne-greeting-1
+  - nc-fixer-marianne-greeting-2
+  - nc-fixer-marianne-greeting-3
+
+# Harry the Shrimp: a legendary grifter, retired, mostly.
+- type: ncFixer
+  id: NCFixerHarry
+  name: nc-fixer-harry-name
+  description: nc-fixer-harry-desc
+  payment: InPerson
+  greetings:
+  - nc-fixer-harry-greeting-1
+  - nc-fixer-harry-greeting-2
+  - nc-fixer-harry-greeting-3
+
+# Valence: an ex-digger who serves drinks at the Hope and knows the Hot Zone underground.
+- type: ncFixer
+  id: NCFixerValence
+  name: nc-fixer-valence-name
+  description: nc-fixer-valence-desc
+  payment: InPerson
+  greetings:
+  - nc-fixer-valence-greeting-1
+  - nc-fixer-valence-greeting-2

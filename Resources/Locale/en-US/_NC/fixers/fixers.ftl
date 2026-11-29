@@ -442,3 +442,88 @@ nc-fixer-mission-vlad-reclamation-rent = Reclamation rent
 nc-fixer-mission-vlad-reclamation-rent-desc = 6th Street keeps a book of who pays them rent for squatting in the Reclamation Zone. Destroy it and half the zone stops paying.
 nc-fixer-mission-botha-reclamation-arms = Militia arms
 nc-fixer-mission-botha-reclamation-arms-desc = 6th Street stashed a military prototype in one of their empty blocks in the Reclamation Zone. A buyer wants it before they learn how to use it.
+
+## Crews
+
+nc-fixer-crew-members = Crew: {$members}
+nc-fixer-crew-invite-title = Invite into the crew (up to 4 people, each one brings more guards):
+nc-fixer-crew-invite = Invite
+nc-fixer-crew-invitation = {$leader} wants you in on: {$mission}
+nc-fixer-crew-join = Join
+nc-fixer-crew-leave = Leave the crew
+nc-fixer-crew-invited = {$leader} invites you into the crew. Talk to the fixer to join.
+nc-fixer-crew-invite-sent = Invitation sent to {$member}.
+nc-fixer-crew-joined = {$member} joined the crew. Expect more company on the job.
+nc-fixer-crew-left = {$member} left the crew.
+nc-fixer-crew-you-left = You left the crew. The job goes on without you.
+
+## Talks
+
+nc-fixer-kind-talk = Talk
+nc-fixer-mission-talk-partner-lost = {$mission}: the person you had to talk to is down. The talks are over.
+nc-fixer-mission-talk-lost = {$mission}: the talk went nowhere. They are done with you.
+nc-fixer-talk-stranger = They don't know you and don't want to.
+nc-conversation-verb = Talk
+nc-conversation-rapport = Impression: {$rapport} of {$goal}
+nc-conversation-no-money = You need {$cost} eb on your account for that.
+nc-conversation-challenge = Somebody steps up to fight you!
+nc-conversation-choice-cost = {$text} ({$cost} eb)
+nc-conversation-choice-challenge = {$text} (a fight)
+nc-conversation-status-challenge = The fight is on. The talk waits for its outcome.
+nc-conversation-status-won = You won them over.
+nc-conversation-status-lost = The talk is over, and not in your favour.
+nc-conversation-status-hostile = Words are over. Weapons are out.
+
+## Hazards and traps
+
+nc-hazard-ash-warning = The ash burns your throat. A mask would help.
+nc-hazard-splinter-warning = Every breath is full of black glitter, and it cuts.
+nc-hazard-nanite-warning = The red haze crawls over your skin and starts to eat.
+nc-hazard-collapse-warning = Something above you creaks and groans — get clear!
+nc-hazard-collapse-hit = The ruin comes down on you!
+nc-hazard-pitfall = The ground gives way under your feet!
+nc-hazard-trap-live = [color=red]It looks live.[/color]
+nc-hazard-trap-disarmed = [color=green]It has been made safe.[/color]
+nc-hazard-trap-disarm-done = You make the trap safe.
+nc-hazard-control-hacking = You start rewiring the trap panel...
+nc-hazard-control-hacked = The panel goes dark. Every trap on it is off.
+nc-hazard-control-already = The panel is already dead.
+
+## Bosses
+
+nc-boss-ripper-engage = Fresh meat for the Diggers! Come here, come HERE!
+nc-boss-ripper-shotgun = Pop goes the arm!
+nc-boss-ripper-grenade = Catch!
+nc-boss-ripper-swarm = Feel that? That's my little red friends. They're HUNGRY.
+nc-boss-ripper-summon = Diggers! To me, you useless rats!
+nc-boss-ripper-desperate = No... no, no, I'm not done, I'm not DONE!
+nc-boss-skippy-lights = *a fuse box sparks and the lights die*
+nc-boss-skippy-pounce = *a low growl from the dark*
+nc-boss-skippy-hurt = *Skippy howls*
+
+## The Forlorn Hope
+
+nc-fixer-marianne-name = Marianne Freeman
+nc-fixer-marianne-desc = Manager and barkeep of The Forlorn Hope, an edgerunner bar for veterans and street mercs. Tough as nails, quick with a joke, and mother hen to every young runner who walks through her door. Her bar has a strict rule against dirty braindance, and a long memory for anyone who threatens her family.
+nc-fixer-marianne-greeting-1 = "Pull up a stool, choom. Kitchen's open, and so is my ear."
+nc-fixer-marianne-greeting-2 = "You look like you need a drink and a reason. I've got both."
+nc-fixer-marianne-greeting-3 = "Family takes care of family. Today that means you."
+nc-fixer-harry-name = Harry the Shrimp
+nc-fixer-harry-desc = A small, sharp-eyed woman with a cane and horn-rimmed glasses, and the most dangerous smile in Night City. A legend among grifters who swears she has retired. Nobody believes her, least of all the marks.
+nc-fixer-harry-greeting-1 = "Ah, a fresh face. Lovely. Faces are so useful."
+nc-fixer-harry-greeting-2 = "The trick, darling, is to let them think it was their idea."
+nc-fixer-harry-greeting-3 = "Retired? Of course I'm retired. Sit down."
+nc-fixer-valence-name = Valence
+nc-fixer-valence-desc = A thin, pale former Digger who once hauled scrap through the Hot Zone for Ripper. Now they serve drinks at the Hope and know every tunnel under the ruins.
+nc-fixer-valence-greeting-1 = "...you're the ones Marianne trusts? Okay. Okay."
+nc-fixer-valence-greeting-2 = "Mask on, cuffs taped, eyes open. That's how you live down there."
+ent-NCFixerMarianne = Marianne Freeman
+    .desc = A tall woman with glowing pink hair, green eyes and a chrome hand that never spills a drop.
+ent-NCFixerHarry = Harry the Shrimp
+    .desc = A small woman in a navy blazer, leaning on a steel cane and smiling as if she knows something you don't.
+ent-NCFixerValence = Valence
+    .desc = A very thin, pale server with an anti-smog mask hanging at their neck.
+ent-NCFixerDeadDropMarianne = The Hope's back-room locker
+    .desc = A locker in the back room of The Forlorn Hope. Things left here reach Marianne.
+ent-NCFixerDeadDropHarry = Harry's document bag
+    .desc = A worn synthleather bag. Harry knows what goes into it.

@@ -55,6 +55,7 @@ public static class NCMissionText
             NCFixerMissionKind.Beating => "nc-fixer-kind-beating",
             NCFixerMissionKind.Recon => "nc-fixer-kind-recon",
             NCFixerMissionKind.Laundering => "nc-fixer-kind-laundering",
+            NCFixerMissionKind.Talk => "nc-fixer-kind-talk",
             _ => "nc-fixer-kind-collection",
         };
     }

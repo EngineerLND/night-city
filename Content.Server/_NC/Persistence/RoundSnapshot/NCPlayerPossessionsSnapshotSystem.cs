@@ -135,7 +135,8 @@ public sealed partial class NCPlayerPossessionsSnapshotSystem : EntitySystem
                 continue;
             if (!TryCapture(body, out var document, out var error))
             {
-                args.Fail($"Character {characterId.Value} possessions failed: {error}");
+                // Body and belongings stay on the last committed state together.
+                args.FailOwner(OwnerType, Key(characterId), $"Character {characterId.Value} possessions failed: {error}");
                 continue;
             }
             _detached[characterId] = document;

@@ -281,8 +281,21 @@ public sealed partial class NCMedicalPersistenceSystem
     {
         foreach (var body in _playerBindings.Keys.Concat(_disconnectedMedicalBodies.Keys).Distinct().ToArray())
         {
-            if (!CapturePlayerMemory(body, allowTerminating: TerminatingOrDeleted(body)))
-                args.Fail($"Medical capture failed for {ToPrettyString(body)}; refusing a mixed ownership checkpoint.");
+            if (CapturePlayerMemory(body, allowTerminating: TerminatingOrDeleted(body)))
+                continue;
+
+            // The whole character keeps its last committed state, so an old body never meets new belongings.
+            if (_playerBindings.TryGetValue(body, out var binding) ||
+                _disconnectedMedicalBodies.TryGetValue(body, out binding))
+            {
+                args.FailOwner(RoundSnapshotOwnerType,
+                    binding.CharacterId.Value.ToString(CultureInfo.InvariantCulture),
+                    $"Medical capture failed for {ToPrettyString(body)}.");
+            }
+            else
+            {
+                Log.Warning($"Medical capture skipped unbound body {ToPrettyString(body)}.");
+            }
         }
 
         foreach (var (characterId, pending) in _roundSnapshots.OrderBy(value => value.Key.Value))
@@ -295,7 +308,7 @@ public sealed partial class NCMedicalPersistenceSystem
                     1,
                     pending.Payload))
             {
-                return;
+                continue;
             }
         }
     }

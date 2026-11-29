@@ -128,7 +128,7 @@ public sealed class NCFixerMissionTest : GameTest
             (worker, profile) = SpawnWorker(coords, 900001);
             fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
 
-            Assert.That(missions.TrySetOffer("NCFixerVlad", 0, "NCFixerVladPush"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladPush"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
             Assert.That(missions.TryAccept(fixer, 1, worker), Is.False, "One job at a time.");
 
@@ -174,7 +174,7 @@ public sealed class NCFixerMissionTest : GameTest
             (var worker, profile) = SpawnWorker(coords, 900002);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
 
-            Assert.That(missions.TrySetOffer("NCFixerInsider", 0, "NCFixerInsiderTygerNames"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerInsider", worker, 0, "NCFixerInsiderTygerNames"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.False, "Not trusted without street reputation.");
             reputation.AddReputation(profile, 10);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
@@ -224,7 +224,7 @@ public sealed class NCFixerMissionTest : GameTest
             (var worker, profile) = SpawnWorker(coords, 900004);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
 
-            Assert.That(missions.TrySetOffer("NCFixerVlad", 0, "NCFixerVladMedTechVats"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladMedTechVats"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.False, "Not trusted without street reputation.");
             reputation.AddReputation(profile, 25);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
@@ -269,7 +269,7 @@ public sealed class NCFixerMissionTest : GameTest
                 var (worker, profile) = SpawnWorker(coords, 900010 + i);
                 profiles[i] = profile;
                 reputation.AddReputation(profile, 10);
-                Assert.That(missions.TrySetOffer("NCFixerVlad", 0, "NCTestFixerVladBeating"), Is.True);
+                Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCTestFixerVladBeating"), Is.True);
                 Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
                 mobState.ChangeMobState(missions.GetMissionEntities(profile).First(), i == 0
                     ? Content.Shared.Mobs.MobState.Critical
@@ -302,7 +302,7 @@ public sealed class NCFixerMissionTest : GameTest
             SEntMan.SpawnEntity("NCMissionMarkerObjectiveNeutral", coords.Offset(new System.Numerics.Vector2(8, 0)));
             var (worker, profile) = SpawnWorker(coords, 900020);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerVlad", 0, "NCFixerVladDebtor"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladDebtor"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
             var debtor = missions.GetMissionEntities(profile).First();
             Assert.That(SEntMan.GetComponent<MetaDataComponent>(debtor).EntityPrototype?.ID, Is.EqualTo("NCMobHumanDebtor"));
@@ -331,7 +331,7 @@ public sealed class NCFixerMissionTest : GameTest
             var (worker, profile) = SpawnWorker(coords, 900003);
             reputation.AddReputation(profile, 10);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerInsider", 0, "NCFixerInsiderTygerNames"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerInsider", worker, 0, "NCFixerInsiderTygerNames"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
             guards = missions.GetMissionEntities(profile).Where(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid)).ToList();
             Assert.That(guards, Is.Not.Empty);
@@ -393,7 +393,7 @@ public sealed class NCFixerMissionTest : GameTest
                 points.Add(SEntMan.SpawnEntity("NCMissionMarkerObjectiveBozos", coords.Offset(new System.Numerics.Vector2(8 + i * 6, 0))));
             (scout, profile) = SpawnWorker(coords, 900030);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerTabitha", 0, "NCFixerTabithaTurfBozos"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerTabitha", scout, 0, "NCFixerTabithaTurfBozos"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, scout), Is.True);
             transform.SetCoordinates(scout, SEntMan.GetComponent<TransformComponent>(points[0]).Coordinates);
             transform.SetCoordinates(SpawnWorker(coords, 900031).Worker, SEntMan.GetComponent<TransformComponent>(points[1]).Coordinates);
@@ -443,7 +443,7 @@ public sealed class NCFixerMissionTest : GameTest
                 points.Add(SEntMan.SpawnEntity("NCMissionMarkerObjectiveArasakaRemnant", coords.Offset(new System.Numerics.Vector2(8 + i * 6, 0))));
             (scout, profile) = SpawnWorker(coords, 900040);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerMilitechOps", 0, "NCMilitechContractVaultRecon"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerMilitechOps", scout, 0, "NCMilitechContractVaultRecon"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, scout), Is.False, "Only Militech staff take board jobs.");
 
             var minds = Server.System<SharedMindSystem>();
@@ -484,7 +484,7 @@ public sealed class NCFixerMissionTest : GameTest
             profile = p;
             reputation.AddReputation(profile, 10);
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerTabitha", 0, "NCFixerTabithaTruceValentinos"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerTabitha", worker, 0, "NCFixerTabithaTruceValentinos"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
             var guard = missions.GetMissionEntities(profile).First(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid));
             SEntMan.GetComponent<NCMissionGuardComponent>(guard).Hostile.Add(worker);
