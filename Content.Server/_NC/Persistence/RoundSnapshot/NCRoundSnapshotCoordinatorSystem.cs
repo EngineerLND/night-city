@@ -30,6 +30,7 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
     [Dependency] private IGameMapManager _maps = default!;
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private NCCityMapDeltaSnapshotSystem _cityDelta = default!;
 
     private NCSessionEpoch _capturedEpoch;
     private Task _pendingCommit = Task.CompletedTask;
@@ -113,7 +114,7 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
             SnapshotSchemaVersion,
             mapId,
             0,
-            string.Empty,
+            _cityDelta.GetSelectedMapHash(),
             checksum,
             DateTime.UtcNow,
             sections,
