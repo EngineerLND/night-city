@@ -168,3 +168,17 @@ ent-NCMobPrisonerLago = Lago
     .desc = A wasted, scarred man strapped into a wheeled rig of life support and surgical arms. Ripper's medtech, a prisoner in all but name. He cannot move by himself.
 ent-NCMobPrisonerDustbunny = Dustbunny
     .desc = A painfully thin young nomad with a metal collar and chain, bandaged hands and chrome fingers. Drugged, barely there.
+
+## The Rocklin break-in
+
+nc-heist-network-open = The Diggers are halfway through. The vault network is in reach now: hack the terminal to kill the silent alarm and aim the camera.
+nc-heist-network-closed = The vault network is still behind the wall. Wait until the Diggers are halfway through.
+nc-heist-breach-almost = The wall is nearly cut through.
+nc-heist-breached = The wall is down! The Diggers and Ripper climb into the vault. A silent alarm has started counting.
+nc-heist-breached-silent = The wall is down! The Diggers and Ripper climb into the vault. The alarm stays quiet — for now.
+nc-heist-silenced = Silent alarm killed and the camera is yours: it will catch Ripper wherever he goes.
+nc-heist-alarm = The alarm has gone through. A Rocklin squad will be here in about { $minutes } min.
+nc-heist-squad = Rocklin's squad storms the vault! Flashbangs, then rifles.
+nc-heist-no-witness = The footage is empty. Ripper has to be in front of the camera — wait for him.
+ent-NCHeistBreachWall = reinforced wall panel
+    .desc = A corporate-grade wall panel. Somebody on the other side is cutting a door into it.

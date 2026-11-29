@@ -355,8 +355,24 @@
   owner: RocklinDepot
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
-  encounter: HopeRocklinResponse
+  encounter: HopeDiggerWorkers
   dropFixer: NCFixerMarianne
+  heist:
+    breach: NCHeistBreachWall
+    breachTime: 240
+    hackOpensAt: 0.5
+    alarmDelay: 60
+    squadDelayMin: 120
+    squadDelayMax: 210
+    squad: HopeRocklinResponse
+    inside:
+    - NCMobRipperTalk
+    - NCMobDiggerWorker
+    - NCMobDiggerWorker
+    witness: NCMobRipperTalk
+  props:
+  - spawn: NCLootRocklinPartsBin
+    count: 4
   reward: 4000
   reputationGain: 8
   reputationLoss: 5
