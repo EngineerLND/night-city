@@ -191,9 +191,9 @@ public sealed partial class NCFixerPrototype : IPrototype
     [DataField]
     public NCFixerPayment Payment = NCFixerPayment.DeadDrop;
 
-    /// <summary>How many missions the fixer offers at once.</summary>
+    /// <summary>How many missions the fixer offers each character at once, drawn from the jobs it can take.</summary>
     [DataField]
-    public int Offers = 3;
+    public int Offers = 5;
 
     [DataField]
     public TimeSpan RefreshInterval = TimeSpan.FromMinutes(15);
