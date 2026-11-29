@@ -8,7 +8,7 @@ using Robust.Client.Player;
 namespace Content.Client._NC.Fixers;
 
 /// <summary>Opens the local player's own mission window from its action and keeps it current.</summary>
-public sealed class NCMissionInfoSystem : EntitySystem
+public sealed partial class NCMissionInfoSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
 

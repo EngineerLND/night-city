@@ -288,7 +288,11 @@ public sealed partial class NCWoundSystem : EntitySystem
                     hasBodyCavity && exitSeverity >= cavityMinimumSeverity,
                     Opposite(entrySurface),
                     0x80000000u);
+                // Straight through: the exit sits behind the entry, mirrored because the far side is seen
+                // from the other direction.
                 exitWound.VisualX = (byte) (byte.MaxValue - wound.VisualX);
+                exitWound.VisualY = wound.VisualY;
+                exitWound.IsExitWound = true;
                 exitWound.VisualDirection = QuantizeDirection(-request.ImpactDirection);
                 wound.ExitWoundId = exitWound.WoundId;
                 exitWound.ExitWoundId = wound.WoundId;
@@ -322,6 +326,33 @@ public sealed partial class NCWoundSystem : EntitySystem
 
         var capacity = Math.Max(1, systemProfile.MaxActiveWounds);
         var requiredSlots = exitWound == null ? 1 : 2;
+        if (container.Wounds.Count + requiredSlots > capacity &&
+            NCWoundOverflow.PickTarget(container.Wounds.Values, wound.TargetZone, wound.RegionCategory, wound.WoundType)
+                is { } absorbing)
+        {
+            // Over the limit the trauma joins the closest wound instead of an untreatable aggregate.
+            Absorb(body, systemProfile, absorbing, wound);
+            if (exitWound != null &&
+                NCWoundOverflow.PickTarget(container.Wounds.Values, exitWound.TargetZone, exitWound.RegionCategory,
+                    exitWound.WoundType) is { } exitAbsorbing)
+            {
+                Absorb(body, systemProfile, exitAbsorbing, exitWound);
+                _bleeding.SynchronizeWoundSources(body, exitAbsorbing);
+            }
+
+            _bleeding.SynchronizeWoundSources(body, absorbing);
+            MarkChanged(body, medical);
+            return new NCWoundApplicationResult(
+                true,
+                false,
+                true,
+                false,
+                absorbing.WoundId,
+                WoundType: wound.WoundType,
+                Severity: severity,
+                ExternalBleedRate: wound.ExternalBleedRate + (exitWound?.ExternalBleedRate ?? 0f));
+        }
+
         if (container.Wounds.Count + requiredSlots > capacity)
         {
             container.OverflowTraumaByZone[wound.TargetZone] =
@@ -416,6 +447,45 @@ public sealed partial class NCWoundSystem : EntitySystem
         return true;
     }
 
+    /// <summary>Folds a wound that has no slot left into an existing one, keeping all its damage and bleeding.</summary>
+    private void Absorb(
+        EntityUid body,
+        NCWoundSystemProfilePrototype systemProfile,
+        NCWoundRecord target,
+        NCWoundRecord incoming)
+    {
+        var previousSeverity = target.Severity;
+        var oldDamage = MathF.Max(0f, target.IntegrityDamage.Float());
+        var addedDamage = MathF.Max(0f, incoming.IntegrityDamage.Float());
+        target.IntegrityDamage += incoming.IntegrityDamage;
+        target.Area += incoming.Area;
+        target.Pain += incoming.Pain;
+        target.InitialPain += incoming.InitialPain;
+        target.Contamination = MathF.Max(target.Contamination, incoming.Contamination);
+        target.ScarRisk = Math.Clamp(target.ScarRisk + incoming.ScarRisk, 0f, 1f);
+        if (incoming.TissueDepth > target.TissueDepth)
+            target.TissueDepth = incoming.TissueDepth;
+        // The fresh part of the wound has not healed at all.
+        if (oldDamage + addedDamage > 0f)
+            target.HealingProgress *= oldDamage / (oldDamage + addedDamage);
+        if (incoming.PrimaryBleedKind == NCBleedKind.Arterial)
+            target.PrimaryBleedKind = NCBleedKind.Arterial;
+        // A lodged projectile stays extractable when the target wound has none of its own.
+        if (target.EmbeddedObjectId == null && incoming.EmbeddedObjectId != null)
+        {
+            target.EmbeddedObjectId = incoming.EmbeddedObjectId;
+            target.EmbeddedObjectEntityPrototype = incoming.EmbeddedObjectEntityPrototype;
+            target.SourceProjectilePrototype = incoming.SourceProjectilePrototype;
+        }
+        target.Severity = ResolveSeverity(target.IntegrityDamage.Float(), systemProfile.SeverityThresholds);
+        NCWoundOverflow.AddBleeding(target, incoming.ExternalBleedRate, incoming.InternalBleedRate, incoming.ModifiedAt);
+        NCWoundOverflow.Reopen(target);
+        target.ModifiedAt = incoming.ModifiedAt;
+
+        var changed = new NCWoundChangedEvent(target.WoundId, previousSeverity, target.Severity);
+        RaiseLocalEvent(body, ref changed);
+    }
+
     private bool TryMerge(
         EntityUid body,
         NCWoundContainerComponent container,
@@ -492,6 +562,11 @@ public sealed partial class NCWoundSystem : EntitySystem
         NCWoundSurface surface,
         uint identitySalt = 0)
     {
+        // The contact point on the round top-down hitbox only says which side the hit came from, so wounds would
+        // line up along one edge of the zone. Spread them deterministically over the zone instead.
+        var spread = request.ResolutionId
+            .DeriveGuid(request.ProjectileSequence ^ 0x20000000u ^ identitySalt, request.ImpactSequence)
+            .ToByteArray();
         var externalRate = traumaAmount * MathF.Max(0f, prototype.ExternalBleedPerDamage) * vascularDensity;
         var arterial = hasMajorArtery &&
                        prototype.ArterialFromSeverity is { } arterialSeverity &&
@@ -539,8 +614,8 @@ public sealed partial class NCWoundSystem : EntitySystem
             Contamination = Math.Clamp(request.Contamination * prototype.ContaminationMultiplier, 0f, 1f),
             ScarRisk = Math.Clamp(traumaAmount * prototype.ScarRiskPerDamage, 0f, 1f),
             ForensicResolutionId = request.ResolutionId.Value,
-            VisualX = QuantizeSurfaceCoordinate(request.TargetLocalHitPosition.X + 0.5f),
-            VisualY = QuantizeSurfaceCoordinate(0.5f - request.TargetLocalHitPosition.Y),
+            VisualX = SpreadCoordinate(spread[0]),
+            VisualY = SpreadCoordinate(spread[1]),
             VisualDirection = QuantizeDirection(request.ImpactDirection),
             Surface = surface,
             CreatedAt = now,
@@ -584,6 +659,15 @@ public sealed partial class NCWoundSystem : EntitySystem
     {
         value = float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 0.5f;
         return (byte) Math.Clamp((int) MathF.Round(value * byte.MaxValue), 0, byte.MaxValue);
+    }
+
+    /// <summary>
+    /// Maps a hash byte into the inner part of the zone, keeping marks off the silhouette edge.
+    /// </summary>
+    private static byte SpreadCoordinate(byte value)
+    {
+        const int margin = 32;
+        return (byte) (margin + value * (byte.MaxValue - 2 * margin) / byte.MaxValue);
     }
 
     private static byte QuantizeDirection(Vector2 direction)

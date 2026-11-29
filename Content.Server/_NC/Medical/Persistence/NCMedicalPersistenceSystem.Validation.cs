@@ -1108,6 +1108,7 @@ public sealed partial class NCMedicalPersistenceSystem
                 EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
                 SourceProjectilePrototype = wound.SourceProjectilePrototype,
                 ExitWoundId = wound.ExitWoundId,
+                IsExitWound = wound.IsExitWound,
                 // Keep the migration field empty when cloning a validated persistence payload.
                 ForensicResolutionId = Guid.Empty,
                 VisualX = wound.VisualX,

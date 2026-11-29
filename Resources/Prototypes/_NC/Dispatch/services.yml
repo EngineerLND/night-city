@@ -20,13 +20,14 @@
   callResponseTime: 600
   callCooldown: 60
 
-# Trauma Team plans: paid when the subscription starts and on every payday (30 minutes). A crew later than the
-# response time refunds one payment.
+# Trauma Team plans: one payment keeps the plan for its duration (24 hours of active world time by default); paying
+# again extends it. A crew later than the response time refunds one payment.
+# Silver keeps the 2045 Silver coverage price; Gold and Platinum buy far faster crews and are priced well above it.
 - type: ncTraumaPlan
   id: Silver
   name: nc-trauma-plan-silver
   description: nc-trauma-plan-silver-desc
-  price: 150
+  price: 500
   responseTime: 600
   rank: 1
 
@@ -34,7 +35,7 @@
   id: Gold
   name: nc-trauma-plan-gold
   description: nc-trauma-plan-gold-desc
-  price: 300
+  price: 5000
   responseTime: 420
   rank: 2
 
@@ -42,7 +43,7 @@
   id: Platinum
   name: nc-trauma-plan-platinum
   description: nc-trauma-plan-platinum-desc
-  price: 600
+  price: 15000
   responseTime: 300
   rank: 3
 

@@ -105,6 +105,38 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
     /// Explicit deterministic entry point for the scheduler and tests.
     /// <paramref name="timestamp"/> is the interval end; acute state never advances while dematerialized.
     /// </summary>
+    /// <summary>
+    /// Attaches loose overflow bleeding, left by trauma past the wound limit or by older saves, to the body's
+    /// wounds of the same part, so it can be treated instead of draining the body forever.
+    /// </summary>
+    private bool FoldBleedingOverflow(
+        EntityUid body,
+        NCWoundContainerComponent container,
+        NCBleedingComponent? bleeding,
+        TimeSpan now)
+    {
+        if (bleeding == null ||
+            bleeding.OverflowExternalRate <= 0f && bleeding.OverflowInternalRate <= 0f ||
+            NCWoundOverflow.PickTarget(container.Wounds.Values, null, null, null) is not { } fallback ||
+            !_bleeding.TryTakeOverflow(body, out var external, out var unattributed, out var byRegion))
+        {
+            return false;
+        }
+
+        var touched = new HashSet<NCWoundRecord> { fallback };
+        NCWoundOverflow.AddBleeding(fallback, external, unattributed, now);
+        foreach (var (region, rate) in byRegion)
+        {
+            var target = NCWoundOverflow.PickTarget(container.Wounds.Values, null, region, null) ?? fallback;
+            NCWoundOverflow.AddBleeding(target, 0f, rate, now);
+            touched.Add(target);
+        }
+
+        foreach (var wound in touched)
+            _bleeding.SynchronizeWoundSources(body, wound);
+        return true;
+    }
+
     public NCWoundProgressionResult AdvanceBody(
         EntityUid body,
         TimeSpan elapsed,
@@ -129,7 +161,7 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         TryComp<NCBleedingComponent>(body, out var bleeding);
         var pharmacology = _pharmacology.GetModifiers(body);
 
-        var changed = false;
+        var changed = FoldBleedingOverflow(body, container, bleeding, now);
         var saturatedBandages = 0;
         var ischemicRegions = 0;
         var reopenedCount = 0;

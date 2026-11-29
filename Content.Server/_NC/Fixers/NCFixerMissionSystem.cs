@@ -103,6 +103,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
         /// <summary>The body currently carrying this mission's window and action.</summary>
         public EntityUid? InfoBody;
+
+        /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
+        public int[] Delivered = [];
     }
 
     public override void Initialize()
@@ -117,6 +120,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<NCMissionTerminalComponent, NCMissionHackDoAfterEvent>(OnTerminalHacked);
         SubscribeLocalEvent<NCBankTransferredEvent>(OnBankTransferred);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        InitializeDrops();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -412,6 +416,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
             list[slot] = null;
         _active[profileId] = active;
+        RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
         Notify(active, Loc.GetString("nc-fixer-mission-taken", ("mission", Loc.GetString(mission.Name))));
         return true;
@@ -584,15 +589,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     Complete(active, mission);
                 break;
             case NCFixerMissionKind.Collection:
+                // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
                 if (active.Drop is { } collectionDrop && !Deleted(collectionDrop))
-                {
-                    var match = _goods.Match(mission.Requirements, _goods.GetContents(collectionDrop));
-                    if (match.TrueForAll(entry => entry.Progress.Have >= entry.Progress.Need))
-                    {
-                        _goods.Consume(match);
-                        Complete(active, mission);
-                    }
-                }
+                    TakeCollection(active, mission, collectionDrop, partial: false);
                 break;
         }
     }
@@ -617,6 +616,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
+        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Completed, mission.Reward));
         _reputation.AddReputation(active.ProfileId, mission.ReputationGain);
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
@@ -656,6 +656,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     private void Fail(ActiveMission active, NCFixerMissionPrototype mission, string message)
     {
+        RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Failed, 0));
         _reputation.AddReputation(active.ProfileId, -mission.ReputationLoss);
         Notify(active, message);
         if (mission.Kind == NCFixerMissionKind.Laundering && active.LaunderTarget != null)

@@ -314,6 +314,7 @@ public sealed partial class NCMedicalPersistenceSystem
             EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
             SourceProjectilePrototype = wound.SourceProjectilePrototype,
             ExitWoundId = wound.ExitWoundId,
+            IsExitWound = wound.IsExitWound,
             // Combat provenance is intentionally round-local and never enters character persistence.
             ForensicResolutionId = Guid.Empty,
             VisualX = wound.VisualX,
@@ -702,6 +703,7 @@ public sealed partial class NCMedicalPersistenceSystem
             EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
             SourceProjectilePrototype = wound.SourceProjectilePrototype,
             ExitWoundId = wound.ExitWoundId,
+            IsExitWound = wound.IsExitWound,
             // Ignore legacy stored provenance when materializing a new round-local wound record.
             ForensicResolutionId = Guid.Empty,
             VisualX = wound.VisualX,

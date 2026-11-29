@@ -450,7 +450,10 @@ public sealed class NCWoundSystemTest : GameTest
         Assert.Multiple(() =>
         {
             Assert.That(container.Wounds, Has.Count.EqualTo(profile.MaxActiveWounds));
-            Assert.That(container.OverflowTraumaByZone["NCZoneHead"], Is.GreaterThan(0f));
+            // Trauma past the limit joins existing wounds, so its bleeding stays treatable.
+            Assert.That(container.OverflowTraumaByZone.ContainsKey("NCZoneHead"), Is.False);
+            Assert.That(SComp<NCBleedingComponent>(body).OverflowExternalRate, Is.Zero);
+            Assert.That(SComp<NCBleedingComponent>(body).OverflowInternalRate, Is.Zero);
             Assert.That(first, Is.EqualTo(second));
             Assert.That(first, Has.Count.EqualTo(expectedZoneCount));
             Assert.That(first.Single(zone => zone.Zone.Id == "NCZoneHead").Severity, Is.EqualTo(8));
@@ -521,6 +524,50 @@ public sealed class NCWoundSystemTest : GameTest
         {
             Assert.That(status.Flags.HasFlag(NCMedicalZoneStatusFlags.FunctionLost), Is.True);
             Assert.That(status.Severity, Is.EqualTo(8));
+        });
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void ThroughAndThroughLeavesMarkedExitBehindEntryAwayFromZoneEdges()
+    {
+        var body = SSpawn(HumanMob);
+        // The contact point sits on the very edge of the hitbox; the marks must still land inside the zone.
+        var request = CreateRequest(
+            body,
+            "NCZoneChest",
+            "Thorax",
+            "BallisticProjectile",
+            20f,
+            localHitPosition: new Vector2(0f, -0.5f),
+            impactDirection: Vector2.UnitY) with
+        {
+            ProjectileDisposition = NCTraumaProjectileDisposition.Exit,
+            ExitTraumaMultiplier = 0.35f,
+        };
+        var trauma = new NCCombatTraumaRequestedEvent(request);
+        SEntMan.EventBus.RaiseLocalEvent(body, ref trauma);
+
+        var wounds = SComp<NCWoundContainerComponent>(body).Wounds.Values
+            .Where(wound => wound.TargetZone.Id == "NCZoneChest")
+            .ToList();
+        var markers = SComp<NCVisibleWoundComponent>(body).Markers
+            .Where(marker => marker.Zone.Id == "NCZoneChest")
+            .ToList();
+        Assert.That(wounds, Has.Count.EqualTo(2));
+        var entry = wounds.Single(wound => !wound.IsExitWound);
+        var exit = wounds.Single(wound => wound.IsExitWound);
+        Assert.Multiple(() =>
+        {
+            Assert.That(trauma.Applied, Is.True);
+            Assert.That(entry.Surface, Is.EqualTo(NCWoundSurface.Front));
+            Assert.That(exit.Surface, Is.EqualTo(NCWoundSurface.Rear));
+            Assert.That(exit.VisualY, Is.EqualTo(entry.VisualY));
+            Assert.That(exit.VisualX, Is.EqualTo((byte) (byte.MaxValue - entry.VisualX)));
+            Assert.That(entry.VisualX, Is.InRange(32, 223));
+            Assert.That(entry.VisualY, Is.InRange(32, 223));
+            Assert.That(markers.Count(marker => marker.Exit), Is.EqualTo(1));
+            Assert.That(markers.Single(marker => marker.Exit).Surface, Is.EqualTo(NCWoundSurface.Rear));
         });
     }
 

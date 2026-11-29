@@ -15,6 +15,9 @@ public sealed class NCTraumaSubscription
 
     [MaxLength(64)]
     public string PlanId { get; set; } = string.Empty;
+
+    /// <summary>Active world time ticks the paid period runs until; 0 for rows saved before plans expired.</summary>
+    public long PaidUntil { get; set; }
 }
 
 public abstract partial class ServerDbContext

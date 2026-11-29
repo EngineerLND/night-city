@@ -97,7 +97,8 @@ public sealed partial class NCVisibleWoundSystem : EntitySystem
                     wound.VisualX,
                     wound.VisualY,
                     wound.VisualDirection,
-                    wound.Surface));
+                    wound.Surface,
+                    wound.IsExitWound));
             }
 
             foreach (var scar in wounds.Scars)
@@ -139,6 +140,9 @@ public sealed partial class NCVisibleWoundSystem : EntitySystem
         if (result != 0)
             return result;
         result = left.VisualX.CompareTo(right.VisualX);
+        if (result != 0)
+            return result;
+        result = left.Exit.CompareTo(right.Exit);
         if (result != 0)
             return result;
         result = left.Type.CompareTo(right.Type);

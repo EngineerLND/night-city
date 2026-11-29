@@ -6,7 +6,7 @@ using Robust.Client.Player;
 namespace Content.Client._NC.Fixers;
 
 /// <summary>Tells the character window when the local character's street reputation changes.</summary>
-public sealed class NCStreetReputationClientSystem : EntitySystem
+public sealed partial class NCStreetReputationClientSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
 

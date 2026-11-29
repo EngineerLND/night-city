@@ -76,17 +76,17 @@ nc-emergency-cooldown = Следующий вызов через {$seconds} с.
 ## Trauma Team subscription
 
 nc-trauma-subscription-title = Подписка Trauma Team
-nc-trauma-current-plan = Ваш тариф: {$plan}, {$price} каждую выплату.
+nc-trauma-current-plan = Ваш тариф: {$plan}, осталось {$hours} ч {$minutes} мин.
 nc-trauma-no-plan = Подписки нет. Бесплатно Trauma Team выезжает только к подписчикам; разовый вызов оплачивается сразу.
 nc-trauma-unsubscribe = Отменить подписку
-nc-trauma-plan-line = {$plan}: {$price}, прибытие за {$minutes} мин
-nc-trauma-plan-active = Активен
-nc-trauma-subscribe = Оформить
-nc-trauma-subscribed = Trauma Team: тариф {$plan} подключён.
+nc-trauma-plan-line = {$plan}: {$price} на {$hours} ч, прибытие за {$minutes} мин
+nc-trauma-subscribe = Оформить на {$hours} ч
+nc-trauma-subscribed = Trauma Team: тариф {$plan} подключён на {$hours} ч.
+nc-trauma-current-plan-pending = Ваш тариф: {$plan}. Срок пойдёт, когда в городе запустятся часы.
+nc-trauma-renew = Продлить на {$hours} ч
+nc-trauma-renewed = Trauma Team: тариф {$plan} продлён на {$hours} ч.
+nc-trauma-expired = Trauma Team: срок тарифа {$plan} истёк.
 nc-trauma-unsubscribed = Подписка Trauma Team отменена.
-nc-trauma-already-subscribed = У вас уже этот тариф.
-nc-trauma-billed = Trauma Team: тариф {$plan}, -{$amount} €$.
-nc-trauma-lapsed = Trauma Team: не хватило денег на тариф {$plan}. Подписка отменена.
 nc-trauma-plan-silver = Серебряный
 nc-trauma-plan-silver-desc = Биомонитор, выезд экипажа и стабилизация на месте.
 nc-trauma-plan-gold = Золотой

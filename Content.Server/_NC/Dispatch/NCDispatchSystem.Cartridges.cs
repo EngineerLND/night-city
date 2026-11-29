@@ -117,7 +117,7 @@ public sealed partial class NCDispatchSystem
         var plans = new List<NCTraumaPlanView>();
         if (actor is not { } user)
         {
-            _cartridgeLoader.UpdateCartridgeUiState(loader, new NCEmergencyCartridgeUiState(false, 0, services, plans, null));
+            _cartridgeLoader.UpdateCartridgeUiState(loader, new NCEmergencyCartridgeUiState(false, 0, services, plans, null, null));
             return;
         }
 
@@ -126,7 +126,7 @@ public sealed partial class NCDispatchSystem
             var call = GetCall(user, service.ID);
             services.Add(new NCEmergencyServiceView(
                 service.ID,
-                Loc.GetString(service.Name),
+                service.Name.Id,
                 GetCallPrice(user, service),
                 GetCooldown(user, service.ID),
                 call?.Id,
@@ -138,10 +138,11 @@ public sealed partial class NCDispatchSystem
         {
             plans.Add(new NCTraumaPlanView(
                 plan.ID,
-                Loc.GetString(plan.Name),
-                Loc.GetString(plan.Description),
+                plan.Name.Id,
+                plan.Description.Id,
                 plan.Price,
-                (int) Math.Round(plan.ResponseTime.TotalMinutes)));
+                (int) Math.Round(plan.ResponseTime.TotalMinutes),
+                (int) Math.Round(plan.Duration.TotalHours)));
         }
 
         var hasAccount = _bank.TryGetCharacterAccount(user, out var account);
@@ -150,7 +151,8 @@ public sealed partial class NCDispatchSystem
             hasAccount ? account.Balance : 0,
             services,
             plans,
-            GetPlan(user)?.ID));
+            GetPlan(user)?.ID,
+            GetPlanRemaining(user)));
     }
 
     private void UpdateDispatch(EntityUid loader, EntityUid? actor)
