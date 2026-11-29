@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 using System.Linq;
+using Content.Server._NC.Factions;
 using Content.Server._NC.Bank;
 using Content.Shared.Mind.Components;
 using Content.Server._NC.City.Atlas;
@@ -56,6 +57,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMindSystem _minds = default!;
+    [Dependency] private NCFactionStandingSystem _factionStanding = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private InventorySystem _inventory = default!;
@@ -722,6 +724,14 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
         // The whole crew earns the reputation and a fresh pool drawn with it; the money goes to the leader.
+        // A job against the people who hold the objective costs the crew standing with them.
+        if (mission.Kind is NCFixerMissionKind.Retrieval or NCFixerMissionKind.Sabotage or
+                NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating or NCFixerMissionKind.Recon &&
+            CompOrNull<NCMissionMarkerComponent>(active.Objective)?.Owner is { } owner)
+        {
+            _factionStanding.RecordJob(Profiles(active).ToList(), owner);
+        }
+
         foreach (var profile in Profiles(active).ToList())
         {
             var leader = profile == active.ProfileId;

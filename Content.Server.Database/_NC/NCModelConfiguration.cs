@@ -19,5 +19,6 @@ public abstract partial class ServerDbContext
         ConfigureNCMedicalModels(modelBuilder);
         ConfigureNCCyberwarePresetModels(modelBuilder);
         ConfigureNCSkillModels(modelBuilder);
+        ConfigureNCFactionModels(modelBuilder);
     }
 }

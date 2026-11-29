@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 using System.Linq;
+using Content.Server._NC.Factions;
 using Content.Server.Chat.Systems;
+using Content.Shared._NC.Factions;
+using Content.Server._NC.Combat.Damage;
 using Content.Shared._NC.Fixers;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
@@ -23,11 +26,13 @@ using Robust.Shared.Timing;
 namespace Content.Server._NC.Fixers;
 
 /// <summary>
-/// Mission defenders are neutral until provoked. Someone walking into a post is warned; drawing a weapon there,
-/// lingering close after the warning, hurting anyone or anything of the mission, or taking a mission item in
-/// view of a guard turns the whole group hostile to that person. Aggressive groups skip the warning.
-/// A group is a mission's defenders, or (with a negative id) people standing at a place or walking a patrol
-/// without one.
+/// Guards treat people by their standing with the guards' faction (<see cref="NCFactionStandingSystem"/>):
+/// allies and friends pass, even armed; a neutral person drawing a weapon is warned and attacked if they keep it out
+/// or come close; wary guards warn anyone walking up and attack drawn weapons at once; hostile people are attacked on
+/// sight. The crew of the job a group defends is at best wary, and aggressive groups attack anyone short of a
+/// friend. Hurting anyone or anything of the group, or taking a mission item in view of a guard, turns the whole
+/// group hostile to that person; allies who are attacked near a guard are defended. A group is a mission's
+/// defenders, or (with a negative id) people standing at a place or walking a patrol without one.
 /// </summary>
 public sealed partial class NCMissionGuardSystem : EntitySystem
 {
@@ -45,6 +50,11 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private NCMapCoordinatesSystem _mapCoordinates = default!;
+    [Dependency] private NCFactionStandingSystem _standing = default!;
+    [Dependency] private NCFixerMissionSystem _missions = default!;
+
+    /// <summary>How far a guard looks out for an ally under attack.</summary>
+    private const float DefendRange = 8f;
 
     private TimeSpan _nextScan;
     private readonly HashSet<Entity<MindContainerComponent>> _nearby = new();
@@ -53,7 +63,63 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<NCMissionEntityComponent, DamageDealtEvent>(OnDamaged);
+        SubscribeLocalEvent<NCMissionEntityComponent, NCCombatImpactConfirmedEvent>(OnHit);
         SubscribeLocalEvent<NCMissionEntityComponent, GotEquippedHandEvent>(OnPickedUp);
+        SubscribeLocalEvent<NCFactionStandingComponent, NCCombatImpactConfirmedEvent>(OnCharacterHit);
+    }
+
+    /// <summary>How a guard treats someone, from their standing with its faction and the job the guard defends.</summary>
+    public NCFactionAttitude GetAttitude(Entity<NCMissionGuardComponent> guard, EntityUid person)
+    {
+        // Guards outside any faction keep the old suspicion: warn first, attack drawn weapons.
+        var attitude = _standing.TryGetFaction(guard, out var faction)
+            ? _standing.GetAttitude(person, faction.ID)
+            : NCFactionAttitude.Wary;
+        if (_missions.IsCrew(guard.Comp.Mission, person) && attitude > NCFactionAttitude.Wary)
+            attitude = NCFactionAttitude.Wary;
+        if (guard.Comp.Aggressive && attitude <= NCFactionAttitude.Neutral)
+            attitude = NCFactionAttitude.Hostile;
+        return attitude;
+    }
+
+    /// <summary>Guards close by stand up for one of their allies who is attacked.</summary>
+    private void OnCharacterHit(Entity<NCFactionStandingComponent> ent, ref NCCombatImpactConfirmedEvent args)
+    {
+        var attacker = args.Instigator;
+        if (attacker == ent.Owner || TerminatingOrDeleted(attacker))
+        {
+            return;
+        }
+
+        var victim = _transform.GetMapCoordinates(ent);
+        var query = EntityQueryEnumerator<NCMissionGuardComponent, TransformComponent>();
+        while (query.MoveNext(out var guardUid, out var guard, out var xform))
+        {
+            if (xform.MapID != victim.MapId ||
+                (_transform.GetWorldPosition(xform) - victim.Position).Length() > DefendRange ||
+                _mobState.IsIncapacitated(guardUid) ||
+                GetAttitude((guardUid, guard), ent) != NCFactionAttitude.Ally ||
+                IsOnSameSide((guardUid, guard), attacker) ||
+                !_examine.InRangeUnOccluded(guardUid, ent.Owner, DefendRange))
+            {
+                continue;
+            }
+
+            if (TryComp<MindContainerComponent>(attacker, out var mind) && mind.HasMind)
+                Alarm(guard.Mission, attacker);
+            else
+                _factions.AggroEntity(guardUid, attacker);
+        }
+    }
+
+    /// <summary>Friendly fire between the guard's own people and allies does not start a fight.</summary>
+    private bool IsOnSameSide(Entity<NCMissionGuardComponent> guard, EntityUid other)
+    {
+        if (_factions.IsEntityFriendly(guard.Owner, other))
+            return true;
+
+        return TryComp<MindContainerComponent>(other, out var mind) && mind.HasMind &&
+               GetAttitude(guard, other) == NCFactionAttitude.Ally;
     }
 
     /// <summary>Makes a spawned mob a guard of the mission with the encounter's lines.</summary>
@@ -97,21 +163,30 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
                     continue;
                 }
 
-                if (guard.Aggressive || HoldsWeapon(player))
+                var armed = HoldsWeapon(player);
+                var close = _examine.InRangeUnOccluded(guardUid, player, guard.CloseRange);
+                switch (GetAttitude((guardUid, guard), player))
                 {
-                    Alarm(guard.Mission, player);
-                    continue;
+                    case NCFactionAttitude.Hostile:
+                        Alarm(guard.Mission, player);
+                        break;
+                    case NCFactionAttitude.Wary:
+                        if (armed)
+                            Alarm(guard.Mission, player);
+                        else
+                            WarnThenAlarm(guardUid, guard, player, now, close);
+                        break;
+                    case NCFactionAttitude.Neutral:
+                        // Only a drawn weapon worries them; putting it away ends the matter.
+                        if (armed)
+                            WarnThenAlarm(guardUid, guard, player, now, true);
+                        else
+                            guard.Warned.Remove(player);
+                        break;
+                    default:
+                        guard.Warned.Remove(player);
+                        break;
                 }
-
-                if (!guard.Warned.TryGetValue(player, out var warnedAt))
-                {
-                    guard.Warned[player] = now;
-                    Say(guardUid, guard.Warnings);
-                    continue;
-                }
-
-                if (now - warnedAt > guard.Patience && _examine.InRangeUnOccluded(guardUid, player, guard.CloseRange))
-                    Alarm(guard.Mission, player);
             }
         }
     }
@@ -200,6 +275,21 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         return a.MapId == b.MapId && (a.Position - b.Position).Length() <= range;
     }
 
+    /// <summary>Warns someone once; after the guard's patience runs out, attacks them if <paramref name="provoking"/>.</summary>
+    private void WarnThenAlarm(EntityUid guardUid, NCMissionGuardComponent guard, EntityUid player, TimeSpan now,
+        bool provoking)
+    {
+        if (!guard.Warned.TryGetValue(player, out var warnedAt))
+        {
+            guard.Warned[player] = now;
+            Say(guardUid, guard.Warnings);
+            return;
+        }
+
+        if (provoking && now - warnedAt > guard.Patience)
+            Alarm(guard.Mission, player);
+    }
+
     private bool HoldsWeapon(EntityUid player)
     {
         foreach (var held in _hands.EnumerateHeld(player))
@@ -209,6 +299,14 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>NC bodies take hits through the trauma pipeline, which reports them with this event instead.</summary>
+    private void OnHit(Entity<NCMissionEntityComponent> ent, ref NCCombatImpactConfirmedEvent args)
+    {
+        if (args.Instigator != ent.Owner &&
+            TryComp<MindContainerComponent>(args.Instigator, out var mind) && mind.HasMind)
+            Alarm(ent.Comp.Mission, args.Instigator);
     }
 
     private void OnDamaged(Entity<NCMissionEntityComponent> ent, ref DamageDealtEvent args)
@@ -228,6 +326,7 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
                 _examine.InRangeUnOccluded(guardUid, args.User, guard.WarnRange))
             {
                 Alarm(ent.Comp.Mission, args.User);
+                _standing.RecordTheft(args.User, guardUid);
                 return;
             }
         }

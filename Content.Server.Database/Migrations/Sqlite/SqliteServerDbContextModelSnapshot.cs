@@ -1277,6 +1277,31 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("nc_event_journal", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.NCFactionStanding", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_id");
+
+                    b.Property<string>("Faction")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("faction");
+
+                    b.Property<long>("UpdatedTicks")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("updated_ticks");
+
+                    b.Property<int>("Value")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("value");
+
+                    b.HasKey("ProfileId", "Faction")
+                        .HasName("PK_nc_faction_standing");
+
+                    b.ToTable("nc_faction_standing", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.NCMedicalCharacterSnapshot", b =>
                 {
                     b.Property<int>("ProfileId")
@@ -2989,6 +3014,16 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_nc_cyberware_preset_grant_profile_profile_id");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCFactionStanding", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithMany()
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_nc_faction_standing_profile_profile_id");
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCMedicalCharacterSnapshot", b =>

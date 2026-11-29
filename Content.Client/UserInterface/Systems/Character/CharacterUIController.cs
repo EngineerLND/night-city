@@ -7,6 +7,7 @@ using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Character.Windows;
 using Content.Client.UserInterface.Systems.Objectives.Controls;
+using Content.Shared._NC.Factions; // NC
 using Content.Shared._NC.Fixers; // NC
 using Content.Shared._NC.Skill; // NC
 using Content.Shared.Input;
@@ -124,6 +125,9 @@ public sealed partial class CharacterUIController : UIController, IOnStateEntere
 
         window.SetReputation(_ent.TryGetComponent<NCStreetReputationComponent>(_player.LocalEntity, out var reputation)
             ? reputation.Reputation
+            : null);
+        window.SetFactions(_ent.TryGetComponent<NCFactionStandingComponent>(_player.LocalEntity, out var standings)
+            ? standings.Standings
             : null);
     }
 

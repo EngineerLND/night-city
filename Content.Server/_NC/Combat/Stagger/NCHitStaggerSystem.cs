@@ -18,6 +18,7 @@ public sealed partial class NCHitStaggerSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedNCBodyFunctionSystem _bodyFunction = default!;
     [Dependency] private MovementModStatusSystem _movementMod = default!;
+    [Dependency] private Content.Shared._NC.Medical.Pharmacology.NCDrugEnhancementSystem _drugEnhancement = default!;
 
     public override void Initialize()
     {
@@ -33,6 +34,8 @@ public sealed partial class NCHitStaggerSystem : EntitySystem
     /// <summary>Staggers the body if the trauma of one hit reaches its profile's threshold.</summary>
     public bool TryStagger(Entity<NCBodyFunctionComponent?> body, float trauma)
     {
+        // NC: a body full of the right compounds barely notices a hit.
+        trauma *= 1f - _drugEnhancement.GetStaggerResistance(body.Owner);
         if (!Resolve(body, ref body.Comp, false) ||
             !_prototypes.TryIndex(body.Comp.Profile, out var profile) ||
             trauma < profile.StaggerTraumaThreshold)

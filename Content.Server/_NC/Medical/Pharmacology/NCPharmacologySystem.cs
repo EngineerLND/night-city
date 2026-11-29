@@ -29,12 +29,15 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
     private const float MaximumPressureShift = 120f;
     private const float PsychosisHumanityLossPerSecond = 0.15f;
     private const float MaximumHumanityLossPerSecond = 0.5f;
+    private const float MaximumHallucinationsPerMinute = 12f;
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCMedicalBodySystem _medicalBodies = default!;
     [Dependency] private NCSystemicSystem _systemic = default!;
     [Dependency] private Robust.Shared.Random.IRobustRandom _random = default!;
+    [Dependency] private NCDrugEnhancementSystem _enhancement = default!; // NC
+    [Dependency] private NCDrugHallucinationSystem _hallucinations = default!; // NC
 
     public override void Initialize()
     {
@@ -135,6 +138,7 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
         exposure.LastAdministration = _timing.CurTime;
         RegisterDependenceDose(state, drug, concentration); // NC
         RecomputeModifiers(state, profile);
+        PublishFight(body, state); // NC
         MarkChanged(body, drugId, previous, exposure.Concentration, state.OverdoseBurden);
         return new NCDrugDoseResult(true, drugId, previous, exposure.Concentration, false);
     }
@@ -217,6 +221,9 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
         // NC-Edit-End
 
         RecomputeModifiers(state, profile);
+        PublishFight(body, state); // NC
+        changed |= ApplyOrganEffects(body, state, seconds); // NC
+        _hallucinations.Advance(body, state.CachedHallucinations, seconds); // NC
         if (state.CachedModifiers.ToxinRecoveryPerSecond > 0f)
         {
             _systemic.Apply(
@@ -538,6 +545,19 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
         var heartRate = 0f; // NC
         var bloodPressure = 0f;
         var humanityLoss = 0f;
+        var speed = 1f;
+        var meleeDamage = 1f;
+        var meleeRate = 1f;
+        var spread = 1f;
+        var fireRate = 1f;
+        var staggerResistance = 0f;
+        var incomingTrauma = 1f;
+        var woundHealing = 1f;
+        var organRepair = 0f;
+        var cyberRepair = 0f;
+        state.CachedOrganToxicity.Clear();
+        state.CachedVisuals.Clear();
+        state.CachedHallucinations.Clear();
 
         BuildEvaluationOrder(state);
         foreach (var drugId in state.EvaluationOrder)
@@ -577,6 +597,25 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             heartRate += drug.HeartRateDeltaAtTherapeutic * rawFraction;
             bloodPressure += drug.BloodPressureDeltaAtTherapeutic * rawFraction;
             humanityLoss += drug.HumanityLossPerSecondAtTherapeutic * rawFraction;
+            foreach (var (organ, toxicity) in drug.OrganToxicityPerSecondAtTherapeutic)
+                state.CachedOrganToxicity[organ] = state.CachedOrganToxicity.GetValueOrDefault(organ) + toxicity * rawFraction;
+            // What the user sees and hears comes with the dose, whatever the tolerance.
+            foreach (var (visual, intensity) in drug.VisualsAtTherapeutic)
+                state.CachedVisuals[visual] = state.CachedVisuals.GetValueOrDefault(visual) + intensity * rawFraction;
+            foreach (var (hallucination, rate) in drug.HallucinationsPerMinuteAtTherapeutic)
+                state.CachedHallucinations[hallucination] = state.CachedHallucinations.GetValueOrDefault(hallucination) + rate * rawFraction;
+
+            // Fight and recovery effects are wanted effects: tolerance blunts them like any other.
+            speed *= 1f + (drug.MovementSpeedMultiplierAtTherapeutic - 1f) * fraction;
+            meleeDamage *= 1f + (drug.MeleeDamageMultiplierAtTherapeutic - 1f) * fraction;
+            meleeRate *= 1f + (drug.MeleeAttackRateMultiplierAtTherapeutic - 1f) * fraction;
+            spread *= 1f + (drug.GunSpreadMultiplierAtTherapeutic - 1f) * fraction;
+            fireRate *= 1f + (drug.FireRateMultiplierAtTherapeutic - 1f) * fraction;
+            staggerResistance += drug.StaggerResistanceAtTherapeutic * fraction;
+            incomingTrauma *= 1f + (drug.IncomingTraumaMultiplierAtTherapeutic - 1f) * fraction;
+            woundHealing += (drug.WoundHealingMultiplierAtTherapeutic - 1f) * fraction;
+            organRepair += drug.OrganRepairPerSecondAtTherapeutic * fraction;
+            cyberRepair += drug.CyberwareRepairPerSecondAtTherapeutic * fraction;
         }
 
         var overdoseFraction = profile.MaximumOverdoseBurden > 0f
@@ -634,7 +673,147 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             weights,
             Math.Clamp(humanityLoss + PsychosisHumanityLossPerSecond * weights.Psychosis * overdoseFraction,
                 0f,
-                MaximumHumanityLossPerSecond));
+                MaximumHumanityLossPerSecond),
+            Math.Clamp(woundHealing, 0.25f, 6f),
+            Math.Clamp(organRepair, 0f, 0.02f),
+            Math.Clamp(cyberRepair, 0f, 0.02f));
+
+        // An overdose narrows and blurs sight; one that breaks the mind drains colour and brings voices and fear.
+        if (overdoseFraction > 0f)
+        {
+            state.CachedVisuals[NCDrugVisualEffect.Tunnel] = state.CachedVisuals.GetValueOrDefault(NCDrugVisualEffect.Tunnel) + 0.6f * overdoseFraction;
+            state.CachedVisuals[NCDrugVisualEffect.RadialBlur] = state.CachedVisuals.GetValueOrDefault(NCDrugVisualEffect.RadialBlur) + 0.3f * overdoseFraction;
+            if (weights.Psychosis > 0f)
+            {
+                var psychosis = weights.Psychosis * overdoseFraction;
+                state.CachedVisuals[NCDrugVisualEffect.Desaturate] = state.CachedVisuals.GetValueOrDefault(NCDrugVisualEffect.Desaturate) + 0.5f * psychosis;
+                state.CachedHallucinations[NCDrugHallucination.Whispers] = state.CachedHallucinations.GetValueOrDefault(NCDrugHallucination.Whispers) + 3f * psychosis;
+                state.CachedHallucinations[NCDrugHallucination.Paranoia] = state.CachedHallucinations.GetValueOrDefault(NCDrugHallucination.Paranoia) + 2f * psychosis;
+            }
+        }
+
+        foreach (var visual in state.CachedVisuals.Keys.ToArray())
+            state.CachedVisuals[visual] = Math.Clamp(state.CachedVisuals[visual], 0f, 1f);
+        foreach (var hallucination in state.CachedHallucinations.Keys.ToArray())
+            state.CachedHallucinations[hallucination] = Math.Clamp(state.CachedHallucinations[hallucination], 0f, MaximumHallucinationsPerMinute);
+
+        // An overdose that breaks the nerves takes the edge off any boost.
+        var nerves = Penalty(profile.OverdoseMotorControlPenaltyAtMaximum * weights.Neurological, overdoseFraction);
+        state.CachedFight = new NCDrugFightEffects(
+            Math.Clamp(speed * (0.5f + 0.5f * nerves), NCDrugEnhancementSystem.MinimumSpeed, NCDrugEnhancementSystem.MaximumSpeed),
+            Math.Clamp(meleeDamage, 0.5f, 1.6f),
+            Math.Clamp(meleeRate, 0.5f, 1.5f),
+            Math.Clamp(spread, 0.4f, 2f),
+            Math.Clamp(fireRate, 0.5f, 1.5f),
+            Math.Clamp(staggerResistance, 0f, 0.9f),
+            Math.Clamp(incomingTrauma, 0.5f, 1f));
+    }
+
+    /// <summary>NC: hands the fight effects to the shared component that movement, melee and guns read.</summary>
+    private void PublishFight(EntityUid body, NCPharmacologyComponent state)
+    {
+        PublishVisuals(body, state);
+        var fight = state.CachedFight;
+        _enhancement.TrySet(
+            body,
+            fight.MovementSpeed,
+            fight.MeleeDamage,
+            fight.MeleeAttackRate,
+            fight.GunSpread,
+            fight.FireRate,
+            fight.StaggerResistance,
+            fight.IncomingTrauma);
+    }
+
+    /// <summary>
+    /// NC: sends what the compounds do to the user's sight. Values are rounded so a slowly clearing dose does not
+    /// resend the component every second.
+    /// </summary>
+    private void PublishVisuals(EntityUid body, NCPharmacologyComponent state)
+    {
+        var any = false;
+        foreach (var value in state.CachedVisuals.Values)
+            any |= value >= VisualStep;
+
+        if (!TryComp<NCDrugVisualsComponent>(body, out var visuals))
+        {
+            if (!any)
+                return;
+            visuals = AddComp<NCDrugVisualsComponent>(body);
+        }
+
+        var changed = false;
+        foreach (var effect in Enum.GetValues<NCDrugVisualEffect>())
+        {
+            var rounded = MathF.Round(state.CachedVisuals.GetValueOrDefault(effect) / VisualStep) * VisualStep;
+            var previous = visuals.Intensities.GetValueOrDefault(effect);
+            if (MathHelper.CloseTo(previous, rounded))
+                continue;
+
+            if (rounded <= 0f)
+                visuals.Intensities.Remove(effect);
+            else
+                visuals.Intensities[effect] = rounded;
+            changed = true;
+        }
+
+        if (changed)
+            Dirty(body, visuals);
+    }
+
+    private const float VisualStep = 0.05f;
+
+    /// <summary>
+    /// NC: poisons destroy the organs they target and restoratives mend every damaged organ and implant. Both act on
+    /// organ capacity and integrity the same way an overdose does, in the other direction for repair.
+    /// </summary>
+    private bool ApplyOrganEffects(EntityUid body, NCPharmacologyComponent state, float seconds)
+    {
+        var repair = state.CachedEffects.OrganRepairPerSecond * seconds;
+        var cyberRepair = state.CachedEffects.CyberwareRepairPerSecond * seconds;
+        if ((state.CachedOrganToxicity.Count == 0 && repair <= 0f && cyberRepair <= 0f) ||
+            !TryComp<BodyComponent>(body, out var bodyComponent) ||
+            bodyComponent.Organs == null)
+        {
+            return false;
+        }
+
+        var changed = false;
+        foreach (var organ in bodyComponent.Organs.ContainedEntities)
+        {
+            if (cyberRepair > 0f &&
+                TryComp<Content.Shared._NC.Medical.Cyberware.NCCyberwareComponent>(organ, out var cyberware) &&
+                cyberware.NeuralIntegrity < 1f)
+            {
+                cyberware.NeuralIntegrity = MathF.Min(1f, cyberware.NeuralIntegrity + cyberRepair);
+                changed = true;
+            }
+
+            if (!TryComp<NCOrganFunctionComponent>(organ, out var function))
+                continue;
+
+            var damage = state.CachedOrganToxicity.GetValueOrDefault(function.FunctionType) * seconds;
+            var delta = repair - damage;
+            if (MathF.Abs(delta) < 1e-7f)
+                continue;
+
+            var previous = function.CurrentCapacity;
+            function.CurrentCapacity = Math.Clamp(function.CurrentCapacity + delta, 0f, function.BaseCapacity);
+            if (TryComp<NCOrganIntegrityComponent>(organ, out var integrity))
+            {
+                integrity.CurrentIntegrity = Math.Clamp(
+                    integrity.CurrentIntegrity + delta * integrity.MaxIntegrity,
+                    0f,
+                    integrity.MaxIntegrity);
+                integrity.FunctionalEfficiency = integrity.MaxIntegrity > 0f
+                    ? Math.Clamp(integrity.CurrentIntegrity / integrity.MaxIntegrity, 0f, 1f)
+                    : 0f;
+            }
+
+            changed |= !MathHelper.CloseTo(previous, function.CurrentCapacity);
+        }
+
+        return changed;
     }
 
     /// <summary>Multiplier left after a weighted overdose penalty; never below zero however heavy the weight.</summary>
@@ -1040,6 +1219,19 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             !IsFiniteRange(drug.HeartRateDeltaAtTherapeutic, -MaximumHeartRateShift, MaximumHeartRateShift) || // NC
             !IsFiniteRange(drug.BloodPressureDeltaAtTherapeutic, -MaximumPressureShift, MaximumPressureShift) ||
             !IsFiniteRange(drug.HumanityLossPerSecondAtTherapeutic, 0f, MaximumHumanityLossPerSecond) ||
+            !IsFiniteRange(drug.MovementSpeedMultiplierAtTherapeutic, 0.3f, 2f) ||
+            !IsFiniteRange(drug.MeleeDamageMultiplierAtTherapeutic, 0.3f, 2f) ||
+            !IsFiniteRange(drug.MeleeAttackRateMultiplierAtTherapeutic, 0.3f, 2f) ||
+            !IsFiniteRange(drug.GunSpreadMultiplierAtTherapeutic, 0.2f, 3f) ||
+            !IsFiniteRange(drug.FireRateMultiplierAtTherapeutic, 0.3f, 2f) ||
+            !IsFiniteRange(drug.StaggerResistanceAtTherapeutic, 0f, 0.9f) ||
+            !IsFiniteRange(drug.IncomingTraumaMultiplierAtTherapeutic, 0.3f, 1f) ||
+            !IsFiniteRange(drug.WoundHealingMultiplierAtTherapeutic, 0.1f, 8f) ||
+            !IsFiniteRange(drug.OrganRepairPerSecondAtTherapeutic, 0f, 0.02f) ||
+            !IsFiniteRange(drug.CyberwareRepairPerSecondAtTherapeutic, 0f, 0.02f) ||
+            drug.OrganToxicityPerSecondAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, 0.05f)) ||
+            drug.VisualsAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, 1f)) ||
+            drug.HallucinationsPerMinuteAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, MaximumHallucinationsPerMinute)) ||
             drug.Tier is < 0 or > NCPharmaComplexity.MaximumTier ||
             drug.Overdose is { } overdose && !overdose.IsValid())
         {

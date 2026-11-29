@@ -1,0 +1,446 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# The street's own chemistry. Every one of them is something to see and feel, and every one of them costs: the habit,
+# the comedown, a heart pushed too far or a mind that does not come all the way back.
+
+- type: ncDependenceProfile
+  id: NCDependenceBlackLace
+  toleranceGainPerConcentration: 0.02
+  maximumTolerance: 0.7
+  dependenceGainPerConcentration: 0.02
+  dependenceDecayPerSecond: 5e-05
+  withdrawalThreshold: 0.2
+  withdrawalOnset: 90s
+  withdrawalRamp: 4m
+  withdrawalCompound: NCDrugWithdrawalTremor
+  withdrawalConcentrationAtFull: 6
+  comedownPerConcentration: 0.8
+  maximumComedown: 8
+  psychoactive: true
+  effects:
+  - Stimulation
+  - Dissociation
+  comedownCompound: NCDrugComedownFatigue
+
+- type: ncDependenceProfile
+  id: NCDependenceSynthcoke
+  toleranceGainPerConcentration: 0.015
+  maximumTolerance: 0.6
+  dependenceGainPerConcentration: 0.01
+  dependenceDecayPerSecond: 8e-05
+  withdrawalCompound: NCDrugWithdrawalFatigue
+  withdrawalConcentrationAtFull: 4
+  comedownPerConcentration: 0.6
+  maximumComedown: 6
+  psychoactive: true
+  effects:
+  - Stimulation
+  - Euphoria
+  comedownCompound: NCDrugComedownFatigue
+
+- type: ncDependenceProfile
+  id: NCDependenceGlitter
+  toleranceGainPerConcentration: 0.012
+  maximumTolerance: 0.55
+  dependenceGainPerConcentration: 0.008
+  dependenceDecayPerSecond: 8e-05
+  withdrawalCompound: NCDrugWithdrawalFatigue
+  withdrawalConcentrationAtFull: 3
+  comedownPerConcentration: 0.5
+  maximumComedown: 5
+  psychoactive: true
+  effects:
+  - Euphoria
+  - Perception
+  comedownCompound: NCDrugComedownFatigue
+
+- type: ncDependenceProfile
+  id: NCDependenceBlueGlass
+  toleranceGainPerConcentration: 0.03
+  maximumTolerance: 0.8
+  dependenceGainPerConcentration: 0.002
+  dependenceDecayPerSecond: 0.0001
+  withdrawalCompound: NCDrugWithdrawalFatigue
+  withdrawalConcentrationAtFull: 2
+  comedownPerConcentration: 0.3
+  maximumComedown: 3
+  psychoactive: true
+  effects:
+  - Perception
+  - Dissociation
+  comedownCompound: NCDrugComedownFatigue
+
+- type: ncDrugProfile
+  id: NCDrugBlackLace
+  category: CombatStimulant
+  tier: 4
+  feedstock: NCFeedstockNeuro
+  dependence: NCDependenceBlackLace
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  analgesiaAtTherapeutic: 0.5
+  arousalAtTherapeutic: 0.5
+  heartRateDeltaAtTherapeutic: 45
+  bloodPressureDeltaAtTherapeutic: 25
+  movementSpeedMultiplierAtTherapeutic: 1.2
+  meleeDamageMultiplierAtTherapeutic: 1.35
+  meleeAttackRateMultiplierAtTherapeutic: 1.25
+  staggerResistanceAtTherapeutic: 0.6
+  incomingTraumaMultiplierAtTherapeutic: 0.8
+  humanityLossPerSecondAtTherapeutic: 0.03
+  visualsAtTherapeutic:
+    TintRed: 0.5
+    Pulse: 0.6
+    Chromatic: 0.3
+    Tunnel: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Paranoia: 1.0
+    Whispers: 0.5
+  overdose:
+    respiratory: 0.5
+    cardiac: 2.5
+    neurological: 1.2
+    shock: 0.8
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 2.0
+
+- type: ncDrugProfile
+  id: NCDrugSynthcoke
+  category: Recreational
+  tier: 2
+  feedstock: NCFeedstockNeuro
+  dependence: NCDependenceSynthcoke
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  arousalAtTherapeutic: 0.5
+  analgesiaAtTherapeutic: 0.1
+  heartRateDeltaAtTherapeutic: 30
+  bloodPressureDeltaAtTherapeutic: 15
+  movementSpeedMultiplierAtTherapeutic: 1.06
+  visualsAtTherapeutic:
+    Chromatic: 0.2
+    Pulse: 0.3
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 1.0
+    Paranoia: 0.5
+  overdose:
+    respiratory: 0.5
+    cardiac: 2.0
+    neurological: 1.2
+    shock: 0.6
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 0.5
+
+- type: ncDrugProfile
+  id: NCDrugGlitter
+  category: Recreational
+  tier: 2
+  feedstock: NCFeedstockNeuro
+  dependence: NCDependenceGlitter
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  analgesiaAtTherapeutic: 0.3
+  sedationAtTherapeutic: 0.1
+  heartRateDeltaAtTherapeutic: 8
+  visualsAtTherapeutic:
+    Rainbow: 0.6
+    Wobble: 0.3
+    Chromatic: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 2.0
+    Whispers: 0.5
+  overdose:
+    respiratory: 1.4
+    cardiac: 0.8
+    neurological: 1.2
+    shock: 0.6
+    hepatic: 1.0
+    renal: 0.6
+    psychosis: 0.4
+
+- type: ncDrugProfile
+  id: NCDrugBlueGlass
+  category: Recreational
+  tier: 3
+  feedstock: NCFeedstockNeuro
+  dependence: NCDependenceBlueGlass
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  heartRateDeltaAtTherapeutic: 12
+  humanityLossPerSecondAtTherapeutic: 0.005
+  gunSpreadMultiplierAtTherapeutic: 1.4
+  visualsAtTherapeutic:
+    Rainbow: 0.5
+    Wobble: 0.7
+    TintBlue: 0.5
+    RadialBlur: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Gunfire: 1.0
+    Whispers: 2.0
+    Footsteps: 1.5
+    Paranoia: 0.8
+  overdose:
+    respiratory: 0.6
+    cardiac: 0.8
+    neurological: 2.0
+    shock: 0.5
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 1.5
+
+- type: ncDrugProfile
+  id: NCDrugBoost
+  category: Recreational
+  tier: 1
+  feedstock: NCFeedstockCardio
+  dependence: NCDependenceStimulant
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  arousalAtTherapeutic: 0.35
+  heartRateDeltaAtTherapeutic: 18
+  bloodPressureDeltaAtTherapeutic: 8
+  fireRateMultiplierAtTherapeutic: 1.05
+  visualsAtTherapeutic:
+    Pulse: 0.2
+  overdose:
+    respiratory: 0.5
+    cardiac: 1.6
+    neurological: 0.8
+    shock: 0.6
+    hepatic: 0.8
+    renal: 0.6
+
+- type: ncDrugProfile
+  id: NCDrugSmash
+  category: Recreational
+  tier: 1
+  feedstock: NCFeedstockNeuro
+  dependence: NCDependenceEuphoric
+  maximumConcentration: 25
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 1
+  therapeuticConcentration: 5
+  toxicConcentration: 11
+  clearancePerSecond: 0.03
+  baselineClearanceFraction: 0.1
+  liverClearanceFraction: 0.6
+  kidneyClearanceFraction: 0.3
+  overdoseBurdenPerSecondAtMaximum: 1.6
+  sedationAtTherapeutic: 0.15
+  analgesiaAtTherapeutic: 0.35
+  meleeDamageMultiplierAtTherapeutic: 1.1
+  motorControlMultiplierAtTherapeutic: 0.92
+  heartRateDeltaAtTherapeutic: -4
+  visualsAtTherapeutic:
+    Wobble: 0.4
+    TintGreen: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 0.5
+  overdose:
+    respiratory: 1.4
+    cardiac: 0.6
+    neurological: 1.0
+    shock: 0.6
+    hepatic: 1.0
+    renal: 0.6
+    psychosis: 0.3
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaBlackLace
+  name: nc-pharma-formula-black-lace
+  description: nc-pharma-formula-black-lace-desc
+  version: 1
+  compound: NCDrugBlackLace
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.68
+  reaction: NCPharmaReactionExothermic
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaAutoinjector
+  id: NCStreetBlackLace
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlackLace
+    profile: NCPharmaProductionStreet
+    doses: 1
+    inputPurity: 0.97
+    sterility: 0.7
+    mixing: 0.75
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaSynthcoke
+  name: nc-pharma-formula-synthcoke
+  description: nc-pharma-formula-synthcoke-desc
+  version: 1
+  compound: NCDrugSynthcoke
+  deliveryForm: NCPharmaDeliveryInhaled
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaInhaler
+  id: NCStreetSynthcoke
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSynthcoke
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.86
+    sterility: 0.7
+    mixing: 0.75
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaGlitter
+  name: nc-pharma-formula-glitter
+  description: nc-pharma-formula-glitter-desc
+  version: 1
+  compound: NCDrugGlitter
+  deliveryForm: NCPharmaDeliveryInhaled
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaInhaler
+  id: NCStreetGlitter
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaGlitter
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.86
+    sterility: 0.7
+    mixing: 0.75
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaBlueGlass
+  name: nc-pharma-formula-blue-glass
+  description: nc-pharma-formula-blue-glass-desc
+  version: 1
+  compound: NCDrugBlueGlass
+  deliveryForm: NCPharmaDeliverySublingual
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.75
+  reaction: NCPharmaReactionExothermic
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaStrip
+  id: NCStreetBlueGlass
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBlueGlass
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.93
+    sterility: 0.7
+    mixing: 0.75
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaBoost
+  name: nc-pharma-formula-boost
+  description: nc-pharma-formula-boost-desc
+  version: 1
+  compound: NCDrugBoost
+  deliveryForm: NCPharmaDeliveryOral
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCStreetBoost
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaBoost
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.86
+    sterility: 0.7
+    mixing: 0.75
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaSmash
+  name: nc-pharma-formula-smash
+  description: nc-pharma-formula-smash-desc
+  version: 1
+  compound: NCDrugSmash
+  deliveryForm: NCPharmaDeliveryOral
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStreet
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Controlled
+
+- type: entity
+  parent: NCPharmaPillBottle
+  id: NCStreetSmash
+  suffix: street drug
+  components:
+  - type: NCPharmaPrefilled
+    formula: NCPharmaFormulaSmash
+    profile: NCPharmaProductionStreet
+    doses: 3
+    inputPurity: 0.86
+    sterility: 0.7
+    mixing: 0.75

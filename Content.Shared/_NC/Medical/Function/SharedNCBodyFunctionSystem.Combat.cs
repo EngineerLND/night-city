@@ -22,6 +22,7 @@ public sealed partial class SharedNCBodyFunctionSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedGunSystem _guns = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private Content.Shared._NC.Medical.Pharmacology.NCDrugEnhancementSystem _drugEnhancement = default!;
 
     private void InitializeCombat()
     {
@@ -107,8 +108,20 @@ public sealed partial class SharedNCBodyFunctionSystem
     /// </summary>
     public void ApplyHolderAim(Entity<GunComponent> gun, ref GunRefreshModifiersEvent args)
     {
-        if (!TryGetHolder(gun.Owner, out var holder, out var location) ||
-            !TryComp<NCBodyFunctionComponent>(holder, out var function) ||
+        if (!TryGetHolder(gun.Owner, out var holder, out var location))
+            return;
+
+        // NC: compounds can steady the aim and speed the trigger finger, or do the opposite.
+        var (drugSpread, drugFireRate) = _drugEnhancement.GetAim(holder);
+        if (!MathHelper.CloseTo(drugSpread, 1f) || !MathHelper.CloseTo(drugFireRate, 1f))
+        {
+            args.MinAngle *= drugSpread;
+            args.MaxAngle *= drugSpread;
+            args.AngleIncrease *= drugSpread;
+            args.FireRate *= drugFireRate;
+        }
+
+        if (!TryComp<NCBodyFunctionComponent>(holder, out var function) ||
             !_prototypes.TryIndex(function.Profile, out var profile))
         {
             return;

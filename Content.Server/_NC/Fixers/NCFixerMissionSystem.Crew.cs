@@ -30,6 +30,21 @@ public sealed partial class NCFixerMissionSystem
     private sealed record CrewMember(int ProfileId, EntityUid Mind);
 
     /// <summary>The job a character works, as its leader or as a crew member.</summary>
+    /// <summary>Whether someone works the job whose defenders form <paramref name="group"/>.</summary>
+    public bool IsCrew(int group, EntityUid user)
+    {
+        if (group < 0 || !_minds.TryGetMind(user, out var mind, out _))
+            return false;
+
+        foreach (var active in _active.Values)
+        {
+            if (active.Id == group)
+                return Minds(active).Contains(mind);
+        }
+
+        return false;
+    }
+
     private bool TryGetMission(int profileId, [NotNullWhen(true)] out ActiveMission? active)
     {
         if (_active.TryGetValue(profileId, out active))
