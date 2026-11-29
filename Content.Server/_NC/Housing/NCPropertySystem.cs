@@ -133,6 +133,7 @@ public sealed partial class NCPropertySystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<NCPropertyDoorComponent, BeforeDoorOpenedEvent>(OnBeforeDoorOpened);
         SubscribeLocalEvent<NCPropertyCardComponent, ExaminedEvent>(OnCardExamined);
+        InitializeLocks();
         InitializeAgency();
         InitializeHome();
         LoadLeases();
@@ -361,7 +362,7 @@ public sealed partial class NCPropertySystem : EntitySystem
 
         lease.Tenant = account.ProfileId;
         lease.PaidUntil = now.Advance(TimeSpan.FromHours(hours));
-        lease.KeyVersion++;
+        ChangeLocks(lease);
         lease.Warned = false;
         Save(lease);
         IssueCards(user, property, lease);
@@ -471,7 +472,7 @@ public sealed partial class NCPropertySystem : EntitySystem
     {
         lease.Tenant = null;
         lease.PaidUntil = NCActiveWorldTime.Zero;
-        lease.KeyVersion++;
+        ChangeLocks(lease);
         lease.Warned = false;
         ClearTenancy(lease);
         Save(lease);
@@ -576,7 +577,7 @@ public sealed partial class NCPropertySystem : EntitySystem
             return;
         }
 
-        if (args.User is { } user && CanOpen(user, property, ent.Comp.DoorKey))
+        if (args.User is { } user ? CanPass(user, ent) : !ent.Comp.Locked || ent.Comp.Broken)
             return;
 
         args.Cancel();
@@ -587,16 +588,26 @@ public sealed partial class NCPropertySystem : EntitySystem
         }
     }
 
-    /// <summary>Whether the user may open a property door: from inside always, from outside with a current card.</summary>
-    public bool CanOpen(EntityUid user, NCPropertyRecord property, string doorKey)
+    /// <summary>Whether the user may open this property door: anybody when it is unlocked or its lock is broken.</summary>
+    public bool CanPass(EntityUid user, Entity<NCPropertyDoorComponent> door) =>
+        !door.Comp.Locked || door.Comp.Broken ||
+        _properties.TryGetValue(door.Comp.PropertyId, out var property) && CanOpen(user, property, door.Comp.DoorKey);
+
+    /// <summary>Whether the user may open a locked property door: from inside always, from outside with a current card.</summary>
+    public bool CanOpen(EntityUid user, NCPropertyRecord property, string doorKey) =>
+        IsInside(user, property) || HasKey(user, property, doorKey);
+
+    /// <summary>Whether the user stands on the floor of the property.</summary>
+    public bool IsInside(EntityUid user, NCPropertyRecord property)
     {
         var xform = Transform(user);
-        if (xform.GridUid == property.Grid && TryComp<MapGridComponent>(property.Grid, out var grid) &&
-            property.Tiles.Contains(_map.TileIndicesFor(property.Grid, grid, xform.Coordinates)))
-        {
-            return true;
-        }
+        return xform.GridUid == property.Grid && TryComp<MapGridComponent>(property.Grid, out var grid) &&
+               property.Tiles.Contains(_map.TileIndicesFor(property.Grid, grid, xform.Coordinates));
+    }
 
+    /// <summary>Whether the user carries a current key card of this door, in hand, worn, or tucked into a PDA or wallet.</summary>
+    public bool HasKey(EntityUid user, NCPropertyRecord property, string doorKey)
+    {
         var lease = GetLease(property.Id);
         if (lease.Tenant == null)
             return false;
@@ -606,7 +617,6 @@ public sealed partial class NCPropertySystem : EntitySystem
             if (IsKey(item, property.Id, doorKey, lease.KeyVersion))
                 return true;
 
-            // Cards tucked into a PDA or wallet still count.
             if (!TryComp<ContainerManagerComponent>(item, out var containers))
                 continue;
 

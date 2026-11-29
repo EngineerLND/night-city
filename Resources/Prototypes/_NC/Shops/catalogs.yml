@@ -908,6 +908,10 @@
   - item: NCPharmaKitStreetLab
     price: 2500
     stock: 1
+  # getting through a locked door
+  - item: NCLockpick
+    price: 350
+    stock: 4
   # rare research stock a corporation would rather keep to itself
   - item: NCPharmaAdrenalStackVial
     price: 550

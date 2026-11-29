@@ -8,7 +8,7 @@ ent-NCPropertyKeyCard = ключ-карта
     .desc = Пластиковая ключ-карта от арендованной двери.
 
 nc-property-card-name = ключ-карта: {$property}, дверь {$door}/{$doors}
-nc-property-card-examine = Открывает дверь помещения [color=yellow]{$property}[/color], пока действует аренда, под которую её выпустили.
+nc-property-card-examine = Открывает дверь помещения [color=yellow]{$property}[/color], пока действует аренда, под которую её выпустили. Приложите её к двери, чтобы запереть или отпереть.
 nc-property-door-locked = Заперто. Нужна ключ-карта от этой двери.
 nc-property-expiring = Аренда «{$property}» закончится через 15 минут. Продлите её в агентстве недвижимости.
 nc-property-evicted = Аренда «{$property}» закончилась. Замки сменили.
@@ -80,3 +80,26 @@ nc-property-home-set = Теперь вы будете входить в раун
 nc-property-home-cleared = Вы будете входить в раунд как обычно.
 nc-real-estate-home-on = Дом: вы входите в раунд здесь
 nc-real-estate-home-off = Входить в раунд здесь
+
+# Замки дверей и взлом.
+nc-property-lock-verb = Запереть
+nc-property-unlock-verb = Отпереть
+nc-property-lock-locked = Вы запираете дверь.
+nc-property-lock-unlocked = Вы отпираете дверь.
+nc-property-lock-no-key = Чтобы повернуть замок снаружи, нужна ключ-карта от этой двери.
+nc-property-lock-broken = Замок выбит. Поможет только смена замков в агентстве.
+nc-property-lock-examine-locked = Дверь [color=yellow]заперта[/color].
+nc-property-lock-examine-unlocked = Дверь [color=green]не заперта[/color]: войти может любой.
+nc-property-lock-examine-broken = Замок [color=red]выбит[/color]: дверь открывается всем.
+nc-property-break-not-locked = Дверь не заперта.
+nc-property-lockpick-start = Вы вводите отмычки в замок...
+nc-property-lockpick-done = Замок поддаётся с тихим щелчком.
+nc-property-lockpick-failed = Штифты соскальзывают. Замок держит.
+nc-property-lockpick-snapped = Отмычка ломается в замке!
+nc-property-ram-blow = БАХ! Кто-то выбивает дверь тараном!
+nc-property-ram-broken = Замок вылетает из коробки!
+
+ent-NCLockpick = набор отмычек
+    .desc = Свёрток с отмычками и натяжителем. Двадцать тихих секунд у двери, если руки не дрожат.
+ent-NCDoorRam = дверной таран
+    .desc = Табельный NCPD. Стальной цилиндр с двумя ручками и красной ударной плитой. Внутри его точно услышат.

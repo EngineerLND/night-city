@@ -8,7 +8,7 @@ ent-NCPropertyKeyCard = key card
     .desc = A plastic key card for a rented door.
 
 nc-property-card-name = key card: {$property}, door {$door}/{$doors}
-nc-property-card-examine = Opens a door of [color=yellow]{$property}[/color] while the lease it was cut for lasts.
+nc-property-card-examine = Opens a door of [color=yellow]{$property}[/color] while the lease it was cut for lasts. Use it on the door to lock or unlock it.
 nc-property-door-locked = Locked. You need the key card for this door.
 nc-property-expiring = The rent on {$property} runs out in 15 minutes. Extend it at the real estate agency.
 nc-property-evicted = The rent on {$property} ran out. The locks have been changed.
@@ -78,3 +78,21 @@ nc-property-home-set = You will enter the round here.
 nc-property-home-cleared = You will enter the round as usual.
 nc-real-estate-home-on = Home: you enter the round here
 nc-real-estate-home-off = Enter the round here
+
+# Door locks and breaking in.
+nc-property-lock-verb = Lock
+nc-property-unlock-verb = Unlock
+nc-property-lock-locked = You lock the door.
+nc-property-lock-unlocked = You unlock the door.
+nc-property-lock-no-key = You need this door's key card to turn the lock from outside.
+nc-property-lock-broken = The lock is smashed. Only new locks from the agency will fix it.
+nc-property-lock-examine-locked = The door is [color=yellow]locked[/color].
+nc-property-lock-examine-unlocked = The door is [color=green]unlocked[/color]: anyone can walk in.
+nc-property-lock-examine-broken = The lock is [color=red]smashed in[/color]: the door opens to anyone.
+nc-property-break-not-locked = The door is not locked.
+nc-property-lockpick-start = You work the picks into the lock...
+nc-property-lockpick-done = The lock gives with a soft click.
+nc-property-lockpick-failed = The pins slip back. The lock holds.
+nc-property-lockpick-snapped = A pick snaps off in the lock!
+nc-property-ram-blow = BANG! Someone is ramming the door!
+nc-property-ram-broken = The lock bursts out of the frame!

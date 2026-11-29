@@ -97,7 +97,7 @@ public sealed partial class NCPropertySystem
             return false;
         }
 
-        lease.KeyVersion++;
+        ChangeLocks(lease);
         Save(lease);
         IssueCards(user, property, lease);
         return true;
@@ -201,7 +201,7 @@ public sealed partial class NCPropertySystem
         }
 
         lease.Tenant = buyer.ProfileId;
-        lease.KeyVersion++;
+        ChangeLocks(lease);
         lease.Warned = false;
         ClearTenancy(lease);
         Save(lease);
