@@ -8,12 +8,12 @@ using System.Text;
 using System.Text.Json;
 using Content.Server.Database;
 using Content.Server.Maps;
+using Content.Shared.Maps;
 using Content.Server._NC.LivingCity.Time;
 using Content.Server._NC.ZLevels.Core.Components;
 using Content.Shared._NC.Coordinates;
 using Content.Shared._NC.ZLevels.Elevators;
 using Content.Shared._NC.Coordinates.Systems;
-using Content.Shared.GameTicking;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Tag;
 using Robust.Server.GameObjects;
@@ -23,6 +23,7 @@ using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Map.Events;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -36,38 +37,56 @@ namespace Content.Server._NC.Persistence.RoundSnapshot;
 /// city, the snapshot's roots (doors, property markers, furniture) would land on the wrong layout, so the new
 /// baseline is used instead.
 /// </summary>
+/// <remarks>
+/// All roots are written as one entity document, so references between them (button links, device networks)
+/// survive the round trip. A delta that would remove most of the city is never applied. A failed capture keeps the
+/// previous city state without failing the rest of the world snapshot.
+/// </remarks>
 public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
 {
     [Dependency] private Content.Server._NC.Medical.Cyberware.NCCyberwareSystem _cyberwareWorld = default!;
     private const string SectionType = "city-map-delta";
     private const string OwnerType = "world";
     private const string OwnerId = "city";
-    private const int FormatVersion = 1;
-    private const int RootsPerChunk = 128;
-    private const int MaximumRoots = 32_768;
-    private const int MaximumEntities = 131_072;
-    private const int MaximumChunkBytes = 12 * 1024 * 1024;
+    private const int FormatVersion = 2;
+    private const int MaximumRoots = 65_536;
+    private const int MaximumEntities = 262_144;
+
+    /// <summary>Characters per section; UTF-8 needs at most four bytes per character, keeping a chunk under 12 MB.</summary>
+    private const int CharactersPerChunk = 3 * 1024 * 1024;
+
+    /// <summary>A delta that would bring back less than this share of the baseline roots is treated as damaged.</summary>
+    private const float MinimumRestoredShare = 0.5f;
+
+    /// <summary>Below this many baseline roots the share check is skipped (test maps, tiny stations).</summary>
+    private const int ShareCheckMinimumRoots = 64;
+
+    private const string MapLoaderSawmill = "system.map_loader";
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IGameMapManager _gameMaps = default!;
     [Dependency] private ITaskManager _tasks = default!;
+    [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private ILogManager _logs = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private MapLoaderSystem _loader = default!;
     [Dependency] private NCMapCoordinatesSystem _coordinates = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private NCRoundRestoreContextSystem _restore = default!;
-    [Dependency] private IResourceManager _resources = default!;
-    [Dependency] private IComponentFactory _componentFactory = default!;
 
     private readonly List<EntityUid> _roots = [];
     private bool _serializing;
+    private bool _restoring;
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<NCActiveWorldSessionStartedEvent>(OnSessionStarted);
         SubscribeLocalEvent<NCRoundSnapshotCaptureEvent>(OnRoundSnapshotCapture);
+        SubscribeLocalEvent<BeforeEntityReadEvent>(OnBeforeEntityRead, after: [typeof(MapMigrationSystem)]);
         _loader.OnIsSerializable += OnIsSerializable;
     }
 
@@ -117,7 +136,29 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
         if (sections.Count == 0)
             return;
 
-        if (!TryReadSections(sections, out var entries, out var error) || !TryApply(entries, out error))
+        if (sections.Any(section => section.FormatVersion != FormatVersion))
+        {
+            // Earlier deltas were written root by root and lost every link between roots; never restore them.
+            Log.Warning($"Skipped city delta {manifest.SnapshotId}: it was saved in an outdated format.");
+            return;
+        }
+
+        if (!TryReadDocument(sections, out var document, out var error))
+        {
+            Log.Error($"City map delta {manifest.SnapshotId} was not applied: {error}");
+            return;
+        }
+
+        CollectEligibleRoots(_roots);
+        var savedRoots = document.Levels.Sum(level => level.Roots.Count);
+        if (_roots.Count >= ShareCheckMinimumRoots && savedRoots < _roots.Count * MinimumRestoredShare)
+        {
+            Log.Warning($"Skipped city delta {manifest.SnapshotId}: it restores {savedRoots} of " +
+                        $"{_roots.Count} city objects, which looks like a damaged save.");
+            return;
+        }
+
+        if (!TryApply(document, out error))
             Log.Error($"City map delta {manifest.SnapshotId} was not applied: {error}");
     }
 
@@ -163,43 +204,53 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
         return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
 
+    private void OnBeforeEntityRead(BeforeEntityReadEvent args)
+    {
+        // Map migrations drop prototypes that should no longer stand loose on mapper files, such as suit hoods.
+        // A saved round still holds live ones attached to their suits; dropping them would leave the suit's toggle
+        // pointing at a deleted entity. Only prototypes that no longer exist are dropped from a restored city.
+        if (_restoring)
+            args.DeletedPrototypes.RemoveWhere(id => _prototypes.HasIndex<EntityPrototype>(id));
+    }
+
     private void OnRoundSnapshotCapture(NCRoundSnapshotCaptureEvent args)
     {
-        if (!TryCapture(out var entries, out var entityCount, out var error))
+        // A city that cannot be saved keeps its previous state. It must never stop characters, money or medical
+        // state from being saved with the rest of the snapshot.
+        string payload;
+        int entityCount;
+        try
         {
-            args.FailSection(SectionType, OwnerType, OwnerId, $"City map delta capture failed: {error}");
+            if (!TryCapture(out var document, out entityCount, out var error))
+            {
+                args.FailSection(SectionType, OwnerType, OwnerId, $"City map delta capture failed: {error}");
+                return;
+            }
+
+            payload = JsonSerializer.Serialize(document);
+        }
+        catch (Exception exception)
+        {
+            args.FailSection(SectionType, OwnerType, OwnerId, $"City map delta capture threw: {exception}");
             return;
         }
 
         var chunkIndex = 0;
-        foreach (var chunk in entries.Chunk(RootsPerChunk))
+        for (var start = 0; start < payload.Length || chunkIndex == 0; start += CharactersPerChunk)
         {
-            var document = new CityMapDeltaDocument(FormatVersion, chunk.ToList());
-            var payload = JsonSerializer.Serialize(document);
-            if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
-            {
-                args.FailSection(SectionType, OwnerType, OwnerId,
-                    $"City map delta chunk {chunkIndex} exceeds {MaximumChunkBytes} bytes.");
-                return;
-            }
-
+            var length = Math.Min(CharactersPerChunk, payload.Length - start);
             args.TryAddSection(SectionType, OwnerType, OwnerId, FormatVersion,
-                chunk.Sum(value => value.EntityCount), payload, chunkIndex++);
-        }
-
-        // Preserve an explicit empty state so a round that removed every mutable root clears the next baseline.
-        if (entries.Count == 0)
-        {
-            args.TryAddSection(SectionType, OwnerType, OwnerId, FormatVersion, entityCount,
-                JsonSerializer.Serialize(new CityMapDeltaDocument(FormatVersion, [])));
+                chunkIndex == 0 ? entityCount : 0, payload.Substring(start, length), chunkIndex);
+            chunkIndex++;
         }
     }
 
-    private bool TryCapture(out List<CityMapRootEntry> entries, out int entityCount, out string error)
+    private bool TryCapture(out CityMapDeltaDocument document, out int entityCount, out string error)
     {
-        entries = [];
+        document = default!;
         entityCount = 0;
         error = string.Empty;
+
         CollectEligibleRoots(_roots);
         if (_roots.Count > MaximumRoots)
         {
@@ -207,104 +258,203 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
             return false;
         }
 
-        _serializing = true;
+        // Each z-level is written as its own document so it can be loaded straight onto its map.
+        var levels = new Dictionary<(Guid NetworkId, int Z), (List<CityMapRootEntry> Entries, HashSet<EntityUid> Roots)>();
+        var marked = new List<EntityUid>();
+        var index = 0;
         try
         {
             foreach (var root in _roots)
             {
                 if (!_coordinates.TryGetCoordinates(root, out var coordinates))
                     continue;
-                var treeCount = CountSerializableTree(root);
-                if (treeCount > MaximumEntities - entityCount)
-                {
-                    error = $"entity limit {MaximumEntities} was exceeded";
-                    return false;
-                }
-                entityCount += treeCount;
+
+                entityCount += CountSerializableTree(root);
                 if (entityCount > MaximumEntities)
                 {
                     error = $"entity limit {MaximumEntities} was exceeded";
                     return false;
                 }
 
-                using var writer = new StringWriter();
-                var options = SerializationOptions.Default with
+                var key = (coordinates.NetworkId.Value, coordinates.Z);
+                if (!levels.TryGetValue(key, out var level))
                 {
-                    MissingEntityBehaviour = MissingEntityBehaviour.Ignore,
-                    ErrorOnOrphan = false,
-                    LogAutoInclude = null,
-                };
-                if (!_loader.TrySaveGeneric([root], writer, out _, options))
-                {
-                    error = $"root {ToPrettyString(root)} could not be serialized";
-                    return false;
+                    level = ([], []);
+                    levels.Add(key, level);
                 }
 
-                entries.Add(new CityMapRootEntry(
-                    coordinates.NetworkId.Value,
-                    coordinates.Z,
+                level.Entries.Add(new CityMapRootEntry(
+                    index,
                     coordinates.Position.X,
                     coordinates.Position.Y,
                     (float) _transform.GetWorldRotation(root).Theta,
-                    treeCount,
-                    writer.ToString()));
+                    Transform(root).Anchored));
+                EnsureComp<NCCityMapDeltaRootComponent>(root).Index = index++;
+                level.Roots.Add(root);
+                marked.Add(root);
+            }
+
+            var sawmill = _logs.GetSawmill(MapLoaderSawmill);
+            var previousLevel = sawmill.Level;
+            _serializing = true;
+            try
+            {
+                // The loader lists every root it serializes at info level; for a whole city that is megabytes of log.
+                sawmill.Level = LogLevel.Warning;
+                var options = SerializationOptions.Default with
+                {
+                    MissingEntityBehaviour = MissingEntityBehaviour.Ignore,
+                    EntityExceptionBehaviour = EntityExceptionBehaviour.IgnoreEntityAndChildren,
+                    ErrorOnOrphan = false,
+                    LogAutoInclude = null,
+                };
+
+                var documents = new List<CityMapLevelDocument>(levels.Count);
+                foreach (var ((networkId, z), level) in levels)
+                {
+                    using var writer = new StringWriter();
+                    if (!_loader.TrySaveGeneric(level.Roots, writer, out _, options))
+                    {
+                        error = $"level {networkId}/{z} could not be serialized";
+                        return false;
+                    }
+
+                    documents.Add(new CityMapLevelDocument(networkId, z, level.Entries, writer.ToString()));
+                }
+
+                document = new CityMapDeltaDocument(FormatVersion, documents);
+                return true;
+            }
+            finally
+            {
+                sawmill.Level = previousLevel;
+                _serializing = false;
             }
         }
         finally
         {
-            _serializing = false;
+            foreach (var root in marked)
+            {
+                if (!TerminatingOrDeleted(root))
+                    RemComp<NCCityMapDeltaRootComponent>(root);
+            }
         }
-        return true;
     }
 
-    private bool TryApply(IReadOnlyList<CityMapRootEntry> entries, out string error)
+    private bool TryApply(CityMapDeltaDocument document, out string error)
     {
         error = string.Empty;
-        var loaded = new List<(EntityUid Root, CityMapRootEntry Entry, MapCoordinates Coordinates)>(entries.Count);
-        foreach (var entry in entries)
+        var results = new List<LoadResult>(document.Levels.Count);
+        var loaded = new List<(EntityUid Root, CityMapRootEntry Entry, MapCoordinates Coordinates)>();
+        var loadedSet = new HashSet<EntityUid>();
+        var expected = 0;
+
+        bool Fail(string reason, out string failure)
         {
-            if (entry.NetworkId == Guid.Empty || entry.EntityCount <= 0 ||
-                !float.IsFinite(entry.X) || !float.IsFinite(entry.Y) || !float.IsFinite(entry.Rotation) ||
-                string.IsNullOrWhiteSpace(entry.EntityYaml))
-            {
-                DeleteLoaded(loaded.Select(value => value.Root));
-                error = "a root record is invalid";
-                return false;
-            }
-
-            using var reader = new StringReader(entry.EntityYaml);
-            if (!_loader.TryLoadGeneric(reader, "city map delta", out var result, MapLoadOptions.Default) ||
-                result.Maps.Count != 0 || result.Grids.Count != 0 || result.Orphans.Count != 1 ||
-                result.RootNodes.Count != 1 || !_cyberwareWorld.CanUseRestoredWorldTree(result.Orphans.Single()))
-            {
-                DeleteLoaded(result?.RootNodes ?? []);
-                DeleteLoaded(loaded.Select(value => value.Root));
-                error = "a root entity graph is invalid";
-                return false;
-            }
-
-            var stable = new NCMapCoordinates(new NCZNetworkId(entry.NetworkId), new(entry.X, entry.Y), entry.Z);
-            if (!_coordinates.TryResolve(stable, out var mapCoordinates))
-            {
-                DeleteLoaded(result.RootNodes);
-                DeleteLoaded(loaded.Select(value => value.Root));
-                error = $"coordinate {entry.NetworkId}/{entry.Z}/{entry.X},{entry.Y} cannot be resolved";
-                return false;
-            }
-            loaded.Add((result.Orphans.Single(), entry, mapCoordinates));
+            foreach (var result in results)
+                _loader.Delete(result);
+            failure = reason;
+            return false;
         }
+
+        var sawmill = _logs.GetSawmill(MapLoaderSawmill);
+        var previousLevel = sawmill.Level;
+        try
+        {
+            sawmill.Level = LogLevel.Warning;
+            _restoring = true;
+            foreach (var level in document.Levels)
+            {
+                var placements = new Dictionary<int, CityMapRootEntry>(level.Roots.Count);
+                foreach (var entry in level.Roots)
+                {
+                    if (!float.IsFinite(entry.X) || !float.IsFinite(entry.Y) || !float.IsFinite(entry.Rotation) ||
+                        !placements.TryAdd(entry.Index, entry))
+                    {
+                        return Fail("a root record is invalid", out error);
+                    }
+                }
+
+                expected += placements.Count;
+                if (placements.Count == 0)
+                    continue;
+
+                var origin = new NCMapCoordinates(new NCZNetworkId(level.NetworkId), default, level.Z);
+                if (level.NetworkId == Guid.Empty || string.IsNullOrWhiteSpace(level.EntityYaml) ||
+                    !_coordinates.TryResolve(origin, out var levelOrigin))
+                {
+                    return Fail($"level {level.NetworkId}/{level.Z} cannot be resolved", out error);
+                }
+
+                // Loading onto the level's map lets every entity start up in the world instead of in null-space,
+                // where construction and machine startup logic does not work.
+                var options = MapLoadOptions.Default with
+                {
+                    MergeMap = levelOrigin.MapId,
+                    DeserializationOptions = DeserializationOptions.Default with
+                    {
+                        // References to entities outside the city (stations, players) are dropped by design.
+                        LogInvalidEntities = false,
+                    },
+                };
+                using var reader = new StringReader(level.EntityYaml);
+                if (!_loader.TryLoadGeneric(reader, "city map delta", out var result, options))
+                    return Fail($"level {level.NetworkId}/{level.Z} could not be loaded", out error);
+                results.Add(result);
+
+                if (result.Maps.Count != 0 || result.Grids.Count != 0)
+                    return Fail("the entity document contains maps or grids", out error);
+
+                foreach (var uid in result.Entities)
+                {
+                    if (!TryComp<NCCityMapDeltaRootComponent>(uid, out var marker))
+                        continue;
+
+                    if (!placements.TryGetValue(marker.Index, out var entry) ||
+                        !_cyberwareWorld.CanUseRestoredWorldTree(uid))
+                    {
+                        return Fail($"root {ToPrettyString(uid)} is not a valid city root", out error);
+                    }
+
+                    var stable = new NCMapCoordinates(new NCZNetworkId(level.NetworkId), new(entry.X, entry.Y), level.Z);
+                    if (!_coordinates.TryResolve(stable, out var mapCoordinates))
+                        return Fail($"coordinate {level.NetworkId}/{level.Z}/{entry.X},{entry.Y} cannot be resolved", out error);
+
+                    loaded.Add((uid, entry, mapCoordinates));
+                    loadedSet.Add(uid);
+                }
+            }
+        }
+        catch (Exception exception)
+        {
+            return Fail($"loading threw {exception}", out error);
+        }
+        finally
+        {
+            _restoring = false;
+            sawmill.Level = previousLevel;
+        }
+
+        if (loaded.Count < expected)
+            Log.Warning($"City map delta restores {loaded.Count} of {expected} saved roots; the rest failed to save.");
 
         CollectEligibleRoots(_roots);
         foreach (var root in _roots)
         {
-            if (Exists(root))
+            if (!loadedSet.Contains(root) && Exists(root))
                 Del(root);
         }
 
         foreach (var (root, entry, mapCoordinates) in loaded)
         {
+            RemComp<NCCityMapDeltaRootComponent>(root);
+            if (TerminatingOrDeleted(root))
+                continue;
+
             _transform.SetMapCoordinates(root, mapCoordinates);
             _transform.SetWorldRotation(root, new Angle(entry.Rotation));
+            if (entry.Anchored && !Transform(root).Anchored)
+                _transform.AnchorEntity(root);
         }
         return true;
     }
@@ -359,45 +509,37 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
             serializable = false;
     }
 
-    private static bool TryReadSections(
+    private static bool TryReadDocument(
         IReadOnlyList<NCRoundSnapshotSectionData> sections,
-        out List<CityMapRootEntry> entries,
+        out CityMapDeltaDocument document,
         out string error)
     {
-        entries = [];
+        document = default!;
         error = string.Empty;
-        var entityCount = 0;
         try
         {
+            var payload = new StringBuilder();
+            var expected = 0;
             foreach (var section in sections.OrderBy(value => value.ChunkIndex))
             {
-                if (section.FormatVersion != FormatVersion)
+                if (section.ChunkIndex != expected++)
                 {
-                    error = $"unsupported format {section.FormatVersion}";
+                    error = $"chunk {expected - 1} is missing";
                     return false;
                 }
-                var document = JsonSerializer.Deserialize<CityMapDeltaDocument>(section.Payload);
-                if (document is not { Version: FormatVersion, Roots: not null })
-                {
-                    error = $"chunk {section.ChunkIndex} is corrupt";
-                    return false;
-                }
-                entries.AddRange(document.Roots);
-                foreach (var root in document.Roots)
-                {
-                    if (root.EntityCount <= 0 || root.EntityCount > MaximumEntities - entityCount)
-                    {
-                        error = "document bounds were exceeded";
-                        return false;
-                    }
-                    entityCount += root.EntityCount;
-                }
-                if (entries.Count > MaximumRoots)
-                {
-                    error = "document bounds were exceeded";
-                    return false;
-                }
+                payload.Append(section.Payload);
             }
+
+            var parsed = JsonSerializer.Deserialize<CityMapDeltaDocument>(payload.ToString());
+            if (parsed is not { Version: FormatVersion, Levels: not null } ||
+                parsed.Levels.Any(level => level.Roots == null) ||
+                parsed.Levels.Sum(level => level.Roots.Count) > MaximumRoots)
+            {
+                error = "the document is corrupt";
+                return false;
+            }
+
+            document = parsed;
             return true;
         }
         catch (JsonException exception)
@@ -407,22 +549,20 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
         }
     }
 
-    private void DeleteLoaded(IEnumerable<EntityUid> roots)
-    {
-        foreach (var root in roots)
-        {
-            if (Exists(root))
-                Del(root);
-        }
-    }
+    private sealed record CityMapDeltaDocument(
+        int Version,
+        List<CityMapLevelDocument> Levels);
 
-    private sealed record CityMapDeltaDocument(int Version, List<CityMapRootEntry> Roots);
-    private sealed record CityMapRootEntry(
+    private sealed record CityMapLevelDocument(
         Guid NetworkId,
         int Z,
+        List<CityMapRootEntry> Roots,
+        string EntityYaml);
+
+    private sealed record CityMapRootEntry(
+        int Index,
         float X,
         float Y,
         float Rotation,
-        int EntityCount,
-        string EntityYaml);
+        bool Anchored);
 }
