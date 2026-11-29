@@ -28,6 +28,8 @@ public enum NCDrugCategory : byte
     Withdrawal,
     Recreational,
     Toxicant,
+    CombatStimulant, // NC: pushes the body past what it can do in a fight
+    Regenerative,
 }
 
 /// <summary>

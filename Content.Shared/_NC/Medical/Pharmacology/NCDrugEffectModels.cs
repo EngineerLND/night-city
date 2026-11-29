@@ -73,9 +73,25 @@ public readonly record struct NCDrugEffects(
     float HeartRateDelta,
     float BloodPressureDelta,
     NCOverdoseWeights Overdose,
-    float HumanityLossPerSecond)
+    float HumanityLossPerSecond,
+    float WoundHealingMultiplier = 1f,
+    float OrganRepairPerSecond = 0f,
+    float CyberwareRepairPerSecond = 0f)
 {
     public static readonly NCDrugEffects Neutral = new(0f, 0f, NCOverdoseWeights.Generic, 0f);
+}
+
+/// <summary>Fight effects of the active compounds before they are published to the body.</summary>
+public readonly record struct NCDrugFightEffects(
+    float MovementSpeed,
+    float MeleeDamage,
+    float MeleeAttackRate,
+    float GunSpread,
+    float FireRate,
+    float StaggerResistance,
+    float IncomingTrauma)
+{
+    public static readonly NCDrugFightEffects Neutral = new(1f, 1f, 1f, 1f, 1f, 0f, 1f);
 }
 
 /// <summary>
@@ -126,6 +142,19 @@ public static class NCPharmaComplexity
         score += drug.HumanityRecoveryPerSecondAtTherapeutic * 60f * 1.5f;
         score += drug.CrisisSuppressionPerSecondAtTherapeutic * 1.5f;
         score += MathF.Abs(drug.HeartRateDeltaAtTherapeutic) / 60f;
+        // Making a body fight or heal better than it can is the hardest chemistry of all.
+        score += MathF.Max(0f, drug.MovementSpeedMultiplierAtTherapeutic - 1f) * 12f;
+        score += MathF.Max(0f, drug.MeleeDamageMultiplierAtTherapeutic - 1f) * 6f;
+        score += MathF.Max(0f, drug.MeleeAttackRateMultiplierAtTherapeutic - 1f) * 6f;
+        score += MathF.Max(0f, 1f - drug.GunSpreadMultiplierAtTherapeutic) * 6f;
+        score += MathF.Max(0f, drug.FireRateMultiplierAtTherapeutic - 1f) * 6f;
+        score += drug.StaggerResistanceAtTherapeutic * 4f;
+        score += MathF.Max(0f, 1f - drug.IncomingTraumaMultiplierAtTherapeutic) * 10f;
+        score += MathF.Max(0f, drug.WoundHealingMultiplierAtTherapeutic - 1f) * 1.2f;
+        score += drug.OrganRepairPerSecondAtTherapeutic * 600f;
+        score += drug.CyberwareRepairPerSecondAtTherapeutic * 400f;
+        foreach (var toxicity in drug.OrganToxicityPerSecondAtTherapeutic.Values)
+            score += toxicity * 300f;
         return score;
     }
 

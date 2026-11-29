@@ -129,6 +129,55 @@ public sealed class NCPharmacologySystemTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
+    public void FightCompoundsRegenerativesAndPoisonsActOnTheBody()
+    {
+        var fighter = SSpawn(HumanMob);
+        var baseSprint = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(fighter).CurrentSprintSpeed;
+        _pharmacology.ApplyDose(fighter, "NCDrugCombatStimulant", 5f);
+        var enhancement = SComp<NCDrugEnhancementComponent>(fighter);
+        Assert.Multiple(() =>
+        {
+            Assert.That(enhancement.MovementSpeed, Is.GreaterThan(1.1f));
+            Assert.That(enhancement.MeleeDamage, Is.GreaterThan(1.1f));
+            Assert.That(enhancement.StaggerResistance, Is.GreaterThan(0.3f));
+            Assert.That(SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(fighter).CurrentSprintSpeed,
+                Is.GreaterThan(baseSprint), "the stimulant makes the body run faster");
+        });
+
+        var poisoned = SSpawn(HumanMob);
+        var liver = Organ(poisoned, NCOrganFunctionType.Metabolism);
+        _pharmacology.ApplyDose(poisoned, "NCDrugToxinHepatic", 5f);
+        _pharmacology.AdvanceBody(poisoned, TimeSpan.FromSeconds(30));
+        Assert.That(liver.CurrentCapacity, Is.LessThan(liver.BaseCapacity),
+            "a poison harms its organ at an ordinary dose");
+
+        var mending = SSpawn(HumanMob);
+        var kidney = Organ(mending, NCOrganFunctionType.Filtration);
+        kidney.CurrentCapacity = 0.5f;
+        _pharmacology.ApplyDose(mending, "NCDrugOrganRestorative", 5f);
+        _pharmacology.AdvanceBody(mending, TimeSpan.FromSeconds(30));
+        Assert.That(kidney.CurrentCapacity, Is.GreaterThan(0.5f), "a restorative mends a damaged organ");
+
+        // Drugged bodies keep the medical scheduler busy; leave none behind for the tests that share this server.
+        SEntMan.DeleteEntity(fighter);
+        SEntMan.DeleteEntity(poisoned);
+        SEntMan.DeleteEntity(mending);
+    }
+
+    private NCOrganFunctionComponent Organ(EntityUid body, NCOrganFunctionType type)
+    {
+        foreach (var organ in SComp<BodyComponent>(body).Organs!.ContainedEntities)
+        {
+            if (SEntMan.TryGetComponent<NCOrganFunctionComponent>(organ, out var function) && function.FunctionType == type)
+                return function;
+        }
+
+        Assert.Fail($"no {type} organ");
+        return default!;
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
     public void EachCompoundOverdosesItsOwnWayAndMovesTheHeart()
     {
         var opioid = SSpawn(HumanMob);
@@ -161,6 +210,10 @@ public sealed class NCPharmacologySystemTest : GameTest
         Assert.That(_scheduler.ProcessNow(awake, TimeSpan.Zero), Is.True);
         Assert.That(SComp<NCCirculationComponent>(awake).HeartRate, Is.GreaterThan(NCHeartRateMath.RestingHeartRate + 15f),
             "a therapeutic stimulant dose speeds the heart up");
+
+        SEntMan.DeleteEntity(opioid);
+        SEntMan.DeleteEntity(stimulant);
+        SEntMan.DeleteEntity(awake);
     }
 
     [Test]

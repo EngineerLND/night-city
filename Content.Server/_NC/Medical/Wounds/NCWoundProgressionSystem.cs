@@ -28,6 +28,9 @@ namespace Content.Server._NC.Medical.Wounds;
 /// </summary>
 public sealed partial class NCWoundProgressionSystem : EntitySystem
 {
+    /// <summary>NC: wound healing multiplier from which a regenerative compound closes open wounds too.</summary>
+    private const float OpenWoundRegenerationThreshold = 2.5f;
+
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCAnatomySystem _anatomy = default!;
@@ -651,7 +654,10 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         }
 
         var canNaturallyClose = wound.Severity <= progression.NaturalClosureMaximumSeverity;
-        var canHeal = wound.ClosureState != NCWoundClosureState.Open || canNaturallyClose;
+        // NC: a strong regenerative compound closes even an open wound and speeds every wound's healing.
+        var drugHealing = _pharmacology.GetEffects(body).WoundHealingMultiplier;
+        var canHeal = wound.ClosureState != NCWoundClosureState.Open || canNaturallyClose ||
+                      drugHealing >= OpenWoundRegenerationThreshold;
         var perfusion = TryComp<NCCirculationComponent>(body, out var circulation)
             ? Math.Clamp(circulation.Perfusion, 0f, 1f)
             : 0f;
@@ -663,8 +669,8 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
             var durationSeconds = Math.Max(0.001, duration.TotalSeconds);
             wound.HealingProgress = Math.Clamp(
                 wound.HealingProgress +
-                (float) (seconds / durationSeconds) * closureMultiplier *
-                woundPrototype.NaturalHealingMultiplier * perfusion,
+                (float) (seconds / durationSeconds) * MathF.Max(closureMultiplier, drugHealing >= OpenWoundRegenerationThreshold ? 0.5f : 0f) *
+                woundPrototype.NaturalHealingMultiplier * perfusion * drugHealing, // NC
                 0f,
                 1f);
             changed |= MathF.Abs(wound.HealingProgress - previousProgress) > FloatTolerance;
