@@ -530,6 +530,9 @@ public sealed partial class NCWoundSystem : EntitySystem
             existing.Area += incoming.Area;
             existing.ExternalBleedRate += incoming.ExternalBleedRate;
             existing.InternalBleedRate += incoming.InternalBleedRate;
+            // NC: the fresh part of a merged wound has no clot yet.
+            existing.Clot *= Share(existing.InitialExternalBleedRate, incoming.InitialExternalBleedRate);
+            existing.InternalClot *= Share(existing.InitialInternalBleedRate, incoming.InitialInternalBleedRate);
             existing.InitialExternalBleedRate += incoming.InitialExternalBleedRate;
             existing.InitialInternalBleedRate += incoming.InitialInternalBleedRate;
             existing.Pain += incoming.Pain;
@@ -547,6 +550,13 @@ public sealed partial class NCWoundSystem : EntitySystem
         }
 
         return false;
+    }
+
+    /// <summary>NC: share of a merged rate that was already there.</summary>
+    private static float Share(float existing, float incoming)
+    {
+        var total = existing + incoming;
+        return total > 0f && float.IsFinite(total) ? Math.Clamp(existing / total, 0f, 1f) : 0f;
     }
 
     private static NCWoundRecord CreateWound(

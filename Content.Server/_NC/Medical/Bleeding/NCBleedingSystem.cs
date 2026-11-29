@@ -177,6 +177,17 @@ public sealed partial class NCBleedingSystem : EntitySystem
         return application.ExternalLost;
     }
 
+    /// <summary>NC: lets the body make back lost blood while it is barely bleeding.</summary>
+    public float RegenerateBlood(EntityUid body, TimeSpan elapsed)
+    {
+        var rate = TryComp<NCBleedingComponent>(body, out var bleeding)
+            ? bleeding.ActiveExternalRate + bleeding.ActiveInternalRate
+            : 0f;
+        return _blood.Regenerate(body, elapsed, rate);
+    }
+
+    public bool NeedsBloodRegeneration(EntityUid body) => _blood.NeedsRegeneration(body);
+
     public bool HasActiveBleeding(EntityUid body)
     {
         return TryComp<NCBleedingComponent>(body, out var bleeding) &&
