@@ -4,8 +4,8 @@ meta:
   engineVersion: 284.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/28/2026 11:45:14
-  entityCount: 2647
+  time: 11/29/2026 09:24:42
+  entityCount: 2684
 maps:
 - 1
 grids:
@@ -260,11 +260,11 @@ entities:
           version: 7
         -9,6:
           ind: -9,6
-          tiles: CgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAA==
+          tiles: CgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAA==
           version: 7
         -8,6:
           ind: -8,6
-          tiles: CgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+          tiles: CgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAACgAAAAAAAAoAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
           version: 7
         -9,5:
           ind: -9,5
@@ -320,7 +320,7 @@ entities:
           version: 7
         0,0:
           ind: 0,0
-          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAA==
+          tiles: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAABAAAAAAAAAQAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABMAAAAAAAATAAAAAAAAEwAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAATAAAAAAAAEwAAAAAAABMAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEgAAAAAAABIAAAAAAAASAAAAAAAAEwAAAAAAABMAAAAAAAATAAAAAAAAAQAAAAAAAA==
           version: 7
         2,0:
           ind: 2,0
@@ -409,10 +409,10 @@ entities:
         -18,13: 255
         -17,12: 18446744073709551615
         -17,13: 13889313184910721279
-        -16,12: 18446744073709551615
-        -16,13: 506381209866536959
-        -15,12: 506381209866536711
-        -15,13: 7
+        -16,12: 2305843009213693951
+        -16,13: 506381209882326815
+        -15,12: 290208427752752903
+        -15,13: 460548
         -18,11: 18446744069414584320
         -17,11: 18446744069414584320
         -16,11: 18446744069414584320
@@ -433,8 +433,8 @@ entities:
         16,1: 1103823438081
         2,3: 72057594037927935
         3,3: 17802464409370431
-        0,3: 3233824832
-        1,3: 4294965496
+        0,3: 827867545664
+        1,3: 137438951672
         1,0: 18446744069414584320
         14,2: 192
         15,2: 63
@@ -840,123 +840,6 @@ entities:
     - type: GasTileOverlay
 - proto: Airlock
   entities:
-  - uid: 273
-    components:
-    - type: Transform
-      parent: 1
-      pos: -127.5,122.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 275
-    components:
-    - type: Transform
-      parent: 1
-      pos: -120.5,117.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 276
-    components:
-    - type: Transform
-      parent: 1
-      pos: -121.5,117.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 277
-    components:
-    - type: Transform
-      parent: 1
-      pos: -116.5,119.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 278
-    components:
-    - type: Transform
-      parent: 1
-      pos: -116.5,118.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 279
-    components:
-    - type: Transform
-      parent: 1
-      pos: -116.5,127.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 280
-    components:
-    - type: Transform
-      parent: 1
-      pos: -114.5,116.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 281
-    components:
-    - type: Transform
-      parent: 1
-      pos: -112.5,125.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 290
-    components:
-    - type: Transform
-      parent: 1
-      pos: -111.5,125.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 545
-    components:
-    - type: Transform
-      parent: 1
-      pos: -113.5,127.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 680
-    components:
-    - type: Transform
-      parent: 1
-      pos: -111.5,128.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 723
-    components:
-    - type: Transform
-      parent: 1
-      pos: -113.5,118.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 724
-    components:
-    - type: Transform
-      parent: 1
-      pos: -113.5,119.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 1357
     components:
     - type: Transform
@@ -1110,7 +993,7 @@ entities:
       pos: -16.5,19.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -190830.03
+      secondsUntilStateChange: -198653.75
     - type: DeviceLinkSource
       lastSignals:
         DoorStatus: True
@@ -1161,7 +1044,7 @@ entities:
       pos: -16.5,20.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -190831.11
+      secondsUntilStateChange: -198654.83
     - type: ApcPowerReceiver
       needsPower: False
     - type: DeviceLinkSource
@@ -1661,6 +1544,28 @@ entities:
           - 1194
           showEnts: False
           occludes: True
+- proto: BrigTimer
+  entities:
+  - uid: 1007
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 25.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2626
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 20.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
 - proto: CarpetBlack
   entities:
   - uid: 1901
@@ -2425,7 +2330,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 16.5,14.5
-  - uid: 1180
+  - uid: 2627
     components:
     - type: Transform
       parent: 1
@@ -3538,14 +3443,195 @@ entities:
     - type: Transform
       parent: 1
       pos: 124.5,9.5
-- proto: NCAirlockNCPDPatrolGlassLocked
+- proto: NCAirlockMilitechCommandGlassLocked
   entities:
-  - uid: 877
+  - uid: 2645
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
+      pos: -105.5,120.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCAirlockMilitechGeneralGlassLocked
+  entities:
+  - uid: 273
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.5,122.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 275
+    components:
+    - type: Transform
+      parent: 1
+      pos: -120.5,117.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 276
+    components:
+    - type: Transform
+      parent: 1
+      pos: -121.5,117.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 277
+    components:
+    - type: Transform
+      parent: 1
+      pos: -116.5,119.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 278
+    components:
+    - type: Transform
+      parent: 1
+      pos: -116.5,118.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 279
+    components:
+    - type: Transform
+      parent: 1
+      pos: -116.5,127.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 280
+    components:
+    - type: Transform
+      parent: 1
+      pos: -114.5,116.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 281
+    components:
+    - type: Transform
+      parent: 1
+      pos: -112.5,125.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 290
+    components:
+    - type: Transform
+      parent: 1
+      pos: -111.5,125.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 381
+    components:
+    - type: Transform
+      parent: 1
+      pos: -113.5,127.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 385
+    components:
+    - type: Transform
+      parent: 1
+      pos: -111.5,128.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 388
+    components:
+    - type: Transform
+      parent: 1
+      pos: -113.5,118.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 389
+    components:
+    - type: Transform
+      parent: 1
+      pos: -113.5,119.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCAirlockNCPDPatrolLocked
+  entities:
+  - uid: 394
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
       pos: 27.5,19.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 545
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 27.5,16.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 680
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 14.5,19.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 723
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 24.5,25.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 724
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 23.5,22.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 877
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 28.5,25.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -3554,8 +3640,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 27.5,16.5
+      rot: 3.141592653589793 rad
+      pos: 22.5,25.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -3564,8 +3650,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 14.5,19.5
+      rot: 3.141592653589793 rad
+      pos: 17.5,25.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -3574,68 +3660,48 @@ entities:
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 24.5,25.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1006
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 23.5,22.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1015
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 28.5,25.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1018
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 22.5,25.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1148
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 17.5,25.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1149
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
+      rot: 3.141592653589793 rad
       pos: 15.5,22.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
       needsPower: True
-  - uid: 1150
+  - uid: 1005
     components:
     - type: Transform
       parent: 1
-      rot: 1.5707963267948966 rad
+      rot: 3.141592653589793 rad
       pos: 12.5,20.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2628
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 18.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2642
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 27.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2643
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 23.5,12.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -3647,6 +3713,18 @@ entities:
     - type: Transform
       parent: 1
       pos: -109.5,124.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+- proto: NCCorpSupplyConsoleMilitech
+  entities:
+  - uid: 2678
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -104.5,124.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -3726,6 +3804,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 44.5,118.5
+- proto: NCMissionMarkerGuardMilitech
+  entities:
+  - uid: 1006
+    components:
+    - type: Transform
+      parent: 1
+      pos: -111.5,118.5
 - proto: NCMissionMarkerGuardNightCityUniversity
   entities:
   - uid: 1642
@@ -3865,6 +3950,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 52.5,119.5
+- proto: NCMissionMarkerObjectiveMilitech
+  entities:
+  - uid: 2679
+    components:
+    - type: Transform
+      parent: 1
+      pos: -105.5,122.5
 - proto: NCMissionMarkerObjectiveNeutral
   entities:
   - uid: 2475
@@ -4495,6 +4587,16 @@ entities:
       needsPower: True
 - proto: NCPoweredlightPaleCyan
   entities:
+  - uid: 393
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 118.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
   - uid: 691
     components:
     - type: Transform
@@ -4682,6 +4784,36 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -112.5,122.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2629
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 126.5,8.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2630
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 126.5,12.5
+    - type: ApcPowerReceiver
+      needsPower: False
+    - type: AlwaysPoweredReceiverState
+      needsPower: True
+  - uid: 2641
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 118.5,8.5
     - type: ApcPowerReceiver
       needsPower: False
     - type: AlwaysPoweredReceiverState
@@ -4986,23 +5118,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -186.5,141.5
-- proto: NCStairsDown
-  entities:
-  - uid: 381
-    components:
-    - type: Transform
-      parent: 1
-      pos: -128.5,105.5
-  - uid: 385
-    components:
-    - type: Transform
-      parent: 1
-      pos: -127.5,105.5
-  - uid: 389
-    components:
-    - type: Transform
-      parent: 1
-      pos: -126.5,105.5
 - proto: NCStairsUp
   entities:
   - uid: 2
@@ -5185,7 +5300,7 @@ entities:
           restitution: 0.03
           hard: True
           friction: 0.4
-          density: 423.65085
+          density: 423.6508
           mask:
           - Impassable
           - TableLayer
@@ -5226,7 +5341,7 @@ entities:
           restitution: 0.03
           hard: True
           friction: 0.4
-          density: 423.65085
+          density: 423.6508
           mask:
           - Impassable
           - TableLayer
@@ -5250,6 +5365,170 @@ entities:
           occludes: True
 - proto: NCVehicleNcpdPatrol2045
   entities:
+  - uid: 1008
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.0809603,16.848616
+    - type: Fixtures
+      fixtures:
+        chassis:
+          shape: !type:PolygonShape
+            vertices:
+            - -0.78,-1.65
+            - 0.78,-1.65
+            - 0.78,1.65
+            - -0.78,1.65
+            radius: 0.01
+          restitution: 0.05
+          hard: True
+          friction: 0.4
+          density: 325.95184
+          mask:
+          - Impassable
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          layer:
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          - BulletImpassable
+          - Opaque
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        entity_storage: !type:Container
+          ents: []
+          showEnts: True
+          occludes: True
+  - uid: 1009
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.2059603,14.911116
+    - type: Fixtures
+      fixtures:
+        chassis:
+          shape: !type:PolygonShape
+            vertices:
+            - -0.78,-1.65
+            - 0.78,-1.65
+            - 0.78,1.65
+            - -0.78,1.65
+            radius: 0.01
+          restitution: 0.05
+          hard: True
+          friction: 0.4
+          density: 325.95184
+          mask:
+          - Impassable
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          layer:
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          - BulletImpassable
+          - Opaque
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        entity_storage: !type:Container
+          ents: []
+          showEnts: True
+          occludes: True
+  - uid: 1015
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.4715853,12.692366
+    - type: Fixtures
+      fixtures:
+        chassis:
+          shape: !type:PolygonShape
+            vertices:
+            - -0.78,-1.65
+            - 0.78,-1.65
+            - 0.78,1.65
+            - -0.78,1.65
+            radius: 0.01
+          restitution: 0.05
+          hard: True
+          friction: 0.4
+          density: 325.95184
+          mask:
+          - Impassable
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          layer:
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          - BulletImpassable
+          - Opaque
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        entity_storage: !type:Container
+          ents: []
+          showEnts: True
+          occludes: True
+  - uid: 1018
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.1434603,10.348616
+    - type: Fixtures
+      fixtures:
+        chassis:
+          shape: !type:PolygonShape
+            vertices:
+            - -0.78,-1.65
+            - 0.78,-1.65
+            - 0.78,1.65
+            - -0.78,1.65
+            radius: 0.01
+          restitution: 0.05
+          hard: True
+          friction: 0.4
+          density: 325.95184
+          mask:
+          - Impassable
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          layer:
+          - TableLayer
+          - HighImpassable
+          - LowImpassable
+          - BulletImpassable
+          - Opaque
+    - type: ContainerContainer
+      containers:
+        storagebase: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        entity_storage: !type:Container
+          ents: []
+          showEnts: True
+          occludes: True
   - uid: 1035
     components:
     - type: Transform
@@ -5332,174 +5611,6 @@ entities:
           ents: []
           showEnts: True
           occludes: True
-- proto: NCVehicleNcpdResponse2045
-  entities:
-  - uid: 1005
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 4.980897,10.323023
-    - type: Fixtures
-      fixtures:
-        chassis:
-          shape: !type:PolygonShape
-            vertices:
-            - -0.88,-1.75
-            - 0.88,-1.75
-            - 0.88,1.75
-            - -0.88,1.75
-            radius: 0.01
-          restitution: 0.04
-          hard: True
-          friction: 0.4
-          density: 389.44803
-          mask:
-          - Impassable
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          layer:
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          - BulletImpassable
-          - Opaque
-    - type: ContainerContainer
-      containers:
-        storagebase: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        entity_storage: !type:Container
-          ents: []
-          showEnts: True
-          occludes: True
-  - uid: 1007
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 5.0043344,12.762218
-    - type: EntityStorage
-      open: True
-    - type: Fixtures
-      fixtures:
-        chassis:
-          shape: !type:PolygonShape
-            vertices:
-            - -0.88,-1.75
-            - 0.88,-1.75
-            - 0.88,1.75
-            - -0.88,1.75
-            radius: 0.01
-          restitution: 0.04
-          hard: True
-          friction: 0.4
-          density: 389.44803
-          mask:
-          - Impassable
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          layer:
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          - BulletImpassable
-          - Opaque
-    - type: ContainerContainer
-      containers:
-        storagebase: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        entity_storage: !type:Container
-          ents: []
-          showEnts: True
-          occludes: True
-  - uid: 1008
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 5.0043344,14.873058
-    - type: Fixtures
-      fixtures:
-        chassis:
-          shape: !type:PolygonShape
-            vertices:
-            - -0.88,-1.75
-            - 0.88,-1.75
-            - 0.88,1.75
-            - -0.88,1.75
-            radius: 0.01
-          restitution: 0.04
-          hard: True
-          friction: 0.4
-          density: 389.44803
-          mask:
-          - Impassable
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          layer:
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          - BulletImpassable
-          - Opaque
-    - type: ContainerContainer
-      containers:
-        storagebase: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        entity_storage: !type:Container
-          ents: []
-          showEnts: True
-          occludes: True
-  - uid: 1009
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 4.934022,16.960445
-    - type: Fixtures
-      fixtures:
-        chassis:
-          shape: !type:PolygonShape
-            vertices:
-            - -0.88,-1.75
-            - 0.88,-1.75
-            - 0.88,1.75
-            - -0.88,1.75
-            radius: 0.01
-          restitution: 0.04
-          hard: True
-          friction: 0.4
-          density: 389.44803
-          mask:
-          - Impassable
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          layer:
-          - TableLayer
-          - HighImpassable
-          - LowImpassable
-          - BulletImpassable
-          - Opaque
-    - type: ContainerContainer
-      containers:
-        storagebase: !type:Container
-          ents: []
-          showEnts: False
-          occludes: True
-        entity_storage: !type:Container
-          ents: []
-          showEnts: True
-          occludes: True
 - proto: NCVehicleRampBottom
   entities:
   - uid: 402
@@ -5527,31 +5638,31 @@ entities:
     - type: Transform
       parent: 1
       pos: -121.5,103.5
-  - uid: 2626
+  - uid: 1084
     components:
     - type: Transform
       parent: 1
-      pos: 7.5,25.5
-  - uid: 2627
+      pos: 7.5,23.5
+  - uid: 1148
     components:
     - type: Transform
       parent: 1
-      pos: 8.5,25.5
-  - uid: 2628
+      pos: 8.5,23.5
+  - uid: 1149
     components:
     - type: Transform
       parent: 1
-      pos: 9.5,25.5
-  - uid: 2629
+      pos: 10.5,23.5
+  - uid: 1150
     components:
     - type: Transform
       parent: 1
-      pos: 10.5,25.5
-  - uid: 2630
+      pos: 11.5,23.5
+  - uid: 1180
     components:
     - type: Transform
       parent: 1
-      pos: 11.5,25.5
+      pos: 9.5,23.5
 - proto: NCVehicleRampMiddle
   entities:
   - uid: 472
@@ -5611,6 +5722,31 @@ entities:
     - type: Transform
       parent: 1
       pos: -122.5,105.5
+  - uid: 1047
+    components:
+    - type: Transform
+      parent: 1
+      pos: 10.5,25.5
+  - uid: 1054
+    components:
+    - type: Transform
+      parent: 1
+      pos: 9.5,25.5
+  - uid: 1055
+    components:
+    - type: Transform
+      parent: 1
+      pos: 8.5,25.5
+  - uid: 1082
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,25.5
+  - uid: 1083
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,25.5
   - uid: 2613
     components:
     - type: Transform
@@ -5631,31 +5767,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -121.5,105.5
-  - uid: 2641
-    components:
-    - type: Transform
-      parent: 1
-      pos: 7.5,23.5
-  - uid: 2642
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.5,23.5
-  - uid: 2643
-    components:
-    - type: Transform
-      parent: 1
-      pos: 10.5,23.5
-  - uid: 2644
-    components:
-    - type: Transform
-      parent: 1
-      pos: 11.5,23.5
-  - uid: 2645
-    components:
-    - type: Transform
-      parent: 1
-      pos: 9.5,23.5
 - proto: NCVehicleRepairBench
   entities:
   - uid: 430
@@ -7019,6 +7130,31 @@ entities:
     - type: Transform
       parent: 1
       pos: 24.5,19.5
+- proto: SignalButton
+  entities:
+  - uid: 2677
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 15.5,17.5
+    - type: DeviceLinkSource
+      linkedPorts:
+        897:
+        - - Pressed
+          - Toggle
+        899:
+        - - Pressed
+          - Toggle
+        898:
+        - - Pressed
+          - Toggle
+        900:
+        - - Pressed
+          - Toggle
+        901:
+        - - Pressed
+          - Toggle
 - proto: SignRedFour
   entities:
   - uid: 1164
@@ -10331,11 +10467,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -11.5,21.5
-  - uid: 388
-    components:
-    - type: Transform
-      parent: 1
-      pos: -126.5,106.5
   - uid: 390
     components:
     - type: Transform
@@ -10351,16 +10482,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -125.5,104.5
-  - uid: 393
-    components:
-    - type: Transform
-      parent: 1
-      pos: -127.5,106.5
-  - uid: 394
-    components:
-    - type: Transform
-      parent: 1
-      pos: -128.5,106.5
   - uid: 395
     components:
     - type: Transform
@@ -13991,6 +14112,31 @@ entities:
     - type: Transform
       parent: 1
       pos: -117.5,105.5
+  - uid: 2680
+    components:
+    - type: Transform
+      parent: 1
+      pos: -125.5,107.5
+  - uid: 2681
+    components:
+    - type: Transform
+      parent: 1
+      pos: -126.5,107.5
+  - uid: 2682
+    components:
+    - type: Transform
+      parent: 1
+      pos: -127.5,107.5
+  - uid: 2683
+    components:
+    - type: Transform
+      parent: 1
+      pos: -128.5,107.5
+  - uid: 2684
+    components:
+    - type: Transform
+      parent: 1
+      pos: -129.5,107.5
 - proto: WallSolidDiagonal
   entities:
   - uid: 1259
@@ -16019,6 +16165,156 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,95.5
+  - uid: 2644
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,108.5
+  - uid: 2648
+    components:
+    - type: Transform
+      parent: 1
+      pos: 46.5,108.5
+  - uid: 2649
+    components:
+    - type: Transform
+      parent: 1
+      pos: 47.5,108.5
+  - uid: 2650
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,116.5
+  - uid: 2651
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,115.5
+  - uid: 2652
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,114.5
+  - uid: 2653
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,113.5
+  - uid: 2654
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,112.5
+  - uid: 2655
+    components:
+    - type: Transform
+      parent: 1
+      pos: 50.5,112.5
+  - uid: 2656
+    components:
+    - type: Transform
+      parent: 1
+      pos: 51.5,112.5
+  - uid: 2657
+    components:
+    - type: Transform
+      parent: 1
+      pos: 52.5,112.5
+  - uid: 2658
+    components:
+    - type: Transform
+      parent: 1
+      pos: 53.5,112.5
+  - uid: 2659
+    components:
+    - type: Transform
+      parent: 1
+      pos: 54.5,112.5
+  - uid: 2660
+    components:
+    - type: Transform
+      parent: 1
+      pos: 49.5,112.5
+  - uid: 2661
+    components:
+    - type: Transform
+      parent: 1
+      pos: 39.5,111.5
+  - uid: 2662
+    components:
+    - type: Transform
+      parent: 1
+      pos: 40.5,111.5
+  - uid: 2663
+    components:
+    - type: Transform
+      parent: 1
+      pos: 41.5,111.5
+  - uid: 2664
+    components:
+    - type: Transform
+      parent: 1
+      pos: 42.5,111.5
+  - uid: 2665
+    components:
+    - type: Transform
+      parent: 1
+      pos: 43.5,111.5
+  - uid: 2666
+    components:
+    - type: Transform
+      parent: 1
+      pos: 44.5,111.5
+  - uid: 2667
+    components:
+    - type: Transform
+      parent: 1
+      pos: 45.5,111.5
+  - uid: 2668
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,108.5
+  - uid: 2669
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,106.5
+  - uid: 2670
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,105.5
+  - uid: 2671
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,104.5
+  - uid: 2672
+    components:
+    - type: Transform
+      parent: 1
+      pos: 48.5,107.5
+  - uid: 2673
+    components:
+    - type: Transform
+      parent: 1
+      pos: -15.5,109.5
+  - uid: 2674
+    components:
+    - type: Transform
+      parent: 1
+      pos: -14.5,109.5
+  - uid: 2675
+    components:
+    - type: Transform
+      parent: 1
+      pos: -13.5,109.5
+  - uid: 2676
+    components:
+    - type: Transform
+      parent: 1
+      pos: -12.5,109.5
 - proto: WardrobeFormal
   entities:
   - uid: 468
@@ -16129,63 +16425,6 @@ entities:
       pos: 27.5,66.5
 - proto: WindoorSecure
   entities:
-  - uid: 1047
-    components:
-    - type: Transform
-      parent: 1
-      pos: 18.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1054
-    components:
-    - type: Transform
-      parent: 1
-      pos: 23.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1055
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 18.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1082
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 23.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1083
-    components:
-    - type: Transform
-      parent: 1
-      pos: 27.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
-  - uid: 1084
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 27.5,12.5
-    - type: ApcPowerReceiver
-      needsPower: False
-    - type: AlwaysPoweredReceiverState
-      needsPower: True
   - uid: 1257
     components:
     - type: Transform

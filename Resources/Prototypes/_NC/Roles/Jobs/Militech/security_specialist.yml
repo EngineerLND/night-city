@@ -12,7 +12,7 @@
   startingGear: MilitechSecuritySpecialistGear
   icon: NCJobIconMilitechSecuritySpecialist
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Operative, Militech_Armory ]
+  access: [ Militech_Operative, Militech_Armory, Militech_General ]
 
 - type: startingGear
   id: MilitechSecuritySpecialistGear
