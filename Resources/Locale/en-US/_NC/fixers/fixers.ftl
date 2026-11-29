@@ -488,3 +488,15 @@ nc-hazard-trap-disarm-done = You make the trap safe.
 nc-hazard-control-hacking = You start rewiring the trap panel...
 nc-hazard-control-hacked = The panel goes dark. Every trap on it is off.
 nc-hazard-control-already = The panel is already dead.
+
+## Bosses
+
+nc-boss-ripper-engage = Fresh meat for the Diggers! Come here, come HERE!
+nc-boss-ripper-shotgun = Pop goes the arm!
+nc-boss-ripper-grenade = Catch!
+nc-boss-ripper-swarm = Feel that? That's my little red friends. They're HUNGRY.
+nc-boss-ripper-summon = Diggers! To me, you useless rats!
+nc-boss-ripper-desperate = No... no, no, I'm not done, I'm not DONE!
+nc-boss-skippy-lights = *a fuse box sparks and the lights die*
+nc-boss-skippy-pounce = *a low growl from the dark*
+nc-boss-skippy-hurt = *Skippy howls*

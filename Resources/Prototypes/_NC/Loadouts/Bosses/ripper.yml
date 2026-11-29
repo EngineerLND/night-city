@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+- type: startingGear
+  id: NCRipperGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    armor: NCGangMaelstromVest
+    outerClothing: NCGangMaelstromJacket
+    head: ClothingHeadBandBlack
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponRifleCopperhead
+
+- type: startingGear
+  id: NCRipperTalkGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    outerClothing: NCGangMaelstromJacket
+    head: ClothingHeadBandBlack
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+
+- type: startingGear
+  id: NCSkippyGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    outerClothing: NCGangMaelstromJacket
+    head: ClothingHeadHatDogEars
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: NCDiggerWorkerGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    mask: ClothingMaskBreath
+    shoes: ClothingShoesBootsWork
+  inhand:
+  - Machete
+
+- type: startingGear
+  id: NCDiggerGuardGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    armor: NCGangScavengersVest
+    mask: NCGangScavengersMask
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponRifleCopperhead
