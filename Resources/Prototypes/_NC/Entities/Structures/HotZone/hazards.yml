@@ -25,7 +25,6 @@
     sprite: _NC/Structures/Hazards/ash_cloud.rsi
     state: ash
     scale: 2, 2
-    color: "#FFFFFFB0"
   - type: NCHazardZone
     radius: 2.5
     warning: nc-hazard-ash-warning
