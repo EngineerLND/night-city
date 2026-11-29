@@ -403,8 +403,37 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     /// <summary>Gives the user the mission in an offer slot of this fixer.</summary>
     public bool TryAccept(Entity<NCFixerComponent> fixer, int slot, EntityUid user)
     {
+        if (!_reputation.TryGetProfile(user, out var profileId))
+            return false;
+
+        // Outsiders have no pool at a corporate board; say why instead of failing silently.
+        if (!CanWorkFor(fixer.Comp.Fixer, user))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
+            return false;
+        }
+
+        var offers = GetOffers(fixer.Comp.Fixer, user);
+        if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
+            !TryAcceptMission(fixer, missionId, user))
+        {
+            return false;
+        }
+
+        if (_offers.TryGetValue((fixer.Comp.Fixer, profileId), out var list))
+            list.Missions[slot] = null;
+        return true;
+    }
+
+    /// <summary>
+    /// Gives the user one specific mission of this fixer, whether it comes from the offer pool or from a story.
+    /// </summary>
+    public bool TryAcceptMission(Entity<NCFixerComponent> fixer, ProtoId<NCFixerMissionPrototype> missionId, EntityUid user)
+    {
         if (!_reputation.TryGetProfile(user, out var profileId) ||
-            !_minds.TryGetMind(user, out var mindId, out _))
+            !_minds.TryGetMind(user, out var mindId, out _) ||
+            !_prototypes.TryIndex(missionId, out var mission) ||
+            mission.Fixer != fixer.Comp.Fixer)
         {
             return false;
         }
@@ -418,13 +447,6 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         if (!CanWorkFor(fixer.Comp.Fixer, user))
         {
             _popup.PopupEntity(Loc.GetString("nc-fixer-not-employee"), fixer, user);
-            return false;
-        }
-
-        var offers = GetOffers(fixer.Comp.Fixer, user);
-        if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
-            !_prototypes.TryIndex(missionId, out var mission))
-        {
             return false;
         }
 
@@ -451,8 +473,6 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return false;
         }
 
-        if (_offers.TryGetValue((fixer.Comp.Fixer, profileId), out var list))
-            list.Missions[slot] = null;
         _active[profileId] = active;
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
@@ -921,7 +941,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void UpdateUi(Entity<NCFixerComponent> ent)
+    public void UpdateUi(Entity<NCFixerComponent> ent)
     {
         foreach (var actor in _ui.GetActors(ent.Owner, NCFixerUiKey.Key).ToList())
         {
@@ -935,6 +955,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 if (offers[slot] is { } id && _prototypes.TryIndex(id, out var prototype))
                     lines.Add(new NCFixerOffer(slot, id, reputation < prototype.MinimumReputation));
             }
+
+            var story = new NCFixerCollectStoryOffersEvent(ent.Comp.Fixer, actor);
+            RaiseLocalEvent(story);
 
             NCFixerActiveMission? current = null;
             var here = false;
@@ -957,6 +980,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 reputation,
                 _reputation.GetLevel(reputation),
                 lines,
+                story.Offers,
                 current,
                 here));
         }
