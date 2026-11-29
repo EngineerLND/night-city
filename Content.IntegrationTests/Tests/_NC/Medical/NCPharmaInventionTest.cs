@@ -4,6 +4,8 @@
 
 #nullable enable annotations
 
+using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -11,6 +13,7 @@ using Content.Server._NC.Medical.Pharmacology;
 using Content.Server._NC.Medical.Pharmacology.Batch;
 using Content.Shared._NC.Medical.Pharmacology;
 using Content.Shared._NC.Medical.Pharmacology.Batch;
+using Content.Shared._NC.Medical.Pharmacology.Lab;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Robust.Shared.GameObjects;
@@ -100,5 +103,76 @@ public sealed class NCPharmaInventionTest : GameTest
         Assert.That(_console.TryInvent(console, user, ["Inaprovaline"]), Is.Not.EqualTo(NCPharmaRdNotice.Invented));
         Assert.That(Held(beaker, "Inaprovaline"), Is.EqualTo(20f), "a refused invention costs nothing");
         Assert.That(Held(beaker, "Charcoal"), Is.EqualTo(20f));
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void EveryClassAnIngredientLeansTowardsCanBeInventedAndMakesAWorkingDrug()
+    {
+        var byCategory = _prototypes.EnumeratePrototypes<NCPharmaIngredientPrototype>()
+            .Where(ingredient => ingredient.Category.Length > 0)
+            .GroupBy(ingredient => ingredient.Category)
+            .ToDictionary(group => group.Key, group => group.OrderByDescending(i => i.Potency).ToList());
+
+        foreach (var category in Enum.GetNames<NCDrugCategory>()
+                     .Where(name => name is not ("Withdrawal")))
+        {
+            Assert.That(byCategory.ContainsKey(category), Is.True, $"some ingredient leans towards {category}");
+        }
+
+        foreach (var (category, ingredients) in byCategory)
+        {
+            Assert.That(NCPharmaInvention.IsCategory(category), Is.True, $"{category} can be invented");
+            var reagents = ingredients.Count >= 2
+                ? new List<string> { ingredients[0].Reagent.Id, ingredients[1].Reagent.Id }
+                : new List<string> { ingredients[0].Reagent.Id, "Charcoal" };
+            Assert.That(_batches.TryInventCompound("test", reagents, out _, out var notice), Is.True,
+                $"{category} from {string.Join(", ", reagents)}: {notice}");
+
+            var id = NCPharmaInvention.IdFor(NCPharmaInvention.KeyOf(reagents));
+            Assert.That(_prototypes.TryIndex<NCDrugProfilePrototype>(id, out var drug), Is.True);
+            Assert.Multiple(() =>
+            {
+                Assert.That(NCPharmacologySystem.ValidateDrug(drug!), Is.True, $"the invented {category} is a valid drug");
+                Assert.That(drug!.Category.ToString(), Is.EqualTo(category));
+            });
+        }
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void AStrongerInventionIsHarderToMake()
+    {
+        // One fight ingredient against a neutraliser, then the two strongest together.
+        Assert.That(_batches.TryInventCompound("test", ["Stimulants", "Charcoal"], out _, out _), Is.True);
+        Assert.That(_batches.TryInventCompound("test", ["Stimulants", "NCPharmaAdrenalStack"], out _, out _), Is.True);
+        var weak = _prototypes.Index<NCDrugProfilePrototype>(NCPharmaInvention.IdFor(NCPharmaInvention.KeyOf(["Stimulants", "Charcoal"])));
+        var strong = _prototypes.Index<NCDrugProfilePrototype>(
+            NCPharmaInvention.IdFor(NCPharmaInvention.KeyOf(["Stimulants", "NCPharmaAdrenalStack"])));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(strong.MovementSpeedMultiplierAtTherapeutic, Is.GreaterThan(weak.MovementSpeedMultiplierAtTherapeutic));
+            Assert.That(NCPharmaComplexity.ResolveTier(strong), Is.GreaterThan(NCPharmaComplexity.ResolveTier(weak)));
+        });
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void APoisonStrikesItsOrganAndAHighColoursSight()
+    {
+        Assert.That(_batches.TryInventCompound("test", ["Mercury", "Charcoal"], out _, out _), Is.True);
+        Assert.That(_batches.TryInventCompound("test", ["SpaceDrugs", "THC"], out _, out _), Is.True);
+        var poison = _prototypes.Index<NCDrugProfilePrototype>(NCPharmaInvention.IdFor(NCPharmaInvention.KeyOf(["Mercury", "Charcoal"])));
+        var high = _prototypes.Index<NCDrugProfilePrototype>(NCPharmaInvention.IdFor(NCPharmaInvention.KeyOf(["SpaceDrugs", "THC"])));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(poison.OrganToxicityPerSecondAtTherapeutic.Keys,
+                Is.EquivalentTo(new[] { Content.Shared._NC.Medical.Anatomy.NCOrganFunctionType.Brain }));
+            Assert.That(high.VisualsAtTherapeutic.ContainsKey(NCDrugVisualEffect.Rainbow), Is.True, "space drugs sort first");
+            Assert.That(high.HallucinationsPerMinuteAtTherapeutic.ContainsKey(NCDrugHallucination.Elation), Is.True);
+            Assert.That(high.Dependence, Is.Not.Null);
+        });
     }
 }

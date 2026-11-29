@@ -263,3 +263,45 @@ guide-entry-nc-pharma-build = Building a formula
 
 nc-guide-pharma-build-chip = [head=2]The research chip[/head]
     What a laboratory has studied is kept on a [color=#58e6d9]research chip[/color] in the console's chip slot. Without a chip nothing is studied and nothing can be built. A blank chip has studied nothing: every node on the map is untested and no compound can be a core yet. What the laboratory learns is written to the chips that stand in consoles at that moment: running quality control on a batch teaches the chip the compound and the nodes of that formula, and developing a formula marks the nodes it used. Take the chip out and the console is blank again; put it back and its record returns, but it learns nothing while it is out. A [color=#58e6d9]stock chip[/color] comes with the stock formulas already studied.
+
+guide-entry-nc-pharma-advanced = Complexity, fight compounds and invention
+nc-guide-pharma-advanced-h = [head=1]Complexity, fight compounds and invention[/head]
+nc-guide-pharma-advanced-tiers = [head=2]The stronger the effect, the harder the brew[/head]
+    Every compound has a [color=#58e6d9]complexity tier[/color] from 1 to 4. The synthesis station shows it with the formula and refuses a batch it cannot make.
+    {""}[color=#58e6d9]Tier 1[/color] — basic: any feedstock will do.
+    {""}[color=#58e6d9]Tier 2[/color] — the feedstock must be at least 85% pure.
+    {""}[color=#58e6d9]Tier 3[/color] — at least 93% pure, and 4 units of [color=#58e6d9]reaction catalyst[/color] in the additive vial.
+    {""}[color=#58e6d9]Tier 4[/color] — at least 97% pure, 5 units of catalyst and 5 units of [color=#58e6d9]stabilizer[/color] in the additive vial.
+    Neural restoratives, synthetic blood, combat stimulants, regenerative nanites and Black Lace sit at the top; field painkillers, antitoxins and Boost at the bottom.
+nc-guide-pharma-advanced-body = [head=2]Pulse, pressure and overdose[/head]
+    Compounds move the [color=#58e6d9]heart rate[/color] and [color=#58e6d9]blood pressure[/color] the diagnostics show. A heart slowed by a heavy depressant pumps less blood; a heart pushed too fast can fall into a [color=#58e6d9]shockable arrest[/color]: defibrillate, and the heart holds for half a minute after a successful shock.
+    Each compound [color=#58e6d9]overdoses its own way[/color]: opioid-like painkillers and anaesthetics stop the breath, stimulants and vasopressors stop the heart, anticoagulants and vasodilators throw the body into shock, antibiotics and regeneratives wear out the liver and kidneys, highs and neural compounds bring seizures and psychosis.
+nc-guide-pharma-advanced-fight = [head=2]Fight compounds, regeneratives and poisons[/head]
+    {""}[color=#58e6d9]Combat stimulants[/color] change the body in a fight: speed, the force and pace of blows, a tighter aim and a quicker trigger, resistance to flinching and less trauma from a hit that gets past armour. The heart pays for it.
+    {""}[color=#58e6d9]Regeneratives[/color] speed up wound healing, mend damaged organs and restore implants' neural integrity.
+    {""}[color=#58e6d9]Poisons[/color] destroy one organ even at an ordinary dose: the liver, the eyes, the heart or the brain.
+    {""}[color=#58e6d9]Implant coolant[/color] flushes heat out of the hottest implants the moment it goes in. [color=#58e6d9]Neural stabilizer[/color] holds off a cyberpsychotic episode; [color=#58e6d9]neural restorative[/color] gives back humanity.
+nc-guide-pharma-advanced-street = [head=2]Street drugs[/head]
+    Street drugs have their own effects on body, mind and sight. They come on and wear off smoothly; only the user sees and hears them.
+    {""}[color=#58e6d9]Black Lace[/color] — rage and toughness, a red pulsing world; eats away humanity. The hardest to brew.
+    {""}[color=#58e6d9]Blue Glass[/color] — a cold blue world, voices and steps that are not there, a shaky aim.
+    {""}[color=#58e6d9]Synthcoke[/color] — speed and confidence, a sharp heart.
+    {""}[color=#58e6d9]Glitter[/color] — a rainbow world and waves of bliss.
+    {""}[color=#58e6d9]Boost[/color] and [color=#58e6d9]Smash[/color] — cheap: a quick kick, a quick drunk haze.
+    The black market vendomat sells them, and every one has a formula a laboratory can brew.
+nc-guide-pharma-advanced-invention = [head=2]Inventing a compound[/head]
+    The research console invents a new compound from two or three ingredients, 5 units of each in its beaker, with a research chip in the slot. The result never depends on chance: the same ingredients always make the same compound.
+    What the ingredients lean towards decides the class. The more of them pull the same way, the stronger the compound; ingredients that pull elsewhere, or are harmful in themselves, make it dangerous and narrow its safe window. [color=#58e6d9]Charcoal[/color] leans nowhere and takes harm away. Every class can be invented, and a stronger invention lands on a higher complexity tier, so it is harder to make.
+nc-guide-pharma-advanced-ingredients = [head=2]What the ingredients lean towards[/head]
+    {""}[color=#58e6d9]Pain relief[/color]: inaprovaline, bicaridine. [color=#58e6d9]Sedation[/color]: diphenhydramine, haloperidol, lithium. [color=#58e6d9]Stimulation[/color]: ephedrine, epinephrine, synaptizine, cognizine, nicotine.
+    {""}[color=#58e6d9]Anaesthesia[/color]: nocturine, chloral hydrate. [color=#58e6d9]Clotting[/color]: tranexamic acid, iron. [color=#58e6d9]Thinning[/color]: heparin.
+    {""}[color=#58e6d9]Pressure up[/color]: saline, desoxyephedrine. [color=#58e6d9]Pressure down[/color]: ultravasculine, ethanol. [color=#58e6d9]Heart rhythm[/color]: leporazine, potassium.
+    {""}[color=#58e6d9]Breath[/color]: dexalin, fluorosurfactant. [color=#58e6d9]Oxygen carrier[/color]: dexalin plus, hemoglobin polymer.
+    {""}[color=#58e6d9]Psychosis[/color]: pax, synaptic buffer. [color=#58e6d9]Humanity[/color]: happiness, neuropeptide concentrate. [color=#58e6d9]Implants[/color]: fresium, silicon, nanite suspension.
+    {""}[color=#58e6d9]Fight[/color]: stimulants, synthetic adrenal stack. [color=#58e6d9]Healing[/color]: doxarubixadone, cryoxadone, lacerinol, growth factor serum.
+    {""}[color=#58e6d9]Poisons[/color]: amatoxin (liver), mercury (brain), lexorin (lungs), toxin (kidneys), impedrezene (legs). [color=#58e6d9]Highs[/color]: space drugs, THC, laughter.
+    {""}[color=#58e6d9]Antibiotic[/color]: ambuzol. [color=#58e6d9]Immune suppression[/color]: hyronalin. [color=#58e6d9]Toxins out[/color]: dylovene, tricordrazine.
+nc-guide-pharma-advanced-rare = [head=2]Rare research stock[/head]
+    Common chemistry invents most compounds, but the strongest neural, implant, fight, oxygen-carrier and healing compounds need a rare stock. Biotechnica orders neuropeptide concentrate, synaptic buffer, nanite suspension, hemoglobin polymer and growth factor serum through its supply terminal; the black market sells the synthetic adrenal stack, nanites and neuropeptides.
+nc-guide-pharma-advanced-pawn = [head=2]Selling to a pawn buyer[/head]
+    A pawn buyer prices a compound by how hard it is to brew and how well it works: the tier sets the base price of a dose, the strength of the effect raises it, and purity, sterility and a passed quality check keep it up. A cheap drug never fetches more than its shop price.

@@ -549,7 +549,8 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
         var traits = _chosenIngredients
             .Select(reagent => _ingredients.First(candidate => candidate.Reagent.Id == reagent))
             .Select(ingredient => new NCIngredientTraits(
-                ingredient.Reagent.Id, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence))
+                ingredient.Reagent.Id, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence,
+                ingredient.Organ?.ToString(), ingredient.Visual?.ToString()))
             .ToList();
         var enough = _chosenIngredients.All(reagent => InBeaker(reagent) >= UnitsPerIngredient);
         if (traits.Count < NCPharmaInvention.MinimumIngredients)

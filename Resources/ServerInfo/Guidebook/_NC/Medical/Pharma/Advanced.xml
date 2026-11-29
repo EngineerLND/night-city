@@ -1,0 +1,21 @@
+<Document>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-h"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-tiers"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-body"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-fight"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-street"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-invention"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-ingredients"/>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-rare"/>
+<Box>
+<GuideEntityEmbed Entity="NCPharmaNeuropeptideVial"/>
+<GuideEntityEmbed Entity="NCPharmaSynapticBufferVial"/>
+<GuideEntityEmbed Entity="NCPharmaNaniteSuspensionVial"/>
+</Box>
+<Box>
+<GuideEntityEmbed Entity="NCPharmaAdrenalStackVial"/>
+<GuideEntityEmbed Entity="NCPharmaHemoglobinPolymerVial"/>
+<GuideEntityEmbed Entity="NCPharmaGrowthFactorVial"/>
+</Box>
+<NCGuideLocalizedText Key="nc-guide-pharma-advanced-pawn"/>
+</Document>

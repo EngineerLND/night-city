@@ -60,7 +60,8 @@ public sealed partial class NCPharmaBatchSystem
             if (!TryGetIngredient(reagent, out var ingredient))
                 return false;
             traits.Add(new NCIngredientTraits(
-                reagent, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence));
+                reagent, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence,
+                ingredient.Organ?.ToString(), ingredient.Visual?.ToString()));
         }
 
         if (!NCPharmaInvention.TryCombine(traits, out _))
@@ -101,7 +102,8 @@ public sealed partial class NCPharmaBatchSystem
             if (!TryGetIngredient(reagent, out var ingredient))
                 return false;
             traits.Add(new NCIngredientTraits(
-                reagent, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence));
+                reagent, ingredient.Category, ingredient.Potency, ingredient.Toxicity, ingredient.Side, ingredient.Dependence,
+                ingredient.Organ?.ToString(), ingredient.Visual?.ToString()));
         }
 
         if (!NCPharmaInvention.TryCombine(traits, out var profile))

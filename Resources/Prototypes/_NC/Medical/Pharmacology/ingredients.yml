@@ -113,3 +113,301 @@
   id: NCIngredientCharcoal
   reagent: Charcoal
   toxicity: -0.3
+
+# --- Every other kind of compound ---------------------------------------------------------------------------
+
+# Anaesthesia: puts the body under and keeps pain out of it.
+
+- type: ncPharmaIngredient
+  id: NCIngredientNocturine
+  reagent: Nocturine
+  category: Anesthetic
+  potency: 0.7
+  toxicity: 0.35
+  side: respiratory
+
+- type: ncPharmaIngredient
+  id: NCIngredientChloralHydrate
+  reagent: ChloralHydrate
+  category: Anesthetic
+  potency: 0.55
+  toxicity: 0.3
+  side: respiratory
+
+# Bleeding: one side makes blood clot, the other keeps it thin.
+
+- type: ncPharmaIngredient
+  id: NCIngredientTranexamicAcid
+  reagent: TranexamicAcid
+  category: Procoagulant
+  potency: 0.7
+  toxicity: 0.15
+
+- type: ncPharmaIngredient
+  id: NCIngredientIron
+  reagent: Iron
+  category: Procoagulant
+  potency: 0.35
+  toxicity: 0.1
+
+- type: ncPharmaIngredient
+  id: NCIngredientHeparin
+  reagent: Heparin
+  category: Anticoagulant
+  potency: 0.8
+  toxicity: 0.2
+
+# Circulation: pressure up, pressure down, a steady rhythm.
+
+- type: ncPharmaIngredient
+  id: NCIngredientSaline
+  reagent: Saline
+  category: Vasopressor
+  potency: 0.35
+  toxicity: 0.05
+
+- type: ncPharmaIngredient
+  id: NCIngredientDesoxyephedrine
+  reagent: Desoxyephedrine
+  category: Vasopressor
+  potency: 0.6
+  toxicity: 0.45
+  side: cardiac
+  dependence: NCDependenceStimulant
+
+- type: ncPharmaIngredient
+  id: NCIngredientUltravasculine
+  reagent: Ultravasculine
+  category: Vasodilator
+  potency: 0.6
+  toxicity: 0.25
+
+- type: ncPharmaIngredient
+  id: NCIngredientEthanol
+  reagent: Ethanol
+  category: Vasodilator
+  potency: 0.35
+  toxicity: 0.3
+  side: motor
+
+- type: ncPharmaIngredient
+  id: NCIngredientLeporazine
+  reagent: Leporazine
+  category: Antiarrhythmic
+  potency: 0.5
+  toxicity: 0.1
+
+- type: ncPharmaIngredient
+  id: NCIngredientPotassium
+  reagent: Potassium
+  category: Antiarrhythmic
+  potency: 0.45
+  toxicity: 0.2
+  side: rhythm
+
+# Breathing and oxygen.
+
+- type: ncPharmaIngredient
+  id: NCIngredientDexalin
+  reagent: Dexalin
+  category: RespiratoryStimulant
+  potency: 0.55
+  toxicity: 0.1
+
+- type: ncPharmaIngredient
+  id: NCIngredientFluorosurfactant
+  reagent: Fluorosurfactant
+  category: RespiratoryStimulant
+  potency: 0.45
+  toxicity: 0.25
+
+- type: ncPharmaIngredient
+  id: NCIngredientDexalinPlus
+  reagent: DexalinPlus
+  category: SyntheticOxygenCarrier
+  potency: 0.6
+  toxicity: 0.2
+
+# The mind: holding off a cyberpsychotic episode and bringing a person back.
+
+- type: ncPharmaIngredient
+  id: NCIngredientPax
+  reagent: Pax
+  category: NeuralStabilizer
+  potency: 0.55
+  toxicity: 0.2
+  side: motor
+
+- type: ncPharmaIngredient
+  id: NCIngredientHappiness
+  reagent: Happiness
+  category: NeuralRestorative
+  potency: 0.4
+  toxicity: 0.2
+  dependence: NCDependenceSocial
+
+# Cyberware care.
+
+- type: ncPharmaIngredient
+  id: NCIngredientFresium
+  reagent: Fresium
+  category: CyberwareService
+  potency: 0.45
+  toxicity: 0.3
+  side: motor
+
+- type: ncPharmaIngredient
+  id: NCIngredientSilicon
+  reagent: Silicon
+  category: CyberwareService
+  potency: 0.3
+  toxicity: 0.1
+
+# Fighting and mending.
+
+- type: ncPharmaIngredient
+  id: NCIngredientStimulants
+  reagent: Stimulants
+  category: CombatStimulant
+  potency: 0.6
+  toxicity: 0.4
+  side: rhythm
+  dependence: NCDependenceStimulant
+
+- type: ncPharmaIngredient
+  id: NCIngredientDoxarubixadone
+  reagent: Doxarubixadone
+  category: Regenerative
+  potency: 0.55
+  toxicity: 0.3
+
+- type: ncPharmaIngredient
+  id: NCIngredientCryoxadone
+  reagent: Cryoxadone
+  category: Regenerative
+  potency: 0.45
+  toxicity: 0.2
+
+- type: ncPharmaIngredient
+  id: NCIngredientLacerinol
+  reagent: Lacerinol
+  category: Regenerative
+  potency: 0.35
+  toxicity: 0.15
+
+# Poisons: each one goes for its own organ.
+
+- type: ncPharmaIngredient
+  id: NCIngredientAmatoxin
+  reagent: Amatoxin
+  category: Toxicant
+  potency: 0.8
+  toxicity: 0.6
+  organ: Metabolism
+
+- type: ncPharmaIngredient
+  id: NCIngredientMercury
+  reagent: Mercury
+  category: Toxicant
+  potency: 0.6
+  toxicity: 0.5
+  organ: Brain
+
+- type: ncPharmaIngredient
+  id: NCIngredientLexorin
+  reagent: Lexorin
+  category: Toxicant
+  potency: 0.6
+  toxicity: 0.5
+  organ: Respiration
+
+- type: ncPharmaIngredient
+  id: NCIngredientToxin
+  reagent: Toxin
+  category: Toxicant
+  potency: 0.5
+  toxicity: 0.5
+  organ: Filtration
+
+- type: ncPharmaIngredient
+  id: NCIngredientImpedrezene
+  reagent: Impedrezene
+  category: Toxicant
+  potency: 0.55
+  toxicity: 0.4
+  organ: Movement
+
+# Highs: each one colours the world its own way.
+
+- type: ncPharmaIngredient
+  id: NCIngredientSpaceDrugs
+  reagent: SpaceDrugs
+  category: Recreational
+  potency: 0.6
+  toxicity: 0.3
+  visual: Rainbow
+  dependence: NCDependenceEuphoric
+
+- type: ncPharmaIngredient
+  id: NCIngredientTHC
+  reagent: THC
+  category: Recreational
+  potency: 0.5
+  toxicity: 0.1
+  visual: Wobble
+  dependence: NCDependenceSocial
+
+- type: ncPharmaIngredient
+  id: NCIngredientLaughter
+  reagent: Laughter
+  category: Recreational
+  potency: 0.35
+  toxicity: 0.1
+  visual: TintGreen
+
+# Rare stock: Biotechnica supply or the black market only. The strongest compounds need one of these.
+
+- type: ncPharmaIngredient
+  id: NCIngredientNeuropeptide
+  reagent: NCPharmaNeuropeptide
+  category: NeuralRestorative
+  potency: 0.75
+  toxicity: 0.2
+
+- type: ncPharmaIngredient
+  id: NCIngredientSynapticBuffer
+  reagent: NCPharmaSynapticBuffer
+  category: NeuralStabilizer
+  potency: 0.75
+  toxicity: 0.15
+
+- type: ncPharmaIngredient
+  id: NCIngredientNaniteSuspension
+  reagent: NCPharmaNaniteSuspension
+  category: CyberwareService
+  potency: 0.8
+  toxicity: 0.3
+  side: motor
+
+- type: ncPharmaIngredient
+  id: NCIngredientAdrenalStack
+  reagent: NCPharmaAdrenalStack
+  category: CombatStimulant
+  potency: 0.8
+  toxicity: 0.45
+  side: cardiac
+  dependence: NCDependenceStimulant
+
+- type: ncPharmaIngredient
+  id: NCIngredientHemoglobinPolymer
+  reagent: NCPharmaHemoglobinPolymer
+  category: SyntheticOxygenCarrier
+  potency: 0.8
+  toxicity: 0.2
+
+- type: ncPharmaIngredient
+  id: NCIngredientGrowthFactor
+  reagent: NCPharmaGrowthFactor
+  category: Regenerative
+  potency: 0.8
+  toxicity: 0.3

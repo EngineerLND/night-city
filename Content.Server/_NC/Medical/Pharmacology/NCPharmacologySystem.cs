@@ -38,6 +38,7 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
     [Dependency] private Robust.Shared.Random.IRobustRandom _random = default!;
     [Dependency] private NCDrugEnhancementSystem _enhancement = default!; // NC
     [Dependency] private NCDrugHallucinationSystem _hallucinations = default!; // NC
+    [Dependency] private Content.Server._NC.Medical.Cyberware.NCCyberwareSystem _cyberware = default!; // NC
 
     public override void Initialize()
     {
@@ -137,6 +138,7 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             profile.MaximumRecordedCumulativeDose);
         exposure.LastAdministration = _timing.CurTime;
         RegisterDependenceDose(state, drug, concentration); // NC
+        ApplyCyberwareService(body, drug, concentration); // NC
         RecomputeModifiers(state, profile);
         PublishFight(body, state); // NC
         MarkChanged(body, drugId, previous, exposure.Concentration, state.OverdoseBurden);
@@ -816,6 +818,19 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
         return changed;
     }
 
+    /// <summary>NC: a dose that carries a service agent, such as coolant, hands it to the body's cyberware at once.</summary>
+    private void ApplyCyberwareService(EntityUid body, NCDrugProfilePrototype drug, float concentration)
+    {
+        if (drug.CyberwareServiceAgent is not { } agent || drug.CyberwareServiceUnitsPerConcentration <= 0f)
+            return;
+
+        _cyberware.TryApplyServiceToBody(
+            body,
+            Content.Shared._NC.ActionResolution.NCActionResolutionId.New(),
+            agent,
+            concentration * drug.CyberwareServiceUnitsPerConcentration);
+    }
+
     /// <summary>Multiplier left after a weighted overdose penalty; never below zero however heavy the weight.</summary>
     private static float Penalty(float penaltyAtMaximum, float overdoseFraction) =>
         Math.Clamp(1f - penaltyAtMaximum * overdoseFraction, 0f, 1f);
@@ -1229,6 +1244,7 @@ public sealed partial class NCPharmacologySystem : EntityEffectSystem<NCMedicalB
             !IsFiniteRange(drug.WoundHealingMultiplierAtTherapeutic, 0.1f, 8f) ||
             !IsFiniteRange(drug.OrganRepairPerSecondAtTherapeutic, 0f, 0.02f) ||
             !IsFiniteRange(drug.CyberwareRepairPerSecondAtTherapeutic, 0f, 0.02f) ||
+            !IsFiniteRange(drug.CyberwareServiceUnitsPerConcentration, 0f, 10f) ||
             drug.OrganToxicityPerSecondAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, 0.05f)) ||
             drug.VisualsAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, 1f)) ||
             drug.HallucinationsPerMinuteAtTherapeutic.Values.Any(value => !IsFiniteRange(value, 0f, MaximumHallucinationsPerMinute)) ||

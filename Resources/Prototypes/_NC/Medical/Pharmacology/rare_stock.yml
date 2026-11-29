@@ -1,0 +1,157 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Rare research stock. Common chemistry is enough to invent most compounds, but the strongest neural,
+# cyberware, combat, oxygen-carrier and regenerative compounds need one of these. Biotechnica orders them through
+# its supply terminal; the black market sells the ones a corporation would rather keep to itself.
+
+- type: reagent
+  id: NCPharmaNeuropeptide
+  name: reagent-name-nc-pharma-neuropeptide
+  group: Biological
+  desc: reagent-desc-nc-pharma-neuropeptide
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#C58BE0"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaNeuropeptideVial
+  suffix: neuropeptide
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-neuropeptide
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaNeuropeptide
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: reagent
+  id: NCPharmaSynapticBuffer
+  name: reagent-name-nc-pharma-synaptic-buffer
+  group: Biological
+  desc: reagent-desc-nc-pharma-synaptic-buffer
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#7FA8E8"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaSynapticBufferVial
+  suffix: synaptic buffer
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-synaptic-buffer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaSynapticBuffer
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: reagent
+  id: NCPharmaNaniteSuspension
+  name: reagent-name-nc-pharma-nanite-suspension
+  group: Biological
+  desc: reagent-desc-nc-pharma-nanite-suspension
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: bitter
+  color: "#9AA3AD"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaNaniteSuspensionVial
+  suffix: nanite suspension
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-nanite-suspension
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaNaniteSuspension
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: reagent
+  id: NCPharmaAdrenalStack
+  name: reagent-name-nc-pharma-adrenal-stack
+  group: Biological
+  desc: reagent-desc-nc-pharma-adrenal-stack
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: bitter
+  color: "#E05A4B"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaAdrenalStackVial
+  suffix: adrenal stack
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-adrenal-stack
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaAdrenalStack
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: reagent
+  id: NCPharmaHemoglobinPolymer
+  name: reagent-name-nc-pharma-hemoglobin-polymer
+  group: Biological
+  desc: reagent-desc-nc-pharma-hemoglobin-polymer
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#A3233A"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaHemoglobinPolymerVial
+  suffix: hemoglobin polymer
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-hemoglobin-polymer
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaHemoglobinPolymer
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
+
+- type: reagent
+  id: NCPharmaGrowthFactor
+  name: reagent-name-nc-pharma-growth-factor
+  group: Biological
+  desc: reagent-desc-nc-pharma-growth-factor
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: bitter
+  color: "#D9C46F"
+
+- type: entity
+  parent: ChemistryEmptyVial
+  id: NCPharmaGrowthFactorVial
+  suffix: growth factor
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nc-pharma-growth-factor
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: NCPharmaGrowthFactor
+        Quantity: 15
+  - type: Tag
+    tags:
+    - CentrifugeCompatible
