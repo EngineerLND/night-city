@@ -20,9 +20,10 @@ namespace Content.Server._NC.Persistence.RoundSnapshot;
 /// Decides character survival at the common capture boundary and refreshes preference caches after commit.
 /// </summary>
 /// <remarks>
-/// The round end and leaving for the lobby are the only points of no return. A character whose body is
-/// physiologically critical, in clinical arrest or irreversibly dead at either point is deleted when the
-/// round snapshot commits; a lobby exit is remembered until then because profiles only change at that boundary.
+/// Only death is final: a character whose body is irreversibly dead is deleted when the round snapshot commits.
+/// A character who is critical, in clinical arrest or left for the lobby while down keeps living; their body is
+/// saved as it is and comes back that way next round, to be saved or to die. Those states are still recorded in the
+/// lifecycle section for diagnostics.
 /// </remarks>
 public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
 {
@@ -137,7 +138,7 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
                 FormatVersion,
                 1,
                 payload);
-            if (irreversible || clinicalArrest || critical || abandoned)
+            if (irreversible)
                 args.DeleteCharacter(characterId.Value);
         }
     }
