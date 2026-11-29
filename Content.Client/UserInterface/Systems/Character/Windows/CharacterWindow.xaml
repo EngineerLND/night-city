@@ -75,6 +75,10 @@
                         <Label Name="EmptyObjectives" Access="Public" FontColorOverride="#9CAAB1" Visible="False" />
                         <BoxContainer Name="Objectives" Access="Public" Orientation="Vertical" SeparationOverride="6" />
                     </BoxContainer>
+                    <BoxContainer Name="FactionsSection" Orientation="Vertical" SeparationOverride="4" Visible="False">
+                        <Label Name="FactionsTitle" StyleClasses="LabelHeading" FontColorOverride="#8CCFC4" />
+                        <GridContainer Name="FactionRows" Columns="2" HSeparationOverride="12" VSeparationOverride="2" />
+                    </BoxContainer>
                     <BoxContainer Name="AdditionalSection" Access="Public" Orientation="Vertical" SeparationOverride="4" Visible="False">
                         <Label Name="AdditionalTitle" StyleClasses="LabelHeading" FontColorOverride="#8CCFC4" />
                         <BoxContainer Name="AdditionalInfo" Access="Public" Orientation="Vertical" SeparationOverride="4" />
