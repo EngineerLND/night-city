@@ -299,7 +299,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         {
             NCFixerMissionKind.Delivery when mission.DropAtMarker => PickMarker(NCMissionMarkerKind.DeadDrop, DropOwner(mission), null) != null,
             NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection =>
-                FindFixerDrop(mission.Fixer) != null,
+                FindFixerDrop(mission.DropFixer ?? mission.Fixer) != null,
             _ => true,
         };
     }
@@ -562,7 +562,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     SpawnEncounter(active, buyers, dropMarker, taker);
                 break;
             case NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection:
-                active.Drop = FindFixerDrop(mission.Fixer);
+                active.Drop = FindFixerDrop(mission.DropFixer ?? mission.Fixer);
                 if (active.Drop == null)
                     return false;
                 break;
