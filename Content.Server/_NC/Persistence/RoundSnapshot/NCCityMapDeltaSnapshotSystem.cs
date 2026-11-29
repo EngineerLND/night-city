@@ -167,7 +167,7 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
     {
         if (!TryCapture(out var entries, out var entityCount, out var error))
         {
-            args.Fail($"City map delta capture failed: {error}");
+            args.FailSection(SectionType, OwnerType, OwnerId, $"City map delta capture failed: {error}");
             return;
         }
 
@@ -178,7 +178,8 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
             var payload = JsonSerializer.Serialize(document);
             if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
             {
-                args.Fail($"City map delta chunk {chunkIndex} exceeds {MaximumChunkBytes} bytes.");
+                args.FailSection(SectionType, OwnerType, OwnerId,
+                    $"City map delta chunk {chunkIndex} exceeds {MaximumChunkBytes} bytes.");
                 return;
             }
 

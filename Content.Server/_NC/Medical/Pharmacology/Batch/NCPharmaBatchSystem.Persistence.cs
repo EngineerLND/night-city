@@ -66,7 +66,8 @@ public sealed partial class NCPharmaBatchSystem
             var payload = JsonSerializer.Serialize(chunk);
             if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
             {
-                args.Fail("Pharmaceutical batch chunk exceeds the section size limit.");
+                args.FailSection(SnapshotSectionType, SnapshotOwnerType, SnapshotOwnerId,
+                    "Pharmaceutical batch chunk exceeds the section size limit.");
                 return;
             }
 
@@ -371,7 +372,8 @@ public sealed partial class NCPharmaBatchSystem
         var payload = JsonSerializer.Serialize(records);
         if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
         {
-            args.Fail($"Pharmaceutical section {sectionType} exceeds the section size limit.");
+            args.FailSection(sectionType, SnapshotOwnerType, SnapshotOwnerId,
+                $"Pharmaceutical section {sectionType} exceeds the section size limit.");
             return;
         }
 
