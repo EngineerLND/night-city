@@ -456,3 +456,20 @@ nc-fixer-crew-invite-sent = Приглашение отправлено: {$membe
 nc-fixer-crew-joined = {$member} в команде. Ждите на деле больше гостей.
 nc-fixer-crew-left = {$member} больше не в команде.
 nc-fixer-crew-you-left = Ты больше не в команде. Дело продолжается без тебя.
+
+## Разговоры
+
+nc-fixer-kind-talk = Разговор
+nc-fixer-mission-talk-partner-lost = {$mission}: тот, с кем надо было говорить, лежит. Разговор окончен.
+nc-fixer-mission-talk-lost = {$mission}: разговор ни к чему не привёл. С тобой больше не говорят.
+nc-fixer-talk-stranger = Тебя тут не знают и знать не хотят.
+nc-conversation-verb = Поговорить
+nc-conversation-rapport = Впечатление: {$rapport} из {$goal}
+nc-conversation-no-money = Для этого на счёте нужно {$cost} эдди.
+nc-conversation-challenge = Кто-то выходит драться с тобой!
+nc-conversation-choice-cost = {$text} ({$cost} эдди)
+nc-conversation-choice-challenge = {$text} (драка)
+nc-conversation-status-challenge = Идёт драка. Разговор ждёт, чем она кончится.
+nc-conversation-status-won = Удалось их убедить.
+nc-conversation-status-lost = Разговор окончен, и не в твою пользу.
+nc-conversation-status-hostile = Слова кончились. В ход идёт оружие.

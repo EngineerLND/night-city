@@ -5,6 +5,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Conversation;
 
 namespace Content.Server._NC.Fixers;
 
@@ -189,6 +190,55 @@ public sealed partial class NCFixerMissionSystem
             var usual = encounter.Entries.Sum(entry => (entry.Min + entry.Max) / 2f);
             var extra = Math.Max(1, (int) MathF.Ceiling(usual * CrewDefenderShare));
             active.Spawned.AddRange(_guards.SpawnDefenders(place, encounter, active.Id, extra, includeUsual: false));
+        }
+    }
+
+    private ActiveMission? FindMissionByTarget(EntityUid target)
+    {
+        foreach (var active in _active.Values)
+        {
+            if (active.Target == target)
+                return active;
+        }
+
+        return null;
+    }
+
+    /// <summary>Only the crew working the job gets to talk to its partner; anybody else is brushed off.</summary>
+    private void OnConversationAttempt(Entity<NCConversationComponent> ent, ref NCConversationAttemptEvent args)
+    {
+        if (FindMissionByTarget(ent) is not { } active)
+            return;
+
+        if (_reputation.TryGetProfile(args.User, out var profileId) && Profiles(active).Contains(profileId))
+            return;
+
+        args.Cancelled = true;
+        args.Reason = Loc.GetString("nc-fixer-talk-stranger");
+    }
+
+    private void OnConversationEnded(Entity<NCConversationComponent> ent, ref NCConversationEndedEvent args)
+    {
+        if (FindMissionByTarget(ent) is not { } active ||
+            active.Status != NCFixerMissionStatus.Active ||
+            !_prototypes.TryIndex(active.Mission, out var mission))
+        {
+            return;
+        }
+
+        var name = Loc.GetString(mission.Name);
+        switch (args.Outcome)
+        {
+            case NCConversationOutcome.Won:
+                Complete(active, mission);
+                break;
+            case NCConversationOutcome.Lost:
+                Fail(active, mission, Loc.GetString("nc-fixer-mission-talk-lost", ("mission", name)));
+                break;
+            case NCConversationOutcome.Hostile:
+                _guards.Alarm(active.Id, args.User);
+                Fail(active, mission, Loc.GetString("nc-fixer-mission-hostile", ("mission", name)));
+                break;
         }
     }
 
