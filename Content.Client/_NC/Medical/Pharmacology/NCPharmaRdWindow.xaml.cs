@@ -69,7 +69,7 @@ public sealed partial class NCPharmaRdWindow : FancyWindow
         _forms.AddRange(_prototypes.EnumeratePrototypes<NCPharmaDeliveryFormPrototype>().OrderBy(form => form.ID, StringComparer.Ordinal));
         _modifiers.AddRange(_prototypes.EnumeratePrototypes<NCPharmaModifierPrototype>().OrderBy(modifier => modifier.ID, StringComparer.Ordinal));
         _profiles.AddRange(_prototypes.EnumeratePrototypes<NCPharmaProductionProfilePrototype>()
-            .Where(profile => profile.ID != "NCPharmaProductionManual")
+            .Where(profile => !profile.Internal)
             .OrderByDescending(profile => profile.YieldMultiplier));
         _ingredients.AddRange(_prototypes.EnumeratePrototypes<NCPharmaIngredientPrototype>()
             .OrderBy(ingredient => IngredientName(ingredient), StringComparer.CurrentCulture));

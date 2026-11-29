@@ -44,7 +44,9 @@ public sealed class NCPharmaStationState(
     NCPharmaFormulaSummary[] formulas,
     string? sourceFeedstock = null,
     NCPharmaReagentAmount[]? additive = null,
-    NCPharmaSourceSummary? secondSource = null) : BoundUserInterfaceState
+    NCPharmaSourceSummary? secondSource = null,
+    int maximumUnits = 40,
+    int experimentalUnits = 5) : BoundUserInterfaceState
 {
     public readonly bool SourcePresent = sourcePresent;
     public readonly float SourceUnits = sourceUnits;
@@ -64,6 +66,12 @@ public sealed class NCPharmaStationState(
 
     /// <summary>The second raw-material canister, if one is inserted.</summary>
     public readonly NCPharmaSourceSummary? SecondSource = secondSource;
+
+    /// <summary>Most units this machine takes in one run.</summary>
+    public readonly int MaximumUnits = maximumUnits;
+
+    /// <summary>Most units of an experimental formula one run may make.</summary>
+    public readonly int ExperimentalUnits = experimentalUnits;
 }
 
 /// <summary>What a raw-material canister in a machine holds, as its window shows it.</summary>

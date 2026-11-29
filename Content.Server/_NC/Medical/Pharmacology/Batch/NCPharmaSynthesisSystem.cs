@@ -111,6 +111,7 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
         if (units < 1 || units > station.Comp.MaximumUnitsPerRun ||
             !_batches.TryGetFormula(formulaId, out var formula) ||
             !_prototypes.TryIndex<NCPharmaProductionProfilePrototype>(profileId, out var profile) ||
+            profile.Internal ||
             formula.RegulatoryStatus is NCPharmaRegulatoryStatus.Banned or NCPharmaRegulatoryStatus.Recalled)
         {
             return NCPharmaStationNotice.InvalidRequest;
@@ -258,6 +259,8 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
                 _batches.BuildFormulaSummaries(true),
                 hasSource ? source.Feedstock : null,
                 AdditiveContents(station),
-                hasSecond ? new NCPharmaSourceSummary(second.Units, second.Purity, second.Feedstock) : null));
+                hasSecond ? new NCPharmaSourceSummary(second.Units, second.Purity, second.Feedstock) : null,
+                station.Comp.MaximumUnitsPerRun,
+                _batches.TryGetTuning(out var tuning) ? tuning.MaximumExperimentalUnits : 5));
     }
 }

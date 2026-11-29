@@ -85,6 +85,7 @@ nc-pharma-station-notice-no-source = Insert a raw-material canister first.
 nc-pharma-station-notice-not-enough = A canister the run needs does not hold enough material.
 nc-pharma-station-notice-invalid = The request was rejected.
 nc-pharma-station-notice-busy = A production run is already in progress.
+nc-pharma-station-notice-experimental-limit = An experimental formula runs at most {$units} units at a time.
 nc-pharma-station-notice-started = Production started.
 nc-pharma-station-notice-finished = Production finished.
 nc-pharma-station-notice-failed = Production failed.

@@ -325,6 +325,13 @@ public sealed partial class NCPharmaProductionProfilePrototype : IPrototype
     [DataField(required: true)]
     public LocId Name { get; private set; }
 
+    /// <summary>
+    /// Internal profiles (the reactor's manual run) are never offered in a station window and a synthesizer
+    /// refuses them, so they cannot be used as a shortcut past the profile timers.
+    /// </summary>
+    [DataField]
+    public bool Internal { get; private set; }
+
     [DataField]
     public float YieldMultiplier { get; private set; } = 1f;
 

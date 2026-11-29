@@ -30,6 +30,8 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
     private NCPharmaSourceSummary? _source;
     private NCPharmaSourceSummary? _secondSource;
     private NCPharmaReagentAmount[] _additive = [];
+    private int _maximumUnits = 40;
+    private int _experimentalUnits = 5;
 
     public event Action<string, string, int>? StartRequested;
 
@@ -38,6 +40,7 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
         RobustXamlLoader.Load(this);
 
         _profiles.AddRange(_prototypes.EnumeratePrototypes<NCPharmaProductionProfilePrototype>()
+            .Where(profile => !profile.Internal)
             .OrderByDescending(profile => profile.YieldMultiplier));
 
         foreach (var profile in _profiles)
@@ -64,6 +67,9 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
 
     public void UpdateState(NCPharmaStationState state)
     {
+        _maximumUnits = state.MaximumUnits;
+        _experimentalUnits = state.ExperimentalUnits;
+        _units = Math.Clamp(_units, 1, Math.Max(1, _maximumUnits));
         _source = state.SourcePresent
             ? new NCPharmaSourceSummary(state.SourceUnits, state.SourcePurity, state.SourceFeedstock ?? string.Empty)
             : null;
@@ -137,7 +143,7 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
 
     private void ChangeUnits(int delta)
     {
-        _units = Math.Clamp(_units + delta, 1, 40);
+        _units = Math.Clamp(_units + delta, 1, Math.Max(1, _maximumUnits));
         Refresh();
     }
 
@@ -240,13 +246,15 @@ public sealed partial class NCPharmaStationWindow : FancyWindow
             : Loc.GetString("nc-pharma-station-feedstock-alternative",
                 ("type", FeedstockName(option.Id)), ("yield", option.Yield.ToString("P0")))));
 
-    private static string NoticeText(NCPharmaStationNotice notice) => notice switch
+    private string NoticeText(NCPharmaStationNotice notice) => notice switch
     {
         NCPharmaStationNotice.NoSource => Loc.GetString("nc-pharma-station-notice-no-source"),
         NCPharmaStationNotice.NotEnoughSource => Loc.GetString("nc-pharma-station-notice-not-enough"),
         NCPharmaStationNotice.InvalidRequest => Loc.GetString("nc-pharma-station-notice-invalid"),
         NCPharmaStationNotice.WrongFeedstock => Loc.GetString("nc-pharma-station-notice-wrong-feedstock"),
         NCPharmaStationNotice.Busy => Loc.GetString("nc-pharma-station-notice-busy"),
+        NCPharmaStationNotice.ExperimentalLimit => Loc.GetString("nc-pharma-station-notice-experimental-limit",
+            ("units", _experimentalUnits)),
         NCPharmaStationNotice.Started => Loc.GetString("nc-pharma-station-notice-started"),
         NCPharmaStationNotice.Finished => Loc.GetString("nc-pharma-station-notice-finished"),
         NCPharmaStationNotice.Failed => Loc.GetString("nc-pharma-station-notice-failed"),
