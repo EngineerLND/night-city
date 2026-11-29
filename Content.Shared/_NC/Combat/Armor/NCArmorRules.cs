@@ -21,10 +21,9 @@ public static class NCArmorRules
     public const int OuterGearDepth = 3;
 
     /// <summary>
-    /// Resolves already filtered sections with the Cyberpunk 2020 layering table: the strongest layer counts in
-    /// full and each weaker one adds a bonus that shrinks as the gap grows (never more than its own SP), up to
-    /// <see cref="MaxCountedLayers"/> layers. The bullet then passes the layers from the outside in: every layer
-    /// it goes through is ablated, and the layer where the combined protection so far stops it is not.
+    /// Resolves already filtered sections as consecutive layers: the hit loses damage on each layer in turn, so
+    /// the SPs of up to <see cref="MaxCountedLayers"/> strongest layers add up. The bullet passes the layers from
+    /// the outside in: every layer it goes through is ablated, and the layer that stops it is not.
     /// </summary>
     public static NCArmorResolution Resolve(
         in NCArmorResolveRequest request,
@@ -132,38 +131,18 @@ public static class NCArmorRules
     }
 
     /// <summary>
-    /// Combines layer SPs with the Cyberpunk 2020 table: the strongest counts in full, and each next one, from
-    /// strongest to weakest, adds 5, 4, 3, 2 or 1 as the gap to the protection so far grows (0-4, 5-8, 9-14,
-    /// 15-20, 21-26; nothing from 27), but never more than its own SP.
+    /// Layers stop a hit one after another, so their SPs simply add up.
     /// </summary>
     public static FixedPoint2 Combine(IEnumerable<FixedPoint2> layers)
     {
-        FixedPoint2? total = null;
-        foreach (var sp in layers.OrderByDescending(sp => sp))
+        var total = FixedPoint2.Zero;
+        foreach (var sp in layers)
         {
-            if (sp <= FixedPoint2.Zero)
-                continue;
-
-            if (total is not { } current)
-            {
-                total = sp;
-                continue;
-            }
-
-            var gap = (float) (current - sp);
-            var bonus = gap switch
-            {
-                < 5f => 5,
-                < 9f => 4,
-                < 15f => 3,
-                < 21f => 2,
-                < 27f => 1,
-                _ => 0,
-            };
-            total = current + FixedPoint2.Min(FixedPoint2.New(bonus), sp);
+            if (sp > FixedPoint2.Zero)
+                total += sp;
         }
 
-        return total ?? FixedPoint2.Zero;
+        return total;
     }
 
     /// <summary>
