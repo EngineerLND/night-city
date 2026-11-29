@@ -17,14 +17,16 @@
 - type: startingGear
   id: MilitechOperativeGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackSecurity
-    shoes: ClothingShoesBootsJack
+    jumpsuit: NCMilitechStandardJumpsuit
+    back: NCMilitechBackpack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesGlassesSecurity
     id: MilitechOperativePDA
+    gloves: NCMilitechCombatGloves
+    head: NCMilitechStandardHelmet
     ears: ClothingHeadsetEngineering
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
   storage:
     belt:
     - Handcuffs

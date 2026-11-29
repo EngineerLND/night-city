@@ -17,16 +17,17 @@
 - type: startingGear
   id: MilitechCombatMedicGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackMedical
-    shoes: ClothingShoesBootsJack
+    jumpsuit: NCMilitechMedicalJumpsuit
+    back: NCMilitechBackpack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesHudMedical
     mask: ClothingMaskSterile
-    gloves: ClothingHandsGlovesNitrile
+    gloves: NCMilitechMedicalGloves
     id: MilitechCombatMedicPDA
+    head: NCMilitechMedicalHelmet
     ears: ClothingHeadsetEngineering
-    belt: ClothingBeltMedicalFilled
-    armor: ClothingOuterArmorMilitechBulletproof
+    belt: NCMilitechMedicalBeltFilled
+    armor: NCMilitechStandardVest
   storage:
     back:
     - MedTekCartridge

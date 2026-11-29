@@ -232,7 +232,7 @@
   reward: 4200
   requirements:
   - !type:NCCorpItemRequirement
-    item: ClothingOuterArmorMilitechBulletproof
+    item: NCMilitechArmoredVest
     amount: 6
 
 - type: ncCorpContract

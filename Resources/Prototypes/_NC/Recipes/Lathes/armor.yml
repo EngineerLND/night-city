@@ -48,8 +48,8 @@
 
 - type: latheRecipe
   parent: NCBaseArmorRecipe
-  id: ClothingOuterArmorMilitechBulletproof
-  result: ClothingOuterArmorMilitechBulletproof
+  id: NCArmorPrintNCMilitechArmoredVest
+  result: NCMilitechArmoredVest
   materials:
     Steel: 1000
     Plasteel: 500

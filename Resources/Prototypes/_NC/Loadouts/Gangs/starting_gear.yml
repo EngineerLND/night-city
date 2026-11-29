@@ -220,22 +220,22 @@
 - type: startingGear
   id: NCSecurityMilitechGuardGear
   equipment:
-    jumpsuit: ClothingUniformJumpsuitSecGrey
-    shoes: ClothingShoesBootsJack
-    outerClothing: ClothingOuterArmorMilitechBulletproof
-    head: ClothingHeadHatMilitechCap
-    gloves: ClothingHandsGlovesFingerless
+    jumpsuit: NCMilitechStandardJumpsuit
+    shoes: NCMilitechBoots
+    head: NCMilitechStandardHelmet
+    gloves: NCMilitechCombatGloves
+    armor: NCMilitechArmoredVest
   inhand:
   - NCWeaponSMGSaratoga
 
 - type: startingGear
   id: NCSecurityMilitechHeavyGear
   equipment:
-    jumpsuit: ClothingUniformJumpsuitSecGrey
-    shoes: ClothingShoesBootsJack
-    outerClothing: ClothingOuterArmorMilitechBulletproof
-    head: ClothingHeadHelmetBasic
-    gloves: ClothingHandsGlovesFingerless
+    jumpsuit: NCMilitechStandardJumpsuit
+    shoes: NCMilitechBoots
+    head: NCMilitechStandardHelmet
+    gloves: NCMilitechCombatGloves
+    armor: NCMilitechArmoredVest
   inhand:
   - NCWeaponRifleCopperhead
 
