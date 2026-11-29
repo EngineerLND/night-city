@@ -50,6 +50,17 @@ public sealed partial class NCPharmacologyComponent : Component
     [ViewVariables]
     public NCPharmacologyModifiers CachedModifiers = NCPharmacologyModifiers.Neutral;
 
+    /// <summary>Heart rate, blood pressure, overdose make-up and mental effects of the active compounds.</summary>
+    [ViewVariables]
+    public NCDrugEffects CachedEffects = NCDrugEffects.Neutral;
+
+    /// <summary>
+    /// How much of the current overdose each compound caused. Scaled with the overdose so the shares always add up to
+    /// it; the make-up decides how the overdose harms the body. Rebuilt from scratch after a restore.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<ProtoId<NCDrugProfilePrototype>, float> OverdoseShares = new();
+
     [ViewVariables]
     public readonly List<ProtoId<NCDrugProfilePrototype>> RemovalBuffer = [];
 

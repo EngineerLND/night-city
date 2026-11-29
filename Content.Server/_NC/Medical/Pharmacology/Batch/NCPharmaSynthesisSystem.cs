@@ -7,6 +7,7 @@ using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
+using Content.Shared._NC.Medical.Pharmacology;
 using Content.Shared._NC.Medical.Pharmacology.Batch;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Popups;
@@ -146,6 +147,15 @@ public sealed partial class NCPharmaSynthesisSystem : EntitySystem
             if (_prototypes.TryIndex(modifierId, out var found) && found.RequiredReagent is { } reagent)
                 required[reagent] = required.GetValueOrDefault(reagent) + found.RequiredAmount;
         }
+
+        // NC: the harder the compound, the purer the raw material and the more reagents its synthesis needs.
+        var tier = cores.Max(NCPharmaComplexity.ResolveTier);
+        if (draw.Purity + 0.0001f < NCPharmaComplexity.MinimumInputPurity(tier))
+            return NCPharmaStationNotice.LowPurity;
+        if (NCPharmaComplexity.CatalystUnits(tier) is > 0f and var catalyst)
+            required[NCPharmaComplexity.CatalystReagent] = required.GetValueOrDefault(NCPharmaComplexity.CatalystReagent) + catalyst;
+        if (NCPharmaComplexity.StabilizerUnits(tier) is > 0f and var stabilizer)
+            required[NCPharmaComplexity.StabilizerReagent] = required.GetValueOrDefault(NCPharmaComplexity.StabilizerReagent) + stabilizer;
 
         Entity<SolutionComponent>? additiveSolution = null;
         if (required.Count > 0)

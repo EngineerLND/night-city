@@ -602,7 +602,10 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
                 : null,
             Has(disclosures, NCDiagnosticDisclosure.InternalBleeding)
                 ? Quantize(internalBleed, policy.BleedRateQuantum, 1000f)
-                : null);
+                : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.HeartRate) : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.SystolicPressure) : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.DiastolicPressure) : null);
     }
 
     /// <summary>

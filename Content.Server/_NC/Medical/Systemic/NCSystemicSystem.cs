@@ -19,6 +19,7 @@ namespace Content.Server._NC.Medical.Systemic;
 public sealed partial class NCSystemicSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!; // NC
     [Dependency] private NCMedicalBodySystem _medicalBodies = default!;
 
     public override void Initialize()
@@ -301,6 +302,27 @@ public sealed partial class NCSystemicSystem : EntitySystem
             state.ShockableArrestLatched);
     }
 
+    /// <summary>NC: how long a defibrillated heart is spared from a compound-driven fibrillation.</summary>
+    private static readonly TimeSpan DrugArrestGrace = TimeSpan.FromSeconds(30);
+
+    /// <summary>
+    /// NC: a compound has driven the heart into fibrillation. It stays latched like any shockable arrest until a
+    /// defibrillation converts it; right after one the heart is spared for a while.
+    /// </summary>
+    public bool TryInduceShockableArrest(EntityUid body)
+    {
+        if (!TryGetProfile(body, out var state, out _) ||
+            state.ShockableArrestLatched ||
+            _timing.CurTime < state.DrugArrestGraceUntil)
+        {
+            return false;
+        }
+
+        state.ShockableArrestLatched = true;
+        MarkChanged(body);
+        return true;
+    }
+
     public float GetBurden(EntityUid body, NCSystemicChannel channel)
     {
         return TryGetProfile(body, out var state, out _)
@@ -348,6 +370,7 @@ public sealed partial class NCSystemicSystem : EntitySystem
             return false;
 
         state.ShockableArrestLatched = false;
+        state.DrugArrestGraceUntil = _timing.CurTime + DrugArrestGrace; // NC
         var electrical = profile.Channels[NCSystemicChannel.Electrical];
         if (electrical.RhythmInstabilityAtMaximum > 0f)
         {

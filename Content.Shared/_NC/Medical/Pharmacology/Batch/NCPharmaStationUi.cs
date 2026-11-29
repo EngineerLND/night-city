@@ -27,6 +27,7 @@ public enum NCPharmaStationNotice : byte
     Started,
     Finished,
     Failed,
+    LowPurity, // NC: the compound's tier needs purer raw material
 }
 
 /// <summary>

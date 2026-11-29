@@ -411,8 +411,11 @@ ent-NCPharmaStabilizerVial = флакон стабилизатора
     .desc = Флакон стабилизатора. Вставьте его в слот добавки синтезатора; его можно доливать и выливать, как любой флакон.
 nc-pharma-station-additive-slot = флакон добавки
 nc-pharma-reactor-catalyst-slot = флакон катализатора
-nc-pharma-station-notice-missing-additive = Для этой формулы в слоте добавки нужен флакон, где не меньше {$amount} ед.: {$item}.
-nc-pharma-station-additive-line = Расходует {$amount} ед. ({$item}) за запуск.
+nc-pharma-station-notice-missing-additive-list = Для этой формулы в слоте добавки нужен флакон, где есть не меньше: {$items}.
+nc-pharma-station-additive-list = Расходует за запуск: {$items}.
+nc-pharma-station-reagent-amount = {$amount} ед. ({$item})
+nc-pharma-station-tier-line = Уровень сложности {$tier}: чистота сырья не ниже {$purity}.
+nc-pharma-station-notice-low-purity = Препарату уровня {$tier} нужно сырьё чистотой не ниже {$purity}. Сначала очистите его.
 
 # --- Отходы ------------------------------------------------------------------------------------------------
 reagent-name-nc-pharma-waste = лабораторные отходы

@@ -411,8 +411,11 @@ ent-NCPharmaStabilizerVial = stabilizer vial
     .desc = A vial of stabilizer. Put it in the synthesizer's additive slot; it can be topped up or poured out like any vial.
 nc-pharma-station-additive-slot = additive vial
 nc-pharma-reactor-catalyst-slot = catalyst vial
-nc-pharma-station-notice-missing-additive = This formula needs a vial with at least {$amount} units of {$item} in the additive slot.
-nc-pharma-station-additive-line = Uses up {$amount} units of {$item} per run.
+nc-pharma-station-notice-missing-additive-list = This formula needs a vial in the additive slot with at least: {$items}.
+nc-pharma-station-additive-list = Uses up per run: {$items}.
+nc-pharma-station-reagent-amount = {$amount} u of {$item}
+nc-pharma-station-tier-line = Complexity tier {$tier}: raw material purity at least {$purity}.
+nc-pharma-station-notice-low-purity = A tier {$tier} compound needs raw material of at least {$purity} purity. Purify it first.
 
 # --- Waste -------------------------------------------------------------------------------------------------
 reagent-name-nc-pharma-waste = laboratory waste

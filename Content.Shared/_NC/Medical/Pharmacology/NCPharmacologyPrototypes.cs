@@ -236,4 +236,27 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     /// <summary>Tolerance and dependence rules of this compound. Absent for compounds that do not habituate.</summary>
     [DataField]
     public ProtoId<NCDependenceProfilePrototype>? Dependence { get; private set; }
+
+    /// <summary>
+    /// How hard the compound is to make, 1 to 4. Zero lets <see cref="NCPharmaComplexity"/> derive it from the
+    /// effects. A higher tier needs purer raw material and extra reagents in the synthesis and sells for more.
+    /// </summary>
+    [DataField]
+    public int Tier { get; private set; }
+
+    /// <summary>Beats per minute added to the heart rate at the therapeutic concentration; negative slows it.</summary>
+    [DataField]
+    public float HeartRateDeltaAtTherapeutic { get; private set; }
+
+    /// <summary>Systolic mmHg added to the blood pressure at the therapeutic concentration.</summary>
+    [DataField]
+    public float BloodPressureDeltaAtTherapeutic { get; private set; }
+
+    /// <summary>How an overdose of this compound harms the body. Absent means the generic overdose.</summary>
+    [DataField]
+    public NCDrugOverdoseProfile? Overdose { get; private set; }
+
+    /// <summary>Humanity lost per second at the therapeutic concentration, for compounds that erode the mind.</summary>
+    [DataField]
+    public float HumanityLossPerSecondAtTherapeutic { get; private set; }
 }
