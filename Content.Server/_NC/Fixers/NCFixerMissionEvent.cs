@@ -13,14 +13,21 @@ public enum NCFixerMissionOutcome : byte
     Failed,
 }
 
-/// <summary>Raised (broadcast) when a character takes, completes or fails a fixer mission.</summary>
+/// <summary>
+/// Raised (broadcast) when a character takes, completes or fails a fixer mission: once for the leader who took
+/// it and once for every crew member.
+/// </summary>
 public sealed class NCFixerMissionEvent(
     int profileId,
     ProtoId<NCFixerPrototype> fixer,
     ProtoId<NCFixerMissionPrototype> mission,
     NCFixerMissionOutcome outcome,
-    long reward) : EntityEventArgs
+    long reward,
+    bool leader = true) : EntityEventArgs
 {
+    /// <summary>The character took the job itself rather than working it in someone else's crew.</summary>
+    public readonly bool Leader = leader;
+
     public readonly int ProfileId = profileId;
     public readonly ProtoId<NCFixerPrototype> Fixer = fixer;
     public readonly ProtoId<NCFixerMissionPrototype> Mission = mission;
