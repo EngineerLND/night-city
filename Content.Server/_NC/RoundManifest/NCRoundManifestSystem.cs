@@ -102,19 +102,21 @@ public sealed partial class NCRoundManifestSystem : EntitySystem
     {
         var fixer = _fixers.GetValueOrDefault(args.Fixer.Id);
         var mission = _missions.GetValueOrDefault(args.ProfileId);
+        // A crew job counts once for the fixer; every member still counts it for themselves.
+        var job = args.Leader ? 1 : 0;
         switch (args.Outcome)
         {
             case NCFixerMissionOutcome.Taken:
-                fixer.Taken++;
+                fixer.Taken += job;
                 break;
             case NCFixerMissionOutcome.Completed:
-                fixer.Completed++;
+                fixer.Completed += job;
                 fixer.Paid += args.Reward;
                 mission.Completed++;
                 mission.Rewards += args.Reward;
                 break;
             case NCFixerMissionOutcome.Failed:
-                fixer.Failed++;
+                fixer.Failed += job;
                 mission.Failed++;
                 break;
         }

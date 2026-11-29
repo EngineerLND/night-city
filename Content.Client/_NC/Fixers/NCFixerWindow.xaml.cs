@@ -19,6 +19,8 @@ public sealed partial class NCFixerWindow : FancyWindow
 
     public event Action<int>? OnAccept;
     public event Action<ProtoId<NCStorylinePrototype>, string, int>? OnAcceptStory;
+    public event Action<NetEntity>? OnInvite;
+    public event Action<int>? OnJoinCrew;
     public event Action? OnAbandon;
     public event Action? OnCollect;
 
@@ -58,6 +60,7 @@ public sealed partial class NCFixerWindow : FancyWindow
         OffersTitleLabel.Text = Loc.GetString(_console ? "nc-fixer-console-offers-title" : "nc-fixer-offers-title");
 
         UpdateActive(state);
+        UpdateCrew(state);
         UpdateOffers(state);
     }
 
@@ -83,7 +86,52 @@ public sealed partial class NCFixerWindow : FancyWindow
         ActiveTargetLabel.Text = active.TargetName is { } target ? Loc.GetString("nc-fixer-target", ("name", target)) : string.Empty;
 
         AbandonButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.Active;
-        CollectButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.AwaitingPayment;
+        AbandonButton.Text = Loc.GetString(active.Leader ? "nc-fixer-abandon" : "nc-fixer-crew-leave");
+        CollectButton.Visible = state.ActiveHere && active.Leader && active.Status == NCFixerMissionStatus.AwaitingPayment;
+    }
+
+    /// <summary>The crew of the current job, players the leader can invite, and invitations into other crews.</summary>
+    private void UpdateCrew(NCFixerUiState state)
+    {
+        CrewLabel.Visible = state.Active is { Crew.Count: > 1 };
+        CrewLabel.Text = state.Active is { } active
+            ? Loc.GetString("nc-fixer-crew-members", ("members", string.Join(", ", active.Crew)))
+            : string.Empty;
+
+        CandidatesContainer.RemoveAllChildren();
+        if (state.Candidates.Count > 0)
+            CandidatesContainer.AddChild(new Label { Text = Loc.GetString("nc-fixer-crew-invite-title"), FontColorOverride = Color.FromHex("#AAAAAA") });
+
+        foreach (var candidate in state.Candidates)
+        {
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            row.AddChild(new Label { Text = candidate.Name, HorizontalExpand = true });
+            var invite = new Button { Text = Loc.GetString("nc-fixer-crew-invite") };
+            var target = candidate.Entity;
+            invite.OnPressed += _ => OnInvite?.Invoke(target);
+            row.AddChild(invite);
+            CandidatesContainer.AddChild(row);
+        }
+
+        InvitesContainer.RemoveAllChildren();
+        foreach (var invitation in state.Invites)
+        {
+            var mission = _prototypes.TryIndex(invitation.Mission, out var prototype) ? Loc.GetString(prototype.Name) : string.Empty;
+            var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            row.AddChild(new Label
+            {
+                Text = Loc.GetString("nc-fixer-crew-invitation", ("leader", invitation.LeaderName), ("mission", mission)),
+                FontColorOverride = Color.FromHex("#9FC7E3"),
+                HorizontalExpand = true,
+            });
+            var join = new Button { Text = Loc.GetString("nc-fixer-crew-join") };
+            var leader = invitation.Leader;
+            join.OnPressed += _ => OnJoinCrew?.Invoke(leader);
+            row.AddChild(join);
+            InvitesContainer.AddChild(row);
+        }
+
+        InvitesContainer.Visible = state.Invites.Count > 0;
     }
 
     private void UpdateOffers(NCFixerUiState state)

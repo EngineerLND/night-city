@@ -442,3 +442,17 @@ nc-fixer-mission-vlad-reclamation-rent = Аренда в Reclamation Zone
 nc-fixer-mission-vlad-reclamation-rent-desc = 6th Street ведёт книгу тех, кто платит им за жильё в пустых домах Reclamation Zone. Уничтожь её, и половина зоны перестанет платить.
 nc-fixer-mission-botha-reclamation-arms = Оружие ополчения
 nc-fixer-mission-botha-reclamation-arms-desc = 6th Street спрятали военный прототип в одном из своих пустых кварталов в Reclamation Zone. Покупатель хочет получить его раньше, чем они разберутся, как им пользоваться.
+
+## Команды
+
+nc-fixer-crew-members = Команда: {$members}
+nc-fixer-crew-invite-title = Позвать в команду (до 4 человек, с каждым охраны больше):
+nc-fixer-crew-invite = Позвать
+nc-fixer-crew-invitation = {$leader} зовёт тебя в дело: {$mission}
+nc-fixer-crew-join = Вступить
+nc-fixer-crew-leave = Покинуть команду
+nc-fixer-crew-invited = {$leader} зовёт тебя в команду. Поговори с фиксером, чтобы вступить.
+nc-fixer-crew-invite-sent = Приглашение отправлено: {$member}.
+nc-fixer-crew-joined = {$member} в команде. Ждите на деле больше гостей.
+nc-fixer-crew-left = {$member} больше не в команде.
+nc-fixer-crew-you-left = Ты больше не в команде. Дело продолжается без тебя.

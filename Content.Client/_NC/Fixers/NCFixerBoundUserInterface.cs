@@ -16,14 +16,17 @@ public sealed class NCFixerBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
         _window = this.CreateWindow<NCFixerWindow>();
         _window.OnAccept += slot => SendMessage(new NCFixerAcceptMessage(slot));
         _window.OnAcceptStory += (story, chapter, option) => SendMessage(new NCFixerAcceptStoryMessage(story, chapter, option));
+        _window.OnInvite += target => SendMessage(new NCFixerInviteMessage(target));
+        _window.OnJoinCrew += leader => SendMessage(new NCFixerJoinCrewMessage(leader));
         _window.OnAbandon += () => SendMessage(new NCFixerAbandonMessage());
         _window.OnCollect += () => SendMessage(new NCFixerCollectPaymentMessage());
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    /// <summary>The window is personal, so the server sends it to each viewer as a message, not a shared state.</summary>
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        base.UpdateState(state);
-        if (state is NCFixerUiState fixerState)
+        base.ReceiveMessage(message);
+        if (message is NCFixerUiState fixerState)
             _window?.UpdateState(fixerState);
     }
 }

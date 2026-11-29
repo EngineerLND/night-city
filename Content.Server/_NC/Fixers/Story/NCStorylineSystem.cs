@@ -285,6 +285,28 @@ public sealed partial class NCStorylineSystem : EntitySystem
             Save(args.ProfileId, document);
             return;
         }
+
+        // A crew member who helped with the opening job of a story it could start begins that story too.
+        if (args.Outcome != NCFixerMissionOutcome.Completed || args.Leader)
+            return;
+
+        var reputation = _reputation.GetReputation(args.ProfileId);
+        foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
+        {
+            if (document.Stories.ContainsKey(story.ID) ||
+                !TryGetOpenChapter(story, document, reputation, now, out var first, out _) ||
+                first.Options.FirstOrDefault(option => option.Mission == args.Mission &&
+                    FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags)) is not { } option)
+            {
+                continue;
+            }
+
+            var progress = new StoryProgress { Chapter = first.Id, AvailableAt = now.Ticks };
+            document.Stories[story.ID] = progress;
+            Advance(args.ProfileId, document, story, progress, option, now);
+            Save(args.ProfileId, document);
+            return;
+        }
     }
 
     private void Advance(

@@ -120,7 +120,9 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     /// Spawns an encounter's defenders at the guard posts that serve a place (posts of the place's owner, or the
     /// place itself when there are none) and makes them one group.
     /// </summary>
-    public List<EntityUid> SpawnDefenders(EntityUid place, NCFixerEncounterPrototype encounter, int group, int extra = 0)
+    /// <param name="includeUsual">False spawns only the extra defenders, to reinforce a place already guarded.</param>
+    public List<EntityUid> SpawnDefenders(EntityUid place, NCFixerEncounterPrototype encounter, int group, int extra = 0,
+        bool includeUsual = true)
     {
         var owner = CompOrNull<NCMissionMarkerComponent>(place)?.Owner;
         var posts = new List<EntityUid>();
@@ -132,7 +134,7 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         }
 
         var mobs = new List<EntProtoId>();
-        foreach (var entry in encounter.Entries)
+        foreach (var entry in includeUsual ? encounter.Entries : new List<NCFixerEncounterEntry>())
         {
             var amount = _random.Next(entry.Min, entry.Max + 1);
             for (var i = 0; i < amount; i++)

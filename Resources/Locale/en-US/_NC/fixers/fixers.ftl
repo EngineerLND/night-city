@@ -442,3 +442,17 @@ nc-fixer-mission-vlad-reclamation-rent = Reclamation rent
 nc-fixer-mission-vlad-reclamation-rent-desc = 6th Street keeps a book of who pays them rent for squatting in the Reclamation Zone. Destroy it and half the zone stops paying.
 nc-fixer-mission-botha-reclamation-arms = Militia arms
 nc-fixer-mission-botha-reclamation-arms-desc = 6th Street stashed a military prototype in one of their empty blocks in the Reclamation Zone. A buyer wants it before they learn how to use it.
+
+## Crews
+
+nc-fixer-crew-members = Crew: {$members}
+nc-fixer-crew-invite-title = Invite into the crew (up to 4 people, each one brings more guards):
+nc-fixer-crew-invite = Invite
+nc-fixer-crew-invitation = {$leader} wants you in on: {$mission}
+nc-fixer-crew-join = Join
+nc-fixer-crew-leave = Leave the crew
+nc-fixer-crew-invited = {$leader} invites you into the crew. Talk to the fixer to join.
+nc-fixer-crew-invite-sent = Invitation sent to {$member}.
+nc-fixer-crew-joined = {$member} joined the crew. Expect more company on the job.
+nc-fixer-crew-left = {$member} left the crew.
+nc-fixer-crew-you-left = You left the crew. The job goes on without you.
