@@ -198,7 +198,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
         var offers = GetOfferList(fixer, profileId);
         var reputation = _reputation.GetReputation(profileId);
-        ProtoId<NCFixerMissionPrototype>? current = TryGetMission(profileId, out var active) ? active.Mission : null;
+        ProtoId<NCFixerMissionPrototype>? current = TryGetMission(profileId, out var active) ? (ProtoId<NCFixerMissionPrototype>?) active.Mission : null;
         for (var slot = 0; slot < offers.Missions.Count; slot++)
         {
             offers.Missions[slot] ??= Draw(fixer, offers.Missions, current, user, reputation);
