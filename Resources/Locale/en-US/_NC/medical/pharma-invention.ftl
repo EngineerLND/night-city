@@ -39,3 +39,12 @@ reagent-name-nc-pharma-hemoglobin-polymer = hemoglobin polymer
 reagent-desc-nc-pharma-hemoglobin-polymer = Research stock for synthetic oxygen carriers. Ordered through Biotechnica supply.
 reagent-name-nc-pharma-growth-factor = growth factor serum
 reagent-desc-nc-pharma-growth-factor = Research stock for compounds that heal wounds and organs. Ordered through Biotechnica supply.
+
+nc-combat-dose-injects = { CAPITALIZE(THE($user)) } jams an injector into { POSS-ADJ($user) } neck!
+
+nc-hazard-sample-start = You hold the container into the haze and wait for it to fill...
+nc-hazard-sample-done = You draw { $units } units of sample.
+nc-hazard-sample-spent = There is nothing left here worth drawing. Come back later.
+nc-hazard-sample-full = The container is full.
+nc-hazard-sample-examine = A laboratory would pay for a sample of this. Hold a vial into it and wait.
+nc-hazard-sample-examine-spent = It has been sampled out for now.

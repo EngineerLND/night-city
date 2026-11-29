@@ -39,3 +39,16 @@ reagent-name-nc-pharma-hemoglobin-polymer = полимер гемоглобин�
 reagent-desc-nc-pharma-hemoglobin-polymer = Сырьё для синтетических переносчиков кислорода. Заказывается через снабжение Biotechnica.
 reagent-name-nc-pharma-growth-factor = сыворотка факторов роста
 reagent-desc-nc-pharma-growth-factor = Сырьё для препаратов, заживляющих раны и органы. Заказывается через снабжение Biotechnica.
+
+nc-combat-dose-injects = { CAPITALIZE(THE($user)) } всаживает себе инъектор в шею!
+
+nc-hazard-sample-start = Вы держите ёмкость в мареве и ждёте, пока она наполнится...
+nc-hazard-sample-done = Вы набрали { $units } ед. образца.
+nc-hazard-sample-spent = Здесь больше нечего набирать. Вернитесь позже.
+nc-hazard-sample-full = Ёмкость полна.
+nc-hazard-sample-examine = Лаборатория заплатит за образец этого. Поднесите флакон и подождите.
+nc-hazard-sample-examine-spent = Отсюда пока всё выбрали.
+
+ent-NCLootResearchSampleCase = кейс с исследовательскими образцами
+    .desc = Запечатанный корпоративный кейс для образцов, холодный на ощупь. Флаконы внутри стоят дороже самого кейса.
+    .suffix = редкое сырьё

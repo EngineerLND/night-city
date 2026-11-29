@@ -12,6 +12,8 @@
     head: ClothingHeadBandBlack
     shoes: ClothingShoesBootsJack
     gloves: ClothingHandsGlovesFingerless
+    pocket1: NCPharmaNaniteSuspensionVial
+    pocket2: NCPharmaAdrenalStackVial
   inhand:
   - NCWeaponRifleCopperhead
 
@@ -33,6 +35,7 @@
     outerClothing: NCGangMaelstromJacket
     head: ClothingHeadHatDogEars
     shoes: ClothingShoesBootsCombat
+    pocket1: NCPharmaAdrenalStackVial
 
 - type: startingGear
   id: NCDiggerWorkerGear

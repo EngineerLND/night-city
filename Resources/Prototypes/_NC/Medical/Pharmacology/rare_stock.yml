@@ -155,3 +155,27 @@
   - type: Tag
     tags:
     - CentrifugeCompatible
+
+# A case of research samples. Fixer jobs on corporate labs and Ripper's den leave one at the objective; whoever
+# picks it up keeps it.
+- type: entity
+  parent: MedkitToxin
+  id: NCLootResearchSampleCase
+  name: research sample case
+  description: A sealed corporate sample case, cold to the touch. The vials inside are worth more than the case.
+  suffix: rare research stock
+  components:
+  - type: StaticPrice
+    price: 0
+  - type: NCMissionLoot
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:GroupSelector
+        rolls: 2
+        children:
+        - id: NCPharmaNeuropeptideVial
+        - id: NCPharmaSynapticBufferVial
+        - id: NCPharmaNaniteSuspensionVial
+        - id: NCPharmaAdrenalStackVial
+        - id: NCPharmaHemoglobinPolymerVial
+        - id: NCPharmaGrowthFactorVial

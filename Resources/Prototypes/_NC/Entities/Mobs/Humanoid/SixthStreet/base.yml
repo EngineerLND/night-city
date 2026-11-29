@@ -21,3 +21,7 @@
     retreatStress: 3
     breakStress: 6
     surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugSynthcoke
+    chance: 0.3
+    droppedItem: NCStreetSynthcoke
