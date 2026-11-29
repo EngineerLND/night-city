@@ -378,6 +378,18 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     [DataField]
     public NCHeistSettings? Heist;
 
+    /// <summary>
+    /// Recon only: somebody the crew has to lead past every point, with their escort following the leader.
+    /// Each point the partner reaches raises the next of <see cref="Moments"/> in its conversation, and the
+    /// job only ends once every moment has been talked past; a fight or a dead partner fails it.
+    /// </summary>
+    [DataField]
+    public EntProtoId? Partner;
+
+    /// <summary>Recon with a partner: the conversation node raised at each point, in the order they are reached.</summary>
+    [DataField]
+    public List<string> Moments = new();
+
     /// <summary>Talk only: the conversation the NPC at the objective holds.</summary>
     [DataField]
     public ProtoId<NCConversationPrototype>? Conversation;

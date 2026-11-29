@@ -49,6 +49,14 @@
         - !type:HTNCompoundTask
           task: MeleeCombatCompound
 
+    # Walk along with whoever a job told us to follow.
+    - preconditions:
+        - !type:KeyExistsPrecondition
+          key: FollowTarget
+      tasks:
+        - !type:HTNCompoundTask
+          task: FollowCompound
+
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound

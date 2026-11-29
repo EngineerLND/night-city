@@ -120,6 +120,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         /// <summary>Every place the job guards, so joining members can bring reinforcements there.</summary>
         public readonly List<(ProtoId<NCFixerEncounterPrototype> Encounter, EntityUid Place)> EncounterPlaces = new();
 
+        /// <summary>Escorted recon: the partner and escort follow the leader.</summary>
+        public bool Escorting;
+
         /// <summary>Break-in jobs: the timeline of the breach, alarm and squad.</summary>
         public HeistState? Heist;
 
