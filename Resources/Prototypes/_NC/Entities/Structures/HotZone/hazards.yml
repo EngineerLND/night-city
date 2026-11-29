@@ -60,9 +60,10 @@
   components:
   - type: Sprite
     sprite: _NC/Structures/Hazards/nanite_fog.rsi
-    state: fog
     scale: 2, 2
-    shader: unshaded
+    layers:
+    - state: fog
+      shader: unshaded
   - type: NCHazardZone
     radius: 2
     maskedFactor: 0.5
