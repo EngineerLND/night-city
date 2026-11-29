@@ -23,7 +23,25 @@ public sealed partial class NCAVSpawnerComponent : Component
     [DataField]
     public Vector2 Center = new(0.5f, 1f);
 
+    /// <summary>Extra fittings of this model, such as a gunner console, placed in the cabin after loading.</summary>
+    [DataField]
+    public List<NCAVSpawnerExtra> Extras = new();
+
     /// <summary>Doors in the grid file that are the side shutters.</summary>
     [DataField]
     public List<EntProtoId> Shutters = new() { "BlastDoor" };
+}
+
+[DataDefinition]
+public sealed partial class NCAVSpawnerExtra
+{
+    [DataField(required: true)]
+    public EntProtoId Prototype;
+
+    /// <summary>Position in the grid file's local coordinates.</summary>
+    [DataField(required: true)]
+    public Vector2 Position;
+
+    [DataField]
+    public Angle Rotation;
 }

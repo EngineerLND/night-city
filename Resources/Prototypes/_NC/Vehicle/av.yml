@@ -290,6 +290,9 @@
   - type: NCAVSpawner
     grid: /Maps/_NC/av_trauma_team.yml
     hull: NCAVHullTraumaTeam
+    extras:
+    - prototype: NCAVGunnerConsoleTraumaTeam
+      position: -0.5, 2.5
 
 - type: entity
   parent: NCAVSpawnerBase
@@ -304,6 +307,9 @@
   - type: NCAVSpawner
     grid: /Maps/_NC/av_operative.yml
     hull: NCAVHullMilitech
+    extras:
+    - prototype: NCAVGunnerConsoleMilitech
+      position: -0.5, 2.5
 
 - type: entity
   parent: NCAVSpawnerBase
@@ -319,3 +325,100 @@
     grid: /Maps/_NC/av6_base.yml
     hull: NCAVHullCivilian
     center: 0.5, 1.5
+
+# 30 mm nose cannon. The gunner console hands its controls to the crew; shooting with them fires the cannon at the
+# click across this level, or (using the controls in hand switches mode) down to the level below.
+- type: entity
+  abstract: true
+  parent: BaseComputer
+  id: NCAVGunnerConsoleBase
+  name: AV gunner console
+  description: Works the AV's 30 mm nose cannon. Sit down and take the controls; use them in hand to aim at the level below.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: comm_syndie
+    - map: ["computerLayerKeys"]
+      state: generic_keys
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: NCAVCannon
+  - type: Repairable
+    fuelCost: 10
+    doAfterDelay: 5
+
+- type: entity
+  parent: NCAVGunnerConsoleBase
+  id: NCAVGunnerConsoleTraumaTeam
+  suffix: Trauma Team
+  components:
+  - type: AccessReader
+    access: [["Trauma_Operative"], ["Trauma_Command"]]
+
+- type: entity
+  parent: NCAVGunnerConsoleBase
+  id: NCAVGunnerConsoleMilitech
+  suffix: Militech
+  components:
+  - type: AccessReader
+    access: [["Militech_General"]]
+
+- type: entity
+  parent: BaseItem
+  id: NCAVCannonControls
+  categories: [ HideSpawnMenu ]
+  name: cannon controls
+  description: The grip and trigger of the AV's nose cannon. Use it in hand to switch between this level and the one below.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/signaller.rsi
+    state: signaller
+  - type: Item
+    size: Normal
+  - type: Unremoveable
+  - type: NCAVCannonControls
+  - type: Gun
+    fireRate: 2.5
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+    soundGunshot: null
+    soundEmpty: null
+
+- type: entity
+  id: NCAVCannonTracer
+  categories: [ HideSpawnMenu ]
+  name: 30 mm shell
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    noRot: false
+    layers:
+    - state: bullet
+      shader: unshaded
+  - type: Physics
+    bodyType: KinematicController
+  - type: PointLight
+    radius: 1.2
+    energy: 1.5
+    color: "#ffb35c"
+  - type: TimedDespawn
+    lifetime: 1
+
+- type: entity
+  parent: BaseItem
+  id: NCAVCannonAmmoBox
+  name: 30 mm ammunition box
+  description: A full belt for an AV's nose cannon. Load it at the gunner console.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Ammunition/Boxes/anti_materiel.rsi
+    state: base
+  - type: Item
+    size: Large
+  - type: StaticPrice
+    price: 1200

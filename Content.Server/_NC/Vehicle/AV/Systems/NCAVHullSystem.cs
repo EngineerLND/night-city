@@ -71,6 +71,11 @@ public sealed partial class NCAVHullSystem : EntitySystem
 
         _transform.SetWorldPositionRotation(grid.Value, position - rotation.RotateVec(spawner.Comp.Center), rotation);
         Spawn(spawner.Comp.Hull, new EntityCoordinates(grid.Value, spawner.Comp.Center));
+        foreach (var extra in spawner.Comp.Extras)
+        {
+            var fitting = Spawn(extra.Prototype, new EntityCoordinates(grid.Value, extra.Position));
+            _transform.SetLocalRotation(fitting, extra.Rotation);
+        }
 
         var shutters = spawner.Comp.Shutters.Select(id => id.Id).ToHashSet();
         var children = Transform(grid.Value).ChildEnumerator;

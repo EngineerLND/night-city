@@ -59,3 +59,27 @@ nc-av-console-percent = { $value }%
 nc-av-console-fans-value = { $working }/{ $total } · { $value }%
 ent-NCAVFuelTank = топливный бак АВи
     .desc = Подъёмные вентиляторы сжигают его CHOOH₂ в полёте. Долейте топливо, чтобы заправиться; пуль бак не любит.
+
+nc-av-cannon-mode-level = Пушка: огонь по своему уровню.
+nc-av-cannon-mode-below = Пушка: огонь по уровню ниже.
+nc-av-cannon-busy = За пушкой уже кто-то сидит.
+nc-av-cannon-denied = Пульт стрелка вас не принимает.
+nc-av-cannon-hands-full = Освободите руку, чтобы взять управление пушкой.
+nc-av-cannon-taken = Вы взяли управление пушкой ({ $ammo } снарядов). Включите боевой режим, чтобы стрелять; используйте управление в руке, чтобы бить по уровню ниже.
+nc-av-cannon-full = Пушка уже заряжена.
+nc-av-cannon-reloaded = Пушка заряжена: { $ammo } снарядов.
+nc-av-cannon-empty = Пушка пуста.
+nc-av-cannon-examine = В пушке [color=yellow]{ $ammo }[/color] из { $max } снарядов.
+ent-NCAVGunnerConsoleBase = пульт стрелка АВи
+    .desc = Управляет 30-мм носовой пушкой АВи. Сядьте и возьмите управление; используйте его в руке, чтобы бить по уровню ниже.
+ent-NCAVGunnerConsoleTraumaTeam = { ent-NCAVGunnerConsoleBase }
+    .suffix = Trauma Team
+    .desc = { ent-NCAVGunnerConsoleBase.desc }
+ent-NCAVGunnerConsoleMilitech = { ent-NCAVGunnerConsoleBase }
+    .suffix = Милитех
+    .desc = { ent-NCAVGunnerConsoleBase.desc }
+ent-NCAVCannonControls = управление пушкой
+    .desc = Рукоять и спуск носовой пушки АВи. Используйте в руке, чтобы переключиться между своим уровнем и уровнем ниже.
+ent-NCAVCannonTracer = 30-мм снаряд
+ent-NCAVCannonAmmoBox = ящик 30-мм снарядов
+    .desc = Полная лента для носовой пушки АВи. Заряжается через пульт стрелка.
