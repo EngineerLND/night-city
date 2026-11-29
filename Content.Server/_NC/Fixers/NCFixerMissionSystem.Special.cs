@@ -29,17 +29,26 @@ public sealed partial class NCFixerMissionSystem
         {
             var point = candidates[i];
             active.ReconTargets.Add(point);
-            if (mission.Encounter is { } encounter)
+            if (mission.Encounter is { } encounter && mission.Partner == null)
                 SpawnEncounter(active, encounter, point, taker);
         }
 
         active.Objective = active.ReconTargets[0];
+        if (mission.Partner is { } partner)
+            return TryStartEscort(active, mission, partner, taker);
+
         return true;
     }
 
     /// <summary>A point counts as scouted once anyone with a mind stands close to it.</summary>
     private void CheckRecon(ActiveMission active, NCFixerMissionPrototype mission)
     {
+        if (mission.Partner != null)
+        {
+            CheckEscort(active, mission);
+            return;
+        }
+
         foreach (var point in active.ReconTargets)
         {
             if (active.ReconVisited.Contains(point) || TerminatingOrDeleted(point))
