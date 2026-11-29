@@ -1,0 +1,514 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Hope Reborn, act 6: Ripping the Ripper. Ripper, Maelstrom's Hot Zone salvage boss, blew up the old
+# Forlorn Hope. Josie Feng sends the runner to Marianne; Harry offers a con that lets Rocklin and Maelstrom
+# destroy him, Valence offers the way through the Hot Zone to his hideout. A failed con turns into the hard way.
+# Story missions have weight 0 so they never appear in a fixer's random pool.
+
+# ---------- Encounters ----------
+
+- type: ncFixerEncounter
+  id: HopeRedlineCrowd
+  warnings: [ nc-hope-redline-warning-1, nc-hope-redline-warning-2 ]
+  alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
+  entries:
+  - mob: NCMobDiggerGuard
+    min: 2
+    max: 2
+  - mob: NCMobHumanGangMaelstromGanger
+    min: 1
+    max: 2
+
+- type: ncFixerEncounter
+  id: HopeZigguratCrew
+  warnings: [ nc-hope-ziggurat-warning-1 ]
+  entries:
+  - mob: NCMobHumanSecurityNetwork54Guard
+    min: 2
+    max: 3
+
+- type: ncFixerEncounter
+  id: HopePortGuards
+  warnings: [ nc-hope-port-warning-1 ]
+  entries:
+  - mob: NCMobHumanSecurityMarinaGuard
+    min: 2
+    max: 3
+
+- type: ncFixerEncounter
+  id: HopeRipperEscort
+  warnings: [ nc-hope-escort-warning-1 ]
+  alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
+  entries:
+  - mob: NCMobDiggerGuard
+    min: 2
+    max: 2
+
+- type: ncFixerEncounter
+  id: HopeDiggerWorkers
+  warnings: [ nc-hope-diggers-warning-1 ]
+  alarms: [ nc-gang-maelstrom-alarm-1 ]
+  entries:
+  - mob: NCMobDiggerWorker
+    min: 2
+    max: 3
+
+- type: ncFixerEncounter
+  id: HopeRocklinResponse
+  extraPerLevel: 1
+  aggressive: true
+  warnings: [ nc-hope-rocklin-warning-1 ]
+  entries:
+  - mob: NCMobHumanSecurityNetwork54Responder
+    min: 2
+    max: 3
+  - mob: NCMobHumanSecurityMarinaGuard
+    min: 1
+    max: 2
+
+- type: ncFixerEncounter
+  id: HopeAshcroftWing
+  extraPerLevel: 1
+  aggressive: true
+  alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
+  entries:
+  - mob: NCMobDiggerGuard
+    min: 2
+    max: 3
+  - mob: NCMobDiggerWorker
+    min: 1
+    max: 2
+
+- type: ncFixerEncounter
+  id: HopeRipperLair
+  extraPerLevel: 1
+  aggressive: true
+  alarms: [ nc-gang-maelstrom-alarm-1, nc-gang-maelstrom-alarm-2 ]
+  entries:
+  - mob: NCMobDiggerGuard
+    min: 1
+    max: 2
+
+# ---------- The Redline pit fighter ----------
+
+- type: entity
+  parent: MobHuman
+  id: NCMobPitFighter
+  name: pit gladiator
+  description: A Wild Things pit fighter with a sledgehammer and skin like a tyre. Fights for the crowd, not for keeps.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: Loadout
+    prototypes: [ NCPitFighterGear ]
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 4
+    surrenders: true
+
+- type: startingGear
+  id: NCPitFighterGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    shoes: ClothingShoesBootsWork
+  inhand:
+  - Sledgehammer
+
+# ---------- Conversations ----------
+
+# The Meet: impress Ripper at his table in the Redline.
+- type: ncConversation
+  id: NCConvRipperMeet
+  goal: 3
+  failAt: -2
+  start: table
+  won: nc-conv-ripper-meet-won
+  lost: nc-conv-ripper-meet-lost
+  nodes:
+  - id: table
+    line: nc-conv-ripper-meet-table
+    options:
+    - text: nc-conv-ripper-meet-flatter
+      chance: 0.6
+      success: nc-conv-ripper-meet-flatter-ok
+      failure: nc-conv-ripper-meet-flatter-bad
+      next: business
+    - text: nc-conv-ripper-meet-occult
+      chance: 0.5
+      success: nc-conv-ripper-meet-occult-ok
+      failure: nc-conv-ripper-meet-occult-bad
+    - text: nc-conv-ripper-meet-superior
+      chance: 0.1
+      penalty: 2
+      success: nc-conv-ripper-meet-superior-ok
+      failure: nc-conv-ripper-meet-superior-bad
+    - text: nc-conv-ripper-meet-round
+      cost: 100
+      success: nc-conv-ripper-meet-round-ok
+    - text: nc-conv-ripper-meet-booth
+      cost: 500
+      rapport: 2
+      success: nc-conv-ripper-meet-booth-ok
+      next: business
+    - text: nc-conv-ripper-meet-drink
+      chance: 0.5
+      success: nc-conv-ripper-meet-drink-ok
+      failure: nc-conv-ripper-meet-drink-bad
+    - text: nc-conv-ripper-meet-pit
+      rapport: 2
+      opponent: NCMobPitFighter
+      success: nc-conv-ripper-meet-pit-ok
+      failure: nc-conv-ripper-meet-pit-bad
+  - id: business
+    line: nc-conv-ripper-meet-business
+    options:
+    - text: nc-conv-ripper-meet-cargo
+      chance: 0.7
+      success: nc-conv-ripper-meet-cargo-ok
+      failure: nc-conv-ripper-meet-cargo-bad
+    - text: nc-conv-ripper-meet-share
+      chance: 0.6
+      success: nc-conv-ripper-meet-share-ok
+      failure: nc-conv-ripper-meet-share-bad
+    - text: nc-conv-ripper-meet-flirt
+      chance: 0.4
+      success: nc-conv-ripper-meet-flirt-ok
+      failure: nc-conv-ripper-meet-flirt-bad
+    - text: nc-conv-ripper-meet-press
+      chance: 0.3
+      success: nc-conv-ripper-meet-press-ok
+      failure: nc-conv-ripper-meet-press-bad
+      failEffect: Hostile
+
+# The Hook: the deal in the borrowed office. Bargain first, then sell the story.
+- type: ncConversation
+  id: NCConvRipperDeal
+  goal: 2
+  failAt: -1
+  start: bargain
+  won: nc-conv-ripper-deal-won
+  lost: nc-conv-ripper-deal-lost
+  nodes:
+  - id: bargain
+    line: nc-conv-ripper-deal-bargain
+    options:
+    - text: nc-conv-ripper-deal-accept
+      rapport: -1
+      success: nc-conv-ripper-deal-accept-ok
+    - text: nc-conv-ripper-deal-sixty
+      chance: 0.65
+      success: nc-conv-ripper-deal-sixty-ok
+      failure: nc-conv-ripper-deal-sixty-bad
+      next: story
+    - text: nc-conv-ripper-deal-half
+      chance: 0.4
+      success: nc-conv-ripper-deal-half-ok
+      failure: nc-conv-ripper-deal-half-bad
+      next: story
+    - text: nc-conv-ripper-deal-walk
+      chance: 0.5
+      success: nc-conv-ripper-deal-walk-ok
+      failure: nc-conv-ripper-deal-walk-bad
+      next: story
+      failEffect: Lose
+  - id: story
+    line: nc-conv-ripper-deal-story
+    options:
+    - text: nc-conv-ripper-deal-photos
+      chance: 0.7
+      success: nc-conv-ripper-deal-photos-ok
+      failure: nc-conv-ripper-deal-photos-bad
+    - text: nc-conv-ripper-deal-tech
+      chance: 0.6
+      success: nc-conv-ripper-deal-tech-ok
+      failure: nc-conv-ripper-deal-tech-bad
+    - text: nc-conv-ripper-deal-sob
+      chance: 0.3
+      success: nc-conv-ripper-deal-sob-ok
+      failure: nc-conv-ripper-deal-sob-bad
+    - text: nc-conv-ripper-deal-threat
+      effect: Hostile
+      success: nc-conv-ripper-deal-threat-ok
+
+# ---------- Missions ----------
+
+- type: ncFixerMission
+  id: NCHopeIntro
+  fixer: NCFixerFeng
+  tier: NCMissionTierLow
+  kind: Delivery
+  name: nc-hope-mission-intro
+  description: nc-hope-mission-intro-desc
+  weight: 0
+  itemFromFixer: true
+  item: DrinkWhiskeyBottleFull
+  dropFixer: NCFixerMarianne
+  reward: 300
+  reputationGain: 2
+  reputationLoss: 2
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCHopeMeet
+  fixer: NCFixerHarry
+  tier: NCMissionTierModerate
+  kind: Talk
+  name: nc-hope-mission-meet
+  description: nc-hope-mission-meet-desc
+  weight: 0
+  owner: RedlineBar
+  item: NCMobRipperTalk
+  conversation: NCConvRipperMeet
+  encounter: HopeRedlineCrowd
+  reward: 600
+  reputationGain: 3
+  reputationLoss: 2
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCHopeSewerMap
+  fixer: NCFixerHarry
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-hope-mission-sewer-map
+  description: nc-hope-mission-sewer-map-desc
+  weight: 0
+  owner: Ziggurat
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: HopeZigguratCrew
+  dropFixer: NCFixerHarry
+  reward: 800
+  reputationGain: 3
+  reputationLoss: 3
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCHopeParts
+  fixer: NCFixerHarry
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-hope-mission-parts
+  description: nc-hope-mission-parts-desc
+  weight: 0
+  owner: HeywoodPort
+  item: NCMissionHotZoneTechCrate
+  encounter: HopePortGuards
+  dropFixer: NCFixerHarry
+  reward: 900
+  reputationGain: 3
+  reputationLoss: 3
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCHopeDeal
+  fixer: NCFixerHarry
+  tier: NCMissionTierHigh
+  kind: Talk
+  name: nc-hope-mission-deal
+  description: nc-hope-mission-deal-desc
+  weight: 0
+  owner: MarinaOffice
+  item: NCMobRipperTalk
+  conversation: NCConvRipperDeal
+  encounter: HopeRipperEscort
+  reward: 800
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCHopeSting
+  fixer: NCFixerHarry
+  tier: NCMissionTierHigh
+  kind: Recon
+  name: nc-hope-mission-sting
+  description: nc-hope-mission-sting-desc
+  weight: 0
+  owner: ScavengerTunnels
+  reconPoints: 4
+  failOnHostile: true
+  encounter: HopeDiggerWorkers
+  reward: 1000
+  reputationGain: 4
+  reputationLoss: 4
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCHopeVault
+  fixer: NCFixerHarry
+  tier: NCMissionTierVeryHigh
+  kind: Retrieval
+  name: nc-hope-mission-vault
+  description: nc-hope-mission-vault-desc
+  weight: 0
+  owner: RocklinDepot
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: HopeRocklinResponse
+  dropFixer: NCFixerMarianne
+  reward: 4000
+  reputationGain: 8
+  reputationLoss: 5
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCHopeCrossing
+  fixer: NCFixerValence
+  tier: NCMissionTierHigh
+  kind: Recon
+  name: nc-hope-mission-crossing
+  description: nc-hope-mission-crossing-desc
+  weight: 0
+  owner: HotZone
+  reconPoints: 3
+  encounter: GangScavengersPost
+  reward: 1000
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCHopeCrossingFallback
+  fixer: NCFixerValence
+  tier: NCMissionTierHigh
+  kind: Recon
+  name: nc-hope-mission-crossing-fallback
+  description: nc-hope-mission-crossing-fallback-desc
+  weight: 0
+  owner: HotZone
+  reconPoints: 3
+  encounter: GangScavengersPost
+  reward: 1000
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCHopeAshcroft
+  fixer: NCFixerValence
+  tier: NCMissionTierVeryHigh
+  kind: Elimination
+  name: nc-hope-mission-ashcroft
+  description: nc-hope-mission-ashcroft-desc
+  weight: 0
+  owner: AshcroftHotel
+  item: NCMobBossSkippy
+  encounter: HopeAshcroftWing
+  reward: 1500
+  reputationGain: 6
+  reputationLoss: 4
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCHopeReckoning
+  fixer: NCFixerMarianne
+  tier: NCMissionTierVeryHigh
+  kind: Elimination
+  name: nc-hope-mission-reckoning
+  description: nc-hope-mission-reckoning-desc
+  weight: 0
+  owner: AshcroftHotel
+  item: NCMobBossRipper
+  encounter: HopeRipperLair
+  reward: 4000
+  reputationGain: 10
+  reputationLoss: 5
+  timeLimit: 2400
+
+# ---------- The story ----------
+
+- type: ncStoryline
+  id: NCStoryHopeRipper
+  name: nc-story-hope-ripper-name
+  description: nc-story-hope-ripper-desc
+  chapters:
+  - id: intro
+    title: nc-story-hope-chapter-intro
+    options:
+    - mission: NCHopeIntro
+      next: choice
+  - id: choice
+    title: nc-story-hope-chapter-choice
+    delay: 600
+    options:
+    - mission: NCHopeMeet
+      choice: nc-story-hope-choice-con
+      next: sewermap
+      retryDelay: 900
+    - mission: NCHopeCrossing
+      choice: nc-story-hope-choice-bullets
+      next: ashcroft
+      retryDelay: 600
+      setFlags: [ hope-bullets ]
+  - id: sewermap
+    title: nc-story-hope-chapter-sewermap
+    delay: 900
+    options:
+    - mission: NCHopeSewerMap
+      next: parts
+      retryDelay: 600
+  - id: parts
+    title: nc-story-hope-chapter-parts
+    options:
+    - mission: NCHopeParts
+      next: deal
+      retryDelay: 600
+  - id: deal
+    title: nc-story-hope-chapter-deal
+    delay: 1200
+    options:
+    - mission: NCHopeDeal
+      next: sting
+      onFail: Branch
+      failNext: crossing
+      failText: nc-story-hope-con-blown
+      failFlags: [ hope-con-blown ]
+  - id: sting
+    title: nc-story-hope-chapter-sting
+    delay: 1200
+    options:
+    - mission: NCHopeSting
+      next: vault
+      onFail: Branch
+      failNext: crossing
+      failText: nc-story-hope-con-blown
+      failFlags: [ hope-con-blown ]
+  - id: vault
+    title: nc-story-hope-chapter-vault
+    options:
+    - mission: NCHopeVault
+      ending: nc-story-hope-ending-flip
+      setFlags: [ hope-ripper-flipped ]
+      retryDelay: 900
+  - id: crossing
+    title: nc-story-hope-chapter-crossing
+    options:
+    - mission: NCHopeCrossingFallback
+      next: ashcroft
+      retryDelay: 600
+  - id: ashcroft
+    title: nc-story-hope-chapter-ashcroft
+    delay: 900
+    options:
+    - mission: NCHopeAshcroft
+      next: reckoning
+      retryDelay: 1200
+  - id: reckoning
+    title: nc-story-hope-chapter-reckoning
+    options:
+    - mission: NCHopeReckoning
+      ending: nc-story-hope-ending-reckoning
+      setFlags: [ hope-ripper-dead ]
+      retryDelay: 1200
