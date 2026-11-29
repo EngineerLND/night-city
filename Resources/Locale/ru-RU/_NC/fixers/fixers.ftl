@@ -473,3 +473,36 @@ nc-conversation-status-challenge = Идёт драка. Разговор ждё�
 nc-conversation-status-won = Удалось их убедить.
 nc-conversation-status-lost = Разговор окончен, и не в твою пользу.
 nc-conversation-status-hostile = Слова кончились. В ход идёт оружие.
+
+## Опасности и ловушки
+
+nc-hazard-ash-warning = Пепел дерёт горло. Маска бы не помешала.
+nc-hazard-splinter-warning = Каждый вдох полон чёрных блёсток, и они режут.
+nc-hazard-nanite-warning = Красная дымка ползёт по коже и начинает её есть.
+nc-hazard-collapse-warning = Над головой что-то трещит и стонет — уходи оттуда!
+nc-hazard-collapse-hit = Руины обрушиваются прямо на тебя!
+nc-hazard-pitfall = Земля проваливается под ногами!
+nc-hazard-trap-live = [color=red]Похоже, оно под напряжением.[/color]
+nc-hazard-trap-disarmed = [color=green]Обезврежено.[/color]
+nc-hazard-trap-disarm-done = Ловушка обезврежена.
+nc-hazard-control-hacking = Ты начинаешь перекидывать провода в пульте ловушек...
+nc-hazard-control-hacked = Пульт гаснет. Все ловушки на нём выключены.
+nc-hazard-control-already = Пульт уже мёртв.
+ent-NCHazardAshCloud = токсичный пепел
+    .desc = Медленный серый занос из всего, что когда-то сгорело. Режет глаза и лёгкие.
+ent-NCHazardSplinterDust = углеволоконная пыль
+    .desc = Блестящая чёрная пыль из разбитого композита. Каждый вдох режет.
+ent-NCHazardNaniteFog = нанитовый туман
+    .desc = Красная дымка, что движется против ветра. Ест кожу, ткань и хром одинаково.
+ent-NCHazardCollapse = неустойчивые руины
+    .desc = Над этим местом руины вот-вот рухнут.
+ent-NCHazardRubble = обломки
+    .desc = Бетон, арматура и чья-то кухня, только что упавшие сверху.
+ent-NCHazardPitfall = треснувшая земля
+    .desc = Земля здесь в трещинах. Иди шагом, не беги.
+ent-NCHazardShockPlate = плита на полу
+    .desc = Стальная плита, прикрученная к полу, под ней тянутся кабели.
+ent-NCHazardBladeArm = лезвие-манипулятор
+    .desc = Списанная промышленная рука с заточенным лезвием, крутится по датчику движения.
+ent-NCHazardTrapPanel = пульт ловушек
+    .desc = Самодельный пульт, от которого кабели идут к каждой ловушке. Их можно выключить.
