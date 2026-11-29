@@ -183,7 +183,7 @@ public sealed class NCAmbientDefenseTest : GameTest
             Assert.That(defenders, Is.Not.Empty);
             MoveTo(worker, map.GridCoords.Offset(new Vector2(1, 0)));
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
-            Assert.That(missions.TrySetOffer("NCFixerVlad", 0, "NCFixerVladDebtorValentinos"), Is.True);
+            Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladDebtorValentinos"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
 
             var spawned = missions.GetMissionEntities(910003);

@@ -71,14 +71,20 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     [Dependency] private NCMissionGuardSystem _guards = default!;
     [Dependency] private NCAmbientDefenseSystem _ambient = default!;
 
-    private readonly Dictionary<string, List<ProtoId<NCFixerMissionPrototype>?>> _offers = new();
-    private readonly Dictionary<string, TimeSpan> _nextRefresh = new();
+    private readonly Dictionary<(ProtoId<NCFixerPrototype> Fixer, int Profile), OfferList> _offers = new();
     private readonly Dictionary<int, ActiveMission> _active = new();
     private readonly Dictionary<EntityUid, int> _greetings = new();
     private readonly List<EntityUid> _cleanup = new();
     private int _nextMissionId = 1;
     private TimeSpan _nextCheck;
     private TimeSpan _nextCleanup;
+
+    /// <summary>One character's pool of jobs at one fixer.</summary>
+    private sealed class OfferList
+    {
+        public readonly List<ProtoId<NCFixerMissionPrototype>?> Missions = new();
+        public TimeSpan NextRefresh;
+    }
 
     private sealed class ActiveMission
     {
@@ -126,7 +132,6 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _offers.Clear();
-        _nextRefresh.Clear();
         _active.Clear();
         _greetings.Clear();
         _cleanup.Clear();
@@ -165,42 +170,75 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
 
     #region Offers
 
-    /// <summary>The missions a fixer offers now; taken slots are null until the next refresh.</summary>
-    public IReadOnlyList<ProtoId<NCFixerMissionPrototype>?> GetOffers(ProtoId<NCFixerPrototype> fixer)
+    /// <summary>
+    /// The missions a fixer offers this character: a pool of up to the fixer's offer count, drawn only from jobs
+    /// the character can take now (staff of the employer, enough street reputation, and a map that has what the
+    /// job needs). An empty slot is filled on the next look; a completed job, or the fixer's refresh interval,
+    /// draws the whole pool again.
+    /// </summary>
+    public IReadOnlyList<ProtoId<NCFixerMissionPrototype>?> GetOffers(ProtoId<NCFixerPrototype> fixer, EntityUid user)
     {
-        var now = _timing.CurTime;
-        if (_offers.TryGetValue(fixer, out var offers) && now < _nextRefresh.GetValueOrDefault(fixer))
-            return offers;
+        if (!_reputation.TryGetProfile(user, out var profileId) || !CanWorkFor(fixer, user))
+            return [];
 
-        var prototype = _prototypes.Index(fixer);
-        offers = new List<ProtoId<NCFixerMissionPrototype>?>();
-        for (var i = 0; i < prototype.Offers; i++)
-            offers.Add(Draw(fixer, offers));
+        var offers = GetOfferList(fixer, profileId);
+        var reputation = _reputation.GetReputation(profileId);
+        ProtoId<NCFixerMissionPrototype>? current = _active.TryGetValue(profileId, out var active) ? active.Mission : null;
+        for (var slot = 0; slot < offers.Missions.Count; slot++)
+        {
+            offers.Missions[slot] ??= Draw(fixer, offers.Missions, current, user, reputation);
+        }
 
-        _offers[fixer] = offers;
-        _nextRefresh[fixer] = now + prototype.RefreshInterval;
-        return offers;
+        return offers.Missions;
     }
 
-    /// <summary>Puts a specific mission of the fixer into an offer slot.</summary>
-    public bool TrySetOffer(ProtoId<NCFixerPrototype> fixer, int slot, ProtoId<NCFixerMissionPrototype> mission)
+    /// <summary>Puts a specific mission of the fixer into one of the character's offer slots.</summary>
+    public bool TrySetOffer(ProtoId<NCFixerPrototype> fixer, EntityUid user, int slot, ProtoId<NCFixerMissionPrototype> mission)
     {
-        GetOffers(fixer);
-        if (!_offers.TryGetValue(fixer, out var offers) || slot < 0 || slot >= offers.Count ||
+        if (!_reputation.TryGetProfile(user, out var profileId) ||
             !_prototypes.TryIndex(mission, out var prototype) || prototype.Fixer != fixer)
         {
             return false;
         }
 
-        offers[slot] = mission;
+        var offers = GetOfferList(fixer, profileId);
+        if (slot < 0 || slot >= offers.Missions.Count)
+            return false;
+
+        offers.Missions[slot] = mission;
         return true;
     }
 
-    private ProtoId<NCFixerMissionPrototype>? Draw(string fixer, List<ProtoId<NCFixerMissionPrototype>?> taken)
+    private OfferList GetOfferList(ProtoId<NCFixerPrototype> fixer, int profileId)
+    {
+        var now = _timing.CurTime;
+        var prototype = _prototypes.Index(fixer);
+        if (!_offers.TryGetValue((fixer, profileId), out var offers) || now >= offers.NextRefresh)
+        {
+            offers = new OfferList { NextRefresh = now + prototype.RefreshInterval };
+            _offers[(fixer, profileId)] = offers;
+        }
+
+        while (offers.Missions.Count < prototype.Offers)
+        {
+            offers.Missions.Add(null);
+        }
+
+        return offers;
+    }
+
+    private ProtoId<NCFixerMissionPrototype>? Draw(
+        ProtoId<NCFixerPrototype> fixer,
+        List<ProtoId<NCFixerMissionPrototype>?> taken,
+        ProtoId<NCFixerMissionPrototype>? current,
+        EntityUid user,
+        int reputation)
     {
         var pool = _prototypes.EnumeratePrototypes<NCFixerMissionPrototype>()
-            .Where(mission => mission.Fixer == fixer && mission.Weight > 0 && !taken.Contains(mission.ID) &&
-                              IsAvailable(mission, null))
+            .Where(mission => mission.Fixer == fixer && mission.Weight > 0 &&
+                              reputation >= mission.MinimumReputation &&
+                              !taken.Contains(mission.ID) && current?.Id != mission.ID &&
+                              IsAvailable(mission, user))
             .ToList();
         if (pool.Count == 0)
             return null;
@@ -383,7 +421,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return false;
         }
 
-        var offers = GetOffers(fixer.Comp.Fixer);
+        var offers = GetOffers(fixer.Comp.Fixer, user);
         if (slot < 0 || slot >= offers.Count || offers[slot] is not { } missionId ||
             !_prototypes.TryIndex(missionId, out var mission))
         {
@@ -413,8 +451,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return false;
         }
 
-        if (_offers.TryGetValue(fixer.Comp.Fixer, out var list))
-            list[slot] = null;
+        if (_offers.TryGetValue((fixer.Comp.Fixer, profileId), out var list))
+            list.Missions[slot] = null;
         _active[profileId] = active;
         RaiseLocalEvent(new NCFixerMissionEvent(profileId, active.Fixer, active.Mission, NCFixerMissionOutcome.Taken, 0));
         SyncMissionInfo(active);
@@ -618,6 +656,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         RaiseLocalEvent(new NCFixerMissionEvent(active.ProfileId, active.Fixer, mission.ID, NCFixerMissionOutcome.Completed, mission.Reward));
         _reputation.AddReputation(active.ProfileId, mission.ReputationGain);
+        // A finished job earns a fresh pool, drawn with the reputation it just brought.
+        _offers.Remove((active.Fixer, active.ProfileId));
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
 
@@ -887,13 +927,13 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         {
             _reputation.TryGetProfile(actor, out var profileId);
             var reputation = _reputation.GetReputation(profileId);
-            var offers = GetOffers(ent.Comp.Fixer);
-            var employee = CanWorkFor(ent.Comp.Fixer, actor);
+            var offers = GetOffers(ent.Comp.Fixer, actor);
             var lines = new List<NCFixerOffer>();
             for (var slot = 0; slot < offers.Count; slot++)
             {
+                // Reputation lost after the pool was drawn locks a job until the next draw.
                 if (offers[slot] is { } id && _prototypes.TryIndex(id, out var prototype))
-                    lines.Add(new NCFixerOffer(slot, id, !employee || reputation < prototype.MinimumReputation));
+                    lines.Add(new NCFixerOffer(slot, id, reputation < prototype.MinimumReputation));
             }
 
             NCFixerActiveMission? current = null;
