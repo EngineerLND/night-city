@@ -120,3 +120,37 @@
     damage:
       types:
         Blunt: 150
+
+# The wall section the Diggers cut through in a break-in; it comes down when the breach is done.
+- type: entity
+  id: NCHeistBreachWall
+  name: reinforced wall panel
+  description: A corporate-grade wall panel. Somebody on the other side is cutting a door into it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/breach_wall.rsi
+    drawdepth: Walls
+    layers:
+    - state: wall
+    - state: cutting
+      shader: unshaded
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Occluder

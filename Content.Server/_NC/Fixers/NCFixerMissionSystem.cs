@@ -120,6 +120,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         /// <summary>Every place the job guards, so joining members can bring reinforcements there.</summary>
         public readonly List<(ProtoId<NCFixerEncounterPrototype> Encounter, EntityUid Place)> EncounterPlaces = new();
 
+        /// <summary>Break-in jobs: the timeline of the breach, alarm and squad.</summary>
+        public HeistState? Heist;
+
         /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
         public int[] Delivered = [];
     }
@@ -527,6 +530,12 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             if (!TryStartLaundering(active, mission))
                 return false;
         }
+        else if (mission.Kind == NCFixerMissionKind.Retrieval && mission.Terminal is { } heistTerminal &&
+                 mission.Heist is { } heist)
+        {
+            if (!TryStartHeist(active, mission, heist, heistTerminal))
+                return false;
+        }
         else if (mission.Kind == NCFixerMissionKind.Retrieval && mission.Terminal is { } terminal)
         {
             // The item does not exist yet: it comes out of the terminal once someone hacks it.
@@ -650,6 +659,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 break;
             case NCFixerMissionKind.Delivery:
             case NCFixerMissionKind.Retrieval:
+                UpdateHeist(active, mission, now);
                 if (active.Item is { } item && active.Drop is { } drop && !Deleted(drop) && IsInside(item, drop))
                 {
                     QueueDel(item);
@@ -873,11 +883,14 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     /// <summary>Starts hacking a mission terminal. Anyone can do it; the shard goes to whoever finishes.</summary>
     public bool TryStartHack(Entity<NCMissionTerminalComponent> ent, EntityUid user)
     {
-        if (ent.Comp.Hacked || FindMissionByTerminal(ent) == null)
+        if (ent.Comp.Hacked || FindMissionByTerminal(ent) is not { } hackMission)
         {
             _popup.PopupEntity(Loc.GetString("nc-mission-terminal-empty"), ent, user);
             return false;
         }
+
+        if (!CanHackHeist(hackMission, user, ent))
+            return false;
 
         if (!_doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ent.Comp.HackTime, new NCMissionHackDoAfterEvent(), ent, ent)
             {
@@ -910,6 +923,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         {
             return false;
         }
+
+        if (!TryFinishHeistHack(active, mission, ent, user))
+            return false;
 
         ent.Comp.Hacked = true;
         active.Item = SpawnMissionEntity(active, item, Transform(ent).Coordinates);
