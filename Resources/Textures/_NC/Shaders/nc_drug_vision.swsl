@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+// What compounds do to the way the world looks: one pass that bends, splits, colours and darkens the screen.
+// Every effect is 0 to 1; all of them at 0 leave the picture untouched.
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float time;
+uniform highp float wobble;
+uniform highp float rainbow;
+uniform highp float desaturate;
+uniform highp float tunnel;
+uniform highp float blur;
+uniform highp float chromatic;
+uniform highp vec3 tint;
+uniform highp float tintStrength;
+uniform highp float pulse;
+
+// Rotates a colour around the grey axis.
+highp vec3 hueShift(highp vec3 color, highp float angle) {
+    highp vec3 k = vec3(0.57735, 0.57735, 0.57735);
+    highp float c = cos(angle);
+    return color * c + cross(k, color) * sin(angle) + k * dot(k, color) * (1.0 - c);
+}
+
+void fragment() {
+    highp vec2 uv = UV;
+
+    // Swimming walls.
+    uv.x += sin(uv.y * 18.0 + time * 1.7) * 0.006 * wobble;
+    uv.y += cos(uv.x * 14.0 + time * 1.3) * 0.006 * wobble;
+
+    // Colour fringes, wider towards the edge of sight.
+    highp vec2 split = (uv - vec2(0.5, 0.5)) * 0.014 * chromatic;
+    highp vec3 color = vec3(
+        zTextureSpec(SCREEN_TEXTURE, uv + split).r,
+        zTextureSpec(SCREEN_TEXTURE, uv).g,
+        zTextureSpec(SCREEN_TEXTURE, uv - split).b);
+
+    // Rushing towards the centre.
+    if (blur > 0.0) {
+        highp vec3 sum = color;
+        highp vec2 direction = vec2(0.5, 0.5) - uv;
+        for (int i = 1; i <= 6; i++) {
+            sum += zTextureSpec(SCREEN_TEXTURE, uv + float(i) * 0.025 * blur / 6.0 * direction).rgb;
+        }
+        color = sum / 7.0;
+    }
+
+    color = mix(color, hueShift(color, time * 1.5 + uv.x * 3.0 + uv.y * 2.0), rainbow);
+    color = mix(color, vec3(zGrayscale(color)), desaturate);
+    color = mix(color, color * tint * 1.4, tintStrength);
+
+    // The heartbeat in the eyes.
+    color *= 1.0 + pulse * 0.12 * sin(time * 7.0);
+
+    // Tunnel vision.
+    highp float edge = distance(uv, vec2(0.5, 0.5));
+    color *= 1.0 - tunnel * smoothstep(0.2, 0.75, edge);
+
+    COLOR = vec4(color, 1.0);
+}

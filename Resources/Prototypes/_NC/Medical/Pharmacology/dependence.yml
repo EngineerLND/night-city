@@ -221,6 +221,11 @@
     NCDrugTraumaAnalgesic:
       therapeuticMultiplier: 1
       toxicityMultiplier: 1.4
+  visualsAtTherapeutic:
+    Wobble: 0.2
+    Rainbow: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 1
 
 - type: ncDrugProfile
   id: NCDrugSocial
@@ -259,6 +264,10 @@
     NCDrugStimulant:
       therapeuticMultiplier: 1
       toxicityMultiplier: 1.4
+  visualsAtTherapeutic:
+    Pulse: 0.15
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 0.5
 
 - type: ncPharmaFormula
   id: NCPharmaFormulaEuphoric

@@ -159,6 +159,11 @@
     NCDrugStimulantReversal:
       therapeuticMultiplier: 0.45
       toxicityMultiplier: 0.7
+  visualsAtTherapeutic:
+    Chromatic: 0.4
+    TintRed: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Paranoia: 0.6
 
 - type: ncPharmaFormula
   id: NCPharmaFormulaX17

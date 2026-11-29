@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Shots a drugged mind hears somewhere nearby; only the user hears them.
+- type: soundCollection
+  id: NCHallucinationGunfire
+  files:
+  - /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+  - /Audio/Weapons/Guns/Gunshots/smg.ogg
+  - /Audio/Weapons/Guns/Gunshots/rifle.ogg

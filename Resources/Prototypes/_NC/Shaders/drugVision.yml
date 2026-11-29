@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# What compounds do to the way the world looks; see NCDrugVisionOverlay.
+- type: shader
+  id: NCDrugVision
+  kind: source
+  path: "/Textures/_NC/Shaders/nc_drug_vision.swsl"

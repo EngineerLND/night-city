@@ -306,4 +306,14 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     /// </summary>
     [DataField]
     public Dictionary<Content.Shared._NC.Medical.Anatomy.NCOrganFunctionType, float> OrganToxicityPerSecondAtTherapeutic { get; private set; } = new();
+
+    // What the user sees and hears. Street compounds live on these.
+
+    /// <summary>How strongly each visual effect shows at the therapeutic concentration, 0 to 1.</summary>
+    [DataField]
+    public Dictionary<NCDrugVisualEffect, float> VisualsAtTherapeutic { get; private set; } = new();
+
+    /// <summary>How many times a minute each hallucination strikes at the therapeutic concentration.</summary>
+    [DataField]
+    public Dictionary<NCDrugHallucination, float> HallucinationsPerMinuteAtTherapeutic { get; private set; } = new();
 }
