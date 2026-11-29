@@ -9,7 +9,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NC.Combat.Armor;
 
 /// <summary>
-/// Resolves max-SP armor and applies authoritative ablation after a physical hit.
+/// Resolves layered armor (see <see cref="NCArmorRules.Resolve"/>) and applies authoritative ablation after a physical hit.
 /// </summary>
 public sealed partial class NCArmorResolutionSystem : EntitySystem
 {
@@ -83,20 +83,23 @@ public sealed partial class NCArmorResolutionSystem : EntitySystem
     }
 
     /// <summary>
-    /// Applies the resolution's ablation to every still-valid participating section and clamps SP at zero.
+    /// Applies the resolution's ablation to every still-valid section the hit went through and clamps SP at zero.
     /// </summary>
     public int ApplyAblation(
         NCArmorResolution resolution,
         IReadOnlySet<NCArmorSectionHandle>? excludedSections = null)
     {
-        if (!resolution.Penetrated || resolution.AblationApplied <= 0)
+        if (resolution.AblationApplied <= 0)
             return 0;
 
         var changed = 0;
         foreach (var section in resolution.ParticipatingSections)
         {
-            if (excludedSections?.Contains(section.Handle) == true)
+            if (excludedSections?.Contains(section.Handle) == true ||
+                section.CurrentSpAfter >= section.CurrentSpBefore)
+            {
                 continue;
+            }
 
             if (!TryComp<NCArmorComponent>(section.Handle.Source, out var armor) ||
                 !TryFindState(armor, section.Handle.Section, out var state) ||

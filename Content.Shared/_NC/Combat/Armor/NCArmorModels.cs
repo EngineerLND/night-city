@@ -46,12 +46,15 @@ public readonly record struct NCArmorSectionHandle(
 /// <summary>
 /// Immutable section data collected for one physical impact.
 /// </summary>
+/// <param name="Depth">How far out the layer sits: implanted armor 0, the jumpsuit 1, the armor slot 2, outer
+/// clothing and helmets 3. A bullet meets the outermost layer first.</param>
 public readonly record struct NCArmorSectionSnapshot(
     NCArmorSectionHandle Handle,
     FixedPoint2 MaxSp,
     FixedPoint2 CurrentSp,
     bool Rigid,
-    bool Sealed);
+    bool Sealed,
+    int Depth = NCArmorRules.WornArmorDepth);
 
 /// <summary>
 /// Complete deterministic input for an armor resolution.
