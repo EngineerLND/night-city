@@ -188,13 +188,12 @@
     anchored: true
   - type: Anchorable
   - type: NCAVFuelTank
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 600
-        reagents:
-        - ReagentId: NCCHOOH2
-          Quantity: 600
+  - type: Solution
+    solution:
+      maxVol: 600
+      reagents:
+      - ReagentId: NCCHOOH2
+        Quantity: 600
   - type: RefillableSolution
     solution: tank
   - type: ExaminableSolution
@@ -429,11 +428,10 @@
   id: NCAVFuelTankEmpty
   suffix: Empty
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        maxVol: 600
-        reagents: []
+  - type: Solution
+    solution:
+      maxVol: 600
+      reagents: []
 
 - type: entity
   parent: BaseFlatpack
