@@ -134,6 +134,15 @@
     NCSlotSubdermalThorax: { position: "0.5, 0.07", size: "0.5, 0.12", minimumDepth: 0.52, visual: Cyberware, zones: [ NCZoneChest ] }
     NCSlotArmUtilityLeft: { position: "0.91, 0.32", size: "0.16, 0.26", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
     NCSlotArmUtilityRight: { position: "0.91, 0.32", size: "0.16, 0.26", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    NCSlotArmForearm2Left: { position: "0.18, 0.34", size: "0.14, 0.2", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    NCSlotArmForearm3Left: { position: "0.18, 0.58", size: "0.14, 0.2", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    NCSlotArmSocketLeft: { position: "0.91, 0.62", size: "0.14, 0.18", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    NCSlotArmHandLeft: { position: "0.18, 0.84", size: "0.14, 0.14", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmLeft, NCZoneHandLeft ] }
+    NCSlotArmForearm2Right: { position: "0.18, 0.34", size: "0.14, 0.2", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    NCSlotArmForearm3Right: { position: "0.18, 0.58", size: "0.14, 0.2", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    NCSlotArmSocketRight: { position: "0.91, 0.62", size: "0.14, 0.18", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    NCSlotArmHandRight: { position: "0.18, 0.84", size: "0.14, 0.14", minimumDepth: 0.58, visual: Cyberware, zones: [ NCZoneArmRight, NCZoneHandRight ] }
+    NCSlotRadarThorax: { position: "0.92, 0.9", size: "0.12, 0.16", minimumDepth: 0.5, visual: Cyberware, zones: [ NCZoneChest ] }
   tools:
     NCSurgeryToolDisinfection:
       action: Disinfect

@@ -1661,7 +1661,7 @@ public sealed partial class NCFreeformSurgerySystem : EntitySystem
         if (!HasStagedInternalCyberware(surgeon, session) ||
             !TryComp<NCSurgeryGameplaySelectionComponent>(surgeon, out var selection) ||
             selection.Graft is not { } module ||
-            !_cyberware.TryFindInstallSlot(session.Patient, session.Region, module, out var slot) ||
+            !_cyberware.TryFindInstallHost(session.Patient, session.Region, module, out _, out var slot) ||
             !profile.CyberwareSlots.TryGetValue(slot, out definition!) ||
             definition.Zones.Count > 0 && !definition.Zones.Contains(session.TargetZone) ||
             !_prototypes.TryIndex(slot, out NCCyberwareSlotPrototype? slotPrototype))

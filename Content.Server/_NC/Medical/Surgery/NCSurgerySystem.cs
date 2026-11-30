@@ -1286,7 +1286,7 @@ public sealed partial class NCSurgerySystem : EntitySystem
                 return true;
             }
 
-            return _cyberware.TryFindInstallSlot(patient, targetRegion, module, out _);
+            return _cyberware.TryFindInstallHost(patient, targetRegion, module, out _, out _); // A host organ inside the region, such as the spine under the chest, counts.
         }
 
         if (procedure.CyberwareOperation == NCSurgeryCyberwareOperation.Remove)
@@ -1455,7 +1455,7 @@ public sealed partial class NCSurgerySystem : EntitySystem
                     if (effect.Target != NCSurgeryEffectTarget.Graft ||
                         session.CyberwareMutationApplied ||
                         session.Graft != target ||
-                        !_cyberware.TryFindInstallSlot(session.Patient, session.TargetRegion, target, out _))
+                        !_cyberware.TryFindInstallHost(session.Patient, session.TargetRegion, target, out _, out _))
                     {
                         return false;
                     }
@@ -1693,10 +1693,12 @@ public sealed partial class NCSurgerySystem : EntitySystem
                     break;
                 case NCSurgeryEffectKind.InstallCyberware:
                 {
-                    if (!_cyberware.TryFindInstallSlot(
+                    // The opened region may hold the host organ, such as the spine under the chest.
+                    if (!_cyberware.TryFindInstallHost(
                             session.Patient,
                             session.TargetRegion,
                             target,
+                            out var installHost,
                             out var slot))
                     {
                         return false;
@@ -1707,7 +1709,7 @@ public sealed partial class NCSurgerySystem : EntitySystem
                     var result = _cyberware.TryInstall(new NCCyberwareInstallRequest(
                         cyberAction,
                         session.Patient,
-                        session.TargetRegion,
+                        installHost,
                         target,
                         slot,
                         true,
