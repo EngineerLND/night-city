@@ -1916,9 +1916,11 @@
     stock: 3
   # bringing an AV down
   - item: NCAVEmpEmitter
+    category: NCShopCatWeapons
     price: 18000
     stock: 1
   - item: NCAVEmpBattery
+    category: NCShopCatAmmo
     price: 4000
     stock: 3
   # combat cyberware and armour
