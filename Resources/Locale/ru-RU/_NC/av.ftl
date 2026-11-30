@@ -96,3 +96,21 @@ ent-NCAVGunnerConsoleTraumaTeamFlatpack = упакованный пульт ст
     .desc = Запасной пульт стрелка для носовой пушки АВи Trauma Team.
 ent-NCAVGunnerConsoleMilitechFlatpack = упакованный пульт стрелка АВи Милитеха
     .desc = Запасной пульт стрелка для носовой пушки АВи Милитеха.
+
+ent-NCAVEmpEmitter = противоАВи ЭМИ-установка
+    .desc = Переносной излучатель, выжигающий электронику АВи. Закрепите гаечным ключом, вставьте массивную батарею и включите: установка сама бьёт по любому АВи, пролетающему в радиусе действия.
+ent-NCAVEmpBattery = массивная ЭМИ-батарея
+    .desc = Тяжёлый блок конденсаторов для противоАВи ЭМИ-установки. Один импульс разряжает его полностью.
+ent-NCAVEmpBatterySpent = разряженная ЭМИ-батарея
+    .desc = Обгоревший блок конденсаторов, опустошённый ЭМИ-импульсом. Годится только на лом.
+
+nc-av-emp-battery-slot = ЭМИ-батарея
+nc-av-emp-battery-whitelist-fail = В установку подходит только массивная ЭМИ-батарея.
+nc-av-emp-armed = Установка взведена и следит за небом.
+nc-av-emp-disarmed = Установка выключена.
+nc-av-emp-not-anchored = Сначала закрепите установку.
+nc-av-emp-examine-off = Она [color=gray]выключена[/color].
+nc-av-emp-examine-armed = Она [color=lime]взведена[/color]: бьёт по любому АВи в радиусе действия.
+nc-av-emp-examine-charging = Она [color=red]заряжает импульс[/color]!
+nc-av-emp-examine-no-battery = Она взведена, но [color=orange]без батареи[/color].
+nc-av-emp-examine-not-anchored = Чтобы она работала, её нужно закрепить гаечным ключом.

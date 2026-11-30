@@ -1303,6 +1303,13 @@
   - item: NCBox556
     price: 350
     stock: 3
+  # bringing an AV down
+  - item: NCAVEmpEmitter
+    price: 18000
+    stock: 1
+  - item: NCAVEmpBattery
+    price: 4000
+    stock: 3
   # combat cyberware and armour
   - item: NCSandevistanImplant
     price: 6500

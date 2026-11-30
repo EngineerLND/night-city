@@ -45,3 +45,23 @@
     Steel: 2000
     Glass: 1000
     Plastic: 800
+
+# The anti-AV EMP emitter and the massive battery it spends on every pulse.
+- type: latheRecipe
+  id: NCAVEmpEmitter
+  result: NCAVEmpEmitter
+  completetime: 30
+  materials:
+    Steel: 6000
+    Plastic: 2000
+    Glass: 1500
+    Gold: 600
+
+- type: latheRecipe
+  id: NCAVEmpBattery
+  result: NCAVEmpBattery
+  completetime: 15
+  materials:
+    Steel: 2000
+    Plastic: 800
+    Gold: 300
