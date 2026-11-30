@@ -69,6 +69,29 @@
   reopenScarRisk: 0.12
   reopenStressDecayPerSecond: 0.0005
   movementStressPerTile: 1
+  # The body's own clot. Each half-life closes half of what is left of the bleed, up to the severity's maximum.
+  # A minor cut stops in about three minutes; a moderate one slows to a tenth in about seven; a severe one to
+  # 40%; arterial bleeds never clot on their own. Walking keeps a clot from setting fully, running more so.
+  clotHalfLife:
+    Capillary: 45
+    Venous: 120
+    Internal: 300
+  clotMaximumBySeverity:
+    Minor: 1
+    Moderate: 0.9
+    Severe: 0.6
+    Critical: 0.3
+    Catastrophic: 0.1
+  internalClotMaximumBySeverity:
+    Minor: 1
+    Moderate: 0.7
+    Severe: 0.4
+    Critical: 0.15
+    Catastrophic: 0
+  clotLossPerTile: 0.0005
+  impactClotLoss: 0.5
+  minimumClotSpeed: 0.25
+  maximumClotSpeed: 4
   maximumPendingMovementDistance: 64
   persistenceCheckpointInterval: 30s
   scarCreationThreshold: 0.15

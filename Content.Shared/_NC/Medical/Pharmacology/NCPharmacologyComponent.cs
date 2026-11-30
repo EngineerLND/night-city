@@ -69,6 +69,14 @@ public sealed partial class NCPharmacologyComponent : Component
     [ViewVariables]
     public Dictionary<Anatomy.NCOrganFunctionType, float> CachedOrganToxicity = new();
 
+    /// <summary>Visual effects of the active compounds and of the overdose, published to <see cref="NCDrugVisualsComponent"/>.</summary>
+    [ViewVariables]
+    public Dictionary<NCDrugVisualEffect, float> CachedVisuals = new();
+
+    /// <summary>Hallucinations a minute caused by the active compounds and the overdose.</summary>
+    [ViewVariables]
+    public Dictionary<NCDrugHallucination, float> CachedHallucinations = new();
+
     [ViewVariables]
     public readonly List<ProtoId<NCDrugProfilePrototype>> RemovalBuffer = [];
 

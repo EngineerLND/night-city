@@ -908,6 +908,39 @@
   - item: NCPharmaKitStreetLab
     price: 2500
     stock: 1
+  # getting through a locked door
+  - item: NCLockpick
+    price: 350
+    stock: 4
+  # rare research stock a corporation would rather keep to itself
+  - item: NCPharmaAdrenalStackVial
+    price: 550
+    stock: 2
+  - item: NCPharmaNaniteSuspensionVial
+    price: 480
+    stock: 2
+  - item: NCPharmaNeuropeptideVial
+    price: 420
+    stock: 1
+  # street drugs
+  - item: NCStreetBlackLace
+    price: 900
+    stock: 2
+  - item: NCStreetBlueGlass
+    price: 450
+    stock: 3
+  - item: NCStreetSynthcoke
+    price: 300
+    stock: 4
+  - item: NCStreetGlitter
+    price: 250
+    stock: 4
+  - item: NCStreetBoost
+    price: 120
+    stock: 6
+  - item: NCStreetSmash
+    price: 100
+    stock: 6
   # production gear
   - item: NCWeaponFabricatorFlatpack
     price: 9000

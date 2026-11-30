@@ -32,6 +32,8 @@
       types:
         Caustic: 1
         Poison: 0.5
+  - type: NCHazardSample # cell-growth agents of the burnt labs settle in the ash
+    reagent: NCPharmaGrowthFactor
 
 - type: entity
   parent: NCHazardZoneBase
@@ -76,6 +78,10 @@
     radius: 2.5
     energy: 0.8
     color: "#D02020"
+  - type: NCHazardSample # the swarm itself, caught in a vial
+    reagent: NCPharmaNaniteSuspension
+    capacity: 10
+    stock: 10
 
 # A ruin about to come down: invisible in game, mappers see a marker.
 

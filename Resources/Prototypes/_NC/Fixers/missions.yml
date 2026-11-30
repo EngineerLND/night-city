@@ -91,6 +91,8 @@
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityBiotechnicaPost
+  props:
+  - spawn: NCLootResearchSampleCase
   reward: 4000
   reputationGain: 5
   timeLimit: 2400
@@ -107,6 +109,8 @@
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityBiotechnicaStronghold
+  props:
+  - spawn: NCLootResearchSampleCase
   reward: 7000
   reputationGain: 7
   reputationLoss: 5
@@ -124,6 +128,8 @@
   terminal: NCMissionIntelTerminal
   item: NCMissionDataShard
   encounter: SecurityMedicalTechnologiesLab
+  props:
+  - spawn: NCLootResearchSampleCase
   reward: 5000
   reputationGain: 6
   reputationLoss: 5
@@ -280,6 +286,8 @@
   owner: MedicalTechnologies
   item: NCMedTechVatController
   encounter: SecurityMedicalTechnologiesLab
+  props:
+  - spawn: NCLootResearchSampleCase
   reward: 4500
   reputationGain: 6
   reputationLoss: 5

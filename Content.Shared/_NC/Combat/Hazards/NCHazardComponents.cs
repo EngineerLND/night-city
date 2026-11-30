@@ -164,6 +164,41 @@ public sealed partial class NCTrapControlComponent : Component
     public bool Hacked;
 }
 
+/// <summary>
+/// A hazard that holds something a laboratory wants. Hold a vial or beaker to it and wait, inside the hazard, to
+/// draw a sample. It holds only so much at once and slowly builds up again.
+/// </summary>
+[RegisterComponent]
+public sealed partial class NCHazardSampleComponent : Component
+{
+    [DataField(required: true)]
+    public Robust.Shared.Prototypes.ProtoId<Content.Shared.Chemistry.Reagent.ReagentPrototype> Reagent;
+
+    /// <summary>Units one draw takes.</summary>
+    [DataField]
+    public float UnitsPerDraw = 5f;
+
+    /// <summary>Units the hazard holds at most, and at the start.</summary>
+    [DataField]
+    public float Capacity = 15f;
+
+    [DataField]
+    public float Stock = 15f;
+
+    /// <summary>Units that build up again every minute.</summary>
+    [DataField]
+    public float RefillPerMinute = 0.5f;
+
+    [DataField]
+    public TimeSpan DrawTime = TimeSpan.FromSeconds(6);
+
+    [ViewVariables]
+    public TimeSpan LastRefill;
+}
+
+[Serializable, NetSerializable]
+public sealed partial class NCHazardSampleDoAfterEvent : SimpleDoAfterEvent;
+
 [Serializable, NetSerializable]
 public sealed partial class NCTrapDisarmDoAfterEvent : SimpleDoAfterEvent;
 

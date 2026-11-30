@@ -293,6 +293,36 @@ public sealed partial class NCWoundProgressionProfilePrototype : IPrototype
     [DataField(required: true)]
     public float MovementStressPerTile { get; private set; }
 
+    /// <summary>
+    /// Seconds for the body's own clot to close half of what is left to close, by kind of bleed. A kind left
+    /// out (arterial) never clots on its own and needs a tourniquet, a clamp or surgery.
+    /// </summary>
+    [DataField]
+    public Dictionary<NCBleedKind, float> ClotHalfLife { get; private set; } = new();
+
+    /// <summary>How much of an open wound's external bleeding the clot can stop at most, by severity.</summary>
+    [DataField]
+    public Dictionary<NCWoundSeverity, float> ClotMaximumBySeverity { get; private set; } = new();
+
+    /// <summary>How much of a wound's internal bleeding the clot can stop at most, by severity.</summary>
+    [DataField]
+    public Dictionary<NCWoundSeverity, float> InternalClotMaximumBySeverity { get; private set; } = new();
+
+    /// <summary>Clot share knocked loose for every tile the body moves.</summary>
+    [DataField]
+    public float ClotLossPerTile { get; private set; }
+
+    /// <summary>Share of the clot a new wound in the same zone tears off.</summary>
+    [DataField]
+    public float ImpactClotLoss { get; private set; }
+
+    /// <summary>Bounds on how much drugs can speed up (procoagulants) or slow down (anticoagulants) clotting.</summary>
+    [DataField]
+    public float MinimumClotSpeed { get; private set; } = 0.25f;
+
+    [DataField]
+    public float MaximumClotSpeed { get; private set; } = 4f;
+
     [DataField(required: true)]
     public float MaximumPendingMovementDistance { get; private set; }
 

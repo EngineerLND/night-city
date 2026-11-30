@@ -121,6 +121,92 @@ public sealed class NCPropertyTest : GameTest
     }
 
     /// <summary>
+    /// A locked door keeps strangers out; the tenant unlocks it with the card and then anyone walks in. A lockpick
+    /// opens it quietly, a police ram breaks the lock for good, and only new locks close the door again.
+    /// </summary>
+    [Test]
+    public async Task LocksPicksAndRams()
+    {
+        var properties = Server.System<NCPropertySystem>();
+        var hands = Server.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var map = await Pair.CreateTestMap();
+        EntityUid front = default;
+        EntityUid tenant = default;
+        EntityUid stranger = default;
+        EntityUid pick = default;
+        EntityUid ram = default;
+
+        Entity<NCPropertyDoorComponent> Door() => (front, SEntMan.GetComponent<NCPropertyDoorComponent>(front));
+        bool OpensTo(EntityUid user) => properties.CanPass(user, Door());
+
+        await Server.WaitPost(() => (front, _) = BuildFlat(map));
+        await Server.WaitRunTicks(1);
+        await Server.WaitAssertion(() =>
+        {
+            properties.EnsureIndexed();
+            var flat = properties.Properties[PropertyId];
+            var lease = properties.GetLease(PropertyId);
+            lease.Tenant = 1;
+            lease.KeyVersion = 3;
+            lease.PaidUntil = new NCActiveWorldTime(TimeSpan.FromMinutes(30).Ticks);
+
+            tenant = SEntMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid.Owner, -0.5f, 3.5f));
+            stranger = SEntMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid.Owner, -0.5f, 2.5f));
+            var card = SEntMan.SpawnEntity(NCPropertySystem.CardPrototype, SEntMan.GetComponent<TransformComponent>(tenant).Coordinates);
+            var cardComp = SEntMan.GetComponent<NCPropertyCardComponent>(card);
+            cardComp.PropertyId = PropertyId;
+            cardComp.DoorKey = flat.Doors[0].Key;
+            cardComp.KeyVersion = 3;
+            Assert.That(hands.TryPickupAnyHand(tenant, card), Is.True);
+
+            Assert.That(Door().Comp.Locked, Is.True, "Doors start the round locked.");
+            Assert.That(OpensTo(stranger), Is.False);
+            Assert.That(OpensTo(tenant), Is.True, "The key holder walks through a locked door.");
+            Assert.That(properties.TrySetLocked(stranger, Door(), false), Is.False, "No key, no turning the lock.");
+
+            Assert.That(properties.TrySetLocked(tenant, Door(), false), Is.True);
+            Assert.That(OpensTo(stranger), Is.True, "An unlocked door opens to anybody.");
+            Assert.That(properties.TrySetLocked(tenant, Door(), true), Is.True);
+            Assert.That(OpensTo(stranger), Is.False);
+
+            pick = SEntMan.SpawnEntity("NCLockpick", SEntMan.GetComponent<TransformComponent>(stranger).Coordinates);
+            var pickComp = SEntMan.GetComponent<NCLockpickComponent>(pick);
+            pickComp.Time = TimeSpan.FromSeconds(0.2);
+            pickComp.SuccessChance = 1f;
+            Assert.That(hands.TryPickupAnyHand(stranger, pick), Is.True);
+            Assert.That(properties.TryStartLockpick(stranger, Door(), (pick, pickComp)), Is.True);
+        });
+
+        await Server.WaitRunTicks(30);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Door().Comp.Locked, Is.False, "The pick opened the lock.");
+            Assert.That(Door().Comp.Broken, Is.False, "A picked lock stays whole.");
+            Assert.That(properties.TrySetLocked(tenant, Door(), true), Is.True, "And it locks again.");
+
+            hands.TryDrop(stranger, pick);
+            ram = SEntMan.SpawnEntity("NCDoorRam", SEntMan.GetComponent<TransformComponent>(stranger).Coordinates);
+            var ramComp = SEntMan.GetComponent<NCDoorRamComponent>(ram);
+            ramComp.BlowTime = TimeSpan.FromSeconds(0.2);
+            Assert.That(hands.TryPickupAnyHand(stranger, ram), Is.True);
+            Assert.That(properties.TryStartRam(stranger, Door(), (ram, ramComp)), Is.True);
+        });
+
+        await Server.WaitRunTicks(60);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(Door().Comp.Broken, Is.True, "Three blows break the lock.");
+            Assert.That(OpensTo(stranger), Is.True);
+            Assert.That(properties.TrySetLocked(tenant, Door(), true), Is.False, "A broken lock cannot be locked.");
+
+            properties.CheckLeases(new NCActiveWorldTime(TimeSpan.FromMinutes(31).Ticks));
+            Assert.That(Door().Comp.Broken, Is.False, "New locks replace the broken one.");
+            Assert.That(Door().Comp.Locked, Is.True);
+            Assert.That(OpensTo(stranger), Is.False);
+        });
+    }
+
+    /// <summary>
     /// The tenant cuts a duplicate and changes the locks, offers the lease for resale, and a buyer pays the seller
     /// by bank transfer, takes over the paid time and gets fresh cards.
     /// </summary>

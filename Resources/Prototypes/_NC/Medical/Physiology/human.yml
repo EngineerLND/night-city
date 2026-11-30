@@ -6,6 +6,10 @@
   id: NCHumanPhysiology
   defaultForHumans: true
   nominalBloodVolume: 5000
+  # Lost blood comes back at 0.75 ml/s (about 45 ml a minute) while the body is alive and barely bleeding.
+  bloodRegenerationPerSecond: 0.75
+  bloodRegenerationMaximumBleeding: 0.1
+  bloodRegenerationMinimumPerfusion: 0.35
   defaultTransfusionCompatibility: NC-A-Positive
   transfusionGroupWeights:
     NC-O-Negative: 15

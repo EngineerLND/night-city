@@ -20,6 +20,10 @@
     retreatStress: 3
     breakStress: 5
     surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugSynthcoke
+    chance: 0.35
+    droppedItem: NCStreetSynthcoke
 
 - type: entity
   parent: NCMobHumanGangTygerClawsBase
@@ -61,6 +65,10 @@
     retreatStress: 4
     breakStress: 7
     surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugBlackLace
+    chance: 0.5
+    droppedItem: NCStreetBlackLace
 
 - type: entity
   parent: NCMobHumanGangMaelstromBase
@@ -102,6 +110,10 @@
     retreatStress: 3
     breakStress: 5
     surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugBoost
+    chance: 0.35
+    droppedItem: NCStreetBoost
 
 - type: entity
   parent: NCMobHumanGangValentinosBase
@@ -143,6 +155,10 @@
     retreatStress: 2
     breakStress: 4
     surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugGlitter
+    chance: 0.3
+    droppedItem: NCStreetGlitter
 
 - type: entity
   parent: NCMobHumanGangBozosBase
@@ -225,6 +241,10 @@
     retreatStress: 3
     breakStress: 6
     surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugBlueGlass
+    chance: 0.3
+    droppedItem: NCStreetBlueGlass
 
 - type: entity
   parent: NCMobHumanGangPhilharmonicVampyresBase
@@ -266,6 +286,9 @@
     retreatStress: 3
     breakStress: 6
     surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugCombatStimulant
+    chance: 0.3
 
 - type: entity
   parent: NCMobHumanSecurityMilitechBase
@@ -300,6 +323,9 @@
     retreatStress: 2
     breakStress: 5
     surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugReflexBooster
+    chance: 0.3
 
 - type: entity
   parent: NCMobHumanSecurityBiotechnicaBase
@@ -357,6 +383,10 @@
     retreatStress: 2
     breakStress: 4
     surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugSmash
+    chance: 0.35
+    droppedItem: NCStreetSmash
 
 - type: entity
   parent: NCMobHumanGangScavengersBase
@@ -404,6 +434,9 @@
   - type: HTN
     rootTask:
       task: SimpleHumanoidHostileCompound
+  - type: NCCombatDose
+    drug: NCDrugReflexBooster
+    chance: 0.3
 
 - type: entity
   parent: NCMobHumanSecurityMedicalTechnologiesBase

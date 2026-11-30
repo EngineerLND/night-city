@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Medical.Anatomy;
 using Content.Shared.Chemistry.Reagent;
 using Robust.Shared.Prototypes;
 
@@ -23,7 +24,7 @@ public sealed partial class NCPharmaIngredientPrototype : IPrototype
     [DataField(required: true)]
     public ProtoId<ReagentPrototype> Reagent { get; private set; }
 
-    /// <summary>What the ingredient does: one of Analgesic, Sedative, Stimulant, Antibiotic, Immunosuppressant, Antitoxin. Empty for a neutraliser.</summary>
+    /// <summary>What the ingredient does: the name of a drug category it pulls towards. Empty for a neutraliser.</summary>
     [DataField]
     public string Category { get; private set; } = string.Empty;
 
@@ -42,4 +43,12 @@ public sealed partial class NCPharmaIngredientPrototype : IPrototype
     /// <summary>The dependence it leaves behind, if any.</summary>
     [DataField]
     public string? Dependence { get; private set; }
+
+    /// <summary>For a poison: the organ function it destroys.</summary>
+    [DataField]
+    public NCOrganFunctionType? Organ { get; private set; }
+
+    /// <summary>For a high: how it colours its user's sight.</summary>
+    [DataField]
+    public NCDrugVisualEffect? Visual { get; private set; }
 }

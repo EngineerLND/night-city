@@ -35,6 +35,13 @@
     NCMissionHotZoneTechCrate: 800
     NCMissionMilitaryPrototype: 2000
     NCMissionCorporateFiles: 700
+    # rare research stock (supply and black market only)
+    NCPharmaNeuropeptideVial: 260
+    NCPharmaSynapticBufferVial: 240
+    NCPharmaNaniteSuspensionVial: 300
+    NCPharmaAdrenalStackVial: 320
+    NCPharmaHemoglobinPolymerVial: 220
+    NCPharmaGrowthFactorVial: 280
     # Hope Reborn loot
     NCLootRipperSalvage: 800
     NCLootRocklinPartsBin: 800

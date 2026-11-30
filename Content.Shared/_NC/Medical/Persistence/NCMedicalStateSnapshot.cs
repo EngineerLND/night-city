@@ -362,6 +362,8 @@ public sealed partial class NCWoundRecordSnapshot
     [DataField] public NCBleedKind PrimaryBleedKind;
     [DataField] public float LocalAnalgesia;
     [DataField] public float LocalHemostasis;
+    [DataField] public float Clot;
+    [DataField] public float InternalClot;
     [DataField] public TimeSpan LocalRemaining;
     [DataField] public float Pain;
     [DataField] public float InitialPain;

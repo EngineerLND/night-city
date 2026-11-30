@@ -100,6 +100,21 @@
     amount: 2
     price: 160
     category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaNeuropeptideVial
+    price: 280
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaSynapticBufferVial
+    price: 260
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaNaniteSuspensionVial
+    price: 320
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaHemoglobinPolymerVial
+    price: 240
+    category: nc-corp-supply-category-pharma-reagents
+  - item: NCPharmaGrowthFactorVial
+    price: 300
+    category: nc-corp-supply-category-pharma-reagents
   - item: NCPharmaNutrientJug
     price: 80
     category: nc-corp-supply-category-pharma-reagents

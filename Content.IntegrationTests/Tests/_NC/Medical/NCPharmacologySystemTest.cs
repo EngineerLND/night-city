@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -125,6 +126,35 @@ public sealed class NCPharmacologySystemTest : GameTest
                 _prototypes.TryIndex<NCCyberwareRepairProfilePrototype>(coolantBridge.ServiceProfile, out _),
                 Is.True);
         });
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void StreetDrugsColourTheWorldAndPushTheBody()
+    {
+        var user = SSpawn(HumanMob);
+        _pharmacology.ApplyDose(user, "NCDrugBlackLace", 5f);
+
+        var visuals = SComp<NCDrugVisualsComponent>(user);
+        var enhancement = SComp<NCDrugEnhancementComponent>(user);
+        Assert.Multiple(() =>
+        {
+            Assert.That(visuals.Intensities.GetValueOrDefault(NCDrugVisualEffect.TintRed), Is.GreaterThan(0.3f),
+                "Black Lace paints the world red");
+            Assert.That(visuals.Intensities.GetValueOrDefault(NCDrugVisualEffect.Pulse), Is.GreaterThan(0.3f));
+            Assert.That(enhancement.MovementSpeed, Is.GreaterThan(1.15f));
+            Assert.That(enhancement.IncomingTrauma, Is.LessThan(0.9f));
+            Assert.That(_pharmacology.GetEffects(user).HumanityLossPerSecond, Is.GreaterThan(0f), "and eats humanity");
+            Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>("NCDrugBlackLace")),
+                Is.EqualTo(4));
+        });
+
+        var pack = SSpawn("NCStreetBlueGlass");
+        Assert.That(SComp<Content.Shared._NC.Medical.Pharmacology.Batch.NCPharmaContainerComponent>(pack).Doses,
+            Is.GreaterThan(0), "a street pack comes filled");
+
+        SEntMan.DeleteEntity(user);
+        SEntMan.DeleteEntity(pack);
     }
 
     [Test]

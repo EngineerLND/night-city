@@ -575,6 +575,7 @@
   - spawn: NCMobPrisonerLago
   - spawn: NCMobPrisonerDustbunny
   - spawn: NCLootPreWarConsole
+  - spawn: NCLootResearchSampleCase
   - spawn: NCLootNaniteIncubator
   - spawn: NCLootRipperSalvage
     count: 6

@@ -306,4 +306,25 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     /// </summary>
     [DataField]
     public Dictionary<Content.Shared._NC.Medical.Anatomy.NCOrganFunctionType, float> OrganToxicityPerSecondAtTherapeutic { get; private set; } = new();
+
+    // What the user sees and hears. Street compounds live on these.
+
+    /// <summary>How strongly each visual effect shows at the therapeutic concentration, 0 to 1.</summary>
+    [DataField]
+    public Dictionary<NCDrugVisualEffect, float> VisualsAtTherapeutic { get; private set; } = new();
+
+    /// <summary>How many times a minute each hallucination strikes at the therapeutic concentration.</summary>
+    [DataField]
+    public Dictionary<NCDrugHallucination, float> HallucinationsPerMinuteAtTherapeutic { get; private set; } = new();
+
+    /// <summary>
+    /// A service agent the dose hands straight to the body's cyberware, such as coolant. It acts once, when the dose
+    /// goes in, the way the agent's own reagent does.
+    /// </summary>
+    [DataField]
+    public ProtoId<Content.Shared._NC.Medical.Cyberware.NCCyberwareRepairProfilePrototype>? CyberwareServiceAgent { get; private set; }
+
+    /// <summary>Units of <see cref="CyberwareServiceAgent"/> delivered per unit of concentration dosed.</summary>
+    [DataField]
+    public float CyberwareServiceUnitsPerConcentration { get; private set; }
 }

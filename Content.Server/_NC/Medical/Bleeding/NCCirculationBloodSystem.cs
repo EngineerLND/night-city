@@ -207,6 +207,59 @@ public sealed partial class NCCirculationBloodSystem : EntitySystem
     }
 
     /// <summary>
+    /// NC: the body slowly makes back lost blood, up to its nominal volume, while it is alive and barely
+    /// bleeding. Returns the volume made.
+    /// </summary>
+    public float Regenerate(EntityUid body, TimeSpan elapsed, float bleedingRate)
+    {
+        if (elapsed <= TimeSpan.Zero ||
+            !TryGetContext(body, out var circulation, out var profile, out var upstream) ||
+            !float.IsFinite(profile.BloodRegenerationPerSecond) || profile.BloodRegenerationPerSecond <= 0f ||
+            !float.IsFinite(bleedingRate) || bleedingRate > profile.BloodRegenerationMaximumBleeding ||
+            circulation.Perfusion < profile.BloodRegenerationMinimumPerfusion ||
+            circulation.BloodVolume >= profile.NominalBloodVolume)
+        {
+            return 0f;
+        }
+
+        var previous = MathF.Max(0f, circulation.BloodVolume);
+        var made = MathF.Min(profile.NominalBloodVolume - previous,
+            profile.BloodRegenerationPerSecond * (float) elapsed.TotalSeconds);
+        if (made <= 0f)
+            return 0f;
+
+        circulation.BloodVolume = previous + made;
+        if (!SynchronizeSolution(body, circulation, profile, upstream))
+        {
+            circulation.BloodVolume = previous;
+            SynchronizeSolution(body, circulation, profile, upstream);
+            return 0f;
+        }
+
+        circulation.EffectiveCirculatingVolume = MathF.Max(
+            circulation.EffectiveCirculatingVolume,
+            circulation.BloodVolume);
+        _medicalBodies.TryMarkDirty(
+            body,
+            NCMedicalDirtyDomains.Vascular |
+            NCMedicalDirtyDomains.OrganFunction |
+            NCMedicalDirtyDomains.Consciousness |
+            NCMedicalDirtyDomains.Diagnostics |
+            NCMedicalDirtyDomains.Persistence,
+            true);
+        return made;
+    }
+
+    /// <summary>NC: whether the body still has blood to make back.</summary>
+    public bool NeedsRegeneration(EntityUid body)
+    {
+        return TryGetContext(body, out var circulation, out var profile, out _) &&
+               profile.BloodRegenerationPerSecond > 0f &&
+               circulation.BloodVolume < profile.NominalBloodVolume &&
+               circulation.Perfusion >= profile.BloodRegenerationMinimumPerfusion;
+    }
+
+    /// <summary>
     /// Draws blood from a donor into a collection bag. The donor must keep at least the given share of the
     /// nominal volume, so donation can never be used to bleed someone out.
     /// </summary>

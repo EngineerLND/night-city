@@ -42,8 +42,10 @@ public static class NCCompoundGenerator
     /// </summary>
     public static string FeedstockFor(string category) => category switch
     {
-        "Antibiotic" => "NCFeedstockMicrobial",
-        "Immunosuppressant" or "Antitoxin" => "NCFeedstockImmune",
+        "Antibiotic" or "Toxicant" => "NCFeedstockMicrobial",
+        "Immunosuppressant" or "Antitoxin" or "Regenerative" => "NCFeedstockImmune",
+        "Procoagulant" or "Anticoagulant" or "SyntheticOxygenCarrier" or "CyberwareService" => "NCFeedstockHemato",
+        "Vasopressor" or "Vasodilator" or "Antiarrhythmic" or "RespiratoryStimulant" or "CombatStimulant" => "NCFeedstockCardio",
         _ => "NCFeedstockNeuro",
     };
 

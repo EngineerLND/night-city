@@ -29,6 +29,7 @@
   storage:
     back:
     - WantedListCartridge
+    - NCDoorRam
     belt:
     - Handcuffs
     - Handcuffs

@@ -61,3 +61,8 @@
   id: NCPharmaBuildGuide
   name: guide-entry-nc-pharma-build
   text: "/ServerInfo/Guidebook/_NC/Medical/Pharma/Build.xml"
+
+- type: guideEntry
+  id: NCPharmaAdvancedGuide
+  name: guide-entry-nc-pharma-advanced
+  text: "/ServerInfo/Guidebook/_NC/Medical/Pharma/Advanced.xml"

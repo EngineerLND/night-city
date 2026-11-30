@@ -13,7 +13,7 @@
   - type: Clothing
     sprite: _NC/Clothing/OuterClothing/Hardsuits/militech_hardsuit.rsi
   - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHatMilitechCap
+    clothingPrototype: NCMilitechStandardHelmet
   - type: NCArmor
     profile: NCArmorPlateCarrier
 

@@ -17,15 +17,15 @@
 - type: startingGear
   id: MilitechRiggerGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackEngineering
-    shoes: ClothingShoesBootsWork
-    head: ClothingHeadHatMilitechCap
+    jumpsuit: NCMilitechStandardJumpsuit
+    back: NCMilitechBackpack
+    shoes: NCMilitechBoots
+    head: NCMilitechTechHelmet
     eyes: ClothingEyesGlassesMeson
-    gloves: ClothingHandsGlovesColorYellow
+    gloves: NCMilitechInsulatedGloves
     id: MilitechRiggerPDA
     ears: ClothingHeadsetEngineering
-    belt: ClothingBeltUtilityFilled
+    belt: NCMilitechTechBeltFilled
   storage:
     back:
     - LogProbeCartridge

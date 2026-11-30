@@ -445,3 +445,85 @@
   baseStability: 0.8
   reaction: NCPharmaReactionStable
   regulatoryStatus: Controlled
+
+# --- Implant coolant and the mind --------------------------------------------------------------------------
+# The coolant flushes heat out of the hottest implants the moment it goes in. The neural compounds are the
+# hardest clinical work a laboratory does: they need catalyst, and the combined support a stabilizer too.
+
+- type: ncDrugProfile
+  id: NCDrugCyberwareCoolant
+  category: CyberwareService
+  tier: 2
+  feedstock: NCFeedstockHemato
+  overdose:
+    respiratory: 0.6
+    cardiac: 1.2
+    neurological: 0.8
+    shock: 0.8
+    hepatic: 0.6
+    renal: 1.4
+  maximumConcentration: 20
+  removalConcentration: 0.05
+  minimumEffectiveConcentration: 0.5
+  therapeuticConcentration: 5
+  toxicConcentration: 12
+  clearancePerSecond: 0.05
+  baselineClearanceFraction: 0.2
+  liverClearanceFraction: 0.3
+  kidneyClearanceFraction: 0.5
+  heartRateDeltaAtTherapeutic: -3
+  cyberwareServiceAgent: NCCoolantServiceAgent
+  cyberwareServiceUnitsPerConcentration: 0.6
+  overdoseBurdenPerSecondAtMaximum: 0.6
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaCyberwareCoolant
+  name: nc-pharma-formula-cyberware-coolant
+  description: nc-pharma-formula-cyberware-coolant-desc
+  version: 1
+  compound: NCDrugCyberwareCoolant
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 5
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.85
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: FreeSale
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaNeuralStabilizer
+  name: nc-pharma-formula-neural-stabilizer
+  description: nc-pharma-formula-neural-stabilizer-desc
+  version: 1
+  compound: NCDrugNeuralStabilizer
+  deliveryForm: NCPharmaDeliveryAutoinjector
+  targetConcentration: 4
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.8
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: Prescription
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaNeuralRestorative
+  name: nc-pharma-formula-neural-restorative
+  description: nc-pharma-formula-neural-restorative-desc
+  version: 1
+  compound: NCDrugNeuralRestorative
+  deliveryForm: NCPharmaDeliveryInfusion
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.8
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: ClinicalOnly
+
+- type: ncPharmaFormula
+  id: NCPharmaFormulaCombinedNeuralSupport
+  name: nc-pharma-formula-combined-neural-support
+  description: nc-pharma-formula-combined-neural-support-desc
+  version: 1
+  compound: NCDrugCombinedNeuralSupport
+  deliveryForm: NCPharmaDeliveryInfusion
+  targetConcentration: 6
+  defaultProductionProfile: NCPharmaProductionStandard
+  baseStability: 0.75
+  reaction: NCPharmaReactionStable
+  regulatoryStatus: ClinicalOnly

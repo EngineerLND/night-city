@@ -107,14 +107,14 @@
 - type: startingGear
   id: NCEventMilitechCommanderGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
+    jumpsuit: NCMilitechCommandJumpsuit
     back: ClothingBackpackDuffelSecurity
-    shoes: ClothingShoesBootsJack
-    head: ClothingHeadHatMilitechCap
+    shoes: NCMilitechBoots
+    head: NCMilitechCommandHelmet
     eyes: ClothingEyesGlassesSecurity
-    gloves: ClothingHandsGlovesCombat
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechCombatGloves
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
   storage:
     back:
     - NCMagazine9x19SMG
@@ -130,13 +130,14 @@
 - type: startingGear
   id: NCEventMilitechOperativeGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
+    jumpsuit: NCMilitechStandardJumpsuit
     back: ClothingBackpackSecurity
-    shoes: ClothingShoesBootsJack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesGlassesSecurity
-    gloves: ClothingHandsGlovesCombat
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechCombatGloves
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
+    head: NCMilitechStandardHelmet
   storage:
     back:
     - NCMagazine9x19SMG
@@ -152,14 +153,14 @@
 - type: startingGear
   id: NCEventMilitechBreacherGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
+    jumpsuit: NCMilitechStandardJumpsuit
     back: ClothingBackpackDuffelSecurity
-    shoes: ClothingShoesBootsJack
-    head: ClothingHeadHelmetBasic
+    shoes: NCMilitechBoots
+    head: NCMilitechStandardHelmet
     eyes: ClothingEyesGlassesSecurity
-    gloves: ClothingHandsGlovesCombat
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechCombatGloves
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
   storage:
     back:
     - NCMagazine12GaugeCrusher
@@ -175,13 +176,14 @@
 - type: startingGear
   id: NCEventMilitechCombatMedicGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
+    jumpsuit: NCMilitechMedicalJumpsuit
     back: ClothingBackpackMedical
-    shoes: ClothingShoesBootsJack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesHudMedical
-    gloves: ClothingHandsGlovesNitrile
-    belt: ClothingBeltMedicalFilled
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechMedicalGloves
+    belt: NCMilitechMedicalBeltFilled
+    armor: NCMilitechStandardVest
+    head: NCMilitechMedicalHelmet
   storage:
     back:
     - NCMagazine11mmPistol
@@ -196,13 +198,14 @@
 - type: startingGear
   id: NCEventMilitechTechnicianGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
+    jumpsuit: NCMilitechStandardJumpsuit
     back: ClothingBackpackEngineering
-    shoes: ClothingShoesBootsJack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesGlassesMeson
-    gloves: ClothingHandsGlovesColorYellow
-    belt: ClothingBeltUtilityFilled
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechInsulatedGloves
+    belt: NCMilitechTechBeltFilled
+    armor: NCMilitechStandardVest
+    head: NCMilitechTechHelmet
   storage:
     back:
     - NCMagazine9x19Pistol
