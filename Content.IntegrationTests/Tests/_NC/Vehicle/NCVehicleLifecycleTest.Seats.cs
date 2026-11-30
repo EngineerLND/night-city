@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -30,6 +31,44 @@ public sealed partial class NCVehicleLifecycleTest
             Assert.That(chassis.Seats.Values.Count(seat => seat.Driver), Is.EqualTo(1),
                 $"{chassis.ID} must have exactly one driver seat.");
         }
+    }
+
+    /// <summary>
+    /// Every passenger seat shares one name, and verbs are told apart by it, so the menu shows one passenger verb;
+    /// it must keep seating people until every passenger seat is taken.
+    /// </summary>
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void PassengerVerbFillsEveryPassengerSeat()
+    {
+        Server.System<SharedMapSystem>().CreateMap(out var map);
+        var car = SEntMan.SpawnEntity("NCVehicleNcpdResponse2045", new MapCoordinates(Vector2.Zero, map));
+        if (SEntMan.TryGetComponent<Content.Shared.Lock.LockComponent>(car, out var carLock) && carLock.Locked)
+            Server.System<Content.Shared.Lock.LockSystem>().Unlock(car, null, carLock);
+        var verbs = Server.System<Content.Shared.Verbs.SharedVerbSystem>();
+        var containers = Server.System<SharedContainerSystem>();
+        var seated = new HashSet<string>();
+        var people = new List<EntityUid>();
+        for (var i = 0; i < 3; i++)
+        {
+            var person = SEntMan.SpawnEntity("MobHuman", new MapCoordinates(new Vector2(1f, 0), map));
+            SEntMan.AddComponent<Robust.Shared.Player.ActorComponent>(person);
+            people.Add(person);
+            var passenger = verbs.GetLocalVerbs(car, person, typeof(Content.Shared.Verbs.AlternativeVerb))
+                .Where(verb => verb.TextLocalizationId == "nc-vehicle-seat-passenger")
+                .ToList();
+            Assert.That(passenger, Has.Count.EqualTo(1), "One passenger verb for every passenger seat.");
+            passenger[0].Act!();
+            Assert.That(SEntMan.TryGetComponent<NCVehicleOccupantComponent>(person, out var link), Is.True,
+                $"Passenger {i + 1} finds a free seat.");
+            Assert.That(seated.Add(link!.Seat), Is.True, "Each passenger takes a different seat.");
+            Assert.That(containers.TryGetContainer(car, "nc-vehicle-" + link.Seat, out var seat) && seat!.Contains(person));
+        }
+
+        Assert.That(seated, Does.Contain("passenger"), "The front passenger seat fills first.");
+        // Session-less actors must not outlive the test.
+        foreach (var person in people)
+            SEntMan.RemoveComponent<Robust.Shared.Player.ActorComponent>(person);
     }
 
     [Test]

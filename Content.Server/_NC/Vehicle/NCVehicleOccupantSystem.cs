@@ -97,12 +97,14 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         }
         if (!TryGetChassis(ent, out var chassis))
             return;
-        foreach (var (id, definition) in chassis!.Seats)
+        // Verbs are told apart by their localization key, so seats sharing a name (every passenger seat) would collapse
+        // into one verb bound to one seat. One verb per seat name takes whichever of those seats is free.
+        foreach (var group in chassis!.Seats.GroupBy(pair => pair.Value.Name))
         {
-            var seatId = id;
-            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString(definition.Name),
-                TextLocalizationId = definition.Name.Id,
-                Act = () => TryEnter(ent, user, seatId) });
+            var seatIds = group.Select(pair => pair.Key).ToArray();
+            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString(group.Key),
+                TextLocalizationId = group.Key.Id,
+                Act = () => TryEnterAny(ent, user, seatIds) });
         }
         AddForcedVerbs(ent, user, args);
     }
@@ -222,7 +224,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         seatId = string.Empty;
         if (!TryGetChassis(uid, out var chassis))
             return false;
-        foreach (var (id, definition) in chassis!.Seats.OrderBy(value => value.Key, StringComparer.Ordinal))
+        foreach (var (id, definition) in chassis!.Seats)
         {
             if (definition.Driver ||
                 !_containers.TryGetContainer(uid, "nc-vehicle-" + id, out var container) ||
@@ -260,6 +262,18 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
             TryComp<NCVehicleDriveComponent>(uid, out var drive) && (!definition.Driver || drive.Driver == null) &&
             _containers.TryGetContainer(uid, "nc-vehicle-" + seatId, out var container) && container.ContainedEntities.Count == 0 &&
             _interaction.InRangeUnobstructed(user, uid);
+    }
+
+    /// <summary>Takes the first of <paramref name="seatIds"/> the user can enter, in the chassis' seat order.</summary>
+    public bool TryEnterAny(EntityUid uid, EntityUid user, IReadOnlyList<string> seatIds)
+    {
+        foreach (var seatId in seatIds)
+        {
+            if (CanEnter(uid, user, seatId))
+                return TryEnter(uid, user, seatId);
+        }
+
+        return false;
     }
 
     public bool TryEnter(EntityUid uid, EntityUid user, string seatId = "driver")
