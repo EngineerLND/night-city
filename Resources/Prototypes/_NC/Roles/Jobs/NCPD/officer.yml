@@ -27,6 +27,8 @@
   storage:
     back:
     - WantedListCartridge
+    - NCEvidenceBag
+    - NCEvidenceBag
     belt:
     - Handcuffs
     - Handcuffs

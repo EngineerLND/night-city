@@ -16,6 +16,10 @@ public sealed partial class NCShopCatalogPrototype : IPrototype
 
     [DataField(required: true)]
     public List<NCShopEntry> Entries = new();
+
+    /// <summary>A licensed shop: the guns it sells are registered to the buyer, so NCPD can trace them.</summary>
+    [DataField]
+    public bool RegistersWeapons;
 }
 
 [DataDefinition]

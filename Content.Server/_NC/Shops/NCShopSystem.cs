@@ -30,6 +30,7 @@ public sealed partial class NCShopSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private NCBankSystem _bank = default!;
+    [Dependency] private Content.Server._NC.Forensics.NCBallisticsSystem _ballistics = default!;
 
     private readonly Dictionary<EntityUid, int[]> _stock = new();
 
@@ -98,21 +99,23 @@ public sealed partial class NCShopSystem : EntitySystem
         }
 
         stock[index]--;
-        Dispense(shop, user, entry.Item);
+        var goods = Dispense(shop, user, entry.Item);
+        if (catalog.RegistersWeapons)
+            _ballistics.TryRegister(goods, Name(user), Loc.GetString(catalog.Name));
         return true;
     }
 
-    private void Dispense(EntityUid shop, EntityUid user, EntProtoId item)
+    private EntityUid Dispense(EntityUid shop, EntityUid user, EntProtoId item)
     {
         var prototype = _prototypes.Index(item);
         if (prototype.TryGetComponent<ItemComponent>(out _, _factory))
         {
             var goods = Spawn(item, Transform(user).Coordinates);
             _hands.TryPickupAnyHand(user, goods);
-            return;
+            return goods;
         }
 
-        Spawn(item, GetPickupSpot(shop));
+        return Spawn(item, GetPickupSpot(shop));
     }
 
     /// <summary>The nearest pickup point, or the tile in front of the machine.</summary>

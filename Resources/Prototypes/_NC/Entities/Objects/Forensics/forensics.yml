@@ -1,0 +1,131 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# NCPD investigation kit: evidence bags with a chain-of-custody seal, the evidence locker, GPS trackers with their
+# receiver, and the bug sweeper that finds them. Civilian trackers and sweepers are sold on the black market.
+
+- type: entity
+  parent: BaseItem
+  id: NCEvidenceBag
+  name: evidence bag
+  description: A clear zip-lock bag with a custody label. The first thing put in seals it; take it out and the seal is gone for good.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Forensics/evidence_bag.rsi
+    layers:
+    - state: icon
+      map: [ "enum.NCEvidenceBagVisuals.State" ]
+  - type: Item
+    size: Normal
+    sprite: _NC/Objects/Forensics/evidence_bag.rsi
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    maxItemSize: Normal
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: NCEvidenceBag
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NCEvidenceBagVisuals.State:
+        enum.NCEvidenceBagVisuals.State:
+          Open: { state: icon }
+          Sealed: { state: sealed }
+          Broken: { state: broken }
+  - type: StaticPrice
+    price: 5
+
+- type: entity
+  parent: BoxCardboard
+  id: NCBoxEvidenceBags
+  name: evidence bag box
+  description: A box of NCPD evidence bags.
+  components:
+  - type: Item
+    shape:
+    - 0,0,1,1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase:
+        id: NCEvidenceBag
+        amount: 6
+  - type: Sprite
+    layers:
+    - state: box_security
+
+- type: entity
+  parent: LockerEvidence
+  id: NCLockerEvidenceNCPD
+  name: NCPD evidence locker
+  description: Sealed bags go in here and stay in here. Only NCPD cards open it.
+  components:
+  - type: AccessReader
+    access: [ [ "NCPD_Patrol" ] ]
+
+- type: entity
+  parent: BaseItem
+  id: NCGpsTracker
+  name: GPS tracker
+  description: A magnetic puck with a stub antenna. Stick it on someone or their car, pair a receiver with it, and you know where they are.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Forensics/gps_tracker.rsi
+    layers:
+    - state: icon
+    - state: led
+      shader: unshaded
+  - type: Item
+    size: Tiny
+    sprite: _NC/Objects/Forensics/gps_tracker.rsi
+  - type: NCGpsTracker
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: NCGpsTracker
+  id: NCGpsTrackerPolice
+  name: NCPD GPS tracker
+  description: An NCPD-issue magnetic tracker. Besides paired receivers it reports to the precinct monitoring console, coverage or not.
+  components:
+  - type: NCGpsTracker
+    police: true
+
+- type: entity
+  parent: BaseItem
+  id: NCGpsReceiver
+  name: GPS receiver
+  description: A handheld receiver. Touch a tracker to it to pair it; look at the screen to see where each paired tracker is.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/gps.rsi
+    layers:
+    - state: icon
+    - state: active
+  - type: Item
+    size: Small
+    sprite: Objects/Devices/gps.rsi
+  - type: NCGpsReceiver
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: BaseItem
+  id: NCBugSweeper
+  name: bug sweeper
+  description: A radio-frequency wand. Run it over a person or a vehicle and it finds what is hidden on them that transmits.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Forensics/bug_sweeper.rsi
+    layers:
+    - state: icon
+    - state: screen
+      shader: unshaded
+  - type: Item
+    size: Small
+    sprite: _NC/Objects/Forensics/bug_sweeper.rsi
+  - type: NCBugSweeper
+  - type: StaticPrice
+    price: 200

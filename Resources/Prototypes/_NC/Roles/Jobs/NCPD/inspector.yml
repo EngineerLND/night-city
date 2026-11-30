@@ -33,6 +33,11 @@
     - ForensicScanner
     - WantedListCartridge
     - LogProbeCartridge
+    - NCBoxEvidenceBags
+    - NCGpsTrackerPolice
+    - NCGpsTrackerPolice
+    - NCGpsReceiver
+    - NCBugSweeper
     belt:
     - Handcuffs
     - Handcuffs
