@@ -37,6 +37,14 @@ public static class NCMissionText
         return true;
     }
 
+    /// <summary>Minutes and seconds, never below zero.</summary>
+    public static string Clock(TimeSpan left)
+    {
+        if (left < TimeSpan.Zero)
+            left = TimeSpan.Zero;
+        return $"{(int) left.TotalMinutes:00}:{left.Seconds:00}";
+    }
+
     public static string TimeLeft(TimeSpan left)
     {
         if (left < TimeSpan.Zero)

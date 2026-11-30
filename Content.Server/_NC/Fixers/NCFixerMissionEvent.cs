@@ -45,3 +45,10 @@ public sealed class NCFixerCollectStoryOffersEvent(ProtoId<NCFixerPrototype> fix
     public readonly EntityUid User = user;
     public readonly List<NCFixerStoryOffer> Offers = new();
 }
+
+/// <summary>Raised when a player opens a fixer's window, after the window has its state.</summary>
+public sealed class NCFixerOpenedEvent(Entity<NCFixerComponent> fixer, EntityUid user) : EntityEventArgs
+{
+    public readonly Entity<NCFixerComponent> Fixer = fixer;
+    public readonly EntityUid User = user;
+}

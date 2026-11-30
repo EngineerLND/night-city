@@ -32,6 +32,12 @@ public sealed partial class NCFixerWindow : FancyWindow
         CollectButton.OnPressed += _ => OnCollect?.Invoke();
     }
 
+    /// <summary>The fixer whose window this is, drawn beside its greeting.</summary>
+    public void SetFixer(EntityUid fixer)
+    {
+        PortraitView.SetEntity(fixer);
+    }
+
     public void UpdateState(NCFixerUiState state)
     {
         if (!_prototypes.TryIndex(state.Fixer, out var fixer))

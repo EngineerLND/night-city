@@ -69,8 +69,16 @@ public sealed class NCFixerMissionTest : GameTest
 
                 if (mission.Terminal != null)
                     Assert.That(mission.Kind, Is.EqualTo(NCFixerMissionKind.Retrieval), mission.ID);
+                // Goods the fixer hands over go somewhere else: to a buyer at a dead drop marker, or to another
+                // fixer's drop (one fixer sending the taker to another, as Feng does with Marianne).
                 if (mission.ItemFromFixer)
-                    Assert.That(mission.Kind == NCFixerMissionKind.Delivery && mission.DropAtMarker, mission.ID);
+                {
+                    Assert.That(mission.Kind, Is.EqualTo(NCFixerMissionKind.Delivery), mission.ID);
+                    Assert.That(mission.DropAtMarker || mission.DropFixer is { } other && other != mission.Fixer,
+                        $"{mission.ID} hands goods over but has nowhere else to take them");
+                    if (mission.DropFixer is { } dropFixer)
+                        Assert.That(SProtoMan.HasIndex(dropFixer), mission.ID);
+                }
             }
         });
     }
@@ -311,15 +319,22 @@ public sealed class NCFixerMissionTest : GameTest
     }
 
     /// <summary>Guards warn an unarmed visitor and turn hostile, as a group, on someone holding a weapon.</summary>
+    /// <summary>
+    /// Guards act on the visitor's standing with their faction: a neutral stranger walks by, a neutral one with a
+    /// drawn gun is warned, a wary one is warned on approach, and a wary one with a gun has the whole group on them.
+    /// </summary>
     [Test]
     public async Task GuardsWarnFirstAndFightArmedVisitors()
     {
         var missions = Server.System<NCFixerMissionSystem>();
         var reputation = Server.System<NCStreetReputationSystem>();
+        var standing = Server.System<Content.Server._NC.Factions.NCFactionStandingSystem>();
         var hands = Server.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
         var map = await Pair.CreateTestMap();
-        EntityUid visitor = default;
-        EntityUid armed = default;
+        EntityUid stranger = default;
+        EntityUid wary = default;
+        EntityUid armedStranger = default;
+        EntityUid armedWary = default;
         List<EntityUid> guards = new();
 
         await Server.WaitAssertion(() =>
@@ -337,10 +352,18 @@ public sealed class NCFixerMissionTest : GameTest
             Assert.That(guards, Is.Not.Empty);
 
             var post = SEntMan.GetComponent<TransformComponent>(guards[0]).Coordinates;
-            (visitor, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(0, 3)), 900004);
-            (armed, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(0, -3)), 900005);
-            var gun = SEntMan.SpawnEntity("NCWeaponPistolStreetmaster", SEntMan.GetComponent<TransformComponent>(armed).Coordinates);
-            Assert.That(hands.TryPickupAnyHand(armed, gun), Is.True);
+            (stranger, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(0, 3)), 900004);
+            (wary, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(0, -3)), 900005);
+            (armedStranger, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(3, 0)), 900006);
+            (armedWary, _) = SpawnWorker(post.Offset(new System.Numerics.Vector2(-3, 0)), 900007);
+            standing.ChangeStanding(wary, "TygerClaws", -40, ripple: false);
+            standing.ChangeStanding(armedWary, "TygerClaws", -40, ripple: false);
+
+            foreach (var holder in new[] { armedStranger, armedWary })
+            {
+                var gun = SEntMan.SpawnEntity("NCWeaponPistolStreetmaster", SEntMan.GetComponent<TransformComponent>(holder).Coordinates);
+                Assert.That(hands.TryPickupAnyHand(holder, gun), Is.True);
+            }
         });
 
         await Pair.RunSeconds(1);
@@ -348,10 +371,20 @@ public sealed class NCFixerMissionTest : GameTest
         await Server.WaitAssertion(() =>
         {
             var guard = SEntMan.GetComponent<NCMissionGuardComponent>(guards[0]);
-            Assert.That(guard.Warned.ContainsKey(visitor), "The unarmed visitor is warned.");
-            Assert.That(guard.Hostile.Contains(visitor), Is.False, "Not attacked yet.");
+            Assert.Multiple(() =>
+            {
+                Assert.That(guard.Warned.ContainsKey(stranger), Is.False, "A neutral stranger with empty hands walks by.");
+                Assert.That(guard.Warned.ContainsKey(wary), "A wary visitor is warned on approach.");
+                Assert.That(guard.Hostile.Contains(wary), Is.False, "Warned, not attacked yet.");
+                Assert.That(guard.Warned.ContainsKey(armedStranger), "A drawn gun gets a neutral stranger warned.");
+                Assert.That(guard.Hostile.Contains(armedStranger), Is.False, "Before the guard's patience runs out.");
+            });
+
             foreach (var uid in guards)
-                Assert.That(SEntMan.GetComponent<NCMissionGuardComponent>(uid).Hostile.Contains(armed), "The whole group turns on the armed visitor.");
+            {
+                Assert.That(SEntMan.GetComponent<NCMissionGuardComponent>(uid).Hostile.Contains(armedWary),
+                    "The whole group turns on an armed visitor they already distrust.");
+            }
         });
     }
 

@@ -4,10 +4,13 @@
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       x:Class="Content.Client._NC.Fixers.NCMissionInfoWindow"
                       Title="{Loc 'nc-mission-info-title'}"
-                      SetSize="460 380"
+                      SetSize="480 460"
                       MinSize="360 240">
     <ScrollContainer Margin="10" VerticalExpand="True" HScrollEnabled="False">
         <BoxContainer Orientation="Vertical" SeparationOverride="6" HorizontalExpand="True">
+            <!-- Stories under way: the chapter at hand and what to do now. -->
+            <BoxContainer Name="StoryContainer" Orientation="Vertical" SeparationOverride="4" Visible="False" />
+            <PanelContainer Name="StoryDivider" StyleClasses="LowDivider" Visible="False" />
             <Label Name="NameLabel" StyleClasses="LabelHeading" />
             <Label Name="KindLabel" FontColorOverride="#FF2A8A" />
             <Label Name="TierLabel" />

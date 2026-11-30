@@ -372,6 +372,39 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         return null;
     }
 
+    /// <summary>The job a character is working now, alone or in a crew, and how far it is.</summary>
+    public bool TryGetCurrentMission(
+        int profileId,
+        out ProtoId<NCFixerMissionPrototype> mission,
+        out NCFixerMissionStatus status)
+    {
+        mission = default;
+        status = default;
+        if (!TryGetMission(profileId, out var active))
+            return false;
+
+        mission = active.Mission;
+        status = active.Status;
+        return true;
+    }
+
+    /// <summary>The fixer of this prototype standing on the map, if any.</summary>
+    public Entity<NCFixerComponent>? FindFixer(ProtoId<NCFixerPrototype> fixer)
+    {
+        var query = EntityQueryEnumerator<NCFixerComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (component.Fixer == fixer)
+                return (uid, component);
+        }
+
+        return null;
+    }
+
+    /// <summary>Where a fixer stands, named through the city atlas.</summary>
+    public NCMissionPlace? DescribeFixer(ProtoId<NCFixerPrototype> fixer) =>
+        FindFixer(fixer) is { } found ? Describe(found.Owner) : null;
+
     private NCMissionPlace? Describe(EntityUid? place)
     {
         if (place is not { } uid || Deleted(uid) || !_mapCoordinates.TryGetCoordinates(uid, out var coordinates))
@@ -1049,6 +1082,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         var greetings = _prototypes.Index(ent.Comp.Fixer).Greetings.Count;
         _greetings[ent.Owner] = greetings > 0 ? _random.Next(greetings) : 0;
         UpdateUi(ent);
+        RaiseLocalEvent(new NCFixerOpenedEvent(ent, args.Actor));
     }
 
     public void UpdateUi(Entity<NCFixerComponent> ent)

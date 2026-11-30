@@ -14,6 +14,7 @@ public sealed class NCFixerBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
     {
         base.Open();
         _window = this.CreateWindow<NCFixerWindow>();
+        _window.SetFixer(Owner);
         _window.OnAccept += slot => SendMessage(new NCFixerAcceptMessage(slot));
         _window.OnAcceptStory += (story, chapter, option) => SendMessage(new NCFixerAcceptStoryMessage(story, chapter, option));
         _window.OnInvite += target => SendMessage(new NCFixerInviteMessage(target));
