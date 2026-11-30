@@ -1,0 +1,33 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original pixel art for Night City 2045: massive EMP battery, charged and spent.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "spent"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "spent-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "spent-inhand-right",
+            "directions": 4
+        }
+    ]
+}

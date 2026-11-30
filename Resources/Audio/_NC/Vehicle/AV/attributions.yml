@@ -9,3 +9,12 @@
   copyright: "Ducted lift fans, turbine, touchdown, 30 mm cannon, crash and stall alarm synthesized from scratch for Night City 2045, 2026."
   license: CC-BY-SA-3.0
   source: https://github.com/NightCity2045/night-city
+
+- files:
+  - av_emp_charge.ogg
+  - av_emp_pulse.ogg
+  - av_emp_burnout.ogg
+  - av_emp_powerdown.ogg
+  copyright: "Anti-AV EMP emitter charge and pulse, electronics burnout and AV power-down synthesized from scratch for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city

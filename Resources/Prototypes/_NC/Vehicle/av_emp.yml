@@ -1,0 +1,155 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Portable anti-AV EMP emitter: bolt it down, load a massive battery and switch it on. It locks onto any AV flying
+# within 30 tiles (on its level or up to three above), charges and burns out the AV's electronics, so it falls.
+# Every pulse spends the battery. Sold on the black market and printed at the weapon fabricator.
+
+- type: Tag
+  id: NCAVEmpBattery
+
+- type: entity
+  parent: BaseItem
+  id: NCAVEmpEmitter
+  name: anti-AV EMP emitter
+  description: A portable pulse emitter that burns out an AV's electronics. Bolt it down with a wrench, load a massive battery and switch it on; it fires by itself at any AV that flies within range.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Vehicle/av_emp_emitter.rsi
+    noRot: true
+    layers:
+    - state: base
+    - state: battery
+      map: [ "enum.NCAVEmpEmitterVisuals.Battery" ]
+    - state: lights-armed
+      map: [ "enum.NCAVEmpEmitterVisuals.State" ]
+      shader: unshaded
+      visible: false
+  - type: Item
+    size: Huge
+    sprite: _NC/Objects/Vehicle/av_emp_emitter.rsi
+  - type: MultiHandedItem
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.NCAVEmpEmitterVisuals.Battery:
+        enum.NCAVEmpEmitterVisuals.Battery:
+          True: { visible: true }
+          False: { visible: false }
+      enum.NCAVEmpEmitterVisuals.State:
+        enum.NCAVEmpEmitterVisuals.State:
+          Off: { visible: false }
+          NoBattery: { visible: true, state: lights-nobattery }
+          Armed: { visible: true, state: lights-armed }
+          Charging: { visible: true, state: lights-charging }
+  - type: Anchorable
+  - type: NCAVEmpEmitter
+  - type: ItemSlots
+    slots:
+      battery:
+        name: nc-av-emp-battery-slot
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        whitelist:
+          tags: [ NCAVEmpBattery ]
+        whitelistFailPopup: nc-av-emp-battery-whitelist-fail
+  - type: ContainerContainer
+    containers:
+      battery: !type:ContainerSlot
+  - type: PointLight
+    radius: 1.2
+    energy: 0.6
+    color: "#2AD9D0"
+  - type: StaticPrice
+    price: 14000
+
+- type: entity
+  parent: BaseItem
+  id: NCAVEmpBattery
+  name: massive EMP battery
+  description: A heavy capacitor bank for an anti-AV EMP emitter. One pulse drains it completely.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Vehicle/av_emp_battery.rsi
+    state: icon
+  - type: Item
+    size: Large
+    sprite: _NC/Objects/Vehicle/av_emp_battery.rsi
+  - type: Tag
+    tags:
+    - NCAVEmpBattery
+  - type: StaticPrice
+    price: 3000
+
+- type: entity
+  parent: BaseItem
+  id: NCAVEmpBatterySpent
+  name: spent EMP battery
+  description: A scorched capacitor bank, drained by an EMP pulse. Good only for scrap now.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Vehicle/av_emp_battery.rsi
+    state: spent
+  - type: Item
+    size: Large
+    sprite: _NC/Objects/Vehicle/av_emp_battery.rsi
+    heldPrefix: spent
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  id: NCAVEmpWave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _NC/Effects/av_emp_wave.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: flash
+      map: [ "enum.NCAVEmpWaveLayers.Flash" ]
+      shader: unshaded
+    - state: echo
+      map: [ "enum.NCAVEmpWaveLayers.Echo" ]
+      shader: unshaded
+      visible: false
+    - state: ring
+      map: [ "enum.NCAVEmpWaveLayers.Ring" ]
+      shader: unshaded
+      visible: false
+  - type: NCAVEmpWave
+  - type: PointLight
+    radius: 8
+    energy: 3
+    color: "#7FF6F0"
+  - type: LightFade
+    duration: 0.8
+  - type: TimedDespawn
+    lifetime: 1.8
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: NCAVEmpBurnout
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _NC/Effects/av_emp_burnout.rsi
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: burnout
+      shader: unshaded
+  - type: PointLight
+    radius: 1.6
+    energy: 2
+    color: "#9FF8FF"
+  - type: LightFade
+    duration: 0.5
+  - type: TimedDespawn
+    lifetime: 0.82
+  - type: Tag
+    tags:
+    - HideContextMenu
