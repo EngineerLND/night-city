@@ -22,11 +22,30 @@ public sealed partial class NCShopCatalogPrototype : IPrototype
     public bool RegistersWeapons;
 }
 
+/// <summary>A tab of a shop window: goods of one kind, shown in priority order.</summary>
+[Prototype("ncShopCategory")]
+public sealed partial class NCShopCategoryPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public LocId Name;
+
+    /// <summary>Lower comes first among a shop's tabs.</summary>
+    [DataField]
+    public int Priority;
+}
+
 [DataDefinition]
 public sealed partial class NCShopEntry
 {
     [DataField(required: true)]
     public EntProtoId Item;
+
+    /// <summary>The tab the line is shown under.</summary>
+    [DataField(required: true)]
+    public ProtoId<NCShopCategoryPrototype> Category;
 
     [DataField(required: true)]
     public int Price;

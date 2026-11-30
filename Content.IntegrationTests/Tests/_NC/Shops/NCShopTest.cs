@@ -36,8 +36,35 @@ public sealed class NCShopTest : GameTest
                     Assert.That(SProtoMan.HasIndex<EntityPrototype>(entry.Item), $"{catalog.ID}: {entry.Item}");
                     Assert.That(entry.Price, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
                     Assert.That(entry.Stock, Is.GreaterThan(0), $"{catalog.ID}: {entry.Item}");
+                    Assert.That(SProtoMan.HasIndex<NCShopCategoryPrototype>(entry.Category), $"{catalog.ID}: {entry.Item}");
                 }
             }
+        });
+    }
+
+    /// <summary>The shop window puts every line under the tab of its category, one tab per category sold.</summary>
+    [Test]
+    public async Task WindowShowsOneTabPerCategory()
+    {
+        await Client.WaitAssertion(() =>
+        {
+            var catalog = CProtoMan.Index<NCShopCatalogPrototype>("NCShopClothing");
+            var lines = catalog.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList();
+            var window = new Content.Client._NC.Shops.NCShopWindow();
+            window.UpdateState(new NCShopUiState(catalog.ID, true, 100000, lines));
+
+            var categories = catalog.Entries.Select(entry => entry.Category.Id).Distinct().Count();
+            Assert.That(categories, Is.GreaterThan(1));
+            Assert.That(window.Tabs.ChildCount, Is.EqualTo(categories));
+            Assert.That(window.Tabs.TabsVisible, Is.True);
+
+            // A shop that sells one kind of thing shows no tab bar.
+            var materials = CProtoMan.Index<NCShopCatalogPrototype>("NCShopMaterials");
+            window.UpdateState(new NCShopUiState(materials.ID, true, 100000,
+                materials.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList()));
+            Assert.That(window.Tabs.ChildCount, Is.EqualTo(1));
+            Assert.That(window.Tabs.TabsVisible, Is.False);
+            window.Close();
         });
     }
 

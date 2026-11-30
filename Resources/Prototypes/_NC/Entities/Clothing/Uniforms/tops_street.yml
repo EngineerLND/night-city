@@ -1,0 +1,823 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The Night City street collection: tops worn under a jacket (the jumpsuit slot). Neon trim is a separate
+# unshaded layer that can be switched off.
+- type: entity
+  abstract: true
+  parent: UnsensoredClothingUniformBase
+  id: NCClothingTopStreetBase
+  components:
+  - type: Clothing
+
+- type: entity
+  abstract: true
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetNeonBase
+  components:
+  - type: Appearance
+  - type: ItemToggle
+    activated: true
+    predictable: false
+    verbToggleOn: nc-street-clothing-lights-on
+    verbToggleOff: nc-street-clothing-lights-off
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING-light
+        shader: unshaded
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.2
+    energy: 0.6
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetNeonLogoTee
+  name: neon logo tee
+  description: A black tee with a glowing lightning logo on the chest.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/neon_logo_tee.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/neon_logo_tee.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetTiedyeTee
+  name: tie-dye tee
+  description: A loud tie-dye tee in pink, cyan and yellow.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/tiedye_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/tiedye_tee.rsi
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetStripedLongsleeve
+  name: striped longsleeve
+  description: A white longsleeve with black horizontal stripes.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/striped_longsleeve.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/striped_longsleeve.rsi
+  - type: StaticPrice
+    price: 27
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetCropTopPink
+  name: pink crop top
+  description: A short pink crop top that leaves the midriff bare.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/crop_top_pink.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/crop_top_pink.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetMeshLongsleeve
+  name: mesh longsleeve
+  description: A see-through black mesh longsleeve for the club.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/mesh_longsleeve.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/mesh_longsleeve.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetSmileyTee
+  name: glitch smiley tee
+  description: A yellow tee with a glitched smiley face.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/smiley_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/smiley_tee.rsi
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetHoloTank
+  name: holo tank top
+  description: A shimmering holographic tank top.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/holo_tank.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/holo_tank.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetBandTee
+  name: band tee
+  description: A faded tee from a band nobody remembers but everyone pretends to.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/band_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/band_tee.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetCyberHoodieTee
+  name: oversized tee
+  description: A baggy oversized tee with a cyan arrow print.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/cyber_hoodie_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/cyber_hoodie_tee.rsi
+  - type: StaticPrice
+    price: 27
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetLimeTank
+  name: lime tank top
+  description: A lime tank top with a glowing hem.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/lime_tank.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/lime_tank.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetTigerPrintShirt
+  name: tiger print shirt
+  description: A teal button-up shirt with a gold tiger print.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/tiger_print_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/tiger_print_shirt.rsi
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetSilkShirtGold
+  name: gold silk shirt
+  description: A gold silk shirt worn open at the neck.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/silk_shirt_gold.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/silk_shirt_gold.rsi
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetChromeVestTop
+  name: chained tank top
+  description: A black tank top hung with chains and bolts.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/chrome_vest_top.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/chrome_vest_top.rsi
+  - type: PointLight
+    color: "#FF3B3B"
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetClownStripeShirt
+  name: clown stripe shirt
+  description: A red-and-white striped shirt with a purple collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/clown_stripe_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/clown_stripe_shirt.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetLaceBlouse
+  name: black lace blouse
+  description: A black lace blouse with a high neck.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/lace_blouse.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/lace_blouse.rsi
+  - type: PointLight
+    color: "#FF3B3B"
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetScavWrapTop
+  name: scavenger wrap top
+  description: Strips of cloth and tape wrapped around the chest.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/scav_wrap_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/scav_wrap_top.rsi
+  - type: StaticPrice
+    price: 10
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetDenimShirt
+  name: denim shirt
+  description: A worn denim shirt with pearl snaps.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/denim_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/denim_shirt.rsi
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetRubberTank
+  name: rubber tank top
+  description: A tight black rubber tank top with lime trim.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/rubber_tank.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/rubber_tank.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetFlannelShirtRed
+  name: red flannel shirt
+  description: A red plaid flannel shirt, sleeves rolled.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/flannel_shirt_red.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/flannel_shirt_red.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetFlannelShirtGreen
+  name: green flannel shirt
+  description: A green plaid flannel shirt for the open road.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/flannel_shirt_green.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/flannel_shirt_green.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetHenleyTan
+  name: tan henley
+  description: A tan henley with three buttons at the neck.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/henley_tan.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/henley_tan.rsi
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetNomadTee
+  name: clan tee
+  description: A dusty tee with a clan sigil on the chest.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/nomad_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/nomad_tee.rsi
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetThermalShirt
+  name: thermal shirt
+  description: A waffle-knit thermal shirt, warm under anything.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/thermal_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/thermal_shirt.rsi
+  - type: StaticPrice
+    price: 25
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetWhiteDressShirt
+  name: white dress shirt
+  description: A crisp white dress shirt.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_dress_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_dress_shirt.rsi
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetBlueDressShirt
+  name: blue dress shirt
+  description: A pale blue dress shirt with a hidden placket.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/blue_dress_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/blue_dress_shirt.rsi
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetBlackTurtleneck
+  name: black turtleneck
+  description: A fine black turtleneck, standard issue for creative directors.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/black_turtleneck.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/black_turtleneck.rsi
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetWaistcoatShirt
+  name: shirt and waistcoat
+  description: A white shirt under a charcoal waistcoat.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/waistcoat_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/waistcoat_shirt.rsi
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetGlowTieShirt
+  name: shirt with glow tie
+  description: A grey shirt with a thin glowing tie.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/glow_tie_shirt.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/glow_tie_shirt.rsi
+  - type: PointLight
+    color: "#3B8BFF"
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetSilkBlouseTeal
+  name: teal silk blouse
+  description: A teal silk blouse with a soft drape.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/silk_blouse_teal.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/silk_blouse_teal.rsi
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetPoloNavy
+  name: navy polo
+  description: A navy polo with a small embroidered logo.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/polo_navy.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/polo_navy.rsi
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetOliveTee
+  name: olive drab tee
+  description: A plain olive drab tee.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/olive_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/olive_tee.rsi
+  - type: StaticPrice
+    price: 17
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetCamoTee
+  name: woodland camo tee
+  description: A tee in woodland camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/camo_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/camo_tee.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetCombatShirt
+  name: combat shirt
+  description: A combat shirt with camo sleeves and a grey torso.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/combat_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/combat_shirt.rsi
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetUrbanCamoTee
+  name: urban camo tee
+  description: A tee in grey urban camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/urban_camo_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/urban_camo_tee.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetBlackTacticalTee
+  name: tactical tee
+  description: A black tactical tee with shoulder pockets.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/black_tactical_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/black_tactical_tee.rsi
+  - type: StaticPrice
+    price: 27
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetDesertTee
+  name: desert tee
+  description: A sand-coloured tee in desert camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/desert_tee.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/desert_tee.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetDogTagTank
+  name: dog-tag tank top
+  description: An olive tank top with dog tags.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/dog_tag_tank.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/dog_tag_tank.rsi
+  - type: StaticPrice
+    price: 22
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetRedBodysuitTop
+  name: red bodysuit
+  description: A glossy red bodysuit top with long sleeves.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/red_bodysuit_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/red_bodysuit_top.rsi
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetVioletLatexTop
+  name: violet latex top
+  description: A violet latex crop top with glowing seams.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/violet_latex_top.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/violet_latex_top.rsi
+  - type: PointLight
+    color: "#B04DFF"
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetKimonoTop
+  name: kimono wrap top
+  description: A wrap top inspired by the kimono.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/kimono_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/kimono_top.rsi
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetGoldLameTop
+  name: gold lamé top
+  description: A metallic gold top that catches every light.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/gold_lame_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/gold_lame_top.rsi
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetWhiteSilkTop
+  name: white silk top
+  description: A flowing white silk top.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_silk_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_silk_top.rsi
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetPrismTop
+  name: prism top
+  description: An angular top that shifts from cyan to pink.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/prism_top.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/prism_top.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetHeartTee
+  name: neon heart tee
+  description: A white tee with a glowing pink heart.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/heart_tee.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/heart_tee.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetNetrunnerUndersuit
+  name: netrunner undersuit top
+  description: A tight cooling undersuit top with cyan circuit lines.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/netrunner_undersuit.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/netrunner_undersuit.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetCompressionTop
+  name: compression top
+  description: A black compression longsleeve with lime panels.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/compression_top.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/compression_top.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetCircuitTee
+  name: circuit tee
+  description: A tee printed with circuit traces that pulse green.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/circuit_tee.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/circuit_tee.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 35
+
+- type: entity
+  parent: NCClothingTopStreetBase
+  id: NCClothingTopStreetStrapTop
+  name: strap harness top
+  description: A grey top crossed with webbing straps.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/strap_top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/strap_top.rsi
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetDataTee
+  name: data tee
+  description: A navy tee with scrolling glowing text.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/data_tee.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/data_tee.rsi
+  - type: PointLight
+    color: "#3B8BFF"
+  - type: StaticPrice
+    price: 37
+
+- type: entity
+  parent: NCClothingTopStreetNeonBase
+  id: NCClothingTopStreetWhiteMonoTee
+  name: white mono tee
+  description: A minimalist white tee with a single glowing seam.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_mono_tee.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/Street/white_mono_tee.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 35

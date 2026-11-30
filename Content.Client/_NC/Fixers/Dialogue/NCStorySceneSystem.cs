@@ -43,7 +43,10 @@ public sealed partial class NCStorySceneSystem : EntitySystem
     {
         DropStandIn();
         var portrait = ResolvePortrait(scene);
-        var player = _player.LocalEntity;
+        // A crewmate watching someone else's story sees that character speak the player's lines.
+        var player = scene.Protagonist is { } protagonist && TryGetEntity(protagonist, out var hero)
+            ? hero
+            : _player.LocalEntity;
         var playerName = player is { } body ? Name(body) : null;
 
         if (_window == null)

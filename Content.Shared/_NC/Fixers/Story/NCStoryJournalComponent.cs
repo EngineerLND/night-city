@@ -99,7 +99,8 @@ public sealed class NCStorySceneEvent(
     ProtoId<NCFixerPrototype>? fixer,
     NetEntity? fixerEntity,
     List<NCSceneLine> lines,
-    List<NCStorySceneChoice> choices) : EntityEventArgs
+    List<NCStorySceneChoice> choices,
+    NetEntity? protagonist = null) : EntityEventArgs
 {
     public readonly ProtoId<NCStorylinePrototype>? Story = story;
     public readonly LocId? Title = title;
@@ -110,6 +111,12 @@ public sealed class NCStorySceneEvent(
 
     public readonly List<NCSceneLine> Lines = lines;
     public readonly List<NCStorySceneChoice> Choices = choices;
+
+    /// <summary>
+    /// Whose story it is, when a crewmate watches it: the player's lines are drawn as that character. Null means
+    /// the viewer's own story.
+    /// </summary>
+    public readonly NetEntity? Protagonist = protagonist;
 }
 
 /// <summary>A way forward a scene ends on: taking one option of a story chapter.</summary>

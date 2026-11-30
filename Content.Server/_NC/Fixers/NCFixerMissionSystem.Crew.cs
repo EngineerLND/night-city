@@ -29,6 +29,24 @@ public sealed partial class NCFixerMissionSystem
 
     private sealed record CrewMember(int ProfileId, EntityUid Mind);
 
+    /// <summary>Who each character last finished a job with this round, kept for the story scenes after it.</summary>
+    private readonly Dictionary<int, HashSet<int>> _lastCrew = new();
+
+    /// <summary>
+    /// The characters this one works a job with now, as leader or member, and the ones it finished its last job
+    /// with this round: a crew that has just started the next chapter alone is still the same crew. The character
+    /// itself is not among them.
+    /// </summary>
+    public void GetCrewmates(int profileId, HashSet<int> crewmates)
+    {
+        crewmates.Clear();
+        if (TryGetMission(profileId, out var active))
+            crewmates.UnionWith(Profiles(active));
+        if (_lastCrew.TryGetValue(profileId, out var last))
+            crewmates.UnionWith(last);
+        crewmates.Remove(profileId);
+    }
+
     /// <summary>The job a character works, as its leader or as a crew member.</summary>
     /// <summary>Whether someone works the job whose defenders form <paramref name="group"/>.</summary>
     public bool IsCrew(int group, EntityUid user)
@@ -260,6 +278,15 @@ public sealed partial class NCFixerMissionSystem
 
     private void ForgetCrew(ActiveMission active)
     {
+        // Remember the crew as it finished, so it can watch the next story scene together.
+        var profiles = Profiles(active).ToHashSet();
+        foreach (var profile in profiles)
+        {
+            var others = new HashSet<int>(profiles);
+            others.Remove(profile);
+            _lastCrew[profile] = others;
+        }
+
         foreach (var member in active.Crew)
         {
             _crewOf.Remove(member.ProfileId);
