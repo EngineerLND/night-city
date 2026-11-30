@@ -17,12 +17,12 @@ nc-story-completed = {$story}: the story is finished.
 
 ## ncstory command
 
-cmd-ncstory-desc = Shows or changes the story progress of a player's current character.
+cmd-ncstory-desc = Shows or changes this round's story progress of the team a player's current character is on.
 cmd-ncstory-help = Usage: ncstory <user> | ncstory <user> set <story> <chapter> | ncstory <user> reset <story> | ncstory <user> flag <name> [off]
 cmd-ncstory-error-args = Usage: ncstory <user> | set <story> <chapter> | reset <story> | flag <name> [off]
 cmd-ncstory-error-no-character = {$username} is not playing a character.
 cmd-ncstory-error-not-loaded = The story state of {$username}'s character is not loaded.
-cmd-ncstory-error-failed = The change was not applied: unknown story or chapter, or the state is not loaded.
+cmd-ncstory-error-failed = The change was not applied: unknown story or chapter, or the character is not on that story's team this round.
 cmd-ncstory-arg-user = <user>
 cmd-ncstory-arg-story = <story>
 cmd-ncstory-arg-chapter = <chapter>
