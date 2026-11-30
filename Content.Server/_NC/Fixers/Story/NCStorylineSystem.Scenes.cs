@@ -41,7 +41,6 @@ public sealed partial class NCStorylineSystem
     private void OnFixerOpened(NCFixerOpenedEvent args)
     {
         if (!_reputation.TryGetProfile(args.User, out var profileId) ||
-            !_states.TryGetValue(profileId, out var document) ||
             Now() is not { } now ||
             _missions.TryGetCurrentMission(profileId, out _, out _) ||
             !_missions.CanWorkFor(args.Fixer.Comp.Fixer, args.User))
@@ -54,14 +53,14 @@ public sealed partial class NCStorylineSystem
         var reputation = _reputation.GetReputation(profileId);
         foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
         {
-            if (!TryGetOpenChapter(story, document, reputation, now, out var chapter, out _))
+            if (!TryGetOpenChapter(story, profileId, reputation, now, out var chapter, out _, out var flags))
                 continue;
 
             var allowed = new List<int>();
             for (var index = 0; index < chapter.Options.Count; index++)
             {
                 var option = chapter.Options[index];
-                if (FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags))
+                if (FlagsAllow(flags, option.RequiredFlags, option.ForbiddenFlags))
                     allowed.Add(index);
             }
 
@@ -72,7 +71,7 @@ public sealed partial class NCStorylineSystem
             if (here.Count == 0)
                 continue;
 
-            var started = document.Stories.ContainsKey(story.ID);
+            var started = _runs.ContainsKey(story.ID);
             var fixerEntity = GetNetEntity(args.Fixer.Owner);
             if (started && allowed.Count == 1)
             {
@@ -205,20 +204,11 @@ public sealed partial class NCStorylineSystem
         return _sentScenes.Add((session.UserId, story.ID, line));
     }
 
-    /// <summary>A line told by the narrator: an ending, a failure, a turn of the story.</summary>
-    private void Narrate(int profileId, NCStorylinePrototype story, LocId text)
+    /// <summary>A line told by the narrator to the whole team: an ending, a failure, a turn of the story.</summary>
+    private void NarrateTeam(StoryRun run, NCStorylinePrototype story, LocId text)
     {
-        foreach (var session in _players.Sessions)
-        {
-            if (session.AttachedEntity is { } entity &&
-                _reputation.TryGetProfile(entity, out var sessionProfile) &&
-                sessionProfile == profileId)
-            {
-                SendScene(session, story, null, null, null,
-                    new List<NCSceneLine> { new() { Speaker = NCSceneSpeaker.Narrator, Text = text } },
-                    new List<NCStorySceneChoice>());
-                return;
-            }
-        }
+        var lines = new List<NCSceneLine> { new() { Speaker = NCSceneSpeaker.Narrator, Text = text } };
+        foreach (var (session, _, _) in TeamInGame(run).ToList())
+            SendScene(session, story, null, null, null, lines, new List<NCStorySceneChoice>());
     }
 }

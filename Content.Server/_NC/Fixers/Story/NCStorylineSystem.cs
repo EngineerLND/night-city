@@ -3,12 +3,8 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System.Linq;
-using System.Text.Json;
-using System.Threading.Tasks;
 using Content.Server._NC.LivingCity.Time;
 using Content.Server.Chat.Managers;
-using Content.Server.Database;
-using Content.Server.Preferences.Managers;
 using Content.Shared._NC.Fixers;
 using Content.Shared._NC.Fixers.Story;
 using Content.Shared._NC.Persistence.Time;
@@ -21,18 +17,17 @@ using Robust.Shared.Timing;
 namespace Content.Server._NC.Fixers.Story;
 
 /// <summary>
-/// Walks characters through <see cref="NCStorylinePrototype"/> stories. Each chapter is an ordinary fixer mission
-/// taken from the story block of a fixer window; its outcome moves the story to the next chapter, a branch, a
-/// retry or an ending. Progress and story flags are stored per character and saved after every change, so a
-/// story goes on in the next round. Waits between chapters count active world time only.
+/// Walks crews through <see cref="NCStorylinePrototype"/> stories within a round. Each chapter is an ordinary fixer
+/// mission taken from the story block of a fixer window; its outcome moves the story to the next chapter, a branch,
+/// a retry or an ending. A story runs once per round: whoever takes its first job holds it with their crew, everyone
+/// who works one of its jobs joins that team, and the team shares the progress and the story flags; for everyone
+/// else the story is gone until the next round. Nothing is kept between rounds. Waits between chapters count
+/// active world time only.
 /// </summary>
 public sealed partial class NCStorylineSystem : EntitySystem
 {
-    private const int DocumentVersion = 1;
     private static readonly TimeSpan ReadyCheckInterval = TimeSpan.FromSeconds(10);
 
-    [Dependency] private IServerDbManager _db = default!;
-    [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IChatManager _chat = default!;
@@ -41,15 +36,18 @@ public sealed partial class NCStorylineSystem : EntitySystem
     [Dependency] private NCStreetReputationSystem _reputation = default!;
     [Dependency] private NCActiveWorldTimeSystem _worldTime = default!;
 
-    private readonly Dictionary<int, StoryDocument> _states = new();
-    private readonly Dictionary<int, Task> _saves = new();
+    /// <summary>The stories begun this round, by story id.</summary>
+    private readonly Dictionary<string, StoryRun> _runs = new();
+
+    /// <summary>Story flags each character gained this round, for the stories they may start.</summary>
+    private readonly Dictionary<int, HashSet<string>> _flags = new();
+
     private TimeSpan _nextReadyCheck;
     private bool _validated;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<NCFixerCollectStoryOffersEvent>(OnCollectOffers);
         SubscribeLocalEvent<NCFixerComponent, NCFixerAcceptStoryMessage>(OnAcceptStory);
         SubscribeLocalEvent<NCFixerMissionEvent>(OnMissionEvent);
@@ -61,6 +59,8 @@ public sealed partial class NCStorylineSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
+        _runs.Clear();
+        _flags.Clear();
         _pitched.Clear();
     }
 
@@ -81,96 +81,12 @@ public sealed partial class NCStorylineSystem : EntitySystem
         AnnounceReadyChapters();
     }
 
-    #region Loading
-
-    private async void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
-    {
-        if (!_preferences.TryGetSelectedNCCharacterId(args.Player.UserId, out var characterId) || !characterId.IsValid)
-            return;
-
-        var profileId = characterId.Value;
-        if (_states.ContainsKey(profileId))
-            return;
-
-        try
-        {
-            var payload = await _db.GetNCStoryStateAsync(profileId);
-            if (TryParse(payload, out var document))
-            {
-                _states.TryAdd(profileId, document);
-                SyncJournal(profileId);
-            }
-            else
-                Log.Error($"Story state of profile {profileId} is unreadable; its stories stay closed this round.");
-        }
-        catch (Exception exception)
-        {
-            // Without the stored state nothing is offered, so a failed read never overwrites real progress.
-            Log.Error($"Unable to load the story state of profile {profileId}: {exception}");
-        }
-    }
-
-    private static bool TryParse(string? payload, out StoryDocument document)
-    {
-        document = new StoryDocument();
-        if (string.IsNullOrEmpty(payload))
-            return true;
-
-        try
-        {
-            if (JsonSerializer.Deserialize<StoryDocument>(payload) is not { Version: DocumentVersion } parsed)
-                return false;
-
-            document = parsed;
-            return true;
-        }
-        catch (JsonException)
-        {
-            return false;
-        }
-    }
-
-    private void Save(int profileId, StoryDocument document)
-    {
-        var payload = JsonSerializer.Serialize(document);
-        var previous = _saves.GetValueOrDefault(profileId) ?? Task.CompletedTask;
-        _saves[profileId] = SaveAfter(previous, profileId, payload);
-    }
-
-    /// <summary>Writes one character's saves in order, so a slow write never lands after a newer one.</summary>
-    private async Task SaveAfter(Task previous, int profileId, string payload)
-    {
-        try
-        {
-            await previous;
-        }
-        catch
-        {
-            // The earlier write already logged its failure; this one carries the newer state anyway.
-        }
-
-        try
-        {
-            await _db.SetNCStoryStateAsync(profileId, payload);
-        }
-        catch (Exception exception)
-        {
-            Log.Error($"Unable to save the story state of profile {profileId}: {exception}");
-        }
-    }
-
-    #endregion
-
     #region Offers
 
     private void OnCollectOffers(NCFixerCollectStoryOffersEvent args)
     {
-        if (!_reputation.TryGetProfile(args.User, out var profileId) ||
-            !_states.TryGetValue(profileId, out var document) ||
-            Now() is not { } now)
-        {
+        if (!_reputation.TryGetProfile(args.User, out var profileId) || Now() is not { } now)
             return;
-        }
 
         // A corporate or precinct contact keeps its stories for its own people.
         if (!_missions.CanWorkFor(args.Fixer, args.User))
@@ -179,7 +95,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
         var reputation = _reputation.GetReputation(profileId);
         foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
         {
-            if (!TryGetOpenChapter(story, document, reputation, now, out var chapter, out var number))
+            if (!TryGetOpenChapter(story, profileId, reputation, now, out var chapter, out var number, out var flags))
                 continue;
 
             for (var index = 0; index < chapter.Options.Count; index++)
@@ -187,7 +103,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
                 var option = chapter.Options[index];
                 if (_prototypes.TryIndex(option.Mission, out var mission) &&
                     mission.Fixer == args.Fixer &&
-                    FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags))
+                    FlagsAllow(flags, option.RequiredFlags, option.ForbiddenFlags))
                 {
                     args.Offers.Add(new NCFixerStoryOffer(story.ID, chapter.Id, index, number));
                 }
@@ -195,32 +111,39 @@ public sealed partial class NCStorylineSystem : EntitySystem
         }
     }
 
-    /// <summary>The chapter the character can take now: its current one once its wait is over, or the first.</summary>
-    private static bool TryGetOpenChapter(
+    /// <summary>
+    /// The chapter the character can take now: its team's current one once the wait is over and nobody in the
+    /// team is working it, or the first chapter of a story nobody has begun this round. The flags are the ones the
+    /// chapter's options are checked against.
+    /// </summary>
+    private bool TryGetOpenChapter(
         NCStorylinePrototype story,
-        StoryDocument document,
+        int profileId,
         int reputation,
         NCActiveWorldTime now,
         out NCStoryChapter chapter,
-        out int number)
+        out int number,
+        out HashSet<string> flags)
     {
         chapter = default!;
         number = 1;
-        if (document.Stories.TryGetValue(story.ID, out var progress))
+        if (_runs.TryGetValue(story.ID, out var run))
         {
-            if (progress.Status != StoryStatus.Active || now.Ticks < progress.AvailableAt ||
-                story.GetChapter(progress.Chapter) is not { } current)
+            flags = run.Flags;
+            if (!run.Team.Contains(profileId) || run.Status != StoryStatus.Active || run.Working ||
+                now.Ticks < run.AvailableAt || story.GetChapter(run.Chapter) is not { } current)
             {
                 return false;
             }
 
             chapter = current;
-            number = progress.Number;
+            number = run.Number;
             return true;
         }
 
+        flags = ProfileFlags(profileId);
         if (story.Chapters.Count == 0 || reputation < story.MinimumReputation ||
-            !FlagsAllow(document, story.RequiredFlags, story.ForbiddenFlags))
+            !FlagsAllow(flags, story.RequiredFlags, story.ForbiddenFlags))
         {
             return false;
         }
@@ -235,7 +158,10 @@ public sealed partial class NCStorylineSystem : EntitySystem
         _missions.UpdateUi(ent);
     }
 
-    /// <summary>Gives the user the job of one option of the story chapter this fixer can give it now.</summary>
+    /// <summary>
+    /// Gives the user the job of one option of the story chapter this fixer can give it now. Taking the first job
+    /// of a story nobody has begun this round makes it the user's team's story.
+    /// </summary>
     public bool TryAcceptChapter(
         Entity<NCFixerComponent> fixer,
         EntityUid user,
@@ -244,10 +170,9 @@ public sealed partial class NCStorylineSystem : EntitySystem
         int optionIndex)
     {
         if (!_reputation.TryGetProfile(user, out var profileId) ||
-            !_states.TryGetValue(profileId, out var document) ||
             Now() is not { } now ||
             !_prototypes.TryIndex(storyId, out var story) ||
-            !TryGetOpenChapter(story, document, _reputation.GetReputation(profileId), now, out var chapter, out _) ||
+            !TryGetOpenChapter(story, profileId, _reputation.GetReputation(profileId), now, out var chapter, out _, out var flags) ||
             chapter.Id != chapterId ||
             optionIndex < 0 || optionIndex >= chapter.Options.Count)
         {
@@ -255,19 +180,27 @@ public sealed partial class NCStorylineSystem : EntitySystem
         }
 
         var option = chapter.Options[optionIndex];
-        if (!FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags) ||
-            !_missions.TryAcceptMission(fixer, option.Mission, user))
+        if (!FlagsAllow(flags, option.RequiredFlags, option.ForbiddenFlags))
+            return false;
+
+        // The story is claimed before the job starts, so the job's own start sees it as this team's.
+        var begun = !_runs.ContainsKey(story.ID);
+        if (begun)
         {
+            var run = new StoryRun { Chapter = chapter.Id, AvailableAt = now.Ticks };
+            run.Team.Add(profileId);
+            run.Flags.UnionWith(ProfileFlags(profileId));
+            _runs[story.ID] = run;
+        }
+
+        if (!_missions.TryAcceptMission(fixer, option.Mission, user))
+        {
+            if (begun)
+                _runs.Remove(story.ID);
             return false;
         }
 
-        if (!document.Stories.ContainsKey(story.ID))
-        {
-            document.Stories[story.ID] = new StoryProgress { Chapter = chapter.Id, AvailableAt = now.Ticks };
-            Save(profileId, document);
-        }
-
-        SyncJournal(profileId);
+        SyncTeam(_runs[story.ID]);
         return true;
     }
 
@@ -277,161 +210,140 @@ public sealed partial class NCStorylineSystem : EntitySystem
 
     private void OnMissionEvent(NCFixerMissionEvent args)
     {
-        if (args.Outcome == NCFixerMissionOutcome.Taken ||
-            !_states.TryGetValue(args.ProfileId, out var document) ||
-            Now() is not { } now)
+        if (Now() is not { } now || FindRun(args.Mission) is not { } found)
+            return;
+
+        var (story, run, chapter) = found;
+        if (args.Outcome == NCFixerMissionOutcome.Taken)
         {
+            // Everyone who works a job of the story is on its team from then on.
+            run.Team.Add(args.ProfileId);
+            run.Working = true;
+            SyncTeam(run);
             return;
         }
 
-        foreach (var (storyId, progress) in document.Stories)
-        {
-            if (progress.Status != StoryStatus.Active ||
-                !_prototypes.TryIndex<NCStorylinePrototype>(storyId, out var story) ||
-                story.GetChapter(progress.Chapter) is not { } chapter ||
-                chapter.Options.FirstOrDefault(option => option.Mission == args.Mission) is not { } taken)
-            {
-                continue;
-            }
-
-            if (args.Outcome == NCFixerMissionOutcome.Completed)
-                Advance(args.ProfileId, document, story, progress, taken, now);
-            else
-                Fail(args.ProfileId, document, story, progress, taken, now);
-
-            Save(args.ProfileId, document);
-            SyncJournal(args.ProfileId);
-            return;
-        }
-
-        // A crew member who helped with the opening job of a story it could start begins that story too.
-        if (args.Outcome != NCFixerMissionOutcome.Completed || args.Leader)
+        // The whole crew reports the same outcome; the first report moves the story.
+        if (!run.Working)
             return;
 
-        var reputation = _reputation.GetReputation(args.ProfileId);
-        foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
-        {
-            if (document.Stories.ContainsKey(story.ID) ||
-                !TryGetOpenChapter(story, document, reputation, now, out var first, out _) ||
-                first.Options.FirstOrDefault(option => option.Mission == args.Mission &&
-                    FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags)) is not { } option)
-            {
-                continue;
-            }
+        run.Working = false;
+        var taken = chapter.Options.First(option => option.Mission == args.Mission);
+        if (args.Outcome == NCFixerMissionOutcome.Completed)
+            Advance(story, run, taken, now);
+        else
+            Fail(story, run, taken, now);
 
-            var progress = new StoryProgress { Chapter = first.Id, AvailableAt = now.Ticks };
-            document.Stories[story.ID] = progress;
-            Advance(args.ProfileId, document, story, progress, option, now);
-            Save(args.ProfileId, document);
-            return;
-        }
+        SyncTeam(run);
     }
 
-    private void Advance(
-        int profileId,
-        StoryDocument document,
-        NCStorylinePrototype story,
-        StoryProgress progress,
-        NCStoryOption option,
-        NCActiveWorldTime now)
+    /// <summary>The story begun this round whose current chapter gives this job.</summary>
+    private (NCStorylinePrototype Story, StoryRun Run, NCStoryChapter Chapter)? FindRun(
+        ProtoId<NCFixerMissionPrototype> mission)
     {
-        document.Flags.UnionWith(option.SetFlags);
+        foreach (var (storyId, run) in _runs)
+        {
+            if (run.Status == StoryStatus.Active &&
+                _prototypes.TryIndex<NCStorylinePrototype>(storyId, out var story) &&
+                story.GetChapter(run.Chapter) is { } chapter &&
+                chapter.Options.Any(option => option.Mission == mission))
+            {
+                return (story, run, chapter);
+            }
+        }
+
+        return null;
+    }
+
+    private void Advance(NCStorylinePrototype story, StoryRun run, NCStoryOption option, NCActiveWorldTime now)
+    {
+        AddFlags(run, option.SetFlags);
         var name = Loc.GetString(story.Name);
         if (option.Next is { } nextId && story.GetChapter(nextId) is { } next)
         {
-            MoveTo(progress, next, now);
-            Message(profileId, next.Delay > TimeSpan.Zero
+            MoveTo(run, next, now);
+            MessageTeam(run, next.Delay > TimeSpan.Zero
                 ? Loc.GetString("nc-story-chapter-done-wait", ("story", name))
                 : Loc.GetString("nc-story-chapter-done", ("story", name), ("fixers", FixerNames(next))));
             return;
         }
 
-        progress.Status = StoryStatus.Completed;
-        Message(profileId, option.Ending is { } ending
+        run.Status = StoryStatus.Completed;
+        MessageTeam(run, option.Ending is { } ending
             ? Loc.GetString(ending)
             : Loc.GetString("nc-story-completed", ("story", name)));
         if (option.Ending is { } endingScene)
-            Narrate(profileId, story, endingScene);
+            NarrateTeam(run, story, endingScene);
     }
 
-    private void Fail(
-        int profileId,
-        StoryDocument document,
-        NCStorylinePrototype story,
-        StoryProgress progress,
-        NCStoryOption option,
-        NCActiveWorldTime now)
+    private void Fail(NCStorylinePrototype story, StoryRun run, NCStoryOption option, NCActiveWorldTime now)
     {
-        document.Flags.UnionWith(option.FailFlags);
+        AddFlags(run, option.FailFlags);
         var name = Loc.GetString(story.Name);
         switch (option.OnFail)
         {
             case NCStoryFailure.Branch when option.FailNext is { } failId && story.GetChapter(failId) is { } branch:
-                MoveTo(progress, branch, now);
-                Message(profileId, option.FailText is { } branchText
+                MoveTo(run, branch, now);
+                MessageTeam(run, option.FailText is { } branchText
                     ? Loc.GetString(branchText)
                     : Loc.GetString("nc-story-chapter-failed-branch", ("story", name)));
                 if (option.FailText is { } branchScene)
-                    Narrate(profileId, story, branchScene);
+                    NarrateTeam(run, story, branchScene);
                 break;
             case NCStoryFailure.End:
-                progress.Status = StoryStatus.Ended;
-                Message(profileId, option.FailText is { } endText
+                run.Status = StoryStatus.Ended;
+                MessageTeam(run, option.FailText is { } endText
                     ? Loc.GetString(endText)
                     : Loc.GetString("nc-story-ended", ("story", name)));
                 if (option.FailText is { } endScene)
-                    Narrate(profileId, story, endScene);
+                    NarrateTeam(run, story, endScene);
                 break;
             default:
-                progress.AvailableAt = now.Advance(option.RetryDelay).Ticks;
-                progress.Pending = option.RetryDelay > TimeSpan.Zero;
-                Message(profileId, Loc.GetString("nc-story-chapter-retry", ("story", name)));
+                run.AvailableAt = now.Advance(option.RetryDelay).Ticks;
+                run.Pending = option.RetryDelay > TimeSpan.Zero;
+                MessageTeam(run, Loc.GetString("nc-story-chapter-retry", ("story", name)));
                 break;
         }
     }
 
-    private static void MoveTo(StoryProgress progress, NCStoryChapter chapter, NCActiveWorldTime now)
+    private static void MoveTo(StoryRun run, NCStoryChapter chapter, NCActiveWorldTime now)
     {
-        progress.Chapter = chapter.Id;
-        progress.Number++;
-        progress.AvailableAt = now.Advance(chapter.Delay).Ticks;
-        progress.Pending = chapter.Delay > TimeSpan.Zero;
+        run.Chapter = chapter.Id;
+        run.Number++;
+        run.AvailableAt = now.Advance(chapter.Delay).Ticks;
+        run.Pending = chapter.Delay > TimeSpan.Zero;
     }
 
-    /// <summary>Tells players whose chapter wait just ended which fixer is waiting for them.</summary>
+    /// <summary>A story's flags land on the story and on everyone in its team, for the stories they start next.</summary>
+    private void AddFlags(StoryRun run, List<string> flags)
+    {
+        if (flags.Count == 0)
+            return;
+
+        run.Flags.UnionWith(flags);
+        foreach (var member in run.Team)
+            ProfileFlags(member).UnionWith(flags);
+    }
+
+    /// <summary>Tells the team whose chapter wait just ended which fixer is waiting for them.</summary>
     private void AnnounceReadyChapters()
     {
         if (Now() is not { } now)
             return;
 
-        foreach (var session in _players.Sessions)
+        foreach (var (storyId, run) in _runs)
         {
-            if (session.AttachedEntity is not { } entity ||
-                !_reputation.TryGetProfile(entity, out var profileId) ||
-                !_states.TryGetValue(profileId, out var document))
+            if (!run.Pending || run.Status != StoryStatus.Active || now.Ticks < run.AvailableAt ||
+                !_prototypes.TryIndex<NCStorylinePrototype>(storyId, out var story) ||
+                story.GetChapter(run.Chapter) is not { } chapter)
             {
                 continue;
             }
 
-            var changed = false;
-            foreach (var (storyId, progress) in document.Stories)
-            {
-                if (!progress.Pending || progress.Status != StoryStatus.Active || now.Ticks < progress.AvailableAt ||
-                    !_prototypes.TryIndex<NCStorylinePrototype>(storyId, out var story) ||
-                    story.GetChapter(progress.Chapter) is not { } chapter)
-                {
-                    continue;
-                }
-
-                progress.Pending = false;
-                changed = true;
-                _chat.DispatchServerMessage(session, Loc.GetString("nc-story-chapter-ready",
-                    ("story", Loc.GetString(story.Name)),
-                    ("fixers", FixerNames(chapter))));
-            }
-
-            if (changed)
-                Save(profileId, document);
+            run.Pending = false;
+            MessageTeam(run, Loc.GetString("nc-story-chapter-ready",
+                ("story", Loc.GetString(story.Name)),
+                ("fixers", FixerNames(chapter))));
         }
     }
 
@@ -439,65 +351,82 @@ public sealed partial class NCStorylineSystem : EntitySystem
 
     #region Admin
 
-    /// <summary>A readable summary of a loaded character's stories and flags, or null when none is loaded.</summary>
-    public IReadOnlyList<string>? Describe(int profileId)
+    /// <summary>A readable summary of the stories a character is on the team of this round, and its flags.</summary>
+    public IReadOnlyList<string> Describe(int profileId)
     {
-        if (!_states.TryGetValue(profileId, out var document))
-            return null;
-
-        var lines = document.Stories
-            .OrderBy(value => value.Key)
-            .Select(value => $"{value.Key}: {value.Value.Status} {value.Value.Chapter} #{value.Value.Number} (available at {TimeSpan.FromTicks(value.Value.AvailableAt)})")
+        var lines = _runs
+            .Where(pair => pair.Value.Team.Contains(profileId))
+            .OrderBy(pair => pair.Key)
+            .Select(pair => $"{pair.Key}: {pair.Value.Status} {pair.Value.Chapter} #{pair.Value.Number}" +
+                            $"{(pair.Value.Working ? " (working)" : string.Empty)} (available at " +
+                            $"{TimeSpan.FromTicks(pair.Value.AvailableAt)}), team {string.Join(", ", pair.Value.Team.Order())}")
             .ToList();
-        lines.Add($"flags: {string.Join(", ", document.Flags.Order())}");
+        lines.Add($"flags: {string.Join(", ", ProfileFlags(profileId).Order())}");
         return lines;
     }
 
-    /// <summary>
-    /// Starts tracking a character with no stored stories, as a first load of an empty state would. For tests and
-    /// tools only: on a character whose real state is not loaded yet it would hide that state for the round.
-    /// </summary>
+    /// <summary>Kept for tests: there is no stored state to load any more.</summary>
     public void LoadEmptyState(int profileId)
     {
-        _states.TryAdd(profileId, new StoryDocument());
+        ProfileFlags(profileId);
     }
 
-    /// <summary>Puts a loaded character on a chapter of a story, open right away.</summary>
+    /// <summary>Puts a character's team on a chapter of a story, open right away, adding the character to it.</summary>
     public bool TrySetChapter(int profileId, ProtoId<NCStorylinePrototype> storyId, string chapterId)
     {
-        if (!_states.TryGetValue(profileId, out var document) ||
-            !_prototypes.TryIndex(storyId, out var story) ||
-            story.GetChapter(chapterId) == null ||
-            Now() is not { } now)
-        {
+        if (!_prototypes.TryIndex(storyId, out var story) || story.GetChapter(chapterId) == null || Now() is not { } now)
             return false;
+
+        if (!_runs.TryGetValue(story.ID, out var run))
+        {
+            run = new StoryRun();
+            run.Flags.UnionWith(ProfileFlags(profileId));
+            _runs[story.ID] = run;
         }
 
-        var number = document.Stories.TryGetValue(story.ID, out var old) ? old.Number : 1;
-        document.Stories[story.ID] = new StoryProgress { Chapter = chapterId, AvailableAt = now.Ticks, Number = number };
-        Save(profileId, document);
-        SyncJournal(profileId);
+        run.Team.Add(profileId);
+        run.Chapter = chapterId;
+        run.Status = StoryStatus.Active;
+        run.AvailableAt = now.Ticks;
+        run.Pending = false;
+        run.Working = false;
+        SyncTeam(run);
         return true;
     }
 
-    /// <summary>Forgets a loaded character's progress in a story, so it can be started again.</summary>
+    /// <summary>Forgets this round's run of a story the character is on the team of, so anyone can start it again.</summary>
     public bool TryResetStory(int profileId, ProtoId<NCStorylinePrototype> storyId)
     {
-        if (!_states.TryGetValue(profileId, out var document) || !document.Stories.Remove(storyId.Id))
+        if (!_runs.TryGetValue(storyId.Id, out var run) || !run.Team.Contains(profileId))
             return false;
 
-        Save(profileId, document);
-        SyncJournal(profileId);
+        _runs.Remove(storyId.Id);
+        SyncTeam(run);
         return true;
     }
 
     public bool TrySetFlag(int profileId, string flag, bool value)
     {
-        if (!_states.TryGetValue(profileId, out var document) || string.IsNullOrWhiteSpace(flag))
+        if (string.IsNullOrWhiteSpace(flag))
             return false;
 
-        if (value ? document.Flags.Add(flag) : document.Flags.Remove(flag))
-            Save(profileId, document);
+        if (value)
+            ProfileFlags(profileId).Add(flag);
+        else
+            ProfileFlags(profileId).Remove(flag);
+
+        // A flag set for someone working a story (a side objective, an admin) counts for that story too.
+        foreach (var run in _runs.Values)
+        {
+            if (!run.Team.Contains(profileId))
+                continue;
+
+            if (value)
+                run.Flags.Add(flag);
+            else
+                run.Flags.Remove(flag);
+        }
+
         return true;
     }
 
@@ -510,9 +439,16 @@ public sealed partial class NCStorylineSystem : EntitySystem
         return _worldTime.TryGetCurrentTime(out _, out var now) ? now : null;
     }
 
-    private static bool FlagsAllow(StoryDocument document, List<string> required, List<string> forbidden)
+    private HashSet<string> ProfileFlags(int profileId)
     {
-        return required.All(document.Flags.Contains) && !forbidden.Any(document.Flags.Contains);
+        if (!_flags.TryGetValue(profileId, out var flags))
+            _flags[profileId] = flags = new HashSet<string>();
+        return flags;
+    }
+
+    private static bool FlagsAllow(HashSet<string> flags, List<string> required, List<string> forbidden)
+    {
+        return required.All(flags.Contains) && !forbidden.Any(flags.Contains);
     }
 
     private string FixerNames(NCStoryChapter chapter)
@@ -527,18 +463,24 @@ public sealed partial class NCStorylineSystem : EntitySystem
         return string.Join(", ", names);
     }
 
-    private void Message(int profileId, string message)
+    /// <summary>The bodies of the team members in the game now, with their sessions.</summary>
+    private IEnumerable<(ICommonSession Session, EntityUid Body, int Profile)> TeamInGame(StoryRun run)
     {
         foreach (var session in _players.Sessions)
         {
-            if (session.AttachedEntity is { } entity &&
-                _reputation.TryGetProfile(entity, out var sessionProfile) &&
-                sessionProfile == profileId)
+            if (session.AttachedEntity is { } body &&
+                _reputation.TryGetProfile(body, out var profile) &&
+                run.Team.Contains(profile))
             {
-                _chat.DispatchServerMessage(session, message);
-                return;
+                yield return (session, body, profile);
             }
         }
+    }
+
+    private void MessageTeam(StoryRun run, string message)
+    {
+        foreach (var (session, _, _) in TeamInGame(run).ToList())
+            _chat.DispatchServerMessage(session, message);
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
@@ -602,25 +544,28 @@ public sealed partial class NCStorylineSystem : EntitySystem
         Ended,
     }
 
-    private sealed class StoryDocument
+    /// <summary>One story as it runs this round.</summary>
+    private sealed class StoryRun
     {
-        public int Version { get; set; } = DocumentVersion;
-        public Dictionary<string, StoryProgress> Stories { get; set; } = new();
-        public HashSet<string> Flags { get; set; } = new();
-    }
-
-    private sealed class StoryProgress
-    {
-        public string Chapter { get; set; } = string.Empty;
-        public StoryStatus Status { get; set; } = StoryStatus.Active;
+        public string Chapter = string.Empty;
+        public StoryStatus Status = StoryStatus.Active;
 
         /// <summary>Active world ticks from which the chapter is offered.</summary>
-        public long AvailableAt { get; set; }
+        public long AvailableAt;
 
-        /// <summary>The chapter's place in this character's walk through the story, shown as its number.</summary>
-        public int Number { get; set; } = 1;
+        /// <summary>The chapter's place in the team's walk through the story, shown as its number.</summary>
+        public int Number = 1;
 
-        /// <summary>The chapter is waiting and the player has not yet been told it is open.</summary>
-        public bool Pending { get; set; }
+        /// <summary>The chapter is waiting and the team has not yet been told it is open.</summary>
+        public bool Pending;
+
+        /// <summary>Someone in the team is working the chapter's job now.</summary>
+        public bool Working;
+
+        /// <summary>Everyone who has worked a job of the story this round.</summary>
+        public readonly HashSet<int> Team = new();
+
+        /// <summary>The story's flags: the team's choices and what they did on the way.</summary>
+        public readonly HashSet<string> Flags = new();
     }
 }
