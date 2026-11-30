@@ -37,12 +37,16 @@ public sealed partial class NCVehicleLifecycleTest
     /// Every passenger seat shares one name, and verbs are told apart by it, so the menu shows one passenger verb;
     /// it must keep seating people until every passenger seat is taken.
     /// </summary>
-    [Test]
+    [TestCase("NCVehicleNcpdResponse2045")]
+    [TestCase("NCVehicleNcpdPatrol2045")]
+    [TestCase("NCVehicleThortonGalena2045")]
+    [TestCase("NCVehicleThortonColby2045")]
+    [TestCase("NCVehicleVillefortAlvarado2045")]
     [RunOnSide(Side.Server)]
-    public void PassengerVerbFillsEveryPassengerSeat()
+    public void PassengerVerbFillsEveryPassengerSeat(string prototype)
     {
         Server.System<SharedMapSystem>().CreateMap(out var map);
-        var car = SEntMan.SpawnEntity("NCVehicleNcpdResponse2045", new MapCoordinates(Vector2.Zero, map));
+        var car = SEntMan.SpawnEntity(prototype, new MapCoordinates(Vector2.Zero, map));
         if (SEntMan.TryGetComponent<Content.Shared.Lock.LockComponent>(car, out var carLock) && carLock.Locked)
             Server.System<Content.Shared.Lock.LockSystem>().Unlock(car, null, carLock);
         var verbs = Server.System<Content.Shared.Verbs.SharedVerbSystem>();
