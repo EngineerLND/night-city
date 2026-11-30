@@ -125,3 +125,12 @@
   materials:
     Steel: 520
     Plastic: 180
+
+# A full 90-shell belt for the nose cannon of Trauma Team and Militech AVs.
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCAVCannonAmmoBox
+  result: NCAVCannonAmmoBox
+  materials:
+    Steel: 4000
+    Plastic: 600

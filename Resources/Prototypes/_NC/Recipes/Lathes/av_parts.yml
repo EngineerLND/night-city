@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# AV replacement parts, printed as flatpacks at the weapon fabricator.
+
+- type: latheRecipe
+  id: NCAVLifterFlatpack
+  result: NCAVLifterFlatpack
+  completetime: 20
+  materials:
+    Steel: 5000
+    Plastic: 1500
+    Glass: 500
+
+- type: latheRecipe
+  id: NCAVFuelTankFlatpack
+  result: NCAVFuelTankFlatpack
+  completetime: 10
+  materials:
+    Steel: 2500
+    Plastic: 500
+
+- type: latheRecipe
+  id: NCAVPilotConsoleFlatpack
+  result: NCAVPilotConsoleFlatpack
+  completetime: 15
+  materials:
+    Steel: 1500
+    Glass: 1000
+    Plastic: 800
+
+- type: latheRecipe
+  id: NCAVGunnerConsoleTraumaTeamFlatpack
+  result: NCAVGunnerConsoleTraumaTeamFlatpack
+  completetime: 15
+  materials:
+    Steel: 2000
+    Glass: 1000
+    Plastic: 800
+
+- type: latheRecipe
+  id: NCAVGunnerConsoleMilitechFlatpack
+  result: NCAVGunnerConsoleMilitechFlatpack
+  completetime: 15
+  materials:
+    Steel: 2000
+    Glass: 1000
+    Plastic: 800

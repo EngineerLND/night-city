@@ -28,6 +28,7 @@
     staticPacks:
     - NCWeaponsStatic
     - NCAmmoStatic
+    - NCAVPartsStatic
   - type: Machine
     board: NCWeaponFabricatorMachineCircuitboard
   - type: OreSiloClient

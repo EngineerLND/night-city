@@ -422,3 +422,65 @@
     size: Large
   - type: StaticPrice
     price: 1200
+
+# Replacement parts, printed as flatpacks at the weapon fabricator and unpacked with a screwdriver where they go.
+- type: entity
+  parent: NCAVFuelTank
+  id: NCAVFuelTankEmpty
+  suffix: Empty
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 600
+        reagents: []
+
+- type: entity
+  parent: BaseFlatpack
+  id: NCAVLifterFlatpack
+  name: AV lift fan flatpack
+  description: A replacement lift fan for an AV. Unpack it on a free tile of the cabin.
+  components:
+  - type: Flatpack
+    qualityNeeded: Screwing
+    entity: NCAVLifter
+
+- type: entity
+  parent: BaseFlatpack
+  id: NCAVFuelTankFlatpack
+  name: AV fuel tank flatpack
+  description: An empty replacement fuel tank for an AV. Unpack it in the cabin and pour CHOOH₂ in.
+  components:
+  - type: Flatpack
+    qualityNeeded: Screwing
+    entity: NCAVFuelTankEmpty
+
+- type: entity
+  parent: BaseFlatpack
+  id: NCAVPilotConsoleFlatpack
+  name: AV pilot console flatpack
+  description: A replacement pilot console and flight computer for an AV.
+  components:
+  - type: Flatpack
+    qualityNeeded: Screwing
+    entity: NCAVPilotConsole
+
+- type: entity
+  parent: BaseFlatpack
+  id: NCAVGunnerConsoleTraumaTeamFlatpack
+  name: Trauma Team AV gunner console flatpack
+  description: A replacement gunner console for a Trauma Team AV's nose cannon.
+  components:
+  - type: Flatpack
+    qualityNeeded: Screwing
+    entity: NCAVGunnerConsoleTraumaTeam
+
+- type: entity
+  parent: BaseFlatpack
+  id: NCAVGunnerConsoleMilitechFlatpack
+  name: Militech AV gunner console flatpack
+  description: A replacement gunner console for a Militech AV's nose cannon.
+  components:
+  - type: Flatpack
+    qualityNeeded: Screwing
+    entity: NCAVGunnerConsoleMilitech
