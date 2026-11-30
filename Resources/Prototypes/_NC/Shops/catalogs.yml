@@ -478,6 +478,307 @@
   - item: ClothingMaskNeckGaiter
     price: 30
     stock: 4
+  # Street collection: outerwear and trousers.
+  - item: NCClothingOuterStreetNeonBomber
+    price: 260
+    stock: 3
+  - item: NCClothingOuterStreetChromeRacer
+    price: 320
+    stock: 2
+  - item: NCClothingOuterStreetTrackJacketLime
+    price: 120
+    stock: 3
+  - item: NCClothingOuterStreetGlowHoodie
+    price: 180
+    stock: 3
+  - item: NCClothingOuterStreetCroppedVinyl
+    price: 210
+    stock: 3
+  - item: NCClothingOuterStreetPufferOrange
+    price: 230
+    stock: 3
+  - item: NCClothingOuterStreetWindbreakerStripes
+    price: 110
+    stock: 3
+  - item: NCClothingOuterStreetReflectiveShell
+    price: 160
+    stock: 3
+  - item: NCClothingOuterStreetHoloVarsity
+    price: 280
+    stock: 3
+  - item: NCClothingOuterStreetMeshShirtJacket
+    price: 140
+    stock: 3
+  - item: NCClothingOuterStreetTigerSouvenir
+    price: 300
+    stock: 2
+  - item: NCClothingOuterStreetValentinoSilk
+    price: 340
+    stock: 2
+  - item: NCClothingOuterStreetMaelstromVest
+    price: 240
+    stock: 3
+  - item: NCClothingOuterStreetClownPatchwork
+    price: 200
+    stock: 3
+  - item: NCClothingOuterStreetVampyreFrock
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetScavRags
+    price: 60
+    stock: 3
+  - item: NCClothingOuterStreetDenimCut
+    price: 90
+    stock: 3
+  - item: NCClothingOuterStreetAnimalRubber
+    price: 150
+    stock: 3
+  - item: NCClothingOuterStreetNomadDuster
+    price: 360
+    stock: 2
+  - item: NCClothingOuterStreetNomadCanvas
+    price: 190
+    stock: 3
+  - item: NCClothingOuterStreetNomadPoncho
+    price: 170
+    stock: 3
+  - item: NCClothingOuterStreetNomadFlannel
+    price: 130
+    stock: 3
+  - item: NCClothingOuterStreetNomadLeatherBrown
+    price: 260
+    stock: 3
+  - item: NCClothingOuterStreetCorpoOvercoat
+    price: 520
+    stock: 2
+  - item: NCClothingOuterStreetCorpoTrenchWhite
+    price: 600
+    stock: 2
+  - item: NCClothingOuterStreetCorpoBlazer
+    price: 340
+    stock: 2
+  - item: NCClothingOuterStreetCorpoHighcollar
+    price: 480
+    stock: 2
+  - item: NCClothingOuterStreetCorpoCamel
+    price: 450
+    stock: 2
+  - item: NCClothingOuterStreetCorpoSecurity
+    price: 200
+    stock: 3
+  - item: NCClothingOuterStreetCorpoTealSuit
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetCorpoPufferBlack
+    price: 420
+    stock: 2
+  - item: NCClothingOuterStreetFieldJacketWood
+    price: 180
+    stock: 3
+  - item: NCClothingOuterStreetFieldJacketUrban
+    price: 190
+    stock: 3
+  - item: NCClothingOuterStreetFlightJacket
+    price: 210
+    stock: 3
+  - item: NCClothingOuterStreetTacticalCoat
+    price: 420
+    stock: 2
+  - item: NCClothingOuterStreetDigitalParka
+    price: 240
+    stock: 3
+  - item: NCClothingOuterStreetDesertSmock
+    price: 170
+    stock: 3
+  - item: NCClothingOuterStreetOfficerGreatcoat
+    price: 400
+    stock: 2
+  - item: NCClothingOuterStreetAsymCoatRed
+    price: 560
+    stock: 2
+  - item: NCClothingOuterStreetLatexJacketViolet
+    price: 330
+    stock: 2
+  - item: NCClothingOuterStreetKimonoCoat
+    price: 470
+    stock: 2
+  - item: NCClothingOuterStreetGoldCapeCoat
+    price: 590
+    stock: 2
+  - item: NCClothingOuterStreetWhiteFurCoat
+    price: 540
+    stock: 2
+  - item: NCClothingOuterStreetPrismJacket
+    price: 360
+    stock: 2
+  - item: NCClothingOuterStreetNetrunnerHoodie
+    price: 220
+    stock: 3
+  - item: NCClothingOuterStreetTechwearShell
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetTechwearCloak
+    price: 450
+    stock: 2
+  - item: NCClothingOuterStreetDataJacket
+    price: 290
+    stock: 3
+  - item: NCClothingOuterStreetCoolingVest
+    price: 250
+    stock: 3
+  - item: NCClothingOuterStreetMonoJacketWhite
+    price: 310
+    stock: 2
+  - item: NCClothingPantsStreetNeonTrackPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetChromeRacerPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetLimeTrackPants
+    price: 80
+    stock: 3
+  - item: NCClothingPantsStreetVioletJoggers
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetVinylPantsPink
+    price: 160
+    stock: 3
+  - item: NCClothingPantsStreetOrangeCargo
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetStripedPants
+    price: 100
+    stock: 3
+  - item: NCClothingPantsStreetReflectivePants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetWhiteFlares
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetMeshPants
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTigerSatinPants
+    price: 170
+    stock: 3
+  - item: NCClothingPantsStreetGoldChainSlacks
+    price: 190
+    stock: 3
+  - item: NCClothingPantsStreetBikerLeathers
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetPatchworkPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetVelvetTrousers
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetScavWraps
+    price: 40
+    stock: 3
+  - item: NCClothingPantsStreetFadedJeans
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetRubberShorts
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetNomadChaps
+    price: 200
+    stock: 3
+  - item: NCClothingPantsStreetCanvasWorkPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetDesertTrousers
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetPlaidWoolPants
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetRoadLeathersBrown
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetCharcoalSuitTrousers
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetWhiteSuitTrousers
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetNavySlacks
+    price: 180
+    stock: 3
+  - item: NCClothingPantsStreetBlackTailored
+    price: 300
+    stock: 3
+  - item: NCClothingPantsStreetCamelTrousers
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetSecurityTrousers
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTealSuitTrousers
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetExecutiveJoggers
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetWoodlandFatigues
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetUrbanFatigues
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetFlightTrousers
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTacticalPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetDigitalFatigues
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetDesertCombatPants
+    price: 150
+    stock: 3
+  - item: NCClothingPantsStreetOfficerBreeches
+    price: 180
+    stock: 3
+  - item: NCClothingPantsStreetRedWideTrousers
+    price: 240
+    stock: 3
+  - item: NCClothingPantsStreetVioletLatexPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetHakamaTrousers
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetGoldLamePants
+    price: 280
+    stock: 3
+  - item: NCClothingPantsStreetWhiteSilkPants
+    price: 250
+    stock: 3
+  - item: NCClothingPantsStreetPrismPants
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetNetrunnerJoggers
+    price: 160
+    stock: 3
+  - item: NCClothingPantsStreetTechwearCargo
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetTechwearWraps
+    price: 280
+    stock: 3
+  - item: NCClothingPantsStreetCircuitPants
+    price: 200
+    stock: 3
+  - item: NCClothingPantsStreetCoolingPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetWhiteMonoPants
+    price: 220
+    stock: 3
 
 - type: ncShopCatalog
   id: NCShopGroceries

@@ -1,0 +1,936 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The Night City street collection: trousers worn in the legs slot. Neon trim is a separate unshaded layer.
+- type: entity
+  abstract: true
+  parent: UnsensoredClothingUniformBase
+  id: NCClothingPantsStreetBase
+  components:
+  - type: Clothing
+    slots:
+    - legs
+
+- type: entity
+  abstract: true
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetNeonBase
+  components:
+  - type: Appearance
+  - type: ItemToggle
+    activated: true
+    predictable: false
+    verbToggleOn: nc-street-clothing-lights-on
+    verbToggleOff: nc-street-clothing-lights-off
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      legs:
+      - state: equipped-LEGS-light
+        shader: unshaded
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.1
+    energy: 0.6
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetNeonTrackPants
+  name: neon track pants
+  description: Black track pants with a glowing stripe down each leg.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/neon_track_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/neon_track_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetChromeRacerPants
+  name: chrome racer pants
+  description: Glossy silver racing pants with padded knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/chrome_racer_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/chrome_racer_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetLimeTrackPants
+  name: lime track pants
+  description: Dark green track pants with lime stripes.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/lime_track_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/lime_track_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 40
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetVioletJoggers
+  name: violet joggers
+  description: Loose violet joggers with cuffed ankles.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/violet_joggers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/violet_joggers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetVinylPantsPink
+  name: pink vinyl pants
+  description: Skin-tight hot pink vinyl pants.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/vinyl_pants_pink.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/vinyl_pants_pink.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetOrangeCargo
+  name: orange cargo pants
+  description: Baggy cargo pants in safety orange.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/orange_cargo.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/orange_cargo.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetStripedPants
+  name: striped pants
+  description: Navy pants with diagonal pink stripes.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/striped_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/striped_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetReflectivePants
+  name: reflective pants
+  description: Grey courier pants with reflective strips at the knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/reflective_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/reflective_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetWhiteFlares
+  name: white flares
+  description: Wide white flares straight from the retro revival.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_flares.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_flares.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetMeshPants
+  name: mesh club pants
+  description: Dark pants with mesh panels and glowing seams.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/mesh_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/mesh_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetTigerSatinPants
+  name: satin tiger pants
+  description: Teal satin pants with gold piping down the sides.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/tiger_satin_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/tiger_satin_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 85
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetGoldChainSlacks
+  name: gold-chain slacks
+  description: Black slacks with a gold chain hanging from the belt.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/gold_chain_slacks.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/gold_chain_slacks.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 95
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetBikerLeathers
+  name: biker leathers
+  description: Heavy leather biker pants with armoured knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/biker_leathers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/biker_leathers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 115
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetPatchworkPants
+  name: patchwork pants
+  description: Mismatched patchwork pants in loud colours.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/patchwork_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/patchwork_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetVelvetTrousers
+  name: velvet trousers
+  description: Wine-red velvet trousers with a high waist.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/velvet_trousers.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/velvet_trousers.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#FF3B3B"
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetScavWraps
+  name: scavenger wraps
+  description: Ragged pants wrapped with tape and strips of tarp.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/scav_wraps.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/scav_wraps.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetFadedJeans
+  name: faded jeans
+  description: Faded blue jeans with ripped knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/faded_jeans.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/faded_jeans.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetRubberShorts
+  name: rubber shorts
+  description: Short black rubber shorts with lime trim.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/rubber_shorts.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/rubber_shorts.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetNomadChaps
+  name: nomad chaps
+  description: Leather chaps over worn denim, made for long rides.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/nomad_chaps.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/nomad_chaps.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetCanvasWorkPants
+  name: canvas work pants
+  description: Tough tan canvas work pants with double knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/canvas_work_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/canvas_work_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetDesertTrousers
+  name: desert trousers
+  description: Loose trousers in desert camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/desert_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/desert_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetPlaidWoolPants
+  name: plaid wool pants
+  description: Heavy wool pants in red plaid.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/plaid_wool_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/plaid_wool_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetRoadLeathersBrown
+  name: brown road leathers
+  description: Battered brown leather riding pants.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/road_leathers_brown.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/road_leathers_brown.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetCharcoalSuitTrousers
+  name: charcoal suit trousers
+  description: Pressed charcoal suit trousers.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/charcoal_suit_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/charcoal_suit_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 110
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetWhiteSuitTrousers
+  name: white suit trousers
+  description: Immaculate white trousers for people who never sit on the street.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_suit_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_suit_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetNavySlacks
+  name: navy slacks
+  description: Slim navy slacks with a sharp crease.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/navy_slacks.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/navy_slacks.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 90
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetBlackTailored
+  name: black tailored trousers
+  description: Tailored black trousers with a faint glowing seam.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/black_tailored.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/black_tailored.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#E8F4FF"
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetCamelTrousers
+  name: camel trousers
+  description: Warm camel wool trousers.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/camel_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/camel_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 115
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetSecurityTrousers
+  name: security trousers
+  description: Dark duty trousers with reflective bands.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/security_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/security_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetTealSuitTrousers
+  name: teal suit trousers
+  description: Sharp teal trousers to match the jacket.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/teal_suit_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/teal_suit_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 110
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetExecutiveJoggers
+  name: executive joggers
+  description: Matte black luxury joggers.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/executive_joggers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/executive_joggers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetWoodlandFatigues
+  name: woodland fatigues
+  description: Surplus fatigues in woodland camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/woodland_fatigues.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/woodland_fatigues.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetUrbanFatigues
+  name: urban fatigues
+  description: Grey urban camouflage fatigues.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/urban_fatigues.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/urban_fatigues.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetFlightTrousers
+  name: flight trousers
+  description: Sage nylon flight trousers with thigh pockets.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/flight_trousers.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/flight_trousers.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetTacticalPants
+  name: tactical pants
+  description: Grey tactical pants with knee pads and a glowing belt line.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/tactical_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/tactical_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#FFB02E"
+  - type: StaticPrice
+    price: 110
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetDigitalFatigues
+  name: digital camo fatigues
+  description: Fatigues in blue digital camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/digital_fatigues.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/digital_fatigues.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetDesertCombatPants
+  name: desert combat pants
+  description: Desert camo combat pants with kneepads.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/desert_combat_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/desert_combat_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetOfficerBreeches
+  name: officer breeches
+  description: Olive breeches with a gold side stripe.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/officer_breeches.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/officer_breeches.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 90
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetRedWideTrousers
+  name: red wide-leg trousers
+  description: Wide red trousers cut to move.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/red_wide_trousers.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/red_wide_trousers.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#E8F4FF"
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetVioletLatexPants
+  name: violet latex pants
+  description: Skin-tight violet latex with glowing seams.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/violet_latex_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/violet_latex_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#B04DFF"
+  - type: StaticPrice
+    price: 110
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetHakamaTrousers
+  name: neo-hakama
+  description: Pleated wide trousers inspired by the hakama.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/hakama_trousers.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/hakama_trousers.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetGoldLamePants
+  name: gold lamé pants
+  description: Metallic gold pants that catch every light.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/gold_lame_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/gold_lame_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: NCClothingPantsStreetBase
+  id: NCClothingPantsStreetWhiteSilkPants
+  name: white silk pants
+  description: Flowing white silk trousers.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_silk_pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_silk_pants.rsi
+    slots:
+    - legs
+  - type: StaticPrice
+    price: 125
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetPrismPants
+  name: prism pants
+  description: Angular panelled pants that shift from cyan to pink.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/prism_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/prism_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 115
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetNetrunnerJoggers
+  name: netrunner joggers
+  description: Black joggers with cooling mesh and cyan seams.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/netrunner_joggers.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/netrunner_joggers.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetTechwearCargo
+  name: techwear cargo
+  description: Articulated cargo pants with straps and glowing knees.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/techwear_cargo.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/techwear_cargo.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetTechwearWraps
+  name: techwear wrap pants
+  description: Wrapped trousers with a glowing hem and side zips.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/techwear_wraps.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/techwear_wraps.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetCircuitPants
+  name: circuit pants
+  description: Pants printed with circuit traces that pulse green.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/circuit_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/circuit_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetCoolingPants
+  name: cooling pants
+  description: Padded pants with coolant lines down the legs.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/cooling_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/cooling_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#3B8BFF"
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingPantsStreetNeonBase
+  id: NCClothingPantsStreetWhiteMonoPants
+  name: white mono pants
+  description: Minimalist white trousers with a single glowing seam.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_mono_pants.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Pants/Street/white_mono_pants.rsi
+    slots:
+    - legs
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 110
