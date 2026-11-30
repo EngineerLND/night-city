@@ -46,6 +46,19 @@ public sealed partial class NCZPhysicsComponent : Component
     [DataField, AutoNetworkedField]
     public bool Fallable = true;
 
+    // NC-Edit-Start
+    /// <summary>
+    /// Whether the body has dropped through a level boundary and so falls one level per
+    /// <see cref="EntitySystems.NCSharedZLevelsSystem.LevelFallTime"/> until it lands.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool LevelFall;
+
+    /// <summary>Levels fallen since the body last stood on something; the landing counts the whole height.</summary>
+    [DataField, AutoNetworkedField]
+    public float FallDistance;
+    // NC-Edit-End
+
     // Visuals
 
 

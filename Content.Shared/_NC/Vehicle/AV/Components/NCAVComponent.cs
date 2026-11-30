@@ -168,6 +168,22 @@ public sealed partial class NCAVComponent : Component
     [DataField]
     public float MaxFallSpeed = 6f;
 
+    /// <summary>
+    /// Seconds a falling AV with no lift at all takes for each whole level it drops through, crossing included. The
+    /// drop to the floor of the level it was flying on is as fast as before; from the first level boundary on it
+    /// falls at this pace, and the impact still counts the full height it fell.
+    /// </summary>
+    [DataField]
+    public float FallLevelTime = 5f;
+
+    /// <summary>Levels fallen since the fans lost the AV, weighted by the share of lift missing, for the impact.</summary>
+    [ViewVariables]
+    public float FallDistance;
+
+    /// <summary>Whether the falling AV has dropped through a level boundary, and so falls at <see cref="FallLevelTime"/>.</summary>
+    [ViewVariables]
+    public bool FallThroughLevels;
+
     /// <summary>Yaw a falling AV spins up to with no lift at all, in radians per second.</summary>
     [DataField]
     public float FallSpinRate = 2.4f;

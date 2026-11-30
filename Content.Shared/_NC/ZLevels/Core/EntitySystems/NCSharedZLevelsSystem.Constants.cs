@@ -14,6 +14,15 @@ public abstract partial class NCSharedZLevelsSystem
 
     public const float ZGravityForce = 9.8f;
     private const float ZVelocityLimit = 20.0f;
+
+    // NC-Edit-Start
+    /// <summary>
+    /// Seconds a body takes for each whole level it falls through. Falls inside a level (jumps, throws, ledges, steps)
+    /// keep ordinary gravity; only a drop through a level boundary is slowed, and the landing still hits as hard as a
+    /// free fall from the same height.
+    /// </summary>
+    public const float LevelFallTime = 5f;
+    // NC-Edit-End
     private const int MaxStepsPerFrame = 10;
 
     /// <summary>

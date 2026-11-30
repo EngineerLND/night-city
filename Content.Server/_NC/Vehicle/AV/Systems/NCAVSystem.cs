@@ -33,6 +33,9 @@ public sealed partial class NCAVSystem : EntitySystem
     private const float HeightEpsilon = 0.001f;
     private const float TileProbeHalfSize = 0.05f;
 
+    /// <summary>How long an AV is held between maps while it crosses a level boundary, in seconds.</summary>
+    private const float LevelTransitionTime = 0.35f;
+
     [Dependency] private NCSharedZLevelsSystem _zLevels = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _maps = default!;
@@ -571,11 +574,18 @@ public sealed partial class NCAVSystem : EntitySystem
         SetFalling(ent, deficit > 0f);
         if (deficit > 0f)
         {
-            // The fans cannot hold it: it falls faster and faster whatever the pilot does.
+            // The fans cannot hold it: it falls faster and faster whatever the pilot does, down to the floor of its
+            // level; once it drops through a level boundary it falls one level per FallLevelTime.
+            var fastest = ent.Comp.FallThroughLevels
+                ? LevelFallSpeed(ent.Comp)
+                : Math.Max(ent.Comp.MaxFallSpeed, maxVertical);
             ent.Comp.VerticalVelocity = Math.Clamp(
                 ent.Comp.VerticalVelocity - Math.Max(ent.Comp.FallAcceleration, 0f) * deficit * deltaTime,
-                -Math.Max(ent.Comp.MaxFallSpeed, maxVertical),
+                -fastest,
                 maxVertical);
+            // Weighted by the missing lift, so a slow fall reaches the impact a free fall of the same height would.
+            if (ent.Comp.VerticalVelocity < 0f)
+                ent.Comp.FallDistance += -ent.Comp.VerticalVelocity * deltaTime * deficit;
         }
         else
         {
@@ -624,7 +634,7 @@ public sealed partial class NCAVSystem : EntitySystem
             else
             {
                 if (ent.Comp.Falling)
-                    CrashOntoAV(ent, -ent.Comp.VerticalVelocity);
+                    CrashOntoAV(ent, ImpactSpeed(ent.Comp));
 
                 ent.Comp.Height = HeightEpsilon;
                 ent.Comp.VerticalVelocity = Math.Max(0f, ent.Comp.VerticalVelocity);
@@ -641,7 +651,7 @@ public sealed partial class NCAVSystem : EntitySystem
             !av.Airborne ||
             !_gridQuery.TryComp(uid, out var grid) ||
             !CanEnterAdjacentLevel((uid, grid), offset) ||
-            !_gridMotion.TryStart(uid, offset, TimeSpan.FromSeconds(0.35)))
+            !_gridMotion.TryStart(uid, offset, TimeSpan.FromSeconds(LevelTransitionTime)))
         {
             // Failed: hold height at the boundary instead of slipping through it.
             if (av != null)
@@ -680,13 +690,20 @@ public sealed partial class NCAVSystem : EntitySystem
 
         // Preserve the continuous altitude convention after crossing a discrete Z-level boundary.
         av.Height = offset > 0 ? HeightEpsilon : 1f - HeightEpsilon;
+        if (offset < 0 && av.Falling)
+        {
+            // From here on the wreck falls one level per FallLevelTime.
+            av.FallThroughLevels = true;
+            av.VerticalVelocity = Math.Max(av.VerticalVelocity, -LevelFallSpeed(av));
+        }
+
         av.LandingBlocked = false;
         Dirty(uid, av);
     }
 
     private void Land(Entity<NCAVComponent> ent, PhysicsComponent body)
     {
-        var impactSpeed = -ent.Comp.VerticalVelocity;
+        var impactSpeed = ImpactSpeed(ent.Comp);
         var crash = impactSpeed >= ent.Comp.CrashImpactSpeed;
         HardLanding(ent, impactSpeed);
         SetFalling(ent, false);

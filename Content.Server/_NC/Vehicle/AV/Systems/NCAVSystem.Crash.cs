@@ -58,7 +58,11 @@ public sealed partial class NCAVSystem
     private void SetFalling(Entity<NCAVComponent> ent, bool falling)
     {
         if (!falling)
+        {
             _fallSpin.Remove(ent);
+            ent.Comp.FallDistance = 0f;
+            ent.Comp.FallThroughLevels = false;
+        }
         else if (!_fallSpin.ContainsKey(ent))
             _fallSpin[ent] = _random.Prob(0.5f) ? 1f : -1f;
 
@@ -67,6 +71,26 @@ public sealed partial class NCAVSystem
 
         ent.Comp.Falling = falling;
         Dirty(ent, ent.Comp);
+    }
+
+    /// <summary>Descent speed of an AV falling through levels: one level per <see cref="NCAVComponent.FallLevelTime"/>.</summary>
+    private static float LevelFallSpeed(NCAVComponent av)
+    {
+        return 1f / Math.Max(av.FallLevelTime - LevelTransitionTime, 0.1f);
+    }
+
+    /// <summary>
+    /// How hard a falling AV comes down: its real speed, or, if it fell slowly through levels, the speed a free fall
+    /// from the same height would have reached, so a slow fall from high up still wrecks it.
+    /// </summary>
+    private static float ImpactSpeed(NCAVComponent av)
+    {
+        var speed = -av.VerticalVelocity;
+        if (!av.Falling || av.FallDistance <= 0f)
+            return speed;
+
+        var fromHeight = MathF.Sqrt(2f * Math.Max(av.FallAcceleration, 0f) * av.FallDistance);
+        return Math.Max(speed, Math.Min(fromHeight, Math.Max(av.MaxFallSpeed, av.MaxVerticalSpeed)));
     }
 
     /// <summary>Yaw a falling AV is pushed towards; the less lift it has, the faster it spins.</summary>

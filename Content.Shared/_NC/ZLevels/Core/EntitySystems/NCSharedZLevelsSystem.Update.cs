@@ -84,6 +84,40 @@ public abstract partial class NCSharedZLevelsSystem
         }
     }
 
+    // NC-Edit-Start
+    /// <summary>Descent speed of a body falling through levels, in levels per second.</summary>
+    public const float LevelFallSpeed = 1f / LevelFallTime;
+
+    /// <summary>
+    /// How hard a body hits the ground: its real speed or, after a slow fall through levels, the speed a free fall
+    /// from the same height would have reached.
+    /// </summary>
+    private static float LandingImpact(NCZPhysicsComponent body)
+    {
+        var speed = -body.Velocity;
+        if (!body.LevelFall || body.FallDistance <= 0f)
+            return speed;
+
+        var fromHeight = MathF.Sqrt(2f * ZGravityForce * MathF.Max(body.GravityMultiplier, 0f) * body.FallDistance);
+        return MathF.Max(speed, MathF.Min(fromHeight, ZVelocityLimit));
+    }
+
+    private void ResetLevelFall(Entity<NCZPhysicsComponent> body)
+    {
+        if (body.Comp.LevelFall)
+        {
+            body.Comp.LevelFall = false;
+            DirtyField(body, body.Comp, nameof(NCZPhysicsComponent.LevelFall));
+        }
+
+        if (body.Comp.FallDistance != 0f)
+        {
+            body.Comp.FallDistance = 0f;
+            DirtyField(body, body.Comp, nameof(NCZPhysicsComponent.FallDistance));
+        }
+    }
+    // NC-Edit-End
+
     private void ProcessZPhysics(Entity<NCZPhysicsComponent, PhysicsComponent> entity, float frameTime)
     {
         UpdateCalls++;
@@ -100,6 +134,7 @@ public abstract partial class NCSharedZLevelsSystem
         {
             SetZPosition((entity.Owner, zPhysicsComponent), float.Max(0f, zPhysicsComponent.CachedGroundHeight));
             SetZVelocity((entity.Owner, zPhysicsComponent), 0f);
+            ResetLevelFall((entity.Owner, zPhysicsComponent)); // NC
             return;
         }
 
@@ -128,9 +163,18 @@ public abstract partial class NCSharedZLevelsSystem
                 RaiseLocalEvent(entity, ref velocityEvent);
                 zPhysicsComponent.Velocity += velocityEvent.VelocityDelta * frameTime;
             }
+
+            // NC-Edit-Start: a body falling through levels drops one level per LevelFallTime.
+            if (zPhysicsComponent.LevelFall && zPhysicsComponent.Velocity < -LevelFallSpeed)
+                zPhysicsComponent.Velocity = -LevelFallSpeed;
+            // NC-Edit-End
         }
 
         zPhysicsComponent.LocalPosition += zPhysicsComponent.Velocity * frameTime;
+        // NC-Edit-Start: the whole height fallen counts at the landing.
+        if (!onStickySupport && zPhysicsComponent.Velocity < 0f)
+            zPhysicsComponent.FallDistance += -zPhysicsComponent.Velocity * frameTime;
+        // NC-Edit-End
         var distanceToGround = zPhysicsComponent.LocalPosition - zPhysicsComponent.CachedGroundHeight;
 
         if (onStickySupport)
@@ -138,6 +182,7 @@ public abstract partial class NCSharedZLevelsSystem
             zPhysicsComponent.LocalPosition = zPhysicsComponent.CachedGroundHeight;
             zPhysicsComponent.Velocity = 0f;
             distanceToGround = 0f;
+            ResetLevelFall((entity.Owner, zPhysicsComponent)); // NC
         }
         else if (zPhysicsComponent is { AutoStep: true, CachedGroundIsSlope: true } &&
             distanceToGround < 0f && !dropThroughBelow)
@@ -179,9 +224,13 @@ public abstract partial class NCSharedZLevelsSystem
         {
             if (distanceToGround <= 0.05f)
             {
-                if (float.Abs(zPhysicsComponent.Velocity) >= ImpactVelocityLimit)
+                // NC-Edit-Start: a slow fall through levels lands as hard as a free fall from the same height.
+                var impact = LandingImpact(zPhysicsComponent);
+                ResetLevelFall((entity.Owner, zPhysicsComponent));
+                if (impact >= ImpactVelocityLimit)
                 {
-                    var hitEv = new NCZLevelHitEvent(-zPhysicsComponent.Velocity);
+                    var hitEv = new NCZLevelHitEvent(impact);
+                    // NC-Edit-End
                     RaiseLocalEvent(entity, ref hitEv);
 
                     var land = new LandEvent(null, true);
@@ -225,6 +274,14 @@ public abstract partial class NCSharedZLevelsSystem
             else
             {
                 zPhysicsComponent.LocalPosition += 1f;
+                // NC-Edit-Start: dropped through a level boundary: from here on it falls one level per LevelFallTime.
+                if (zPhysicsComponent.Fallable)
+                {
+                    zPhysicsComponent.LevelFall = true;
+                    zPhysicsComponent.Velocity = MathF.Max(zPhysicsComponent.Velocity, -LevelFallSpeed);
+                    DirtyField(entity, zPhysicsComponent, nameof(NCZPhysicsComponent.LevelFall));
+                }
+                // NC-Edit-End
             }
 
             zPhysicsComponent.ClimbHoldTimer = 0f;
@@ -278,7 +335,10 @@ public abstract partial class NCSharedZLevelsSystem
             DirtyField(entity, zPhysicsComponent, nameof(NCZPhysicsComponent.Velocity));
 
         if (float.Abs(oldHeight - zPhysicsComponent.LocalPosition) > 0.001f)
+        {
             DirtyField(entity, zPhysicsComponent, nameof(NCZPhysicsComponent.LocalPosition));
+            DirtyField(entity, zPhysicsComponent, nameof(NCZPhysicsComponent.FallDistance)); // NC
+        }
 
         if (!oldHold.Equals(zPhysicsComponent.ClimbHoldTimer))
             DirtyField(entity, zPhysicsComponent, nameof(NCZPhysicsComponent.ClimbHoldTimer));
