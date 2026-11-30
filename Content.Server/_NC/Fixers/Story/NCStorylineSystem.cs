@@ -172,6 +172,10 @@ public sealed partial class NCStorylineSystem : EntitySystem
             return;
         }
 
+        // A corporate or precinct contact keeps its stories for its own people.
+        if (!_missions.CanWorkFor(args.Fixer, args.User))
+            return;
+
         var reputation = _reputation.GetReputation(profileId);
         foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
         {

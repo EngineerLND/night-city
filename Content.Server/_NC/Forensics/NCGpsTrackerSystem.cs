@@ -103,6 +103,13 @@ public sealed partial class NCGpsTrackerSystem : EntitySystem
         TryPlant(ent, target, args.User);
     }
 
+    /// <summary>Whether a GPS tracker is hidden on this person or vehicle.</summary>
+    public bool HasTracker(EntityUid host)
+    {
+        return _containers.TryGetContainer(host, HostContainer, out var container) &&
+               container.ContainedEntities.Count > 0;
+    }
+
     /// <summary>Hides the tracker on a person or vehicle. False when it cannot carry one.</summary>
     public bool TryPlant(Entity<NCGpsTrackerComponent> tracker, EntityUid host, EntityUid? user = null)
     {

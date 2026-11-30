@@ -153,3 +153,22 @@ public sealed partial class NCShackledComponent : Component
     [DataField(required: true)]
     public EntProtoId Key;
 }
+
+/// <summary>
+/// A clue a scene job places: it counts once someone of the crew reads it with a forensic scanner. Evidence also
+/// has to reach the job's drop sealed in an evidence bag whose seal is unbroken.
+/// </summary>
+[RegisterComponent]
+public sealed partial class NCMissionClueComponent : Component
+{
+    /// <summary>Has to be bagged and handed in, not only scanned.</summary>
+    [DataField]
+    public bool Evidence;
+
+    /// <summary>An extra line the scanner reads off it: what the clue tells a detective.</summary>
+    [DataField]
+    public LocId? Hint;
+
+    [ViewVariables]
+    public bool Scanned;
+}

@@ -1130,6 +1130,19 @@ public sealed partial class NCCityMapControl : LayoutContainer
             // Markers on other floors stay visible but dimmed, with their floor in the label.
             var otherFloor = tracked.Z != _z;
             var color = (tracked.Live ? TraumaLiveColor : TraumaLastKnownColor).WithAlpha(otherFloor ? 0.55f : 1f);
+            if (tracked.Radius > 0f)
+            {
+                // A search area: somewhere inside the circle, no exact spot.
+                var radius = MathF.Max(6f, tracked.Radius * _mapScale);
+                handle.DrawCircle(marker, radius, color.WithAlpha(0.12f));
+                handle.DrawCircle(marker, radius, color.WithAlpha(0.7f), filled: false);
+                var areaLabel = tracked.Label.ToUpperInvariant();
+                if (otherFloor)
+                    areaLabel += $" // Z {tracked.Z:+0;-0;0}";
+                handle.DrawString(_smallFont, marker + new Vector2(-radius * 0.5f, -radius - 14f), areaLabel, color);
+                continue;
+            }
+
             var pulse = (float) (_timing.RealTime.TotalSeconds % 1.2d / 1.2d);
             handle.DrawCircle(marker, 8f + pulse * 10f, color.WithAlpha((1f - pulse) * 0.18f));
             handle.DrawCircle(marker, 6f, color.WithAlpha(0.35f));

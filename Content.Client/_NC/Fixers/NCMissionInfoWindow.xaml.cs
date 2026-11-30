@@ -140,6 +140,10 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
                 case NCStoryStep.Call:
                     AddStoryLine(Loc.GetString(entry.Busy ? "nc-story-journal-call-busy" : "nc-story-journal-call"));
                     break;
+                case NCStoryStep.OffDuty:
+                    AddStoryLine(Loc.GetString("nc-story-journal-off-duty",
+                        ("employer", EmployerName(entry.Options))), Color.FromHex("#E3A59F"));
+                    break;
                 case NCStoryStep.Meeting:
                     foreach (var option in entry.Options)
                     {
@@ -165,6 +169,24 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
 
         StoryContainer.Visible = StoryContainer.ChildCount > 0;
         StoryDivider.Visible = StoryContainer.Visible;
+    }
+
+    /// <summary>The department whose people the chapter's fixers work with.</summary>
+    private string EmployerName(List<NCStoryJournalOption> options)
+    {
+        foreach (var option in options)
+        {
+            if (_prototypes.TryIndex(option.Fixer, out var fixer) &&
+                fixer.Employer is { } employer &&
+                _prototypes.TryIndex(employer, out var account) &&
+                account.Department is { } departmentId &&
+                _prototypes.TryIndex(departmentId, out var department))
+            {
+                return Loc.GetString(department.Name);
+            }
+        }
+
+        return Loc.GetString("nc-story-journal-off-duty-unknown");
     }
 
     private void AddStoryLine(string text, Color? color = null)

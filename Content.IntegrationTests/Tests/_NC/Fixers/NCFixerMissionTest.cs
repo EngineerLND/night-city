@@ -64,6 +64,10 @@ public sealed class NCFixerMissionTest : GameTest
                     Assert.That(mission.Owner, Is.Not.Null, mission.ID);
                 else if (mission.Kind == NCFixerMissionKind.Laundering)
                     Assert.That(mission.LaunderAmount > 0 && mission.LaunderAccount != null, mission.ID);
+                else if (mission.Kind == NCFixerMissionKind.Investigation)
+                    Assert.That(mission.Owner, Is.Not.Null, mission.ID);
+                else if (mission.Kind == NCFixerMissionKind.Tail)
+                    Assert.That(mission.Item != null && mission.Owner != null && mission.TailDestination != null, mission.ID);
                 else if (mission.TargetDepartments.Count == 0)
                     Assert.That(mission.Item, Is.Not.Null, mission.ID);
 

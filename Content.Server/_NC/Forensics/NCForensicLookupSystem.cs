@@ -58,19 +58,18 @@ public sealed partial class NCForensicLookupSystem : EntitySystem
             }
         }
 
-        if (!_ballistics.TryFindBySerial(trimmed, out var gun))
-            return false;
-
-        detail = gun.Value.Comp.Serial;
-        if (gun.Value.Comp.RegisteredTo is { } holder)
+        // The register first: it remembers guns that no longer exist.
+        if (_ballistics.TryGetRegistration(trimmed, out var registration))
         {
             kind = NCForensicMatchKind.WeaponRegistered;
-            name = holder;
-            detail = Loc.GetString("nc-forensic-lookup-weapon-detail", ("serial", gun.Value.Comp.Serial),
-                ("weapon", Name(gun.Value.Owner)), ("name", holder),
-                ("issuer", gun.Value.Comp.RegisteredBy ?? string.Empty));
+            name = registration.Holder;
+            detail = Loc.GetString("nc-forensic-lookup-weapon-detail", ("serial", registration.Serial),
+                ("weapon", registration.Weapon), ("name", registration.Holder), ("issuer", registration.Issuer));
             return true;
         }
+
+        if (!_ballistics.TryFindBySerial(trimmed, out var gun))
+            return false;
 
         kind = NCForensicMatchKind.WeaponUnregistered;
         detail = Loc.GetString("nc-forensic-lookup-weapon-unregistered", ("serial", gun.Value.Comp.Serial),

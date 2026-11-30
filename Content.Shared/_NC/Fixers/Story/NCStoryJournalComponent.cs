@@ -47,6 +47,9 @@ public enum NCStoryStep : byte
 
     /// <summary>A fixer will call once the character is free.</summary>
     Call,
+
+    /// <summary>The story belongs to an employer's people; it goes on once the character works for them again.</summary>
+    OffDuty,
 }
 
 /// <summary>One way forward from a chapter: who gives it, where they are, and the choice as the player sees it.</summary>

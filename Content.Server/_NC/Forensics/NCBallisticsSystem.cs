@@ -30,6 +30,12 @@ public sealed partial class NCBallisticsSystem : EntitySystem
 
     private const string SerialLetters = "ABCDEFGHJKLMNPRSTUVWXYZ";
 
+    /// <summary>
+    /// The round's weapon register by normalised serial. It outlives the guns: a serial read off a casing still
+    /// names the holder after the gun itself is gone.
+    /// </summary>
+    private readonly Dictionary<string, NCWeaponRegistration> _register = new();
+
     public override void Initialize()
     {
         base.Initialize();
@@ -37,6 +43,8 @@ public sealed partial class NCBallisticsSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<NCSpentCasingComponent, NCForensicFindingsEvent>(OnCasingScanned);
         SubscribeLocalEvent<GunComponent, NCForensicFindingsEvent>(OnGunScanned);
+        SubscribeLocalEvent<NCPresetBallisticsComponent, MapInitEvent>(OnPresetMapInit);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _register.Clear());
     }
 
     /// <summary>The gun's serial number, given now if it has none.</summary>
@@ -57,7 +65,49 @@ public sealed partial class NCBallisticsSystem : EntitySystem
         var serial = EnsureSerial(gun);
         serial.Comp.RegisteredTo = holder;
         serial.Comp.RegisteredBy = issuer;
+        Record(serial.Comp.Serial, Name(gun), holder, issuer);
         return true;
+    }
+
+    /// <summary>The register entry for a serial, ignoring case and spaces; kept even after the gun is gone.</summary>
+    public bool TryGetRegistration(string query, [NotNullWhen(true)] out NCWeaponRegistration? registration)
+    {
+        return _register.TryGetValue(Normalize(query), out registration);
+    }
+
+    private void Record(string serial, string weapon, string holder, string issuer)
+    {
+        _register[Normalize(serial)] = new NCWeaponRegistration(serial, weapon, holder, issuer);
+    }
+
+    /// <summary>
+    /// Story evidence: a gun or a casing with a set serial, and the register entry the serial leads to even
+    /// though no such gun is anywhere in the city.
+    /// </summary>
+    private void OnPresetMapInit(Entity<NCPresetBallisticsComponent> ent, ref MapInitEvent args)
+    {
+        var preset = ent.Comp;
+        if (HasComp<GunComponent>(ent))
+            EnsureComp<NCWeaponSerialComponent>(ent).Serial = preset.Serial;
+        else if (HasComp<CartridgeAmmoComponent>(ent))
+        {
+            var casing = EnsureComp<NCSpentCasingComponent>(ent);
+            casing.Serial = preset.Serial;
+            casing.FiredAt = _timing.CurTime - preset.FiredAgo;
+        }
+
+        if (preset.Holder is not { } holder)
+            return;
+
+        var weapon = preset.Weapon is { } weaponName ? Loc.GetString(weaponName) : Name(ent);
+        var issuer = preset.Issuer is { } issuerName ? Loc.GetString(issuerName) : string.Empty;
+        if (TryComp<NCWeaponSerialComponent>(ent, out var serial))
+        {
+            serial.RegisteredTo = Loc.GetString(holder);
+            serial.RegisteredBy = issuer;
+        }
+
+        Record(preset.Serial, weapon, Loc.GetString(holder), issuer);
     }
 
     /// <summary>Finds the gun with this serial number, ignoring case and spaces.</summary>

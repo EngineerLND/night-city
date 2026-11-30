@@ -42,3 +42,32 @@ public sealed partial class NCBallisticMemoryComponent : Component
     [ViewVariables]
     public HashSet<string> CasingSerials = new();
 }
+
+/// <summary>
+/// Evidence placed by a job: a gun or a casing with a set serial number, optionally on the weapon register under
+/// a holder, so a story can lead from a casing at a scene to a name in the records.
+/// </summary>
+[RegisterComponent]
+public sealed partial class NCPresetBallisticsComponent : Component
+{
+    [DataField(required: true)]
+    public string Serial = string.Empty;
+
+    /// <summary>Who the serial is registered to; none leaves it off the register.</summary>
+    [DataField]
+    public LocId? Holder;
+
+    [DataField]
+    public LocId? Issuer;
+
+    /// <summary>The weapon's name in the register; the entity's own name for a gun.</summary>
+    [DataField]
+    public LocId? Weapon;
+
+    /// <summary>A casing: how long ago it was fired when it appears.</summary>
+    [DataField]
+    public TimeSpan FiredAgo = TimeSpan.FromMinutes(20);
+}
+
+/// <summary>One line of the round's weapon register.</summary>
+public sealed record NCWeaponRegistration(string Serial, string Weapon, string Holder, string Issuer);
