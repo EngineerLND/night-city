@@ -167,6 +167,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         _offers.Clear();
         _active.Clear();
         _crewOf.Clear();
+        _lastCrew.Clear();
         _greetings.Clear();
         _cleanup.Clear();
     }

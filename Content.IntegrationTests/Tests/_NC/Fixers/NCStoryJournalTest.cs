@@ -214,4 +214,67 @@ public sealed class NCStoryJournalTest : GameTest
             Assert.That(stories.BuildJournal(officerProfile, officer).Single().Step, Is.EqualTo(NCStoryStep.Meeting));
         });
     }
+
+    /// <summary>
+    /// A story runs once per round: the one who begins it holds it with their team, and for anyone else it is
+    /// gone until the next round or until an admin resets it.
+    /// </summary>
+    [Test]
+    public async Task AStoryBegunThisRoundBelongsToItsTeam()
+    {
+        var stories = Server.System<NCStorylineSystem>();
+        var minds = Server.System<SharedMindSystem>();
+        const int firstProfile = 990331;
+        const int secondProfile = 990332;
+
+        Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.GameMap, "NCALifeTest");
+        var ticker = Server.System<Content.Server.GameTicking.GameTicker>();
+        await Server.WaitPost(() => ticker.StartRound());
+        var clock = Server.System<Content.Server._NC.LivingCity.Time.NCActiveWorldTimeSystem>();
+        for (var i = 0; i < 40 && !clock.IsReady; i++)
+            await Pair.RunTicksSync(15);
+        Assert.That(clock.IsReady, Is.True, "the world clock runs in a round");
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            SEntMan.SpawnEntity("NCFixerOlivia", coords);
+
+            EntityUid Spawn(int profile)
+            {
+                var body = SEntMan.SpawnEntity("MobHuman", coords);
+                SEntMan.EnsureComponent<MindContainerComponent>(body);
+                var mind = minds.CreateMind(null).Owner;
+                minds.TransferTo(mind, body);
+                SEntMan.EnsureComponent<NCCharacterIdentityComponent>(mind).CharacterId = new NCCharacterId(profile);
+                Server.System<Content.Shared.Roles.SharedRoleSystem>().MindAddJobRole(mind, jobPrototype: "NCPDInspector");
+                stories.LoadEmptyState(profile);
+                return body;
+            }
+
+            bool Offered(EntityUid body, string chapter)
+            {
+                var offers = new NCFixerCollectStoryOffersEvent("NCFixerOlivia", body);
+                SEntMan.EventBus.RaiseEvent(EventSource.Local, offers);
+                return offers.Offers.Any(offer => offer.Storyline.Id == "NCStoryNCPDTwoAm" && offer.Chapter == chapter);
+            }
+
+            var first = Spawn(firstProfile);
+            var second = Spawn(secondProfile);
+            Assert.That(Offered(second, "call"), Is.True, "a story nobody has begun is open to anyone who may take it");
+
+            Assert.That(stories.TrySetChapter(firstProfile, "NCStoryNCPDTwoAm", "scene"), Is.True);
+            Assert.Multiple(() =>
+            {
+                Assert.That(Offered(first, "scene"), Is.True, "the team goes on with its chapter");
+                Assert.That(Offered(second, "call"), Is.False, "an outsider cannot start it again this round");
+                Assert.That(Offered(second, "scene"), Is.False, "nor take the team's chapter");
+                Assert.That(stories.BuildJournal(secondProfile, second), Is.Empty, "an outsider has no journal entry");
+            });
+
+            Assert.That(stories.TryResetStory(firstProfile, "NCStoryNCPDTwoAm"), Is.True);
+            Assert.That(Offered(second, "call"), Is.True, "a reset story is open again");
+        });
+    }
 }

@@ -44,7 +44,14 @@ public sealed partial class NCStorylineSystem
         }
     }
 
-    /// <summary>Refreshes the journal of a character now, after its story moved.</summary>
+    /// <summary>Refreshes the journals of a story's team now, after the story moved.</summary>
+    private void SyncTeam(StoryRun run)
+    {
+        foreach (var (_, body, profile) in TeamInGame(run).ToList())
+            SetJournal(body, BuildJournal(profile, body));
+    }
+
+    /// <summary>Refreshes the journal of a character now.</summary>
     private void SyncJournal(int profileId)
     {
         foreach (var session in _players.Sessions)
@@ -66,13 +73,13 @@ public sealed partial class NCStorylineSystem
     public List<NCStoryJournalEntry> BuildJournal(int profileId, EntityUid? body = null)
     {
         var entries = new List<NCStoryJournalEntry>();
-        if (!_states.TryGetValue(profileId, out var document) || Now() is not { } now)
+        if (Now() is not { } now)
             return entries;
 
         var hasJob = _missions.TryGetCurrentMission(profileId, out var current, out _);
-        foreach (var (storyId, progress) in document.Stories.OrderBy(pair => pair.Key))
+        foreach (var (storyId, progress) in _runs.OrderBy(pair => pair.Key))
         {
-            if (progress.Status != StoryStatus.Active ||
+            if (progress.Status != StoryStatus.Active || !progress.Team.Contains(profileId) ||
                 !_prototypes.TryIndex<NCStorylinePrototype>(storyId, out var story) ||
                 story.GetChapter(progress.Chapter) is not { } chapter)
             {
@@ -80,9 +87,10 @@ public sealed partial class NCStorylineSystem
             }
 
             var options = chapter.Options
-                .Where(option => FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags))
+                .Where(option => FlagsAllow(progress.Flags, option.RequiredFlags, option.ForbiddenFlags))
                 .ToList();
-            var working = hasJob && chapter.Options.Any(option => option.Mission == current);
+            // Someone in the team may be on the chapter's job without this character.
+            var working = progress.Working || hasJob && chapter.Options.Any(option => option.Mission == current);
 
             NCStoryStep step;
             TimeSpan? readyAt = null;
@@ -177,7 +185,7 @@ public sealed partial class NCStorylineSystem
     /// <summary>A chapter that starts with a call: the fixer gives the job wherever the character is.</summary>
     private void TryAnswerCall(ICommonSession session, EntityUid body, int profileId, NCStoryJournalEntry entry)
     {
-        if (!_states.TryGetValue(profileId, out var document) ||
+        if (!_runs.TryGetValue(entry.Story, out var run) ||
             !_prototypes.TryIndex(entry.Story, out var story) ||
             story.GetChapter(entry.Chapter) is not { } chapter)
         {
@@ -187,7 +195,7 @@ public sealed partial class NCStorylineSystem
         for (var index = 0; index < chapter.Options.Count; index++)
         {
             var option = chapter.Options[index];
-            if (!FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags) ||
+            if (!FlagsAllow(run.Flags, option.RequiredFlags, option.ForbiddenFlags) ||
                 !_prototypes.TryIndex(option.Mission, out var mission) ||
                 _missions.FindFixer(mission.Fixer) is not { } fixer)
             {

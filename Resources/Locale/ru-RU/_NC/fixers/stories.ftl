@@ -17,12 +17,12 @@ nc-story-completed = {$story}: история завершена.
 
 ## Команда ncstory
 
-cmd-ncstory-desc = Показывает или меняет прогресс сюжетов текущего персонажа игрока.
+cmd-ncstory-desc = Показывает или меняет прогресс сюжетов в этом раунде у команды, в которой текущий персонаж игрока.
 cmd-ncstory-help = Использование: ncstory <игрок> | ncstory <игрок> set <сюжет> <глава> | ncstory <игрок> reset <сюжет> | ncstory <игрок> flag <имя> [off]
 cmd-ncstory-error-args = Использование: ncstory <игрок> | set <сюжет> <глава> | reset <сюжет> | flag <имя> [off]
 cmd-ncstory-error-no-character = {$username} не играет за персонажа.
 cmd-ncstory-error-not-loaded = Сюжеты персонажа {$username} не загружены.
-cmd-ncstory-error-failed = Изменение не применено: неизвестный сюжет или глава, либо сюжеты не загружены.
+cmd-ncstory-error-failed = Изменение не применено: неизвестный сюжет или глава, либо персонаж не в команде этого сюжета в этом раунде.
 cmd-ncstory-arg-user = <игрок>
 cmd-ncstory-arg-story = <сюжет>
 cmd-ncstory-arg-chapter = <глава>

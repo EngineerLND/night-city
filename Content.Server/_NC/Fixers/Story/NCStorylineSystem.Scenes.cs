@@ -6,8 +6,10 @@ using System.Linq;
 using Content.Shared._NC.Fixers;
 using Content.Shared._NC.Fixers.Story;
 using Content.Shared.Interaction;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Server._NC.Fixers.Story;
 
@@ -19,6 +21,16 @@ namespace Content.Server._NC.Fixers.Story;
 public sealed partial class NCStorylineSystem
 {
     [Dependency] private SharedInteractionSystem _interaction = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+
+    /// <summary>How close a crewmate has to stand to watch a story scene with the one it belongs to, in tiles.</summary>
+    private const float SceneShareRange = 7f;
+
+    private readonly HashSet<int> _crewScratch = new();
+
+    /// <summary>Scenes already sent this tick, so a crewmate on the same story does not watch one twice.</summary>
+    private readonly HashSet<(NetUserId User, string Story, string Line)> _sentScenes = new();
+    private GameTick _sentTick;
 
     private const float MeetingRange = 3f;
     private static readonly LocId TakeChoice = "nc-story-scene-take";
@@ -29,7 +41,6 @@ public sealed partial class NCStorylineSystem
     private void OnFixerOpened(NCFixerOpenedEvent args)
     {
         if (!_reputation.TryGetProfile(args.User, out var profileId) ||
-            !_states.TryGetValue(profileId, out var document) ||
             Now() is not { } now ||
             _missions.TryGetCurrentMission(profileId, out _, out _) ||
             !_missions.CanWorkFor(args.Fixer.Comp.Fixer, args.User))
@@ -42,14 +53,14 @@ public sealed partial class NCStorylineSystem
         var reputation = _reputation.GetReputation(profileId);
         foreach (var story in _prototypes.EnumeratePrototypes<NCStorylinePrototype>().OrderBy(value => value.ID))
         {
-            if (!TryGetOpenChapter(story, document, reputation, now, out var chapter, out _))
+            if (!TryGetOpenChapter(story, profileId, reputation, now, out var chapter, out _, out var flags))
                 continue;
 
             var allowed = new List<int>();
             for (var index = 0; index < chapter.Options.Count; index++)
             {
                 var option = chapter.Options[index];
-                if (FlagsAllow(document, option.RequiredFlags, option.ForbiddenFlags))
+                if (FlagsAllow(flags, option.RequiredFlags, option.ForbiddenFlags))
                     allowed.Add(index);
             }
 
@@ -60,7 +71,7 @@ public sealed partial class NCStorylineSystem
             if (here.Count == 0)
                 continue;
 
-            var started = document.Stories.ContainsKey(story.ID);
+            var started = _runs.ContainsKey(story.ID);
             var fixerEntity = GetNetEntity(args.Fixer.Owner);
             if (started && allowed.Count == 1)
             {
@@ -140,23 +151,64 @@ public sealed partial class NCStorylineSystem
         if (lines.Count == 0 && choices.Count == 0)
             return;
 
-        RaiseNetworkEvent(new NCStorySceneEvent(story.ID, chapter?.Title, fixer, fixerEntity, lines, choices), session);
+        if (MarkSent(session, story, lines))
+            RaiseNetworkEvent(new NCStorySceneEvent(story.ID, chapter?.Title, fixer, fixerEntity, lines, choices), session);
+        ShareScene(session, story, chapter, fixer, fixerEntity, lines);
     }
 
-    /// <summary>A line told by the narrator: an ending, a failure, a turn of the story.</summary>
-    private void Narrate(int profileId, NCStorylinePrototype story, LocId text)
+    /// <summary>
+    /// The crew standing with the one whose story it is watches the scene too, without its choices: the one
+    /// whose chapter it is decides.
+    /// </summary>
+    private void ShareScene(
+        ICommonSession owner,
+        NCStorylinePrototype story,
+        NCStoryChapter? chapter,
+        ProtoId<NCFixerPrototype>? fixer,
+        NetEntity? fixerEntity,
+        List<NCSceneLine> lines)
     {
+        if (lines.Count == 0 || owner.AttachedEntity is not { } body || !_reputation.TryGetProfile(body, out var profileId))
+            return;
+
+        _missions.GetCrewmates(profileId, _crewScratch);
+        if (_crewScratch.Count == 0)
+            return;
+
+        var coordinates = Transform(body).Coordinates;
         foreach (var session in _players.Sessions)
         {
-            if (session.AttachedEntity is { } entity &&
-                _reputation.TryGetProfile(entity, out var sessionProfile) &&
-                sessionProfile == profileId)
+            if (session == owner || session.AttachedEntity is not { } other ||
+                !_reputation.TryGetProfile(other, out var otherProfile) || !_crewScratch.Contains(otherProfile) ||
+                !_transform.InRange(Transform(other).Coordinates, coordinates, SceneShareRange) ||
+                !MarkSent(session, story, lines))
             {
-                SendScene(session, story, null, null, null,
-                    new List<NCSceneLine> { new() { Speaker = NCSceneSpeaker.Narrator, Text = text } },
-                    new List<NCStorySceneChoice>());
-                return;
+                continue;
             }
+
+            RaiseNetworkEvent(new NCStorySceneEvent(story.ID, chapter?.Title, fixer, fixerEntity, lines,
+                new List<NCStorySceneChoice>(), GetNetEntity(body)), session);
         }
+    }
+
+    /// <summary>Records a scene as sent to a player this tick; false when it already was.</summary>
+    private bool MarkSent(ICommonSession session, NCStorylinePrototype story, List<NCSceneLine> lines)
+    {
+        if (_sentTick != _timing.CurTick)
+        {
+            _sentTick = _timing.CurTick;
+            _sentScenes.Clear();
+        }
+
+        var line = lines.Count > 0 ? lines[0].Text.Id : string.Empty;
+        return _sentScenes.Add((session.UserId, story.ID, line));
+    }
+
+    /// <summary>A line told by the narrator to the whole team: an ending, a failure, a turn of the story.</summary>
+    private void NarrateTeam(StoryRun run, NCStorylinePrototype story, LocId text)
+    {
+        var lines = new List<NCSceneLine> { new() { Speaker = NCSceneSpeaker.Narrator, Text = text } };
+        foreach (var (session, _, _) in TeamInGame(run).ToList())
+            SendScene(session, story, null, null, null, lines, new List<NCStorySceneChoice>());
     }
 }

@@ -1,0 +1,57 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original pixel art for Night City 2045: portable anti-AV EMP emitter.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "base"
+        },
+        {
+            "name": "battery"
+        },
+        {
+            "name": "lights-armed",
+            "delays": [
+                [
+                    0.5,
+                    1.0
+                ]
+            ]
+        },
+        {
+            "name": "lights-nobattery",
+            "delays": [
+                [
+                    0.35,
+                    0.35
+                ]
+            ]
+        },
+        {
+            "name": "lights-charging",
+            "delays": [
+                [
+                    0.15,
+                    0.15,
+                    0.15,
+                    0.15
+                ]
+            ]
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        }
+    ]
+}

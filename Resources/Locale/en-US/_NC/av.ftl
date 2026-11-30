@@ -49,3 +49,21 @@ nc-av-cannon-full = The cannon is already loaded.
 nc-av-cannon-reloaded = Cannon loaded: { $ammo } shells.
 nc-av-cannon-empty = The cannon is empty.
 nc-av-cannon-examine = The cannon has [color=yellow]{ $ammo }[/color] of { $max } shells.
+
+ent-NCAVEmpEmitter = anti-AV EMP emitter
+    .desc = A portable pulse emitter that burns out an AV's electronics. Bolt it down with a wrench, load a massive battery and switch it on; it fires by itself at any AV that flies within range.
+ent-NCAVEmpBattery = massive EMP battery
+    .desc = A heavy capacitor bank for an anti-AV EMP emitter. One pulse drains it completely.
+ent-NCAVEmpBatterySpent = spent EMP battery
+    .desc = A scorched capacitor bank, drained by an EMP pulse. Good only for scrap now.
+
+nc-av-emp-battery-slot = EMP battery
+nc-av-emp-battery-whitelist-fail = Only a massive EMP battery fits the emitter.
+nc-av-emp-armed = The emitter is armed and watching the sky.
+nc-av-emp-disarmed = The emitter is switched off.
+nc-av-emp-not-anchored = Bolt the emitter down first.
+nc-av-emp-examine-off = It is [color=gray]switched off[/color].
+nc-av-emp-examine-armed = It is [color=lime]armed[/color]: it fires at any AV flying within range.
+nc-av-emp-examine-charging = It is [color=red]charging a pulse[/color]!
+nc-av-emp-examine-no-battery = It is armed, but [color=orange]has no battery[/color].
+nc-av-emp-examine-not-anchored = It has to be bolted down with a wrench to work.
