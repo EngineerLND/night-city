@@ -1,0 +1,195 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Evidence, props and people of the NCPD case "A Call at Two". Names and descriptions are localized.
+
+# ---------- Clues at the scene ----------
+
+# Rifle casings from the "shootout". Their firing pin marks point at a smart rifle registered to the NCPD
+# logistics depot, which the records search turns up.
+- type: entity
+  parent: CartridgeRifle
+  id: NCCaseCasing
+  suffix: NCPD case
+  components:
+  - type: CartridgeAmmo
+    proto: BulletRifle
+    spent: true
+    markSpentAsTrash: false
+  - type: NCPresetBallistics
+    serial: MT-4471-X
+    holder: nc-case-depot-holder
+    issuer: nc-case-depot-issuer
+    weapon: nc-case-depot-weapon
+    firedAgo: 1500
+  - type: NCMissionClue
+    evidence: true
+    hint: nc-case-hint-casing
+
+# The victim, already zipped into a bag by the coroner's van.
+- type: entity
+  parent: BaseStructure
+  id: NCCaseBodyLu
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/Morgue/bodybags.rsi
+    state: bag
+    drawdepth: SmallObjects
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: NCMissionClue
+    hint: nc-case-hint-body-scene
+
+# A braindance wafer under the body: studio label, half a take on it.
+- type: entity
+  parent: BaseItem
+  id: NCCaseBraindanceWafer
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/data_shard.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Tiny
+  - type: NCMissionClue
+    evidence: true
+    hint: nc-case-hint-wafer
+
+# ---------- Clues at the morgue ----------
+
+- type: entity
+  parent: NCCaseBodyLu
+  id: NCCaseBodyLuMorgue
+  components:
+  - type: NCMissionClue
+    hint: nc-case-hint-body-morgue
+
+- type: entity
+  parent: BaseItem
+  id: NCCaseCoronerTablet
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/tablets.rsi
+    state: tablet
+  - type: Item
+    size: Small
+  - type: NCMissionClue
+    hint: nc-case-hint-coroner
+
+# ---------- Clues at the depot ----------
+
+- type: entity
+  parent: NCMissionIntelTerminal
+  id: NCCaseDepotTerminal
+  components:
+  - type: NCMissionClue
+    hint: nc-case-hint-depot-terminal
+
+- type: entity
+  parent: BaseStructure
+  id: NCCaseEmptyRifleCrate
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Crates/secure.rsi
+    state: icon
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: NCMissionClue
+    hint: nc-case-hint-depot-crate
+
+# ---------- Seized at Benny's shop ----------
+
+- type: entity
+  parent: NCMissionHotZoneTechCrate
+  id: NCCaseProcessorCrate
+
+# ---------- Quill's flat ----------
+
+- type: entity
+  parent: NCMissionIntelTerminal
+  id: NCCaseQuillDeck
+
+- type: entity
+  parent: NCCaseBodyLu
+  id: NCCaseBodyQuill
+  components:
+  - type: NCMissionClue
+    hint: nc-case-hint-body-quill
+
+# ---------- The endings ----------
+
+# Olivia's dossier for Internal Affairs.
+- type: entity
+  parent: NCMissionDataShard
+  id: NCCaseDossier
+
+# The depot's records server: the paper trail of the "field disposals".
+- type: entity
+  parent: NCMissionSabotageTarget
+  id: NCCaseDepotServer
+
+# ---------- People ----------
+
+# Kade Marlowe, braindance actor and the last one to work with Lu.
+- type: entity
+  parent: MobHuman
+  id: NCMobCaseActor
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: Loadout
+    prototypes: [ NCCaseActorGear ]
+  - type: NCMorale
+    retreatStress: 1
+    breakStress: 2
+    surrenders: true
+
+- type: startingGear
+  id: NCCaseActorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorWhite
+    outerClothing: ClothingOuterCoatGentle
+    eyes: ClothingEyesGlassesSunglasses
+    shoes: ClothingShoesColorBlack
+
+# Benny's runner: unarmed, walks his errands, very much in a hurry.
+- type: entity
+  parent: NCMobHumanGangValentinosBase
+  id: NCMobCaseCourier
+  components:
+  - type: Loadout
+    prototypes: [ NCCaseCourierGear ]
+
+- type: startingGear
+  id: NCCaseCourierGear
+  equipment:
+    jumpsuit: NCGangValentinosTop
+    pants: NCGangValentinosPants
+    outerClothing: NCGangValentinosJacket
+    shoes: ClothingShoesColorWhite
+
+# Mateo "El Santo" Reyes, the Valentinos jefe, hiding after the night that took Lu.
+- type: entity
+  parent: NCMobHumanGangValentinosBase
+  id: NCMobCaseMateo
+  components:
+  - type: Loadout
+    prototypes: [ NCGangValentinosBossGear ]
+  - type: NCMorale
+    retreatStress: 4
+    breakStress: 7
+    surrenders: false
