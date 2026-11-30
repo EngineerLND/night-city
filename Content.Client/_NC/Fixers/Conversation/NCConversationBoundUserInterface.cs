@@ -14,6 +14,7 @@ public sealed class NCConversationBoundUserInterface(EntityUid owner, Enum uiKey
         base.Open();
         _window = this.CreateWindow<NCConversationWindow>();
         _window.OnChoose += option => SendMessage(new NCConversationChooseMessage(option));
+        _window.SetPartner(Owner);
     }
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)

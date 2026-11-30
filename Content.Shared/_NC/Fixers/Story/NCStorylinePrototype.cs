@@ -69,6 +69,13 @@ public sealed partial class NCStoryChapter
     public TimeSpan Delay = TimeSpan.Zero;
 
     /// <summary>
+    /// How the chapter begins: at a meeting with its fixer, or with a call that starts the job wherever the
+    /// character is. A chapter with several options is always met in person, so the choice is made at a fixer.
+    /// </summary>
+    [DataField]
+    public NCStoryStart Start = NCStoryStart.Meeting;
+
+    /// <summary>
     /// The ways forward. One option is a plain chapter; several are a choice, and the job the character takes
     /// decides the branch. Options can sit with different fixers.
     /// </summary>
@@ -136,6 +143,40 @@ public sealed partial class NCStoryOption
     /// <summary>Flags that hide this option.</summary>
     [DataField]
     public List<string> ForbiddenFlags = new();
+
+    /// <summary>What the fixer says when this option is offered, played as a dialogue scene.</summary>
+    [DataField]
+    public List<NCSceneLine> Scene = new();
+}
+
+/// <summary>How a story chapter begins.</summary>
+public enum NCStoryStart : byte
+{
+    /// <summary>The character goes to the fixer; the job starts when they talk.</summary>
+    Meeting,
+
+    /// <summary>The fixer calls; the job starts wherever the character is.</summary>
+    Call,
+}
+
+/// <summary>Who says a line of a dialogue scene.</summary>
+[Serializable, NetSerializable]
+public enum NCSceneSpeaker : byte
+{
+    Fixer,
+    Player,
+    Narrator,
+}
+
+/// <summary>One line of a dialogue scene.</summary>
+[DataDefinition, Serializable, NetSerializable]
+public sealed partial class NCSceneLine
+{
+    [DataField]
+    public NCSceneSpeaker Speaker = NCSceneSpeaker.Fixer;
+
+    [DataField(required: true)]
+    public LocId Text;
 }
 
 /// <summary>A story chapter option a fixer can give this character now.</summary>

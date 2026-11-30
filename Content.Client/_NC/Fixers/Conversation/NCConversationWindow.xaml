@@ -1,18 +1,16 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:dialogue="clr-namespace:Content.Client._NC.Fixers.Dialogue"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       x:Class="Content.Client._NC.Fixers.Conversation.NCConversationWindow"
-                      SetSize="520 460"
-                      MinSize="420 340">
-    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
-        <RichTextLabel Name="ReplyLabel" />
-        <RichTextLabel Name="LineLabel" />
-        <Label Name="RapportLabel" FontColorOverride="#FFB21F" />
-        <Label Name="StatusLabel" FontColorOverride="#9FE3A5" Visible="False" />
-        <PanelContainer StyleClasses="LowDivider" />
-        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-            <BoxContainer Name="ChoicesContainer" Orientation="Vertical" SeparationOverride="6" />
-        </ScrollContainer>
+                      SetSize="860 460"
+                      MinSize="640 380">
+    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <Label Name="RapportLabel" HorizontalExpand="True" FontColorOverride="#FFB21F" />
+            <Label Name="StatusLabel" FontColorOverride="#9FE3A5" Visible="False" />
+        </BoxContainer>
+        <dialogue:NCDialoguePanel Name="Dialogue" />
     </BoxContainer>
 </controls:FancyWindow>

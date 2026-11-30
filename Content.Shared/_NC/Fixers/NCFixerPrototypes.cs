@@ -5,6 +5,7 @@ using Content.Shared._NC.Corporations;
 using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._NC.Fixers;
 
@@ -251,6 +252,13 @@ public sealed partial class NCFixerPrototype : IPrototype
     /// <summary>Lines the fixer opens a conversation with; one is picked at random.</summary>
     [DataField]
     public List<LocId> Greetings = new();
+
+    /// <summary>
+    /// Picture shown beside the fixer's lines in dialogue scenes. Without one the fixer's own sprite is drawn
+    /// large, taken from the entity prototype with the same id as this fixer.
+    /// </summary>
+    [DataField]
+    public SpriteSpecifier? Portrait;
 
     [DataField]
     public NCFixerPayment Payment = NCFixerPayment.DeadDrop;

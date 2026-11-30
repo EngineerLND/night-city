@@ -3,11 +3,15 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Story;
 using Robust.Client.Player;
 
 namespace Content.Client._NC.Fixers;
 
-/// <summary>Opens the local player's own mission window from its action and keeps it current.</summary>
+/// <summary>
+/// Opens the local player's own job window from its action and keeps it current: the job taken, and the stories
+/// under way with what to do now in each.
+/// </summary>
 public sealed partial class NCMissionInfoSystem : EntitySystem
 {
     [Dependency] private IPlayerManager _player = default!;
@@ -20,6 +24,9 @@ public sealed partial class NCMissionInfoSystem : EntitySystem
         SubscribeLocalEvent<NCActiveMissionComponent, NCOpenMissionInfoEvent>(OnOpen);
         SubscribeLocalEvent<NCActiveMissionComponent, AfterAutoHandleStateEvent>(OnState);
         SubscribeLocalEvent<NCActiveMissionComponent, ComponentRemove>(OnRemove);
+        SubscribeLocalEvent<NCStoryJournalComponent, NCOpenMissionInfoEvent>(OnOpenJournal);
+        SubscribeLocalEvent<NCStoryJournalComponent, AfterAutoHandleStateEvent>(OnJournalState);
+        SubscribeLocalEvent<NCStoryJournalComponent, ComponentRemove>(OnJournalRemove);
     }
 
     public override void Shutdown()
@@ -30,7 +37,17 @@ public sealed partial class NCMissionInfoSystem : EntitySystem
 
     private void OnOpen(Entity<NCActiveMissionComponent> ent, ref NCOpenMissionInfoEvent args)
     {
-        if (args.Handled || _player.LocalEntity != ent.Owner)
+        Toggle(ent.Owner, ref args);
+    }
+
+    private void OnOpenJournal(Entity<NCStoryJournalComponent> ent, ref NCOpenMissionInfoEvent args)
+    {
+        Toggle(ent.Owner, ref args);
+    }
+
+    private void Toggle(EntityUid body, ref NCOpenMissionInfoEvent args)
+    {
+        if (args.Handled || _player.LocalEntity != body)
             return;
         args.Handled = true;
 
@@ -41,20 +58,38 @@ public sealed partial class NCMissionInfoSystem : EntitySystem
         }
 
         _window ??= CreateWindow();
-        _window.UpdateState(ent.Comp);
+        Refresh(body);
         _window.OpenCentered();
     }
 
     private void OnState(Entity<NCActiveMissionComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        if (_player.LocalEntity == ent.Owner && _window is { IsOpen: true })
-            _window.UpdateState(ent.Comp);
+        Refresh(ent.Owner);
+    }
+
+    private void OnJournalState(Entity<NCStoryJournalComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        Refresh(ent.Owner);
     }
 
     private void OnRemove(Entity<NCActiveMissionComponent> ent, ref ComponentRemove args)
     {
         if (_player.LocalEntity == ent.Owner && _window is { IsOpen: true })
-            _window.UpdateState(null);
+            _window.UpdateState(null, CompOrNull<NCStoryJournalComponent>(ent));
+    }
+
+    private void OnJournalRemove(Entity<NCStoryJournalComponent> ent, ref ComponentRemove args)
+    {
+        if (_player.LocalEntity == ent.Owner && _window is { IsOpen: true })
+            _window.UpdateState(CompOrNull<NCActiveMissionComponent>(ent), null);
+    }
+
+    private void Refresh(EntityUid body)
+    {
+        if (_player.LocalEntity != body || _window is not { IsOpen: true } && _window == null)
+            return;
+
+        _window?.UpdateState(CompOrNull<NCActiveMissionComponent>(body), CompOrNull<NCStoryJournalComponent>(body));
     }
 
     private NCMissionInfoWindow CreateWindow()

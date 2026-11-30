@@ -54,6 +54,14 @@ public sealed partial class NCStorylineSystem : EntitySystem
         SubscribeLocalEvent<NCFixerComponent, NCFixerAcceptStoryMessage>(OnAcceptStory);
         SubscribeLocalEvent<NCFixerMissionEvent>(OnMissionEvent);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
+        SubscribeLocalEvent<NCFixerOpenedEvent>(OnFixerOpened);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeNetworkEvent<NCStorySceneChoiceEvent>(OnSceneChoice);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent args)
+    {
+        _pitched.Clear();
     }
 
     public override void Update(float frameTime)
@@ -65,6 +73,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
             Validate();
         }
 
+        UpdateJournals();
         if (_timing.CurTime < _nextReadyCheck)
             return;
 
@@ -87,7 +96,10 @@ public sealed partial class NCStorylineSystem : EntitySystem
         {
             var payload = await _db.GetNCStoryStateAsync(profileId);
             if (TryParse(payload, out var document))
+            {
                 _states.TryAdd(profileId, document);
+                SyncJournal(profileId);
+            }
             else
                 Log.Error($"Story state of profile {profileId} is unreadable; its stories stay closed this round.");
         }
@@ -251,6 +263,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
             Save(profileId, document);
         }
 
+        SyncJournal(profileId);
         return true;
     }
 
@@ -283,6 +296,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
                 Fail(args.ProfileId, document, story, progress, taken, now);
 
             Save(args.ProfileId, document);
+            SyncJournal(args.ProfileId);
             return;
         }
 
@@ -332,6 +346,8 @@ public sealed partial class NCStorylineSystem : EntitySystem
         Message(profileId, option.Ending is { } ending
             ? Loc.GetString(ending)
             : Loc.GetString("nc-story-completed", ("story", name)));
+        if (option.Ending is { } endingScene)
+            Narrate(profileId, story, endingScene);
     }
 
     private void Fail(
@@ -351,12 +367,16 @@ public sealed partial class NCStorylineSystem : EntitySystem
                 Message(profileId, option.FailText is { } branchText
                     ? Loc.GetString(branchText)
                     : Loc.GetString("nc-story-chapter-failed-branch", ("story", name)));
+                if (option.FailText is { } branchScene)
+                    Narrate(profileId, story, branchScene);
                 break;
             case NCStoryFailure.End:
                 progress.Status = StoryStatus.Ended;
                 Message(profileId, option.FailText is { } endText
                     ? Loc.GetString(endText)
                     : Loc.GetString("nc-story-ended", ("story", name)));
+                if (option.FailText is { } endScene)
+                    Narrate(profileId, story, endScene);
                 break;
             default:
                 progress.AvailableAt = now.Advance(option.RetryDelay).Ticks;
@@ -429,6 +449,15 @@ public sealed partial class NCStorylineSystem : EntitySystem
         return lines;
     }
 
+    /// <summary>
+    /// Starts tracking a character with no stored stories, as a first load of an empty state would. For tests and
+    /// tools only: on a character whose real state is not loaded yet it would hide that state for the round.
+    /// </summary>
+    public void LoadEmptyState(int profileId)
+    {
+        _states.TryAdd(profileId, new StoryDocument());
+    }
+
     /// <summary>Puts a loaded character on a chapter of a story, open right away.</summary>
     public bool TrySetChapter(int profileId, ProtoId<NCStorylinePrototype> storyId, string chapterId)
     {
@@ -443,6 +472,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
         var number = document.Stories.TryGetValue(story.ID, out var old) ? old.Number : 1;
         document.Stories[story.ID] = new StoryProgress { Chapter = chapterId, AvailableAt = now.Ticks, Number = number };
         Save(profileId, document);
+        SyncJournal(profileId);
         return true;
     }
 
@@ -453,6 +483,7 @@ public sealed partial class NCStorylineSystem : EntitySystem
             return false;
 
         Save(profileId, document);
+        SyncJournal(profileId);
         return true;
     }
 

@@ -1,13 +1,31 @@
 <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                       x:Class="Content.Client._NC.Fixers.NCFixerWindow"
                       SetSize="600 660"
                       MinSize="480 460">
     <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
-        <Label Name="DescriptionLabel" FontColorOverride="#AAAAAA" />
-        <RichTextLabel Name="GreetingLabel" />
+        <!-- The fixer drawn large beside what they say, like a scene of a visual novel. -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+            <PanelContainer MinSize="132 132">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#0A0D14" BorderColor="#FF2A8A" BorderThickness="1" />
+                </PanelContainer.PanelOverride>
+                <SpriteView Name="PortraitView" Stretch="Fill" OverrideDirection="South" Margin="4"
+                            HorizontalExpand="True" VerticalExpand="True" />
+            </PanelContainer>
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+                <Label Name="DescriptionLabel" FontColorOverride="#AAAAAA" />
+                <PanelContainer VerticalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0D1119E6" BorderColor="#3A2A40" BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <RichTextLabel Name="GreetingLabel" Margin="10 8" />
+                </PanelContainer>
+            </BoxContainer>
+        </BoxContainer>
         <Label Name="ReputationLabel" FontColorOverride="#FFB21F" />
         <PanelContainer StyleClasses="LowDivider" />
         <BoxContainer Name="ActivePanel" Orientation="Vertical" SeparationOverride="4" Visible="False">
