@@ -779,6 +779,156 @@
   - item: NCClothingPantsStreetWhiteMonoPants
     price: 220
     stock: 3
+  - item: NCClothingTopStreetNeonLogoTee
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetTiedyeTee
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetStripedLongsleeve
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetCropTopPink
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetMeshLongsleeve
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetSmileyTee
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetHoloTank
+    price: 80
+    stock: 4
+  - item: NCClothingTopStreetBandTee
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetCyberHoodieTee
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetLimeTank
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetTigerPrintShirt
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetSilkShirtGold
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetChromeVestTop
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetClownStripeShirt
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetLaceBlouse
+    price: 120
+    stock: 4
+  - item: NCClothingTopStreetScavWrapTop
+    price: 20
+    stock: 4
+  - item: NCClothingTopStreetDenimShirt
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetRubberTank
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetFlannelShirtRed
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetFlannelShirtGreen
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetHenleyTan
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetNomadTee
+    price: 40
+    stock: 4
+  - item: NCClothingTopStreetThermalShirt
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetWhiteDressShirt
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetBlueDressShirt
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetBlackTurtleneck
+    price: 110
+    stock: 4
+  - item: NCClothingTopStreetWaistcoatShirt
+    price: 160
+    stock: 4
+  - item: NCClothingTopStreetGlowTieShirt
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetSilkBlouseTeal
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetPoloNavy
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetOliveTee
+    price: 35
+    stock: 4
+  - item: NCClothingTopStreetCamoTee
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetCombatShirt
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetUrbanCamoTee
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetBlackTacticalTee
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetDesertTee
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetDogTagTank
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetRedBodysuitTop
+    price: 160
+    stock: 4
+  - item: NCClothingTopStreetVioletLatexTop
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetKimonoTop
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetGoldLameTop
+    price: 150
+    stock: 4
+  - item: NCClothingTopStreetWhiteSilkTop
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetPrismTop
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetHeartTee
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetNetrunnerUndersuit
+    price: 150
+    stock: 4
+  - item: NCClothingTopStreetCompressionTop
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetCircuitTee
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetStrapTop
+    price: 110
+    stock: 4
+  - item: NCClothingTopStreetDataTee
+    price: 75
+    stock: 4
+  - item: NCClothingTopStreetWhiteMonoTee
+    price: 70
+    stock: 4
 
 - type: ncShopCatalog
   id: NCShopGroceries
