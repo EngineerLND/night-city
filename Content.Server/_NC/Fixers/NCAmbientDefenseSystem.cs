@@ -13,8 +13,8 @@ namespace Content.Server._NC.Fixers;
 /// Mission places are not empty without a mission. When a player walks up to an objective of an owner that keeps
 /// people there (<see cref="NCMissionOwnerPrototype.Ambient"/>), that owner's defenders appear at the guard posts
 /// nearby and behave like mission guards. They leave once nobody has been around for a while; a beaten group
-/// keeps the place empty for <see cref="Cooldown"/>. A mission taken for the place adopts the group instead of
-/// spawning a second one.
+/// keeps the place empty for <see cref="Cooldown"/>. A place a mission is taken for holds only the mission's
+/// defenders: the group standing there is removed and none comes out while the mission is on (<see cref="Claim"/>).
 /// </summary>
 public sealed partial class NCAmbientDefenseSystem : EntitySystem
 {
@@ -35,6 +35,9 @@ public sealed partial class NCAmbientDefenseSystem : EntitySystem
 
     private readonly List<Site> _sites = new();
     private readonly List<EntityUid> _players = new();
+
+    /// <summary>Places held by active missions; a place can be claimed by more than one mission at once.</summary>
+    private readonly List<EntityUid> _claims = new();
     private TimeSpan _nextScan;
     private int _nextGroup = -1;
 
@@ -56,6 +59,7 @@ public sealed partial class NCAmbientDefenseSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent args)
     {
         _sites.Clear();
+        _claims.Clear();
         _nextGroup = -1;
     }
 
@@ -135,6 +139,7 @@ public sealed partial class NCAmbientDefenseSystem : EntitySystem
                 owner.Ambient is not { } ambient ||
                 !_prototypes.TryIndex(ambient, out var encounter) ||
                 !AnyPlayerNear(uid, TriggerRange, 0) ||
+                Claimed(uid) ||
                 Covered(uid) ||
                 MissionGuardsNear(uid))
             {
@@ -148,26 +153,37 @@ public sealed partial class NCAmbientDefenseSystem : EntitySystem
     }
 
     /// <summary>
-    /// Hands the people standing at a place over to a mission: they keep their posts and become its defenders.
+    /// A mission takes a place: the people standing there leave so that only the mission's own defenders hold it,
+    /// and nobody comes out there until the mission lets it go with <see cref="Release"/>.
     /// </summary>
-    public bool TryAdopt(EntityUid place, int mission, List<EntityUid> spawned)
+    public void Claim(EntityUid place)
     {
-        // Places removed from the world (a deleted map, an admin cleaning up) are forgotten first.
-        _sites.RemoveAll(site => TerminatingOrDeleted(site.Place));
-        for (var i = 0; i < _sites.Count; i++)
+        _claims.Add(place);
+        for (var i = _sites.Count - 1; i >= 0; i--)
         {
             var site = _sites[i];
-            if (!_guards.IsNearby(site.Place, place))
+            if (!TerminatingOrDeleted(site.Place) && !_guards.IsNearby(site.Place, place))
                 continue;
 
-            site.Members.RemoveAll(uid => TerminatingOrDeleted(uid));
-            if (site.ClearedAt != null || site.Members.Count == 0)
-                return false;
-
-            _guards.Regroup(site.Members, mission);
-            spawned.AddRange(site.Members);
+            DeleteMembers(site);
             _sites.RemoveAt(i);
-            return true;
+        }
+    }
+
+    /// <summary>A mission is over: its place may have its usual people again.</summary>
+    public void Release(EntityUid place)
+    {
+        _claims.Remove(place);
+    }
+
+    /// <summary>Whether an active mission holds the place.</summary>
+    public bool Claimed(EntityUid place)
+    {
+        _claims.RemoveAll(claim => TerminatingOrDeleted(claim));
+        foreach (var claim in _claims)
+        {
+            if (_guards.IsNearby(claim, place))
+                return true;
         }
 
         return false;

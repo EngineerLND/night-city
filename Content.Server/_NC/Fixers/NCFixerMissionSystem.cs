@@ -119,6 +119,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         /// <summary>Profiles the leader invited who have not joined yet.</summary>
         public readonly HashSet<int> Invited = new();
 
+        /// <summary>Places the job holds: no usual defenders come out there while it is on.</summary>
+        public readonly List<EntityUid> Claims = new();
+
         /// <summary>Every place the job guards, so joining members can bring reinforcements there.</summary>
         public readonly List<(ProtoId<NCFixerEncounterPrototype> Encounter, EntityUid Place)> EncounterPlaces = new();
 
@@ -596,6 +599,10 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 break;
         }
 
+        // The objective holds only what the mission puts there, whether or not it is guarded. Recon is the
+        // exception: its points are someone's ground, and the people usually standing there are the danger.
+        if (mission.Kind != NCFixerMissionKind.Recon && active.Objective is { } claimed)
+            Claim(active, claimed);
         if (mission.Kind != NCFixerMissionKind.Recon && mission.Encounter is { } encounter && active.Objective is { } place)
             SpawnEncounter(active, encounter, place, taker);
 
@@ -618,14 +625,21 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             return;
 
         active.EncounterPlaces.Add((encounterId, objective));
-
-        // People already standing at the place without a mission become the mission's defenders.
-        if (_ambient.TryAdopt(objective, active.Id, active.Spawned))
-            return;
+        // Only the mission's defenders hold the place: whoever usually stands there leaves.
+        Claim(active, objective);
 
         var level = _reputation.TryGetProfile(taker, out var profile) ? _reputation.GetLevel(_reputation.GetReputation(profile)) : 0;
         var extra = (int) MathF.Floor(level * encounter.ExtraPerLevel);
         active.Spawned.AddRange(_guards.SpawnDefenders(objective, encounter, active.Id, extra));
+    }
+
+    private void Claim(ActiveMission active, EntityUid place)
+    {
+        if (active.Claims.Contains(place))
+            return;
+
+        active.Claims.Add(place);
+        _ambient.Claim(place);
     }
 
     private string Name(EntityUid uid)
@@ -796,6 +810,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     private void Finish(ActiveMission active)
     {
         _active.Remove(active.ProfileId);
+        foreach (var place in active.Claims)
+            _ambient.Release(place);
+        active.Claims.Clear();
         ClearMissionInfo(active);
         ForgetCrew(active);
         Cleanup(active);

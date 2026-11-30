@@ -153,9 +153,12 @@ public sealed class NCAmbientDefenseTest : GameTest
         });
     }
 
-    /// <summary>A mission taken for a place where people already stand makes them its defenders.</summary>
+    /// <summary>
+    /// A mission taken for a place where people already stand holds only its own defenders: the usual group
+    /// leaves, the mission's full group comes out, and nobody else appears there while the mission is on.
+    /// </summary>
     [Test]
-    public async Task MissionTakesOverThePeopleAlreadyThere()
+    public async Task MissionPlaceHoldsOnlyTheMissionsDefenders()
     {
         var ambient = Server.System<NCAmbientDefenseSystem>();
         var missions = Server.System<NCFixerMissionSystem>();
@@ -164,7 +167,7 @@ public sealed class NCAmbientDefenseTest : GameTest
         EntityUid objective = default;
         EntityUid worker = default;
         EntityUid fixerUid = default;
-        List<EntityUid> defenders = new();
+        List<EntityUid> usual = new();
 
         await Server.WaitAssertion(() =>
         {
@@ -179,24 +182,32 @@ public sealed class NCAmbientDefenseTest : GameTest
         await Pair.RunSeconds(3);
         await Server.WaitAssertion(() =>
         {
-            defenders = ambient.GetDefenders(objective).ToList();
-            Assert.That(defenders, Is.Not.Empty);
+            usual = ambient.GetDefenders(objective).ToList();
+            Assert.That(usual, Is.Not.Empty);
             MoveTo(worker, map.GridCoords.Offset(new Vector2(1, 0)));
             var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
             Assert.That(missions.TrySetOffer("NCFixerVlad", worker, 0, "NCFixerVladDebtorValentinos"), Is.True);
             Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
 
             var spawned = missions.GetMissionEntities(910003);
-            foreach (var uid in defenders)
+            foreach (var uid in usual)
             {
-                Assert.That(spawned, Does.Contain(uid), "The people at the place become the mission's defenders.");
-                Assert.That(SEntMan.GetComponent<NCMissionGuardComponent>(uid).Mission, Is.Positive);
+                Assert.That(spawned, Does.Not.Contain(uid), "The usual group is not taken over.");
+                Assert.That(SEntMan.Deleted(uid) || SEntMan.IsQueuedForDeletion(uid), Is.True, "The usual group leaves.");
             }
 
-            var guards = spawned.Count(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid));
-            Assert.That(guards, Is.EqualTo(defenders.Count + 1), "No second group: the defenders plus the debtor.");
+            // GangValentinosPost: two or three gangers and up to one enforcer, plus one for reputation level 2.
+            var guards = spawned.Count(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid)) - 1;
+            Assert.That(guards, Is.InRange(3, 5), "The mission puts its own full group there, reputation included.");
             Assert.That(ambient.GetDefenders(objective), Is.Empty);
+            Assert.That(ambient.Claimed(objective), Is.True);
         });
+
+        // Walking back to the place does not bring the usual group out next to the mission's.
+        await Server.WaitAssertion(() => MoveTo(worker, map.GridCoords.Offset(new Vector2(31, 1))));
+        await Pair.RunSeconds(3);
+        await Server.WaitAssertion(() =>
+            Assert.That(ambient.GetDefenders(objective), Is.Empty, "Nobody else comes out while the mission is on."));
     }
 
     /// <summary>The Arasaka remnant does not warn anyone: whoever it sees is an enemy.</summary>
