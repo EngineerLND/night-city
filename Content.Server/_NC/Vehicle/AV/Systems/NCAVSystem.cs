@@ -73,6 +73,7 @@ public sealed partial class NCAVSystem : EntitySystem
         SubscribeLocalEvent<NCAVPilotComponent, ComponentShutdown>(OnPilotShutdown);
         SubscribeLocalEvent<PilotComponent, GetEyePvsScaleEvent>(OnPilotPvsScale);
         SubscribeLocalEvent<PhysicsUpdateBeforeSolveEvent>(OnPhysicsStep);
+        InitializeCrash();
     }
 
     private void OnAVStartup(Entity<NCAVComponent> ent, ref ComponentStartup args)
@@ -100,6 +101,7 @@ public sealed partial class NCAVSystem : EntitySystem
         _planarInput.Remove(ent);
         _angularInput.Remove(ent);
         _pendingTransitions.Remove(ent);
+        _fallSpin.Remove(ent);
     }
 
     private void OnLifterStartup(Entity<NCAVLifterComponent> ent, ref ComponentStartup args) => _lifters.Add(ent);
@@ -317,7 +319,9 @@ public sealed partial class NCAVSystem : EntitySystem
         // weaker control, while a complete power loss leaves the AV ballistic until it lands.
         var hoverLift = Math.Max(body.Mass * ent.Comp.Gravity, 0.001f);
         var avionics = AvionicsFactor(ent);
-        var stabilised = avionics >= StabilisationThreshold;
+        var deficit = LiftDeficit(ent.Comp, body, availableLift);
+        // A falling AV has nothing to stabilise it with.
+        var stabilised = avionics >= StabilisationThreshold && deficit <= 0f;
         var controlAuthority = Math.Clamp(availableLift / hoverLift, 0f, 1f) * (0.35f + 0.65f * avionics);
         var worldRotation = _transform.GetWorldRotation(ent);
 
@@ -363,6 +367,12 @@ public sealed partial class NCAVSystem : EntitySystem
             ? Math.Max(comp.AngularDamping, 0f) * (stabilised ? 1f : 0.25f)
             : Math.Max(comp.AngularAcceleration, 0f) * controlAuthority;
         var nextAngularVelocity = MoveTowards(body.AngularVelocity, targetAngularVelocity, angularRate * deltaTime);
+        // Without lift the hull spins up, the less lift the faster, and the rudder only partly holds it.
+        if (deficit > 0f)
+        {
+            nextAngularVelocity = MoveTowards(nextAngularVelocity, nextAngularVelocity + FallSpin(ent, deficit),
+                ent.Comp.FallSpinAcceleration * deficit * deltaTime);
+        }
 
         var requested = nextWorldVelocity;
         ResolveObstacleVelocity(ent, grid, ref nextWorldVelocity, ref nextAngularVelocity, deltaTime);
@@ -555,15 +565,28 @@ public sealed partial class NCAVSystem : EntitySystem
         if (input > 0)
             ent.Comp.LandingBlocked = false;
 
-        var targetVelocity = input * Math.Max(ent.Comp.MaxVerticalSpeed, 0f);
-        var desiredAcceleration = (targetVelocity - ent.Comp.VerticalVelocity) * Math.Max(ent.Comp.VerticalResponse, 0f);
-        var requestedLift = Math.Max(0f, mass * (ent.Comp.Gravity + desiredAcceleration));
-        var actualAcceleration = Math.Min(availableLift, requestedLift) / mass - ent.Comp.Gravity;
+        var maxVertical = Math.Max(ent.Comp.MaxVerticalSpeed, 0f);
+        var deficit = LiftDeficit(ent.Comp, body, availableLift);
+        SetFalling(ent, deficit > 0f);
+        if (deficit > 0f)
+        {
+            // The fans cannot hold it: it falls faster and faster whatever the pilot does.
+            ent.Comp.VerticalVelocity = Math.Clamp(
+                ent.Comp.VerticalVelocity - Math.Max(ent.Comp.FallAcceleration, 0f) * deficit * deltaTime,
+                -Math.Max(ent.Comp.MaxFallSpeed, maxVertical),
+                maxVertical);
+        }
+        else
+        {
+            var targetVelocity = input * maxVertical;
+            var desiredAcceleration = (targetVelocity - ent.Comp.VerticalVelocity) * Math.Max(ent.Comp.VerticalResponse, 0f);
+            var requestedLift = Math.Max(0f, mass * (ent.Comp.Gravity + desiredAcceleration));
+            var actualAcceleration = Math.Min(availableLift, requestedLift) / mass - ent.Comp.Gravity;
 
-        ent.Comp.VerticalVelocity = Math.Clamp(
-            ent.Comp.VerticalVelocity + actualAcceleration * deltaTime,
-            -Math.Max(ent.Comp.MaxVerticalSpeed, 0f),
-            Math.Max(ent.Comp.MaxVerticalSpeed, 0f));
+            // Fans that catch a fall only brake it as hard as they can.
+            var floor = Math.Min(-maxVertical, ent.Comp.VerticalVelocity + Math.Max(ent.Comp.FallAcceleration, 0f) * deltaTime);
+            ent.Comp.VerticalVelocity = Math.Clamp(ent.Comp.VerticalVelocity + actualAcceleration * deltaTime, floor, maxVertical);
+        }
         ent.Comp.Height += ent.Comp.VerticalVelocity * deltaTime;
 
         if (ent.Comp.Height >= 1f)
@@ -592,8 +615,16 @@ public sealed partial class NCAVSystem : EntitySystem
                 ent.Comp.LandingBlocked = false;
                 _pendingTransitions[ent] = -1;
             }
+            else if (ent.Comp.Falling && CanCrashDown(grid))
+            {
+                // A falling wreck comes down where it is, through whatever stands under it.
+                Land(ent, body);
+            }
             else
             {
+                if (ent.Comp.Falling)
+                    CrashOntoAV(ent, -ent.Comp.VerticalVelocity);
+
                 ent.Comp.Height = HeightEpsilon;
                 ent.Comp.VerticalVelocity = Math.Max(0f, ent.Comp.VerticalVelocity);
                 ent.Comp.LandingBlocked = true;
@@ -654,7 +685,10 @@ public sealed partial class NCAVSystem : EntitySystem
 
     private void Land(Entity<NCAVComponent> ent, PhysicsComponent body)
     {
-        HardLanding(ent, -ent.Comp.VerticalVelocity);
+        var impactSpeed = -ent.Comp.VerticalVelocity;
+        var crash = impactSpeed >= ent.Comp.CrashImpactSpeed;
+        HardLanding(ent, impactSpeed);
+        SetFalling(ent, false);
         ent.Comp.Airborne = false;
         ent.Comp.Height = 0f;
         ent.Comp.VerticalVelocity = 0f;
@@ -668,7 +702,15 @@ public sealed partial class NCAVSystem : EntitySystem
             shuttle.Enabled = false;
             _shuttles.Disable(ent, component: body);
         }
-        CrushUnder(ent);
+        // A crash hits harder the faster it came down, and a falling wreck smashes even walls under it.
+        CrushUnder(ent, crash ? 1f + impactSpeed - ent.Comp.CrashImpactSpeed : 1f, wreck: crash || CannotSetDownCleanly(ent));
+        if (crash)
+            CrashImpact(ent, impactSpeed);
+    }
+
+    private bool CannotSetDownCleanly(EntityUid av)
+    {
+        return _gridQuery.TryComp(av, out var grid) && !CanLand((av, grid));
     }
 
     /// <summary>

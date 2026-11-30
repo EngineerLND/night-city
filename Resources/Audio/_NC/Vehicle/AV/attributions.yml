@@ -4,6 +4,8 @@
   - av_spool_down.ogg
   - av_touchdown.ogg
   - av_cannon.ogg
-  copyright: "Ducted lift fans, turbine, touchdown and 30 mm cannon synthesized from scratch for Night City 2045, 2026."
+  - av_crash.ogg
+  - av_stall_alarm.ogg
+  copyright: "Ducted lift fans, turbine, touchdown, 30 mm cannon, crash and stall alarm synthesized from scratch for Night City 2045, 2026."
   license: CC-BY-SA-3.0
   source: https://github.com/NightCity2045/night-city

@@ -24,6 +24,7 @@ public sealed partial class NCAVHullSystem : EntitySystem
     [Dependency] private SharedDoorSystem _doors = default!;
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private NCAVSystem _av = default!;
 
     /// <summary>Spawners waiting for the next tick: loading a grid inside map initialisation is not safe.</summary>
     private readonly HashSet<EntityUid> _pending = new();
@@ -85,6 +86,7 @@ public sealed partial class NCAVHullSystem : EntitySystem
                 EnsureComp<NCAVShutterComponent>(child);
         }
 
+        _av.MarkPlating(grid.Value);
         av = grid.Value;
         QueueDel(spawner);
         return true;

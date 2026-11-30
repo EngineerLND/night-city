@@ -36,7 +36,9 @@ public sealed partial class NCAVSystem
 
     private readonly HashSet<Entity<MobStateComponent>> _crushMobs = [];
 
-    private void CrushUnder(Entity<NCAVComponent> ent)
+    /// <param name="traumaScale">How much harder than a normal landing people under the hull are hit.</param>
+    /// <param name="wreck">A crashing wreck also smashes the walls, windows and doors it comes down on.</param>
+    private void CrushUnder(Entity<NCAVComponent> ent, float traumaScale = 1f, bool wreck = false)
     {
         if (!_gridQuery.TryComp(ent, out var grid))
             return;
@@ -45,7 +47,7 @@ public sealed partial class NCAVSystem
         var mapId = xform.MapID;
         var worldMatrix = _transform.GetWorldMatrix(xform);
 
-        // Lamps, benches, railings and the like on the floor under the footprint break.
+        // Lamps, benches, railings and the like on the floor under the footprint break; a wreck takes the walls too.
         foreach (var tile in _maps.GetAllTiles(ent, grid))
         {
             var world = _transform.ToMapCoordinates(_maps.GridTileToLocal(ent, grid, tile.GridIndices)).Position;
@@ -62,7 +64,7 @@ public sealed partial class NCAVSystem
                 while (anchored.MoveNext(out var uid))
                 {
                     if (_physicsQuery.TryComp(uid.Value, out var physics) && physics.CanCollide && physics.Hard &&
-                        !IsTall(uid.Value))
+                        (wreck || !IsTall(uid.Value)))
                     {
                         crushed.Add(uid.Value);
                     }
@@ -93,10 +95,11 @@ public sealed partial class NCAVSystem
             var side = position.X < local.Center.X ? -1f : 1f;
             var shoved = new Vector2(side < 0 ? local.Left - CrushShove : local.Right + CrushShove, position.Y);
             var direction = Vector2.TransformNormal(new Vector2(side, 0f), worldMatrix);
-            if (!_bodyImpact.TryApply(mob, CrushPattern, ent.Comp.CrushTrauma, direction, ent, NCActionResolutionId.New()))
+            var trauma = ent.Comp.CrushTrauma * traumaScale;
+            if (!_bodyImpact.TryApply(mob, CrushPattern, trauma, direction, ent, NCActionResolutionId.New()))
             {
                 _damageable.TryChangeDamage(mob.Owner,
-                    new DamageSpecifier(_prototypes.Index(CrushFallback), FixedPoint2.New(ent.Comp.CrushTrauma)), origin: ent);
+                    new DamageSpecifier(_prototypes.Index(CrushFallback), FixedPoint2.New(trauma)), origin: ent);
             }
 
             _transform.SetWorldPosition(mob, Vector2.Transform(shoved, worldMatrix));

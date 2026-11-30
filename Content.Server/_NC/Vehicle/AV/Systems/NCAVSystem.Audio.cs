@@ -18,6 +18,7 @@ public sealed partial class NCAVSystem
     [Dependency] private SharedAudioSystem _audio = default!;
 
     private readonly Dictionary<EntityUid, (EntityUid? Loop, bool Airborne)> _engineSound = new();
+    private readonly Dictionary<EntityUid, EntityUid?> _stallAlarm = new();
     private TimeSpan _nextAudio;
 
     private void UpdateAudio()
@@ -46,6 +47,7 @@ public sealed partial class NCAVSystem
             }
 
             state.Airborne = av.Airborne;
+            UpdateStallAlarm(uid, av);
             if (state.Loop is { } loop && !TerminatingOrDeleted(loop))
             {
                 var speed = _physicsQuery.TryComp(uid, out PhysicsComponent? body) ? body.LinearVelocity.Length() : 0f;
@@ -66,6 +68,26 @@ public sealed partial class NCAVSystem
             StopEngineLoop(_engineSound[uid].Loop);
             _engineSound.Remove(uid);
         }
+
+        foreach (var uid in _stallAlarm.Keys.ToList())
+        {
+            if (_avs.Contains(uid))
+                continue;
+
+            StopEngineLoop(_stallAlarm[uid]);
+            _stallAlarm.Remove(uid);
+        }
+    }
+
+    /// <summary>The stall warning sounds aboard for as long as the AV is falling.</summary>
+    private void UpdateStallAlarm(EntityUid uid, NCAVComponent av)
+    {
+        var falling = av.Airborne && av.Falling;
+        var playing = _stallAlarm.TryGetValue(uid, out var alarm) && alarm is { } a && !TerminatingOrDeleted(a);
+        if (falling && !playing)
+            _stallAlarm[uid] = _audio.PlayPvs(av.StallAlarmSound, uid)?.Entity;
+        else if (!falling && _stallAlarm.Remove(uid))
+            StopEngineLoop(alarm);
     }
 
     private void StopEngineLoop(EntityUid? loop)

@@ -160,12 +160,17 @@ public sealed partial class NCAVSystem
         if (excess <= 0f)
             return;
 
+        // Collected first: a fan broken by the blow drops its scrap onto the grid.
+        var fans = new List<EntityUid>();
         var children = Transform(ent).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
             if (HasComp<NCAVLifterComponent>(child))
-                Damage(child, excess * ent.Comp.HardLandingDamage);
+                fans.Add(child);
         }
+
+        foreach (var fan in fans)
+            Damage(fan, excess * ent.Comp.HardLandingDamage);
     }
 
     private void Damage(EntityUid uid, float amount)

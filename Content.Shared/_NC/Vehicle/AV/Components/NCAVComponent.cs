@@ -160,6 +160,72 @@ public sealed partial class NCAVComponent : Component
     public SoundSpecifier TouchdownSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_touchdown.ogg",
         AudioParams.Default.WithMaxDistance(18f));
 
+    /// <summary>Downward acceleration of an AV whose fans cannot hold it, at no lift at all, in levels per second squared.</summary>
+    [DataField]
+    public float FallAcceleration = 2.5f;
+
+    /// <summary>Fastest an AV with too little lift falls, in levels per second.</summary>
+    [DataField]
+    public float MaxFallSpeed = 6f;
+
+    /// <summary>Yaw a falling AV spins up to with no lift at all, in radians per second.</summary>
+    [DataField]
+    public float FallSpinRate = 2.4f;
+
+    /// <summary>How quickly a falling AV starts to spin, in radians per second squared.</summary>
+    [DataField]
+    public float FallSpinAcceleration = 1.2f;
+
+    /// <summary>Impact speed from which coming down is a crash: the people aboard and under it are hurt, in levels per second.</summary>
+    [DataField]
+    public float CrashImpactSpeed = 2f;
+
+    /// <summary>Trauma for each person aboard per level per second of impact speed above <see cref="HardLandingSpeed"/>.</summary>
+    [DataField]
+    public float CrashOccupantTrauma = 20f;
+
+    /// <summary>Structural damage to the avionics per level per second of crash impact speed above <see cref="HardLandingSpeed"/>.</summary>
+    [DataField]
+    public float CrashImpactAvionicsDamage = 30f;
+
+    /// <summary>Impact speed from which the wreck explodes, in levels per second.</summary>
+    [DataField]
+    public float ExplodeImpactSpeed = 4f;
+
+    [DataField]
+    public string CrashExplosionType = "Default";
+
+    /// <summary>Total intensity of the wreck's explosion with full tanks; an empty AV still burns at half of it.</summary>
+    [DataField]
+    public float CrashExplosionIntensity = 60f;
+
+    [DataField]
+    public float CrashExplosionSlope = 3f;
+
+    [DataField]
+    public float CrashExplosionMaxTile = 10f;
+
+    /// <summary>Share of the damage the outer walls, windows and doors take that goes through to a fan or the fuel tank.</summary>
+    [DataField]
+    public float PlatingTransfer = 0.35f;
+
+    /// <summary>Chance that damage going through the plating reaches the fuel tank rather than a fan.</summary>
+    [DataField]
+    public float PlatingTankChance = 0.1f;
+
+    /// <summary>Whether the fans are too weak to hold the AV in the air.</summary>
+    [AutoNetworkedField]
+    public bool Falling;
+
+    [DataField]
+    public SoundSpecifier CrashSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_crash.ogg",
+        AudioParams.Default.WithVolume(4f).WithMaxDistance(32f));
+
+    /// <summary>Stall warning heard aboard while the AV is falling.</summary>
+    [DataField]
+    public SoundSpecifier StallAlarmSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_stall_alarm.ogg",
+        AudioParams.Default.WithVolume(-4f).WithMaxDistance(10f).WithLoop(true));
+
     /// <summary>Trauma dealt to someone the AV sets down on.</summary>
     [DataField]
     public float CrushTrauma = 55f;
