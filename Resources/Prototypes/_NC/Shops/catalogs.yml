@@ -1059,6 +1059,7 @@
 - type: ncShopCatalog
   id: NCShopGuns
   name: nc-shop-guns
+  registersWeapons: true
   entries:
   - item: NCWeaponPistolStreetmaster
     price: 500
@@ -1213,6 +1214,16 @@
   - item: NCLockpick
     price: 350
     stock: 4
+  # following someone, and making sure nobody follows you
+  - item: NCGpsTracker
+    price: 400
+    stock: 4
+  - item: NCGpsReceiver
+    price: 300
+    stock: 2
+  - item: NCBugSweeper
+    price: 450
+    stock: 2
   # rare research stock a corporation would rather keep to itself
   - item: NCPharmaAdrenalStackVial
     price: 550

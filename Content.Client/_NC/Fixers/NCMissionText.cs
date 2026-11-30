@@ -15,6 +15,15 @@ public static class NCMissionText
         var owner = place.Owner is { } ownerId && prototypes.TryIndex(ownerId, out var prototype)
             ? Loc.GetString(prototype.Name)
             : Loc.GetString("nc-fixer-place-unknown");
+        if (place.SearchRadius > 0)
+        {
+            return Loc.GetString("nc-fixer-place-area",
+                ("district", place.District ?? Loc.GetString("nc-fixer-place-unknown")),
+                ("radius", place.SearchRadius),
+                ("floor", place.Floor),
+                ("owner", owner));
+        }
+
         return Loc.GetString("nc-fixer-place",
             ("district", place.District ?? Loc.GetString("nc-fixer-place-unknown")),
             ("building", place.Building ?? Loc.GetString("nc-fixer-place-unknown")),
@@ -64,6 +73,8 @@ public static class NCMissionText
             NCFixerMissionKind.Recon => "nc-fixer-kind-recon",
             NCFixerMissionKind.Laundering => "nc-fixer-kind-laundering",
             NCFixerMissionKind.Talk => "nc-fixer-kind-talk",
+            NCFixerMissionKind.Investigation => "nc-fixer-kind-investigation",
+            NCFixerMissionKind.Tail => "nc-fixer-kind-tail",
             _ => "nc-fixer-kind-collection",
         };
     }

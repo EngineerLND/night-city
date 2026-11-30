@@ -42,7 +42,8 @@ public sealed record NCCityMapFeature(
     List<NCCityMapTileChunk> Chunks);
 
 /// <summary>
-/// A short-lived marker rendered over the static city geometry.
+/// A short-lived marker rendered over the static city geometry. With a radius it is an area instead of a point:
+/// somewhere within it, drawn as a circle with no exact spot.
 /// </summary>
 [Serializable, NetSerializable]
 public sealed record NCCityMapMarker(
@@ -50,7 +51,8 @@ public sealed record NCCityMapMarker(
     string NetworkId,
     int Z,
     Vector2 Position,
-    bool Live);
+    bool Live,
+    float Radius = 0f);
 
 /// <summary>
 /// Raised on the viewer entity whenever the server builds the markers of a city map update, so features such as

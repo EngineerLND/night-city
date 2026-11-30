@@ -41,6 +41,8 @@ nc-story-journal-meeting = Go and see {$fixer}: {$place}.
 nc-story-journal-choice = Decide how to go on. Each way is offered by its own fixer:
 nc-story-journal-choice-option = • {$choice} — {$fixer}: {$place}.
 nc-story-journal-busy = First finish the job you are on, or collect your pay for it.
+nc-story-journal-off-duty = This story goes on only while you work for {$employer}.
+nc-story-journal-off-duty-unknown = the same employer
 nc-story-journal-place = {$district}, {$building}, floor {$floor}
 nc-story-journal-place-unknown = somewhere in the city
 

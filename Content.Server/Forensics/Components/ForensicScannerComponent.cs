@@ -40,6 +40,10 @@ namespace Content.Server.Forensics
         [ViewVariables(VVAccess.ReadOnly), DataField("residues")]
         public List<string> Residues = new();
 
+        /// <summary>NC: what Night City systems could tell about the last scanned thing.</summary>
+        [ViewVariables(VVAccess.ReadOnly)]
+        public List<string> Findings = new(); // NC
+
         /// <summary>
         /// What is the name of the entity that was scanned last?
         /// </summary>

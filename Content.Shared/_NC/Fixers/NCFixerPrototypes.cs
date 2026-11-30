@@ -39,6 +39,18 @@ public enum NCFixerMissionKind : byte
     /// Talk an NPC at the objective round: win its conversation without anyone drawing a weapon.
     /// </summary>
     Talk,
+
+    /// <summary>
+    /// Work a scene: every clue the job places (<see cref="NCMissionClueComponent"/>) has to be read with a
+    /// forensic scanner, and the evidence among them has to reach the drop in sealed, unbroken evidence bags.
+    /// </summary>
+    Investigation,
+
+    /// <summary>
+    /// Tail someone: the subject sets off from the objective along a few stops to a hideout. Plant a GPS tracker
+    /// on them before they get there and keep your distance; a tail they spot, or one without a tracker, fails.
+    /// </summary>
+    Tail,
 }
 
 public enum NCFixerPayment : byte
@@ -397,6 +409,30 @@ public sealed partial class NCFixerMissionPrototype : IPrototype
     /// <summary>Recon with a partner: the conversation node raised at each point, in the order they are reached.</summary>
     [DataField]
     public List<string> Moments = new();
+
+    /// <summary>
+    /// Zero shows the objective (and recon points) as exact markers. Above zero they show as a circle of this
+    /// many tiles on the city map, centred somewhere near the place rather than on it, and the job window names
+    /// only the district: the crew has to search.
+    /// </summary>
+    [DataField]
+    public float SearchRadius;
+
+    /// <summary>Tail only: whose place the subject heads for at the end of the route.</summary>
+    [DataField]
+    public ProtoId<NCMissionOwnerPrototype>? TailDestination;
+
+    /// <summary>Tail only: how close the crew can come before the subject starts noticing them.</summary>
+    [DataField]
+    public float TailSpotRange = 2.5f;
+
+    /// <summary>Tail only: how long in plain view, that close, before the subject makes the tail.</summary>
+    [DataField]
+    public TimeSpan TailSpotTime = TimeSpan.FromSeconds(8);
+
+    /// <summary>Tail only: how long the subject lingers at the start once the crew shows up, and at each stop.</summary>
+    [DataField]
+    public TimeSpan TailLinger = TimeSpan.FromSeconds(30);
 
     /// <summary>Talk only: the conversation the NPC at the objective holds.</summary>
     [DataField]

@@ -465,7 +465,9 @@ public sealed partial class NCCityMapDeltaSnapshotSystem : EntitySystem
         var query = EntityQueryEnumerator<TransformComponent>();
         while (query.MoveNext(out var uid, out var transform))
         {
+            // Things never saved with a map (observers, admin ghosts) cannot be roots of a level either.
             if (TerminatingOrDeleted(uid) || IsOwnedElsewhere(uid) || IsWall(uid) ||
+                MetaData(uid).EntityPrototype?.MapSavable == false ||
                 HasComp<MapComponent>(uid) || HasComp<MapGridComponent>(uid) ||
                 !IsMapOrGrid(transform.ParentUid) || !_coordinates.TryGetCoordinates(uid, out _))
             {

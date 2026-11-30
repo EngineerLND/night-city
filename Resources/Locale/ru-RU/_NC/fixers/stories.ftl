@@ -41,6 +41,8 @@ nc-story-journal-meeting = Встреться с фиксером {$fixer}: {$pl
 nc-story-journal-choice = Реши, как действовать дальше. Каждый путь предлагает свой фиксер:
 nc-story-journal-choice-option = • {$choice} — {$fixer}: {$place}.
 nc-story-journal-busy = Сначала закончи текущий заказ или забери за него оплату.
+nc-story-journal-off-duty = Эта история продолжится, только пока ты работаешь в {$employer}.
+nc-story-journal-off-duty-unknown = той же организации
 nc-story-journal-place = {$district}, {$building}, этаж {$floor}
 nc-story-journal-place-unknown = где-то в городе
 

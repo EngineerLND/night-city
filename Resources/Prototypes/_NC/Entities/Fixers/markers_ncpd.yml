@@ -1,0 +1,214 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Mission markers of the NCPD case places, one per kind and owner, for the spawn menu while mapping.
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseScene
+  suffix: Objective, NCPDCaseScene
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseScene
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropNCPDCaseScene
+  suffix: Prop, NCPDCaseScene
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: NCPDCaseScene
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseMorgue
+  suffix: Objective, NCPDCaseMorgue
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseMorgue
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropNCPDCaseMorgue
+  suffix: Prop, NCPDCaseMorgue
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: NCPDCaseMorgue
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseDepot
+  suffix: Objective, NCPDCaseDepot
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropNCPDCaseDepot
+  suffix: Prop, NCPDCaseDepot
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: NCPDCaseDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseStudio
+  suffix: Objective, NCPDCaseStudio
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseStudio
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNCPDCaseStudio
+  suffix: Guard, NCPDCaseStudio
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NCPDCaseStudio
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseShop
+  suffix: Objective, NCPDCaseShop
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseShop
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNCPDCaseShop
+  suffix: Guard, NCPDCaseShop
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NCPDCaseShop
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropNCPDCaseShop
+  suffix: Prop, NCPDCaseShop
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: NCPDCaseShop
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseStreets
+  suffix: Objective, NCPDCaseStreets
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseStreets
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseHideout
+  suffix: Objective, NCPDCaseHideout
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseHideout
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNCPDCaseHideout
+  suffix: Guard, NCPDCaseHideout
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NCPDCaseHideout
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseNetrunner
+  suffix: Objective, NCPDCaseNetrunner
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseNetrunner
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNCPDCaseNetrunner
+  suffix: Guard, NCPDCaseNetrunner
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NCPDCaseNetrunner
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropNCPDCaseNetrunner
+  suffix: Prop, NCPDCaseNetrunner
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: NCPDCaseNetrunner
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPDCaseInternalAffairs
+  suffix: Objective, NCPDCaseInternalAffairs
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPDCaseInternalAffairs
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropNCPDCaseInternalAffairs
+  suffix: DeadDrop, NCPDCaseInternalAffairs
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: NCPDCaseInternalAffairs

@@ -64,6 +64,10 @@ public sealed class NCFixerMissionTest : GameTest
                     Assert.That(mission.Owner, Is.Not.Null, mission.ID);
                 else if (mission.Kind == NCFixerMissionKind.Laundering)
                     Assert.That(mission.LaunderAmount > 0 && mission.LaunderAccount != null, mission.ID);
+                else if (mission.Kind == NCFixerMissionKind.Investigation)
+                    Assert.That(mission.Owner, Is.Not.Null, mission.ID);
+                else if (mission.Kind == NCFixerMissionKind.Tail)
+                    Assert.That(mission.Item != null && mission.Owner != null && mission.TailDestination != null, mission.ID);
                 else if (mission.TargetDepartments.Count == 0)
                     Assert.That(mission.Item, Is.Not.Null, mission.ID);
 
@@ -79,6 +83,49 @@ public sealed class NCFixerMissionTest : GameTest
                     if (mission.DropFixer is { } dropFixer)
                         Assert.That(SProtoMan.HasIndex(dropFixer), mission.ID);
                 }
+            }
+        });
+    }
+
+    /// <summary>
+    /// Every story hangs together: chapter links lead somewhere, its jobs stay out of the random pools, a choice
+    /// names each way, a call has a single way forward, and an employer's story keeps to that employer.
+    /// </summary>
+    [Test]
+    public async Task StorylinesAreConsistent()
+    {
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var story in SProtoMan.EnumeratePrototypes<Content.Shared._NC.Fixers.Story.NCStorylinePrototype>())
+            {
+                Assert.That(story.Chapters, Is.Not.Empty, story.ID);
+                var ids = story.Chapters.Select(chapter => chapter.Id).ToList();
+                Assert.That(ids, Is.Unique, story.ID);
+                var employers = new HashSet<string?>();
+                foreach (var chapter in story.Chapters)
+                {
+                    Assert.That(chapter.Options, Is.Not.Empty, $"{story.ID}/{chapter.Id}");
+                    if (chapter.Start == Content.Shared._NC.Fixers.Story.NCStoryStart.Call)
+                        Assert.That(chapter.Options, Has.Count.EqualTo(1), $"{story.ID}/{chapter.Id}: a call gives one job");
+
+                    foreach (var option in chapter.Options)
+                    {
+                        var where = $"{story.ID}/{chapter.Id}/{option.Mission}";
+                        Assert.That(SProtoMan.TryIndex(option.Mission, out var mission), Is.True, where);
+                        Assert.That(mission!.Weight, Is.EqualTo(0f), $"{where}: story jobs stay out of random pools");
+                        employers.Add(SProtoMan.Index(mission.Fixer).Employer?.Id);
+                        if (chapter.Options.Count > 1)
+                            Assert.That(option.Choice, Is.Not.Null, $"{where}: a choice names each way");
+                        if (option.Next is { } next)
+                            Assert.That(ids, Does.Contain(next), where);
+                        if (option.OnFail == Content.Shared._NC.Fixers.Story.NCStoryFailure.Branch)
+                            Assert.That(option.FailNext is { } failNext && ids.Contains(failNext), where);
+                    }
+                }
+
+                // A story with an employer's contacts is theirs alone: no street fixer hands out its chapters.
+                if (employers.Any(employer => employer != null))
+                    Assert.That(employers, Has.Count.EqualTo(1), $"{story.ID} mixes employers");
             }
         });
     }

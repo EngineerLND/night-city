@@ -30,6 +30,10 @@
     back:
     - WantedListCartridge
     - NCDoorRam
+    - NCEvidenceBag
+    - NCEvidenceBag
+    - ForensicScanner
+    - ForensicPad
     belt:
     - Handcuffs
     - Handcuffs

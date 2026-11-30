@@ -41,7 +41,7 @@ public sealed partial class NCFixerMissionSystem
     private void SyncMissionInfo(ActiveMission active, EntityUid body)
     {
         var info = EnsureComp<NCActiveMissionComponent>(body);
-        var objective = Describe(active.Objective);
+        var objective = DescribeObjective(active);
         var drop = Describe(active.Drop);
         if (info.Mission != active.Mission || info.Fixer != active.Fixer || info.Status != active.Status ||
             info.Deadline != active.Deadline || info.Objective != objective || info.Drop != drop ||

@@ -57,7 +57,8 @@ namespace Content.Server.Forensics
                 component.Residues,
                 component.LastScannedName,
                 component.PrintCooldown,
-                component.PrintReadyAt);
+                component.PrintReadyAt,
+                component.Findings); // NC
 
             _uiSystem.SetUiState(uid, ForensicScannerUiKey.Key, state);
         }
@@ -96,6 +97,12 @@ namespace Content.Server.Forensics
                 }
 
                 scanner.LastScannedName = MetaData(args.Args.Target.Value).EntityName;
+
+                // NC-Edit-Start
+                var findings = new Content.Server._NC.Forensics.NCForensicFindingsEvent(uid, args.Args.User);
+                RaiseLocalEvent(args.Args.Target.Value, findings);
+                scanner.Findings = findings.Lines;
+                // NC-Edit-End
             }
 
             OpenUserInterface(args.Args.User, (uid, scanner));
@@ -239,6 +246,17 @@ namespace Content.Server.Forensics
             {
                 text.AppendLine(residue);
             }
+            // NC-Edit-Start
+            if (component.Findings.Count > 0)
+            {
+                text.AppendLine();
+                text.AppendLine(Loc.GetString("nc-forensic-scanner-findings"));
+                foreach (var finding in component.Findings)
+                {
+                    text.AppendLine(finding);
+                }
+            }
+            // NC-Edit-End
 
             _paperSystem.SetContent((printed, paperComp), text.ToString());
             var audioParams = component.SoundPrint?.Params ?? AudioParams.Default;
@@ -254,6 +272,7 @@ namespace Content.Server.Forensics
             component.Fibers = new();
             component.TouchDNAs = new();
             component.SolutionDNAs = new();
+            component.Findings = new(); // NC
             component.LastScannedName = string.Empty;
 
             UpdateUserInterface(uid, component);

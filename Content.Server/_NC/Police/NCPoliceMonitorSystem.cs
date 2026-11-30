@@ -35,6 +35,7 @@ public sealed partial class NCPoliceMonitorSystem : EntitySystem
     [Dependency] private NCCityAtlasSystem _atlas = default!;
     [Dependency] private NCPoliceCoverageSystem _coverage = default!;
     [Dependency] private NCDispatchSystem _dispatch = default!;
+    [Dependency] private Content.Server._NC.Forensics.NCGpsTrackerSystem _trackers = default!;
 
     private readonly Dictionary<EntityUid, Sighting> _sightings = new();
     private readonly HashSet<EntityUid> _seen = new();
@@ -141,6 +142,8 @@ public sealed partial class NCPoliceMonitorSystem : EntitySystem
                 sighting.At.Position));
         }
 
+        // Police GPS trackers report wherever they are, coverage or not.
+        _trackers.AddPoliceContacts(networkId, contacts);
         return contacts;
     }
 

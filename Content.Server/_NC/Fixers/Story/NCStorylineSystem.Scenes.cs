@@ -31,7 +31,8 @@ public sealed partial class NCStorylineSystem
         if (!_reputation.TryGetProfile(args.User, out var profileId) ||
             !_states.TryGetValue(profileId, out var document) ||
             Now() is not { } now ||
-            _missions.TryGetCurrentMission(profileId, out _, out _))
+            _missions.TryGetCurrentMission(profileId, out _, out _) ||
+            !_missions.CanWorkFor(args.Fixer.Comp.Fixer, args.User))
         {
             return;
         }

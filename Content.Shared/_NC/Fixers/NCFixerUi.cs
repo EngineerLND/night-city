@@ -18,9 +18,17 @@ public enum NCFixerMissionStatus : byte
     AwaitingPayment,
 }
 
-/// <summary>Where something of a mission is: district and building from the city atlas, and the floor.</summary>
+/// <summary>
+/// Where something of a mission is: district and building from the city atlas, and the floor. A search radius
+/// above zero hides the building: only "somewhere around here".
+/// </summary>
 [Serializable, NetSerializable]
-public sealed record NCMissionPlace(string? District, string? Building, int Floor, ProtoId<NCMissionOwnerPrototype>? Owner);
+public sealed record NCMissionPlace(
+    string? District,
+    string? Building,
+    int Floor,
+    ProtoId<NCMissionOwnerPrototype>? Owner,
+    int SearchRadius = 0);
 
 [Serializable, NetSerializable]
 public sealed record NCFixerOffer(int Slot, ProtoId<NCFixerMissionPrototype> Mission, bool Locked);

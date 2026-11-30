@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
+using Content.Server._NC.Combat.Guns;
 using Content.Shared._NC.Dispatch;
-using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Systems;
 
 namespace Content.Server._NC.Dispatch;
 
@@ -20,10 +19,10 @@ public sealed partial class NCDispatchSystem
 
     private void InitializeShooting()
     {
-        SubscribeLocalEvent<GunComponent, GunShotEvent>(OnGunShot);
+        SubscribeLocalEvent<NCGunFiredEvent>(OnGunFired);
     }
 
-    private void OnGunShot(Entity<GunComponent> ent, ref GunShotEvent args)
+    private void OnGunFired(NCGunFiredEvent args)
     {
         ReportGunfire(args.User);
     }

@@ -155,4 +155,63 @@ public sealed class NCStoryJournalTest : GameTest
             });
         });
     }
+
+    /// <summary>
+    /// The NCPD case is the precinct's own: Olivia pitches it to an officer and not to a passer-by, and an
+    /// officer who is off the force this round sees the chapter as off duty.
+    /// </summary>
+    [Test]
+    public async Task ThePrecinctStoryIsForNcpdOnly()
+    {
+        var stories = Server.System<NCStorylineSystem>();
+        var minds = Server.System<SharedMindSystem>();
+        const int officerProfile = 990321;
+        const int civilianProfile = 990322;
+
+        Server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.GameMap, "NCALifeTest");
+        var ticker = Server.System<Content.Server.GameTicking.GameTicker>();
+        await Server.WaitPost(() => ticker.StartRound());
+        var clock = Server.System<Content.Server._NC.LivingCity.Time.NCActiveWorldTimeSystem>();
+        for (var i = 0; i < 40 && !clock.IsReady; i++)
+            await Pair.RunTicksSync(15);
+        Assert.That(clock.IsReady, Is.True, "the world clock runs in a round");
+        var map = await Pair.CreateTestMap();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            SEntMan.SpawnEntity("NCFixerOlivia", coords);
+
+            EntityUid Spawn(int profile, string? job)
+            {
+                var body = SEntMan.SpawnEntity("MobHuman", coords);
+                SEntMan.EnsureComponent<MindContainerComponent>(body);
+                var mind = minds.CreateMind(null).Owner;
+                minds.TransferTo(mind, body);
+                SEntMan.EnsureComponent<NCCharacterIdentityComponent>(mind).CharacterId = new NCCharacterId(profile);
+                if (job != null)
+                    Server.System<Content.Shared.Roles.SharedRoleSystem>().MindAddJobRole(mind, jobPrototype: job);
+                stories.LoadEmptyState(profile);
+                return body;
+            }
+
+            var officer = Spawn(officerProfile, "NCPDInspector");
+            var civilian = Spawn(civilianProfile, null);
+
+            var officerOffers = new NCFixerCollectStoryOffersEvent("NCFixerOlivia", officer);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, officerOffers);
+            Assert.That(officerOffers.Offers.Any(offer => offer.Storyline.Id == "NCStoryNCPDTwoAm" && offer.Chapter == "call"),
+                Is.True, "an officer is offered the case");
+
+            var civilianOffers = new NCFixerCollectStoryOffersEvent("NCFixerOlivia", civilian);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, civilianOffers);
+            Assert.That(civilianOffers.Offers, Is.Empty, "a passer-by is not");
+
+            // Someone who started the case on the force and comes back as a civilian finds it waiting.
+            Assert.That(stories.TrySetChapter(civilianProfile, "NCStoryNCPDTwoAm", "depot"), Is.True);
+            Assert.That(stories.BuildJournal(civilianProfile, civilian).Single().Step, Is.EqualTo(NCStoryStep.OffDuty));
+            Assert.That(stories.TrySetChapter(officerProfile, "NCStoryNCPDTwoAm", "depot"), Is.True);
+            Assert.That(stories.BuildJournal(officerProfile, officer).Single().Step, Is.EqualTo(NCStoryStep.Meeting));
+        });
+    }
 }

@@ -34,7 +34,7 @@ public sealed partial class NCStorylineSystem
             if (session.AttachedEntity is not { } body || !_reputation.TryGetProfile(body, out var profileId))
                 continue;
 
-            var entries = BuildJournal(profileId);
+            var entries = BuildJournal(profileId, body);
             SetJournal(body, entries);
             foreach (var entry in entries)
             {
@@ -53,14 +53,17 @@ public sealed partial class NCStorylineSystem
                 _reputation.TryGetProfile(body, out var sessionProfile) &&
                 sessionProfile == profileId)
             {
-                SetJournal(body, BuildJournal(profileId));
+                SetJournal(body, BuildJournal(profileId, body));
                 return;
             }
         }
     }
 
-    /// <summary>What the character's job window shows for its stories now.</summary>
-    public List<NCStoryJournalEntry> BuildJournal(int profileId)
+    /// <summary>
+    /// What the character's job window shows for its stories now. With the body, a chapter whose fixers all
+    /// keep their jobs for an employer the character does not work for this round shows as off duty.
+    /// </summary>
+    public List<NCStoryJournalEntry> BuildJournal(int profileId, EntityUid? body = null)
     {
         var entries = new List<NCStoryJournalEntry>();
         if (!_states.TryGetValue(profileId, out var document) || Now() is not { } now)
@@ -101,8 +104,16 @@ public sealed partial class NCStorylineSystem
                 step = options.Count > 1 ? NCStoryStep.Choice : NCStoryStep.Meeting;
             }
 
+            if (step is NCStoryStep.Meeting or NCStoryStep.Choice or NCStoryStep.Call && body is { } user &&
+                options.Count > 0 &&
+                !options.Any(option => _prototypes.TryIndex(option.Mission, out var offered) &&
+                                       _missions.CanWorkFor(offered.Fixer, user)))
+            {
+                step = NCStoryStep.OffDuty;
+            }
+
             var ways = new List<NCStoryJournalOption>();
-            if (step is NCStoryStep.Meeting or NCStoryStep.Choice)
+            if (step is NCStoryStep.Meeting or NCStoryStep.Choice or NCStoryStep.OffDuty)
             {
                 foreach (var option in options)
                 {

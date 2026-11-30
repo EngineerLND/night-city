@@ -131,6 +131,12 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         /// <summary>Break-in jobs: the timeline of the breach, alarm and squad.</summary>
         public HeistState? Heist;
 
+        /// <summary>Search areas: how far each area's centre sits from the real place, chosen once per place.</summary>
+        public readonly Dictionary<EntityUid, System.Numerics.Vector2> AreaOffsets = new();
+
+        /// <summary>Tails: where the subject is on its route and how close it is to making the crew.</summary>
+        public TailState? Tail;
+
         /// <summary>Collection only: units already handed over in the drop, per requirement.</summary>
         public int[] Delivered = [];
     }
@@ -153,6 +159,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         InitializeDrops();
         InitializeProps();
+        InitializeInvestigation();
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -299,7 +306,21 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             if (PickMarker(NCMissionMarkerKind.Objective, mission.Owner, null) == null)
                 return false;
         }
-        else if (mission.Kind == NCFixerMissionKind.Laundering)
+        else if (mission.Kind == NCFixerMissionKind.Investigation)
+        {
+            if (PickMarker(NCMissionMarkerKind.Objective, mission.Owner, null) == null)
+                return false;
+        }
+        else if (mission.Kind == NCFixerMissionKind.Tail)
+        {
+            if (mission.Item == null || mission.TailDestination is not { } hideout ||
+                PickMarker(NCMissionMarkerKind.Objective, mission.Owner, null) == null ||
+                PickMarker(NCMissionMarkerKind.Objective, hideout, null) == null)
+            {
+                return false;
+            }
+        }
+else if (mission.Kind == NCFixerMissionKind.Laundering)
         {
             if (mission.LaunderAmount <= 0 || mission.LaunderAccount is not { } shell || !_bank.TryGetDepartmentAccount(shell, out _))
                 return false;
@@ -313,8 +334,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         return mission.Kind switch
         {
             NCFixerMissionKind.Delivery when mission.DropAtMarker => PickMarker(NCMissionMarkerKind.DeadDrop, DropOwner(mission), null) != null,
-            NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection =>
-                FindFixerDrop(mission.DropFixer ?? mission.Fixer) != null,
+            NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection or
+                NCFixerMissionKind.Investigation => FindFixerDrop(mission.DropFixer ?? mission.Fixer) != null,
             _ => true,
         };
     }
@@ -404,6 +425,15 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     /// <summary>Where a fixer stands, named through the city atlas.</summary>
     public NCMissionPlace? DescribeFixer(ProtoId<NCFixerPrototype> fixer) =>
         FindFixer(fixer) is { } found ? Describe(found.Owner) : null;
+
+    /// <summary>The job's objective as the crew sees it: a search area names the district only.</summary>
+    private NCMissionPlace? DescribeObjective(ActiveMission active)
+    {
+        var objective = Describe(active.Objective);
+        if (objective != null && _prototypes.TryIndex(active.Mission, out var mission) && mission.SearchRadius > 0f)
+            objective = objective with { Building = null, SearchRadius = (int) MathF.Ceiling(mission.SearchRadius) };
+        return objective;
+    }
 
     private NCMissionPlace? Describe(EntityUid? place)
     {
@@ -571,6 +601,16 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
             if (!TryStartLaundering(active, mission))
                 return false;
         }
+        else if (mission.Kind == NCFixerMissionKind.Investigation)
+        {
+            if (!TryStartInvestigation(active, mission))
+                return false;
+        }
+        else if (mission.Kind == NCFixerMissionKind.Tail)
+        {
+            if (!TryStartTail(active, mission))
+                return false;
+        }
         else if (mission.Kind == NCFixerMissionKind.Retrieval && mission.Terminal is { } heistTerminal &&
                  mission.Heist is { } heist)
         {
@@ -625,7 +665,8 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 if (mission.ItemFromFixer && mission.Encounter is { } buyers)
                     SpawnEncounter(active, buyers, dropMarker, taker);
                 break;
-            case NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection:
+            case NCFixerMissionKind.Delivery or NCFixerMissionKind.Retrieval or NCFixerMissionKind.Collection or
+                NCFixerMissionKind.Investigation:
                 active.Drop = FindFixerDrop(mission.DropFixer ?? mission.Fixer);
                 if (active.Drop == null)
                     return false;
@@ -741,6 +782,12 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                 // The conversation decides the outcome; a dead or downed partner ends the talks.
                 if (active.Target is not { } partner || TerminatingOrDeleted(partner) || _mobState.IsIncapacitated(partner))
                     Fail(active, mission, Loc.GetString("nc-fixer-mission-talk-partner-lost", ("mission", Loc.GetString(mission.Name))));
+                break;
+            case NCFixerMissionKind.Investigation:
+                CheckInvestigation(active, mission);
+                break;
+            case NCFixerMissionKind.Tail:
+                CheckTail(active, mission, now);
                 break;
             case NCFixerMissionKind.Collection:
                 // Closing the drop hands goods over piece by piece; an open drop holding the rest finishes the list.
@@ -1120,7 +1167,7 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
                     active.Fixer,
                     active.Status,
                     active.Status == NCFixerMissionStatus.Active ? active.Deadline - _timing.CurTime : TimeSpan.Zero,
-                    Describe(active.Objective),
+                    DescribeObjective(active),
                     Describe(active.Drop),
                     active.TargetName,
                     leader,
@@ -1151,39 +1198,69 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
     {
         if (!_reputation.TryGetProfile(ent, out var profileId) ||
             !TryGetMission(profileId, out var active) ||
-            active.Status != NCFixerMissionStatus.Active)
+            active.Status != NCFixerMissionStatus.Active ||
+            !_prototypes.TryIndex(active.Mission, out var mission))
         {
             return;
         }
 
         // Player targets are hunted, not tracked: only mapped places get a marker.
-        if (active.ReconTargets.Count > 0)
+        if (active.ReconTargets.Count > 0 && mission.Kind != NCFixerMissionKind.Tail)
         {
             foreach (var point in active.ReconTargets)
             {
                 if (!active.ReconVisited.Contains(point))
-                    AddMarker(args.Markers, point, "nc-fixer-map-recon");
+                    AddMarker(args.Markers, point, "nc-fixer-map-recon", active, mission.SearchRadius);
             }
         }
         else
         {
-            AddMarker(args.Markers, active.Objective, "nc-fixer-map-objective");
+            // A tail shows only where the subject starts: following them is the job.
+            AddMarker(args.Markers, active.Objective, "nc-fixer-map-objective", active, mission.SearchRadius);
         }
 
         AddMarker(args.Markers, active.Drop, "nc-fixer-map-drop");
     }
 
-    private void AddMarker(List<Content.Shared._NC.City.Map.NCCityMapMarker> markers, EntityUid? place, string label)
+    private void AddMarker(
+        List<Content.Shared._NC.City.Map.NCCityMapMarker> markers,
+        EntityUid? place,
+        string label,
+        ActiveMission? active = null,
+        float searchRadius = 0f)
     {
         if (place is not { } uid || Deleted(uid) || !_mapCoordinates.TryGetCoordinates(uid, out var coordinates))
             return;
+
+        var position = coordinates.Position;
+        var area = searchRadius > 0f && active != null;
+        if (area)
+            position += AreaOffset(active!, uid, searchRadius);
 
         markers.Add(new Content.Shared._NC.City.Map.NCCityMapMarker(
             Loc.GetString(label),
             coordinates.NetworkId.ToString(),
             coordinates.Z,
-            coordinates.Position,
-            true));
+            position,
+            true,
+            area ? searchRadius : 0f));
+    }
+
+    /// <summary>
+    /// Where a search area's centre sits relative to the real place: picked once, anywhere up to two thirds of
+    /// the radius away, so the place is inside the circle but not given away by its centre.
+    /// </summary>
+    private System.Numerics.Vector2 AreaOffset(ActiveMission active, EntityUid place, float radius)
+    {
+        if (!active.AreaOffsets.TryGetValue(place, out var offset))
+        {
+            var angle = _random.NextFloat() * MathF.Tau;
+            var distance = MathF.Sqrt(_random.NextFloat()) * radius * 2f / 3f;
+            offset = new System.Numerics.Vector2(MathF.Cos(angle), MathF.Sin(angle)) * distance;
+            active.AreaOffsets[place] = offset;
+        }
+
+        return offset;
     }
 
     #endregion
