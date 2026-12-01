@@ -604,12 +604,12 @@
       - text: nc-hope-scene-intro-4
   - id: choice
     title: nc-story-hope-chapter-choice
-    delay: 600
+    delay: 300
     options:
     - mission: NCHopeMeet
       choice: nc-story-hope-choice-con
       next: sewermap
-      retryDelay: 900
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-meet-1
       - text: nc-hope-scene-meet-2
@@ -618,7 +618,7 @@
     - mission: NCHopeCrossing
       choice: nc-story-hope-choice-bullets
       next: ashcroft
-      retryDelay: 600
+      retryDelay: 300
       setFlags: [ hope-bullets ]
       scene:
       - text: nc-hope-scene-crossing-1
@@ -626,11 +626,11 @@
       - text: nc-hope-scene-crossing-3
   - id: sewermap
     title: nc-story-hope-chapter-sewermap
-    delay: 900
+    delay: 300
     options:
     - mission: NCHopeSewerMap
       next: parts
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-sewermap-1
       - text: nc-hope-scene-sewermap-2
@@ -640,14 +640,14 @@
     options:
     - mission: NCHopeParts
       next: deal
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-parts-1
       - text: nc-hope-scene-parts-2
       - text: nc-hope-scene-parts-3
   - id: deal
     title: nc-story-hope-chapter-deal
-    delay: 1200
+    delay: 300
     options:
     - mission: NCHopeDeal
       next: sting
@@ -661,7 +661,7 @@
       - text: nc-hope-scene-deal-3
   - id: sting
     title: nc-story-hope-chapter-sting
-    delay: 1200
+    delay: 300
     options:
     - mission: NCHopeSting
       next: vault
@@ -679,7 +679,7 @@
     - mission: NCHopeVault
       ending: nc-story-hope-ending-flip
       setFlags: [ hope-ripper-flipped ]
-      retryDelay: 900
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-vault-1
       - text: nc-hope-scene-vault-2
@@ -689,18 +689,18 @@
     options:
     - mission: NCHopeCrossingFallback
       next: ashcroft
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-fallback-1
       - text: nc-hope-scene-fallback-2
       - text: nc-hope-scene-fallback-3
   - id: ashcroft
     title: nc-story-hope-chapter-ashcroft
-    delay: 900
+    delay: 300
     options:
     - mission: NCHopeAshcroft
       next: reckoning
-      retryDelay: 1200
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-ashcroft-1
       - text: nc-hope-scene-ashcroft-2
@@ -711,7 +711,7 @@
     - mission: NCHopeReckoning
       ending: nc-story-hope-ending-reckoning
       setFlags: [ hope-ripper-dead ]
-      retryDelay: 1200
+      retryDelay: 300
       scene:
       - text: nc-hope-scene-reckoning-1
       - text: nc-hope-scene-reckoning-2

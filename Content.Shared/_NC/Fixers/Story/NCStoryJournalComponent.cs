@@ -52,9 +52,12 @@ public enum NCStoryStep : byte
     OffDuty,
 }
 
-/// <summary>One way forward from a chapter: who gives it, where they are, and the choice as the player sees it.</summary>
+/// <summary>
+/// One way forward from a chapter: who gives it and where they are. What the way is stays out of the journal: the
+/// player learns it from the fixer's scene, so a choice is not given away before the talk.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed record NCStoryJournalOption(ProtoId<NCFixerPrototype> Fixer, LocId? Choice, NCMissionPlace? Place);
+public sealed record NCStoryJournalOption(ProtoId<NCFixerPrototype> Fixer, NCMissionPlace? Place);
 
 [Serializable, NetSerializable]
 public sealed record NCStoryJournalEntry(

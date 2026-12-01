@@ -6,6 +6,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared._NC.Factions;
 using Content.Server._NC.Combat.Damage;
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -175,7 +176,8 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
                     continue;
                 }
 
-                var armed = HoldsWeapon(player);
+                // A fight in the pit the talk set up is with fists or blades; a gun still worries them.
+                var armed = HoldsWeapon(player, melee: !InChallenge(guard.Mission, player));
                 var close = _examine.InRangeUnOccluded(guardUid, player, guard.CloseRange);
                 switch (GetAttitude((guardUid, guard), player))
                 {
@@ -302,11 +304,27 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
             Alarm(guard.Mission, player);
     }
 
-    private bool HoldsWeapon(EntityUid player)
+    private bool HoldsWeapon(EntityUid player, bool melee = true)
     {
         foreach (var held in _hands.EnumerateHeld(player))
         {
-            if (HasComp<GunComponent>(held) || HasComp<MeleeWeaponComponent>(held))
+            if (HasComp<GunComponent>(held) || melee && HasComp<MeleeWeaponComponent>(held))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether the player is fighting a challenge the talk partner of this group set up, like a bout in the pit for
+    /// Ripper: the group watches the fight instead of minding the weapon.
+    /// </summary>
+    private bool InChallenge(int mission, EntityUid player)
+    {
+        var query = EntityQueryEnumerator<NCConversationComponent, NCMissionGuardComponent>();
+        while (query.MoveNext(out _, out var conversation, out var guard))
+        {
+            if (guard.Mission == mission && conversation.Challenger == player && conversation.Opponent != null)
                 return true;
         }
 
