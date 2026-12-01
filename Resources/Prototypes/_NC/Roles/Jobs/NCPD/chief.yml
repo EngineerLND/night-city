@@ -31,6 +31,7 @@
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCPDWarrantCardPurple
     - WantedListCartridge
     belt:
     - Handcuffs
@@ -47,13 +48,10 @@
   jobName: job-name-ncpd-chief
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDChiefAccesCard
   name: NCPD chief acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDChief
 

@@ -56,6 +56,12 @@ ent-NCPDBadgeSilver = NCPD silver badge
 ent-NCPDBadgeSilverGold = NCPD silver badge with gold trim
     .desc = A silver NCPD badge with gold lettering. A clear sign you've survived long enough to earn a desk.
 
+ent-NCPDWarrantCardBrown = NCPD brown warrant card
+    .desc = A brown NCPD warrant card. It proves your authority to investigate. Not an access card.
+
+ent-NCPDWarrantCardPurple = NCPD purple warrant card
+    .desc = A purple NCPD warrant card. It proves your authority to command. Not an access card.
+
 ent-NCPDCadetAccesCard = NCPD cadet access card
     .desc = A card that grants access to various NCPD facilities.
 ent-NCPDOfficerAccesCard = NCPD officer access card

@@ -27,9 +27,10 @@
     ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterVestDetective
-    neck: NCPDBadgeSilverGold
+    neck: NCPDWarrantCard
   storage:
     back:
+    - NCPDWarrantCardBrown
     - ForensicPad
     - ForensicScanner
     - WantedListCartridge
@@ -54,13 +55,10 @@
   jobName: job-name-ncpd-inspector
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDInspectorAccesCard
   name: NCPD inspector acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDInspector
 

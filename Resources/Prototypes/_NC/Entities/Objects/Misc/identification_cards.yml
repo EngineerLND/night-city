@@ -209,7 +209,18 @@
 
 
 # NCPD
-# High rank (Lieutenant, Commander, Chief)
+- type: entity
+  parent: NCIDCardStandard
+  id: NCPDAccessCardBase
+  name: NCPD access card base
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: ncpd
+  - type: Item
+    heldPrefix: ncpd
+
 - type: entity
   parent: ClothingNeckBase
   id: NCPDWarrantCard
@@ -228,7 +239,6 @@
     tags:
     - WhitelistChameleon
 
-# Middle rank (Sergeant, Inspector)
 - type: entity
   parent: NCPDWarrantCard
   id: NCPDBadgeSilverGold
@@ -240,7 +250,6 @@
   - type: Clothing
     sprite: _NC/Objects/Misc/ncpd_badge_silver_gold.rsi
 
-# Low rank (Cadet, Officer)
 - type: entity
   parent: NCPDWarrantCard
   id: NCPDBadgeSilver
@@ -252,6 +261,28 @@
   - type: Clothing
     sprite: _NC/Objects/Misc/ncpd_badge_silver.rsi
 
+- type: entity
+  parent: BaseItem
+  id: NCPDWarrantCardBrown
+  name: NCPD brown warrant card
+  description: A brown NCPD warrant card. It proves your authority to investigate. Not an access card.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Misc/ncpd_warrant_card_brown.rsi
+    state: icon
+    scale: 0.8,0.8
+  - type: Item
+    size: Small
+    storedRotation: -90
+
+- type: entity
+  parent: NCPDWarrantCardBrown
+  id: NCPDWarrantCardPurple
+  name: NCPD purple warrant card
+  description: A purple NCPD warrant card. It proves your authority to command. Not an access card.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Misc/ncpd_warrant_card_purple.rsi
 
 
 
@@ -275,7 +306,7 @@
   components:
   - type: Sprite
     layers:
-    - state: head-trauma
+    - state: head-trauma-team
   #- type: PresetIdCard
   #  job: TraumaTeamChief
 

@@ -44,13 +44,10 @@
   jobName: job-name-ncpd-officer
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDOfficerAccesCard
   name: NCPD officer acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDOfficer
 

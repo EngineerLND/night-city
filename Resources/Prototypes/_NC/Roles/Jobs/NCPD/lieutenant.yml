@@ -29,6 +29,7 @@
     neck: NCPDWarrantCard
   storage:
     back:
+    - NCPDWarrantCardBrown
     - WantedListCartridge
     - NCDoorRam
     - NCEvidenceBag
@@ -50,13 +51,10 @@
   jobName: job-name-ncpd-lieutenant
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDLieutenantAccesCard
   name: NCPD lieutenant acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDLieutenant
 

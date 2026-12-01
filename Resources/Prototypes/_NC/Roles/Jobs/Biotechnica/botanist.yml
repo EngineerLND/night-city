@@ -14,7 +14,7 @@
   startingGear: BiotechnicaBotanistGear
   icon: JobIconBiotechnicaBotanist
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_Botany ]
+  access: [ Biotech_Botany, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaBotanistGear

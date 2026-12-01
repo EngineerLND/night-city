@@ -53,13 +53,10 @@
   jobName: job-name-ncpd-sergeant
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDSergeantAccesCard
   name: NCPD sergeant acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDSergeant
 

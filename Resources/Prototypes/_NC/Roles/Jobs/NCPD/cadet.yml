@@ -25,7 +25,6 @@
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBasicSlim
     pocket2: BookSecurity
-    neck: NCPDBadgeSilver
   storage:
     back:
     - WantedListCartridge
@@ -42,13 +41,10 @@
   jobName: job-name-ncpd-cadet
 
 - type: entity
-  parent: NCIDCardStandard
+  parent: NCPDAccessCardBase
   id: NCPDCadetAccesCard
   name: NCPD cadet acces card
   components:
-  - type: Sprite
-    layers:
-    - state: ncpd
   - type: PresetIdCard
     job: NCPDCadet
 
