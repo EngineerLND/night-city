@@ -16,9 +16,12 @@ public enum NCConversationUiKey : byte
 [Serializable, NetSerializable]
 public sealed record NCConversationChoice(int Index, string Text, long Cost, bool Challenge);
 
-/// <summary>The conversation window of one viewer. Line and Reply are localization ids.</summary>
+/// <summary>
+/// What every talker's window shows. Kept as the window's state, so a window that opens gets it at once instead of
+/// a message that could arrive before the window does. Line and Reply are localization ids.
+/// </summary>
 [Serializable, NetSerializable]
-public sealed class NCConversationUpdateMessage(
+public sealed class NCConversationState(
     string speaker,
     string line,
     string? reply,
@@ -26,7 +29,7 @@ public sealed class NCConversationUpdateMessage(
     int goal,
     List<NCConversationChoice> choices,
     bool challenge,
-    NCConversationOutcome outcome) : BoundUserInterfaceMessage
+    NCConversationOutcome outcome) : BoundUserInterfaceState
 {
     public readonly string Speaker = speaker;
     public readonly string Line = line;

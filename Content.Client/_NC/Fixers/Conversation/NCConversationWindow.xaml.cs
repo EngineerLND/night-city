@@ -31,7 +31,7 @@ public sealed partial class NCConversationWindow : FancyWindow
         Dialogue.SetPortrait(partner, null);
     }
 
-    public void UpdateState(NCConversationUpdateMessage state)
+    public void UpdateState(NCConversationState state)
     {
         Title = state.Speaker;
         Dialogue.SetSpeaker(state.Speaker, PartnerColor);

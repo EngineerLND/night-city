@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
-using System.Linq;
 using Content.Server._NC.Bank;
+using Content.Server.NPC.HTN;
+using Content.Server.NPC.Systems;
+using Content.Shared._NC.Fixers;
 using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Systems;
@@ -20,7 +22,8 @@ namespace Content.Server._NC.Fixers.Conversation;
 /// Runs <see cref="NCConversationPrototype"/> talks. A player opens the talk with the "Talk" verb; every line
 /// they pick lands or falls flat by chance, better for a known street name, and moves the rapport counter.
 /// Gestures can cost money from the speaker's bank account or call somebody out to fight. The outcome is raised
-/// as <see cref="NCConversationEndedEvent"/> so missions can win, fail or start a fight from it.
+/// as <see cref="NCConversationEndedEvent"/> so missions can win, fail or start a fight from it. While someone has
+/// the talk open, the partner stands still and hears them out instead of walking off.
 /// </summary>
 public sealed partial class NCConversationSystem : EntitySystem
 {
@@ -37,8 +40,12 @@ public sealed partial class NCConversationSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private NCStreetReputationSystem _reputation = default!;
+    [Dependency] private NPCSystem _npc = default!;
 
     private TimeSpan _nextChallengeCheck;
+
+    /// <summary>Partners put to sleep while someone talks to them, to be woken once the talk is left.</summary>
+    private readonly HashSet<EntityUid> _held = new();
 
     public override void Initialize()
     {
@@ -47,6 +54,8 @@ public sealed partial class NCConversationSystem : EntitySystem
         SubscribeLocalEvent<NCConversationComponent, GetVerbsEvent<InteractionVerb>>(OnGetVerbs);
         SubscribeLocalEvent<NCConversationComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<NCConversationComponent, NCConversationChooseMessage>(OnChoose);
+        SubscribeLocalEvent<NCConversationComponent, BoundUIClosedEvent>(OnUiClosed);
+        SubscribeLocalEvent<NCConversationComponent, ComponentShutdown>(OnShutdown);
     }
 
     public override void Update(float frameTime)
@@ -61,7 +70,51 @@ public sealed partial class NCConversationSystem : EntitySystem
         {
             if (talk.Opponent != null)
                 CheckChallenge((uid, talk));
+            UpdateHold((uid, talk));
         }
+    }
+
+    /// <summary>
+    /// Keeps the partner in place while someone has the talk open; lets it go once the talk is left, over, or the
+    /// partner's people have turned on someone.
+    /// </summary>
+    private void UpdateHold(Entity<NCConversationComponent> ent)
+    {
+        var hold = ent.Comp.Outcome == NCConversationOutcome.Open &&
+                   !_mobState.IsIncapacitated(ent) &&
+                   _ui.IsUiOpen(ent.Owner, NCConversationUiKey.Key) &&
+                   (!TryComp<NCMissionGuardComponent>(ent, out var guard) || guard.Hostile.Count == 0);
+
+        if (hold == _held.Contains(ent))
+            return;
+
+        if (!TryComp<HTNComponent>(ent, out var htn))
+            return;
+
+        if (hold)
+        {
+            // Only a partner that was up and about is put down, so only that one is woken again.
+            if (!_npc.IsAwake(ent, htn))
+                return;
+
+            _npc.SleepNPC(ent, htn);
+            _held.Add(ent);
+        }
+        else
+        {
+            _held.Remove(ent);
+            _npc.WakeNPC(ent, htn);
+        }
+    }
+
+    private void OnUiClosed(Entity<NCConversationComponent> ent, ref BoundUIClosedEvent args)
+    {
+        UpdateHold(ent);
+    }
+
+    private void OnShutdown(Entity<NCConversationComponent> ent, ref ComponentShutdown args)
+    {
+        _held.Remove(ent);
     }
 
     private void OnStartup(Entity<NCConversationComponent> ent, ref ComponentStartup args)
@@ -70,6 +123,7 @@ public sealed partial class NCConversationSystem : EntitySystem
             ent.Comp.Node = conversation.Start;
 
         _ui.SetUi(ent.Owner, NCConversationUiKey.Key, new InterfaceData(UiName));
+        RefreshAll(ent);
     }
 
     private void OnGetVerbs(Entity<NCConversationComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
@@ -107,7 +161,8 @@ public sealed partial class NCConversationSystem : EntitySystem
 
     private void OnUiOpened(Entity<NCConversationComponent> ent, ref BoundUIOpenedEvent args)
     {
-        SendState(ent, args.Actor);
+        RefreshAll(ent);
+        UpdateHold(ent);
     }
 
     private void OnChoose(Entity<NCConversationComponent> ent, ref NCConversationChooseMessage args)
@@ -315,15 +370,8 @@ public sealed partial class NCConversationSystem : EntitySystem
 
     #region Window
 
+    /// <summary>Sets what every talker's window shows; a window opened later gets it too.</summary>
     private void RefreshAll(Entity<NCConversationComponent> ent)
-    {
-        foreach (var actor in _ui.GetActors(ent.Owner, NCConversationUiKey.Key).ToList())
-        {
-            SendState(ent, actor);
-        }
-    }
-
-    private void SendState(Entity<NCConversationComponent> ent, EntityUid actor)
     {
         if (!_prototypes.TryIndex(ent.Comp.Conversation, out var conversation) ||
             conversation.GetNode(ent.Comp.Node) is not { } node)
@@ -342,7 +390,7 @@ public sealed partial class NCConversationSystem : EntitySystem
             }
         }
 
-        _ui.ServerSendUiMessage(ent.Owner, NCConversationUiKey.Key, new NCConversationUpdateMessage(
+        _ui.SetUiState(ent.Owner, NCConversationUiKey.Key, new NCConversationState(
             Name(ent),
             node.Line.Id,
             ent.Comp.Reply?.Id,
@@ -350,7 +398,7 @@ public sealed partial class NCConversationSystem : EntitySystem
             conversation.Goal,
             choices,
             ent.Comp.Opponent != null,
-            ent.Comp.Outcome), actor);
+            ent.Comp.Outcome));
     }
 
     #endregion
