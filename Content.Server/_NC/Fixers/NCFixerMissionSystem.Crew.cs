@@ -48,6 +48,28 @@ public sealed partial class NCFixerMissionSystem
     }
 
     /// <summary>The job a character works, as its leader or as a crew member.</summary>
+    /// <summary>
+    /// Whether the people of <paramref name="group"/> are the other side of the job rather than its opponents: the
+    /// partner and the people around them in a talk, or the partner and the escort of an escorted recon. The crew has
+    /// to walk right up to them.
+    /// </summary>
+    public bool IsCounterpart(int group)
+    {
+        if (group < 0)
+            return false;
+
+        foreach (var active in _active.Values)
+        {
+            if (active.Id != group)
+                continue;
+
+            return _prototypes.TryIndex(active.Mission, out var mission) &&
+                   (mission.Kind == NCFixerMissionKind.Talk || mission.Partner != null);
+        }
+
+        return false;
+    }
+
     /// <summary>Whether someone works the job whose defenders form <paramref name="group"/>.</summary>
     public bool IsCrew(int group, EntityUid user)
     {

@@ -5,6 +5,7 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.Identity;
+using Content.Shared._NC.Factions;
 using Content.Shared._NC.Fixers;
 using Content.Shared._NC.Identity;
 using Content.Shared.Mind;
@@ -432,6 +433,82 @@ public sealed class NCFixerMissionTest : GameTest
                 Assert.That(SEntMan.GetComponent<NCMissionGuardComponent>(uid).Hostile.Contains(armedWary),
                     "The whole group turns on an armed visitor they already distrust.");
             }
+        });
+    }
+
+    /// <summary>
+    /// The people at a talk are the other side of the job, not its opponents: a crew member they distrust still
+    /// walks right up to the partner and stands there unharmed past the guards' patience, and only a drawn weapon
+    /// gets them warned and then attacked.
+    /// </summary>
+    [Test]
+    public async Task TalkGuardsLetTheCrewWalkUpUnarmed()
+    {
+        var missions = Server.System<NCFixerMissionSystem>();
+        var guardSystem = Server.System<NCMissionGuardSystem>();
+        var reputation = Server.System<NCStreetReputationSystem>();
+        var standing = Server.System<Content.Server._NC.Factions.NCFactionStandingSystem>();
+        var hands = Server.System<Content.Shared.Hands.EntitySystems.SharedHandsSystem>();
+        var transform = Server.System<SharedTransformSystem>();
+        var map = await Pair.CreateTestMap();
+        EntityUid worker = default;
+        var profile = 0;
+        List<EntityUid> guards = new();
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var fixerUid = SEntMan.SpawnEntity("NCFixerHarry", coords);
+            SEntMan.SpawnEntity("NCMissionMarkerObjectiveRedlineBar", coords.Offset(new System.Numerics.Vector2(10, 0)));
+            SEntMan.SpawnEntity("NCMissionMarkerGuardRedlineBar", coords.Offset(new System.Numerics.Vector2(11, 1)));
+            (worker, profile) = SpawnWorker(coords, 900021);
+            reputation.AddReputation(profile, 20);
+            // Distrusted by Maelstrom: away from a talk this alone gets them warned and attacked up close.
+            standing.ChangeStanding(worker, "Maelstrom", -40, ripple: false);
+
+            var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
+            Assert.That(missions.TryAcceptMission(fixer, "NCHopeMeet", worker), Is.True);
+            guards = missions.GetMissionEntities(profile)
+                .Where(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid))
+                .ToList();
+            var partner = guards.Single(uid =>
+                SEntMan.HasComponent<Content.Shared._NC.Fixers.Conversation.NCConversationComponent>(uid));
+            Assert.That(guards, Has.Count.GreaterThan(1), "Ripper has his crowd around him.");
+
+            // Right next to Ripper, unarmed, as anyone who wants to talk to him has to stand.
+            transform.SetCoordinates(worker, SEntMan.GetComponent<TransformComponent>(partner).Coordinates
+                .Offset(new System.Numerics.Vector2(1, 0)));
+            foreach (var uid in guards)
+            {
+                Assert.That(guardSystem.GetAttitude((uid, SEntMan.GetComponent<NCMissionGuardComponent>(uid)), worker),
+                    Is.EqualTo(NCFactionAttitude.Neutral), "The crew came to talk.");
+            }
+        });
+
+        // Well past the guards' patience.
+        await Pair.RunSeconds(8);
+
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var uid in guards)
+            {
+                Assert.That(SEntMan.GetComponent<NCMissionGuardComponent>(uid).Hostile.Contains(worker), Is.False,
+                    "Standing at the talk unarmed is no reason to shoot.");
+            }
+
+            Assert.That(missions.GetMissionEntities(profile), Is.Not.Empty, "The talk is still on.");
+
+            var gun = SEntMan.SpawnEntity("NCWeaponPistolStreetmaster", SEntMan.GetComponent<TransformComponent>(worker).Coordinates);
+            Assert.That(hands.TryPickupAnyHand(worker, gun), Is.True);
+        });
+
+        // Warned for the drawn gun, then attacked once the patience runs out.
+        await Pair.RunSeconds(8);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(guards.Any(uid => SEntMan.GetComponent<NCMissionGuardComponent>(uid).Hostile.Contains(worker)),
+                "A gun kept out at the talk still starts a fight.");
         });
     }
 
