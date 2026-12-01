@@ -131,10 +131,12 @@ public sealed partial class NCFixerMissionSystem
             if (TerminatingOrDeleted(uid) || !TryComp<HTNComponent>(uid, out var htn))
                 continue;
 
-            if (follow && leader is { } body)
-                _npc.SetBlackboard(uid, NPCBlackboard.FollowTarget, new EntityCoordinates(body, Vector2.Zero), htn);
-            else
-                htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
+            // Stopping keeps the key and points it at where they stand, so a plan made on a copy of the blackboard
+            // never finds it gone.
+            var target = follow && leader is { } body
+                ? new EntityCoordinates(body, Vector2.Zero)
+                : Transform(uid).Coordinates;
+            _npc.SetBlackboard(uid, NPCBlackboard.FollowTarget, target, htn);
         }
     }
 }

@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 # Street patrol: fight whoever the group is hostile to, otherwise walk to the next patrol point
-# (NCMissionPatrolSystem keeps NCPatrolTarget on the blackboard), otherwise idle.
+# (NCMissionPatrolSystem keeps NCPatrolTarget on the blackboard and moves it on once the leader is there), otherwise
+# idle. The key stays when a walk ends: only the patrol system changes it.
 - type: htnCompound
   id: NCPatrolHumanoidCompound
   branches:
@@ -19,6 +20,7 @@
           operator: !type:MoveToOperator
             pathfindInPlanning: true
             targetKey: NCPatrolTarget
+            removeKeyOnFinish: false
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound

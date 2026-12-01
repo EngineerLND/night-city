@@ -37,6 +37,9 @@ public sealed partial class NCMissionPatrolSystem : EntitySystem
     private const float MinLeg = 6f;
     private const float MaxLeg = 40f;
 
+    /// <summary>How close the leader has to get to the waypoint for the patrol to walk on.</summary>
+    private const float ArriveRange = 2f;
+
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -67,6 +70,7 @@ public sealed partial class NCMissionPatrolSystem : EntitySystem
         public MapId Map;
         public readonly List<EntityUid> Members = new();
         public TimeSpan LegStarted;
+        public EntityCoordinates? Target;
     }
 
     public override void Initialize()
@@ -277,12 +281,17 @@ public sealed partial class NCMissionPatrolSystem : EntitySystem
     private void Walk(Group group, TimeSpan now)
     {
         var leader = group.Members.FirstOrDefault(uid => !_mobState.IsIncapacitated(uid));
-        if (leader == default || !TryComp<HTNComponent>(leader, out var htn))
+        if (leader == default)
             return;
 
-        // The move operator drops the key once the leader arrives; a leg that takes too long is given up.
-        if (!htn.Blackboard.ContainsKey(TargetKey) || now - group.LegStarted > LegTimeout)
+        // The key stays on the blackboard (a plan made on a copy of it may still walk there), so arrival is the
+        // leader standing at the waypoint; a leg that takes too long is given up.
+        if (group.Target is not { } target ||
+            _transform.InRange(Transform(leader).Coordinates, target, ArriveRange) ||
+            now - group.LegStarted > LegTimeout)
+        {
             SetLeg(group, now);
+        }
     }
 
     private void SetLeg(Group group, TimeSpan now)
@@ -313,6 +322,7 @@ public sealed partial class NCMissionPatrolSystem : EntitySystem
                 _npc.SetBlackboard(uid, TargetKey, target);
         }
 
+        group.Target = target;
         group.LegStarted = now;
     }
 

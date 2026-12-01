@@ -139,8 +139,15 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
 
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
-        var targetCoordinates = blackboard.GetValue<EntityCoordinates>(TargetKey);
+        // NC-Edit-Start: plans are made on a copy of the blackboard, so a key another system cleared since may be gone.
+        // Start no steering then: Update finds none, the task fails and the NPC plans again.
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
+        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager))
+        {
+            _steering.Unregister(uid);
+            return;
+        }
+        // NC-Edit-End
 
         // Re-use the path we may have if applicable.
         var comp = _steering.Register(uid, targetCoordinates);
