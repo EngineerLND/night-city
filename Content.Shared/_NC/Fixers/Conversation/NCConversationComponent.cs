@@ -47,6 +47,10 @@ public sealed partial class NCConversationComponent : Component
 
     [ViewVariables]
     public int ChallengeOption = -1;
+
+    /// <summary>Where the bout is fought: the arena marker, or by the partner's table without one.</summary>
+    [ViewVariables]
+    public Robust.Shared.Map.EntityCoordinates? ChallengeOrigin;
 }
 
 /// <summary>Raised on the NPC before a player starts talking to it; cancel to keep the window closed.</summary>

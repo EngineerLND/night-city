@@ -335,15 +335,26 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     private void OnHit(Entity<NCMissionEntityComponent> ent, ref NCCombatImpactConfirmedEvent args)
     {
         if (args.Instigator != ent.Owner &&
-            TryComp<MindContainerComponent>(args.Instigator, out var mind) && mind.HasMind)
+            TryComp<MindContainerComponent>(args.Instigator, out var mind) && mind.HasMind &&
+            !IsStrayBlow(ent, args.Instigator))
             Alarm(ent.Comp.Mission, args.Instigator);
     }
 
     private void OnDamaged(Entity<NCMissionEntityComponent> ent, ref DamageDealtEvent args)
     {
         if (args.Origin is { } origin && origin != ent.Owner &&
-            TryComp<MindContainerComponent>(origin, out var mind) && mind.HasMind)
+            TryComp<MindContainerComponent>(origin, out var mind) && mind.HasMind &&
+            !IsStrayBlow(ent, origin))
             Alarm(ent.Comp.Mission, origin);
+    }
+
+    /// <summary>
+    /// A blow the challenger lands on the crowd during a bout the talk set up is a stray one: it does not turn the
+    /// group on them. Hitting the partner they talk to still does.
+    /// </summary>
+    private bool IsStrayBlow(Entity<NCMissionEntityComponent> hit, EntityUid attacker)
+    {
+        return !HasComp<NCConversationComponent>(hit) && InChallenge(hit.Comp.Mission, attacker);
     }
 
     /// <summary>Taking a mission item in front of a guard is theft.</summary>
