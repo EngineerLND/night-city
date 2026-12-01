@@ -655,6 +655,38 @@ public sealed class NCFixerMissionTest : GameTest
         });
     }
 
+    /// <summary>The gang fighting a stranger is no fault of the crew: the truce holds.</summary>
+    [Test]
+    public async Task TruceHoldsWhenTheGangTurnsOnAStranger()
+    {
+        var missions = Server.System<NCFixerMissionSystem>();
+        var reputation = Server.System<NCStreetReputationSystem>();
+        var map = await Pair.CreateTestMap();
+        var profile = 0;
+
+        await Server.WaitAssertion(() =>
+        {
+            var coords = map.GridCoords;
+            var fixerUid = SEntMan.SpawnEntity("NCFixerTabitha", coords);
+            SEntMan.SpawnEntity("NCMissionMarkerDeadDropValentinos", coords.Offset(new System.Numerics.Vector2(10, 0)));
+            var (worker, p) = SpawnWorker(coords, 900041);
+            profile = p;
+            var (stranger, _) = SpawnWorker(coords.Offset(new System.Numerics.Vector2(10, 2)), 900042);
+            reputation.AddReputation(profile, 10);
+            var fixer = new Entity<NCFixerComponent>(fixerUid, SEntMan.GetComponent<NCFixerComponent>(fixerUid));
+            Assert.That(missions.TrySetOffer("NCFixerTabitha", worker, 0, "NCFixerTabithaTruceValentinos"), Is.True);
+            Assert.That(missions.TryAccept(fixer, 0, worker), Is.True);
+            var guard = missions.GetMissionEntities(profile).First(uid => SEntMan.HasComponent<NCMissionGuardComponent>(uid));
+            SEntMan.GetComponent<NCMissionGuardComponent>(guard).Hostile.Add(stranger);
+        });
+
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(missions.TryGetActiveMission(profile, out _, out _), Is.True, "The truce still stands.");
+        });
+    }
+
     /// <summary>Money wired to a fee-free shell company arrives whole and the payer pays no fee.</summary>
     [Test]
     public async Task ShellCompanyTransfersCarryNoFee()
