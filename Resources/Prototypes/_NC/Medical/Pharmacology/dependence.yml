@@ -85,6 +85,17 @@
 - type: ncDrugProfile
   id: NCDrugMaintenanceAnalgesic
   category: Analgesic
+  tier: 1
+  heartRateDeltaAtTherapeutic: -4
+  overdose:
+    respiratory: 1.5
+    cardiac: 0.5
+    neurological: 1.0
+    hepatic: 1.2
+    renal: 0.8
+  feedstock: NCFeedstockNeuro
+  alternateFeedstocks:
+    NCFeedstockImmune: 0.5
   maximumConcentration: 30
   removalConcentration: 0.05
   minimumEffectiveConcentration: 1
@@ -104,6 +115,7 @@
 - type: ncPharmaFormula
   id: NCPharmaFormulaMaintenanceAnalgesic
   name: nc-pharma-formula-maintenance-analgesic
+  description: nc-pharma-formula-maintenance-analgesic-desc
   version: 1
   compound: NCDrugMaintenanceAnalgesic
   deliveryForm: NCPharmaDeliveryOral
@@ -152,6 +164,9 @@
 - type: ncDrugProfile
   id: NCDrugComedownFatigue
   category: Withdrawal
+  tier: 1
+  heartRateDeltaAtTherapeutic: -6
+  bloodPressureDeltaAtTherapeutic: -4
   maximumConcentration: 50
   removalConcentration: 0.05
   minimumEffectiveConcentration: 0.3
@@ -168,6 +183,18 @@
 - type: ncDrugProfile
   id: NCDrugEuphoric
   category: Recreational
+  tier: 2
+  heartRateDeltaAtTherapeutic: 8
+  bloodPressureDeltaAtTherapeutic: 5
+  overdose:
+    respiratory: 1.6
+    cardiac: 0.8
+    neurological: 1.2
+    shock: 0.6
+    hepatic: 1.0
+    renal: 0.6
+    psychosis: 0.6
+  feedstock: NCFeedstockNeuro
   dependence: NCDependenceEuphoric
   interactionsCharted: false
   maximumConcentration: 25
@@ -194,10 +221,27 @@
     NCDrugTraumaAnalgesic:
       therapeuticMultiplier: 1
       toxicityMultiplier: 1.4
+  visualsAtTherapeutic:
+    Wobble: 0.2
+    Rainbow: 0.2
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 1
 
 - type: ncDrugProfile
   id: NCDrugSocial
   category: Recreational
+  tier: 1
+  heartRateDeltaAtTherapeutic: 6
+  bloodPressureDeltaAtTherapeutic: 4
+  overdose:
+    respiratory: 0.6
+    cardiac: 1.2
+    neurological: 1.0
+    shock: 0.5
+    hepatic: 0.8
+    renal: 0.6
+    psychosis: 0.4
+  feedstock: NCFeedstockNeuro
   dependence: NCDependenceSocial
   interactionsCharted: false
   maximumConcentration: 25
@@ -220,10 +264,15 @@
     NCDrugStimulant:
       therapeuticMultiplier: 1
       toxicityMultiplier: 1.4
+  visualsAtTherapeutic:
+    Pulse: 0.15
+  hallucinationsPerMinuteAtTherapeutic:
+    Elation: 0.5
 
 - type: ncPharmaFormula
   id: NCPharmaFormulaEuphoric
   name: nc-pharma-formula-euphoric
+  description: nc-pharma-formula-euphoric-desc
   version: 1
   compound: NCDrugEuphoric
   deliveryForm: NCPharmaDeliveryAutoinjector
@@ -236,6 +285,7 @@
 - type: ncPharmaFormula
   id: NCPharmaFormulaSocial
   name: nc-pharma-formula-social
+  description: nc-pharma-formula-social-desc
   version: 1
   compound: NCDrugSocial
   deliveryForm: NCPharmaDeliveryOral

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Linq;
 using Content.Shared._NC.Combat.Armor;
 using Content.Shared._NC.Medical.Cyberware;
 using Content.Shared.FixedPoint;
@@ -33,21 +34,37 @@ public sealed class NCDermalArmorTest
     }
 
     [Test]
-    public void WornArmorAndImplantUseMaximumAndOnlyPenetrationsAblate()
+    public void WornArmorAndImplantAddUpAndOnlyPenetratedLayersAblate()
     {
+        // Layers add up: a hit loses damage on the worn armor first and then on the implant under it.
         NCArmorSectionSnapshot[] layers =
         [
-            new(new(new EntityUid(1), "NCSkinweaveTorsoSurface"), 7, 7, false, false),
+            new(new(new EntityUid(1), "NCSkinweaveTorsoSurface"), 7, 7, false, false, NCArmorRules.ImplantDepth),
             new(new(new EntityUid(2), "TestWornArmor"), 11, 11, true, false),
         ];
-        var request = new NCArmorResolveRequest(new EntityUid(3), "NCZoneChest", NCArmorDamageClass.Ballistic, 15, 1);
+        var request = new NCArmorResolveRequest(new EntityUid(3), "NCZoneChest", NCArmorDamageClass.Ballistic, 25, 1);
         var result = NCArmorRules.Resolve(request, layers);
-        Assert.That(result.EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
-        Assert.That(result.PostArmorDamage, Is.EqualTo(FixedPoint2.New(4)));
-        Assert.That(result.AblationApplied, Is.EqualTo(1));
+        Assert.That(result.EffectiveSp, Is.EqualTo(FixedPoint2.New(18)));
+        Assert.That(result.PostArmorDamage, Is.EqualTo(FixedPoint2.New(7)));
+        Assert.That(Worn(result), Is.EquivalentTo(new[] { 1, 2 }), "A hit through both layers wears both.");
+
+        // The implant stops what the worn armor let through, so only the worn armor wears.
+        var caught = NCArmorRules.Resolve(request with { RawDamage = 15 }, layers);
+        Assert.That(caught.Stopped, Is.True);
+        Assert.That(Worn(caught), Is.EquivalentTo(new[] { 2 }));
+
         var stopped = NCArmorRules.Resolve(request with { RawDamage = 10 }, layers);
         Assert.That(stopped.Stopped, Is.True);
         Assert.That(stopped.AblationApplied, Is.Zero);
+        Assert.That(Worn(stopped), Is.Empty);
+    }
+
+    private static int[] Worn(NCArmorResolution result)
+    {
+        return result.ParticipatingSections
+            .Where(section => section.CurrentSpAfter < section.CurrentSpBefore)
+            .Select(section => (int) section.Handle.Source.Id)
+            .ToArray();
     }
 
     [Test]

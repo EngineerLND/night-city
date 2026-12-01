@@ -14,7 +14,7 @@
   startingGear: MilitechCombatMedicGear
   icon: JobIconMilitechCombatMedic
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Operative, Militech_Medical ]
+  access: [ Militech_Operative, Militech_Medical, Militech_General ]
 
 - type: startingGear
   id: MilitechCombatMedicGear
@@ -24,10 +24,12 @@
     shoes: ClothingShoesBootsJack
     eyes: ClothingEyesHudMedical
     mask: ClothingMaskSterile
-    gloves: ClothingHandsGlovesNitrile
+    gloves: NCMilitechMedicalGloves
     id: MilitechCombatMedicPDA
-    belt: ClothingBeltMedicalFilled
-    armor: ClothingOuterArmorMilitechBulletproof
+    head: NCMilitechMedicalHelmet
+    ears: ClothingHeadsetEngineering
+    belt: NCMilitechMedicalBeltFilled
+    armor: NCMilitechStandardVest
   storage:
     back:
     - MedTekCartridge

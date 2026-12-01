@@ -1,0 +1,524 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+
+- type: startingGear
+  id: NCGangTygerClawsGangerGear
+  equipment:
+    jumpsuit: NCGangTygerClawsTop
+    pants: NCGangTygerClawsPants
+    outerClothing: NCGangTygerClawsJacket
+    mask: NCGangTygerClawsMask
+    shoes: ClothingShoesColorBlack
+  inhand:
+  - NCWeaponSMGShingen
+
+- type: startingGear
+  id: NCGangTygerClawsEnforcerGear
+  equipment:
+    jumpsuit: NCGangTygerClawsTop
+    pants: NCGangTygerClawsPants
+    armor: NCGangTygerClawsVest
+    mask: NCGangTygerClawsMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - Katana
+
+- type: startingGear
+  id: NCGangTygerClawsBossGear
+  equipment:
+    jumpsuit: NCGangTygerClawsTop
+    pants: NCGangTygerClawsPants
+    armor: NCGangTygerClawsVest
+    outerClothing: NCGangTygerClawsJacket
+    mask: NCGangTygerClawsMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponPistolOverlord
+
+- type: startingGear
+  id: NCGangMaelstromGangerGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    outerClothing: NCGangMaelstromJacket
+    mask: NCGangMaelstromMask
+    shoes: ClothingShoesBootsJack
+  inhand:
+  - NCWeaponPistolBoomerBuster
+
+- type: startingGear
+  id: NCGangMaelstromEnforcerGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    armor: NCGangMaelstromVest
+    mask: NCGangMaelstromMask
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponShotgunCrusher
+
+- type: startingGear
+  id: NCGangMaelstromBossGear
+  equipment:
+    jumpsuit: NCGangMaelstromTop
+    pants: NCGangMaelstromPants
+    armor: NCGangMaelstromVest
+    outerClothing: NCGangMaelstromJacket
+    mask: NCGangMaelstromMask
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponRifleCopperhead
+
+- type: startingGear
+  id: NCGangValentinosGangerGear
+  equipment:
+    jumpsuit: NCGangValentinosTop
+    pants: NCGangValentinosPants
+    outerClothing: NCGangValentinosJacket
+    mask: NCGangValentinosMask
+    shoes: ClothingShoesColorWhite
+  inhand:
+  - NCWeaponPistolCheesemaker
+
+- type: startingGear
+  id: NCGangValentinosEnforcerGear
+  equipment:
+    jumpsuit: NCGangValentinosTop
+    pants: NCGangValentinosPants
+    armor: NCGangValentinosVest
+    mask: NCGangValentinosMask
+    shoes: ClothingShoesColorWhite
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponSMGSaratoga
+
+- type: startingGear
+  id: NCGangValentinosBossGear
+  equipment:
+    jumpsuit: NCGangValentinosTop
+    pants: NCGangValentinosPants
+    armor: NCGangValentinosVest
+    outerClothing: NCGangValentinosJacket
+    mask: NCGangValentinosMask
+    shoes: ClothingShoesColorWhite
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponPistolMarkIII
+
+- type: startingGear
+  id: NCGangBozosGangerGear
+  equipment:
+    jumpsuit: NCGangBozosTop
+    pants: NCGangBozosPants
+    outerClothing: NCGangBozosJacket
+    mask: NCGangBozosMask
+    shoes: ClothingShoesColorBlack
+  inhand:
+  - BaseBallBat
+
+- type: startingGear
+  id: NCGangBozosEnforcerGear
+  equipment:
+    jumpsuit: NCGangBozosTop
+    pants: NCGangBozosPants
+    armor: NCGangBozosVest
+    mask: NCGangBozosMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponPistolStreetmaster
+
+- type: startingGear
+  id: NCGangBozosBossGear
+  equipment:
+    jumpsuit: NCGangBozosTop
+    pants: NCGangBozosPants
+    armor: NCGangBozosVest
+    outerClothing: NCGangBozosJacket
+    mask: NCGangBozosMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponShotgunCrusher
+
+- type: startingGear
+  id: NCGangInquisitorsGangerGear
+  equipment:
+    jumpsuit: NCGangInquisitorsTop
+    pants: NCGangInquisitorsPants
+    outerClothing: NCGangInquisitorsJacket
+    mask: NCGangInquisitorsMask
+    shoes: ClothingShoesBootsJack
+  inhand:
+  - Machete
+
+- type: startingGear
+  id: NCGangInquisitorsEnforcerGear
+  equipment:
+    jumpsuit: NCGangInquisitorsTop
+    pants: NCGangInquisitorsPants
+    armor: NCGangInquisitorsVest
+    mask: NCGangInquisitorsMask
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponShotgunCrusher
+
+- type: startingGear
+  id: NCGangInquisitorsBossGear
+  equipment:
+    jumpsuit: NCGangInquisitorsTop
+    pants: NCGangInquisitorsPants
+    armor: NCGangInquisitorsVest
+    outerClothing: NCGangInquisitorsJacket
+    mask: NCGangInquisitorsMask
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponRifleCopperhead
+
+- type: startingGear
+  id: NCGangPhilharmonicVampyresGangerGear
+  equipment:
+    jumpsuit: NCGangPhilharmonicVampyresTop
+    pants: NCGangPhilharmonicVampyresPants
+    outerClothing: NCGangPhilharmonicVampyresJacket
+    mask: NCGangPhilharmonicVampyresMask
+    shoes: ClothingShoesColorBlack
+  inhand:
+  - NCWeaponPistolHelloCutie
+
+- type: startingGear
+  id: NCGangPhilharmonicVampyresEnforcerGear
+  equipment:
+    jumpsuit: NCGangPhilharmonicVampyresTop
+    pants: NCGangPhilharmonicVampyresPants
+    armor: NCGangPhilharmonicVampyresVest
+    mask: NCGangPhilharmonicVampyresMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponSMGShingen
+
+- type: startingGear
+  id: NCGangPhilharmonicVampyresBossGear
+  equipment:
+    jumpsuit: NCGangPhilharmonicVampyresTop
+    pants: NCGangPhilharmonicVampyresPants
+    armor: NCGangPhilharmonicVampyresVest
+    outerClothing: NCGangPhilharmonicVampyresJacket
+    mask: NCGangPhilharmonicVampyresMask
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponPistolAvenger
+
+- type: startingGear
+  id: NCSecurityMilitechGuardGear
+  equipment:
+    jumpsuit: NCMilitechStandardJumpsuit
+    shoes: NCMilitechBoots
+    head: NCMilitechStandardHelmet
+    gloves: NCMilitechCombatGloves
+    armor: NCMilitechArmoredVest
+  inhand:
+  - NCWeaponSMGSaratoga
+
+- type: startingGear
+  id: NCSecurityMilitechHeavyGear
+  equipment:
+    jumpsuit: NCMilitechStandardJumpsuit
+    shoes: NCMilitechBoots
+    head: NCMilitechStandardHelmet
+    gloves: NCMilitechCombatGloves
+    armor: NCMilitechArmoredVest
+  inhand:
+  - NCWeaponRifleCopperhead
+
+- type: startingGear
+  id: NCSecurityBiotechnicaGuardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    outerClothing: ClothingOuterArmorBiotechBulletproof
+    head: ClothingHeadHatBiotechCap
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponPistolFederalX9
+
+- type: startingGear
+  id: NCSecurityBiotechnicaHeavyGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    outerClothing: ClothingOuterArmorBiotechBulletproof
+    head: ClothingHeadHelmetBasic
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponSMGSaratoga
+
+- type: startingGear
+  id: NCDebtorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesColorBlack
+  inhand:
+  - KitchenKnife
+
+- type: startingGear
+  id: NCGangScavengersGangerGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    outerClothing: NCGangScavengersJacket
+    mask: NCGangScavengersMask
+    shoes: ClothingShoesBootsWork
+  inhand:
+  - Machete
+
+- type: startingGear
+  id: NCGangScavengersEnforcerGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    armor: NCGangScavengersVest
+    mask: NCGangScavengersMask
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponShotgunCrusher
+
+- type: startingGear
+  id: NCGangScavengersBossGear
+  equipment:
+    jumpsuit: NCGangScavengersTop
+    pants: NCGangScavengersPants
+    armor: NCGangScavengersVest
+    outerClothing: NCGangScavengersJacket
+    mask: NCGangScavengersMask
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+  inhand:
+  - NCWeaponRifleCopperhead
+
+- type: startingGear
+  id: NCSecurityMedicalTechnologiesGuardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    outerClothing: ClothingOuterArmorBasic
+    head: ClothingHeadHatSurgcapBlue
+    gloves: ClothingHandsGlovesLatex
+  inhand:
+  - NCWeaponPistolP35
+
+- type: startingGear
+  id: NCSecurityMedicalTechnologiesOrderlyGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    shoes: ClothingShoesColorWhite
+    mask: ClothingMaskSterile
+    head: ClothingHeadHatSurgcapGreen
+    gloves: ClothingHandsGlovesLatex
+  inhand:
+  - Machete
+
+- type: startingGear
+  id: NCSecurityMedicalTechnologiesSurgeonGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    shoes: ClothingShoesColorWhite
+    outerClothing: ClothingOuterCoatLab
+    mask: ClothingMaskSterile
+    gloves: ClothingHandsGlovesLatex
+  inhand:
+  - KitchenKnife
+
+- type: startingGear
+  id: NCSecurityMedicalTechnologiesChiefGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    shoes: ClothingShoesBootsJack
+    outerClothing: ClothingOuterCoatLabCmo
+    eyes: ClothingEyesGlassesSecurity
+    gloves: ClothingHandsGlovesLatex
+  inhand:
+  - NCWeaponPistolAvenger
+
+- type: startingGear
+  id: NCSecurityNightCityUniversityOfficerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    head: ClothingHeadHatBeret
+    outerClothing: ClothingOuterArmorBasicSlim
+  inhand:
+  - Stunbaton
+
+- type: startingGear
+  id: NCSecurityNightCityUniversityGuardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    head: ClothingHeadHatBeret
+    outerClothing: ClothingOuterArmorBasic
+  inhand:
+  - NCWeaponPistolFederalX9
+
+- type: startingGear
+  id: NCSecurityNightCityUniversityResponderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    head: ClothingHeadHelmetBasic
+    outerClothing: ClothingOuterArmorBasic
+    eyes: ClothingEyesGlassesSecurity
+  inhand:
+  - NCWeaponPistolMarkIII
+
+- type: startingGear
+  id: NCSecurityNightCityUniversityChiefGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecGrey
+    shoes: ClothingShoesBootsJack
+    outerClothing: ClothingOuterArmorBasic
+    eyes: ClothingEyesGlassesSecurity
+    neck: ClothingNeckScarfStripedBlue
+  inhand:
+  - NCWeaponPistolAvenger
+
+- type: startingGear
+  id: NCSecurityNetwork54DoormanGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    shoes: ClothingShoesColorBlack
+    outerClothing: ClothingOuterArmorBasicSlim
+    ears: ClothingHeadsetGrey
+  inhand:
+  - Stunbaton
+
+- type: startingGear
+  id: NCSecurityNetwork54GuardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    shoes: ClothingShoesColorBlack
+    outerClothing: ClothingOuterArmorBasicSlim
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponPistolFederalX9
+
+- type: startingGear
+  id: NCSecurityNetwork54ResponderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    shoes: ClothingShoesColorBlack
+    outerClothing: ClothingOuterArmorBasic
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponSMGSaratoga
+
+- type: startingGear
+  id: NCSecurityNetwork54ChiefGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    shoes: ClothingShoesColorBlack
+    outerClothing: ClothingOuterArmorBasic
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponPistolOverlord
+
+- type: startingGear
+  id: NCSecurityMarinaConciergeGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlue
+    shoes: ClothingShoesColorWhite
+    outerClothing: ClothingOuterArmorBasicSlim
+    ears: ClothingHeadsetGrey
+  inhand:
+  - Stunbaton
+
+- type: startingGear
+  id: NCSecurityMarinaGuardGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorWhite
+    shoes: ClothingShoesColorWhite
+    outerClothing: ClothingOuterArmorBasicSlim
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponPistolMarkIII
+
+- type: startingGear
+  id: NCSecurityMarinaResponderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorWhite
+    shoes: ClothingShoesColorWhite
+    outerClothing: ClothingOuterArmorBasic
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+    head: ClothingHeadHatBeret
+  inhand:
+  - NCWeaponShotgunCrusher
+
+- type: startingGear
+  id: NCSecurityMarinaChiefGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlue
+    shoes: ClothingShoesColorWhite
+    outerClothing: ClothingOuterArmorBasic
+    ears: ClothingHeadsetGrey
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponPistolMallorian
+
+- type: startingGear
+  id: NCArasakaRemnantSleeperGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetSwat
+    mask: ClothingMaskGasSwat
+  inhand:
+  - NCWeaponSMGShingen
+
+- type: startingGear
+  id: NCArasakaRemnantNinjaGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterArmorBasicSlim
+    mask: ClothingMaskGasSwat
+  inhand:
+  - Katana
+
+- type: startingGear
+  id: NCArasakaRemnantNetrunnerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterArmorBasicSlim
+    eyes: ClothingEyesGlassesSunglasses
+  inhand:
+  - NCWeaponPistolOverlord
+
+- type: startingGear
+  id: NCArasakaRemnantCommanderGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterArmorHeavy
+    head: ClothingHeadHelmetSwat
+  inhand:
+  - NCWeaponRifleArasakaPrototype

@@ -1,0 +1,95 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# The Forlorn Hope: Marianne, Harry and Valence give jobs; The Professor keeps them company.
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerMarianne
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_marianne.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: PointLight
+    radius: 1.2
+    energy: 0.5
+    color: "#ff6fc2"
+  - type: NCFixer
+    fixer: NCFixerMarianne
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerHarry
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_harry.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerHarry
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerValence
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_valence.rsi
+    layers:
+    - state: fixer
+  - type: NCFixer
+    fixer: NCFixerValence
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropMarianne
+  suffix: NCFixerMarianne
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerMarianne
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropHarry
+  suffix: NCFixerHarry
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerHarry
+
+# The Professor: John Freeman, co-owner of the Hope, in his spider chair. Company, not a job board.
+- type: entity
+  id: NCHopeProfessor
+  name: John "The Professor" Freeman
+  description: An older man with grey hair and a cable running from his temple into a four-legged cyberchair. Quiet, steely, careful.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_professor.rsi
+    noRot: false
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded

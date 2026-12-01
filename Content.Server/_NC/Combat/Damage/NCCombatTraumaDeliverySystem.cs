@@ -89,7 +89,8 @@ public sealed record NCCombatTraumaDeliveryResult(
 public readonly record struct NCCombatImpactConfirmedEvent(
     NCActionResolutionId ResolutionId,
     EntityUid Instigator,
-    EntityUid Target);
+    EntityUid Target,
+    float Trauma = 0f);
 
 /// <summary>
 /// The single armor-to-medical delivery path for every NC physical damage adapter.
@@ -100,6 +101,7 @@ public sealed partial class NCCombatTraumaDeliverySystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCHitLocationSystem _hitLocations = default!;
     [Dependency] private NCArmorResolutionSystem _armor = default!;
+    [Dependency] private Content.Shared._NC.Medical.Pharmacology.NCDrugEnhancementSystem _drugEnhancement = default!;
 
     /// <summary>
     /// Returns true only when authoritative medicine accepted or explicitly cancelled the impact.
@@ -138,6 +140,11 @@ public sealed partial class NCCombatTraumaDeliverySystem : EntitySystem
             rawDamage,
             damageProfile.AblationAmount);
         var armorResolution = _armor.ResolveBound(armorRequest);
+
+        // NC: a compound that hardens the body takes part of what got past the armor.
+        var toughness = _drugEnhancement.GetIncomingTraumaMultiplier(impact.Target);
+        if (toughness < 1f && armorResolution.PostArmorDamage > FixedPoint2.Zero)
+            armorResolution = armorResolution with { PostArmorDamage = armorResolution.PostArmorDamage * toughness };
 
         var transferredBluntDamage = FixedPoint2.Zero;
         var traumaProfile = damageProfile.TraumaProfile;
@@ -222,7 +229,8 @@ public sealed partial class NCCombatTraumaDeliverySystem : EntitySystem
         {
             // A fully armor-stopped hit is still a confirmed assault. Consumers observe that fact only; they never
             // replay damage or participate in combat resolution.
-            var confirmedEvent = new NCCombatImpactConfirmedEvent(impact.ResolutionId, instigator, impact.Target);
+            var confirmedEvent = new NCCombatImpactConfirmedEvent(impact.ResolutionId, instigator, impact.Target,
+                traumaEvent.Applied ? appliedTrauma.Float() : 0f);
             RaiseLocalEvent(impact.Target, ref confirmedEvent);
         }
 

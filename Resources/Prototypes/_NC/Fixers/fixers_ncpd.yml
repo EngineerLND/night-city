@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# NCPD contacts. They give story jobs to NCPD staff only and pay bonuses by wire.
+
+# Olivia Tran: the precinct's night dispatcher, who hears everything first.
+- type: ncFixer
+  id: NCFixerOlivia
+  name: nc-fixer-olivia-name
+  description: nc-fixer-olivia-desc
+  payment: Transfer
+  employer: NCPD
+  greetings:
+  - nc-fixer-olivia-greeting-1
+  - nc-fixer-olivia-greeting-2
+  - nc-fixer-olivia-greeting-3
+
+# Detective Brian Mercer: homicide, twenty years on the job, lives in a diner booth.
+- type: ncFixer
+  id: NCFixerBrian
+  name: nc-fixer-brian-name
+  description: nc-fixer-brian-desc
+  payment: Transfer
+  employer: NCPD
+  greetings:
+  - nc-fixer-brian-greeting-1
+  - nc-fixer-brian-greeting-2
+  - nc-fixer-brian-greeting-3

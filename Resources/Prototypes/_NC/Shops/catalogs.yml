@@ -1,0 +1,1975 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# What each shop vending machine sells: price in €$ and stock per round. Retail prices stay above what corporate
+# contracts pay per unit, so nothing can be bought here and sold to a corporation at a profit.
+
+- type: ncShopCatalog
+  id: NCShopFurniture
+  name: nc-shop-furniture
+  entries:
+  - item: NCFurnitureBedFlatpack
+    category: NCShopCatBeds
+    price: 200
+    stock: 4
+  - item: BedsheetBlue
+    category: NCShopCatBeds
+    price: 30
+    stock: 6
+  - item: BedsheetBlack
+    category: NCShopCatBeds
+    price: 30
+    stock: 6
+  - item: NCFurnitureChairFlatpack
+    category: NCShopCatSeating
+    price: 40
+    stock: 8
+  - item: NCFurnitureWoodChairFlatpack
+    category: NCShopCatSeating
+    price: 50
+    stock: 8
+  - item: NCFurnitureOfficeChairFlatpack
+    category: NCShopCatSeating
+    price: 90
+    stock: 4
+  - item: NCFurnitureComfyChairFlatpack
+    category: NCShopCatSeating
+    price: 150
+    stock: 4
+  - item: NCFurnitureBarStoolFlatpack
+    category: NCShopCatSeating
+    price: 40
+    stock: 6
+  - item: NCFurnitureTableFlatpack
+    category: NCShopCatTables
+    price: 80
+    stock: 4
+  - item: NCFurnitureWoodTableFlatpack
+    category: NCShopCatTables
+    price: 120
+    stock: 4
+  - item: NCFurnitureGlassTableFlatpack
+    category: NCShopCatTables
+    price: 150
+    stock: 3
+  - item: NCFurnitureFancyTableFlatpack
+    category: NCShopCatTables
+    price: 220
+    stock: 2
+  - item: NCFurnitureDresserFlatpack
+    category: NCShopCatStorage
+    price: 180
+    stock: 3
+  - item: NCFurnitureBookshelfFlatpack
+    category: NCShopCatStorage
+    price: 150
+    stock: 3
+  - item: NCFurnitureWardrobeFlatpack
+    category: NCShopCatStorage
+    price: 200
+    stock: 3
+  - item: Lamp
+    category: NCShopCatDecor
+    price: 40
+    stock: 5
+  - item: LampGold
+    category: NCShopCatDecor
+    price: 60
+    stock: 5
+  - item: NCFurniturePlantFlatpack
+    category: NCShopCatDecor
+    price: 50
+    stock: 5
+  - item: NCFurnitureMirrorFlatpack
+    category: NCShopCatDecor
+    price: 70
+    stock: 3
+  - item: FloorCarpetItemBlack
+    category: NCShopCatDecor
+    price: 15
+    stock: 20
+  - item: NCFurnitureMicrowaveFlatpack
+    category: NCShopCatAppliances
+    price: 250
+    stock: 2
+  - item: NCFurnitureFreezerFlatpack
+    category: NCShopCatAppliances
+    price: 300
+    stock: 2
+  - item: NCFurnitureTelevisionFlatpack
+    category: NCShopCatAppliances
+    price: 300
+    stock: 2
+
+- type: ncShopCatalog
+  id: NCShopClothing
+  name: nc-shop-clothing
+  entries:
+  - item: ClothingUniformJumpsuitColorBlack
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingUniformJumpsuitColorWhite
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingUniformJumpsuitColorGrey
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingUniformJumpsuitColorBlue
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingUniformJumpsuitColorRed
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingUniformJumpskirtColorBlack
+    category: NCShopCatTops
+    price: 40
+    stock: 5
+  - item: ClothingOuterHoodieBlack
+    category: NCShopCatOuterwear
+    price: 90
+    stock: 4
+  - item: ClothingOuterHoodieGrey
+    category: NCShopCatOuterwear
+    price: 90
+    stock: 4
+  - item: ClothingOuterFlannelRed
+    category: NCShopCatOuterwear
+    price: 80
+    stock: 4
+  - item: ClothingOuterCoatBomber
+    category: NCShopCatOuterwear
+    price: 150
+    stock: 3
+  - item: ClothingOuterCoatTrench
+    category: NCShopCatOuterwear
+    price: 180
+    stock: 3
+  - item: ClothingOuterCoatGentle
+    category: NCShopCatOuterwear
+    price: 200
+    stock: 3
+  - item: ClothingOuterCoatJensen
+    category: NCShopCatOuterwear
+    price: 220
+    stock: 2
+  - item: ClothingShoesColorBlack
+    category: NCShopCatShoes
+    price: 40
+    stock: 6
+  - item: ClothingShoesColorWhite
+    category: NCShopCatShoes
+    price: 40
+    stock: 6
+  - item: ClothingShoesColorBrown
+    category: NCShopCatShoes
+    price: 40
+    stock: 6
+  - item: ClothingShoesBootsWork
+    category: NCShopCatShoes
+    price: 70
+    stock: 4
+  - item: ClothingShoesBootsJack
+    category: NCShopCatShoes
+    price: 90
+    stock: 4
+  - item: ClothingHandsGlovesColorBlack
+    category: NCShopCatGloves
+    price: 25
+    stock: 6
+  - item: ClothingHandsGlovesFingerless
+    category: NCShopCatGloves
+    price: 30
+    stock: 6
+  - item: ClothingEyesGlassesSunglasses
+    category: NCShopCatAccessories
+    price: 40
+    stock: 5
+  - item: ClothingEyesGlasses
+    category: NCShopCatAccessories
+    price: 30
+    stock: 5
+  - item: ClothingHeadHatBeret
+    category: NCShopCatHeadwear
+    price: 30
+    stock: 4
+  - item: ClothingHeadHatGreyFlatcap
+    category: NCShopCatHeadwear
+    price: 30
+    stock: 4
+  - item: ClothingHeadHatBeaverHat
+    category: NCShopCatHeadwear
+    price: 60
+    stock: 2
+  - item: ClothingNeckScarfStripedRed
+    category: NCShopCatAccessories
+    price: 25
+    stock: 4
+  - item: ClothingBeltStorageWaistbag
+    category: NCShopCatAccessories
+    price: 40
+    stock: 4
+  - item: ClothingBackpack
+    category: NCShopCatAccessories
+    price: 60
+    stock: 4
+  - item: ClothingBackpackSatchel
+    category: NCShopCatAccessories
+    price: 70
+    stock: 3
+  - item: ClothingBackpackDuffel
+    category: NCShopCatAccessories
+    price: 90
+    stock: 3
+  # Street colors of the city's gangs: jackets, tops, trousers and masks (their armored vests stay off the shelf).
+  - item: NCGangTygerClawsJacket
+    category: NCShopCatOuterwear
+    price: 320
+    stock: 2
+  - item: NCGangTygerClawsTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangTygerClawsPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangTygerClawsMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangMaelstromJacket
+    category: NCShopCatOuterwear
+    price: 320
+    stock: 2
+  - item: NCGangMaelstromTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangMaelstromPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangMaelstromMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangValentinosJacket
+    category: NCShopCatOuterwear
+    price: 350
+    stock: 2
+  - item: NCGangValentinosTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangValentinosPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangValentinosMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangBozosJacket
+    category: NCShopCatOuterwear
+    price: 280
+    stock: 2
+  - item: NCGangBozosTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangBozosPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangBozosMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangInquisitorsJacket
+    category: NCShopCatOuterwear
+    price: 300
+    stock: 2
+  - item: NCGangInquisitorsTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangInquisitorsPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangInquisitorsMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangPhilharmonicVampyresJacket
+    category: NCShopCatOuterwear
+    price: 340
+    stock: 2
+  - item: NCGangPhilharmonicVampyresTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangPhilharmonicVampyresPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangPhilharmonicVampyresMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: NCGangScavengersJacket
+    category: NCShopCatOuterwear
+    price: 260
+    stock: 2
+  - item: NCGangScavengersTop
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCGangScavengersPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCGangScavengersMask
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  # Sixth Street surplus and veteran streetwear.
+  - item: NCSixthStreetBomber
+    category: NCShopCatOuterwear
+    price: 260
+    stock: 2
+  - item: NCSixthStreetFieldJacket
+    category: NCShopCatOuterwear
+    price: 240
+    stock: 2
+  - item: NCSixthStreetTshirt
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCSixthStreetFieldShirt
+    category: NCShopCatTops
+    price: 70
+    stock: 3
+  - item: NCSixthStreetTankTop
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: NCSixthStreetOliveCargo
+    category: NCShopCatPants
+    price: 70
+    stock: 3
+  - item: NCSixthStreetTanCargo
+    category: NCShopCatPants
+    price: 70
+    stock: 3
+  - item: NCSixthStreetJeans
+    category: NCShopCatPants
+    price: 70
+    stock: 4
+  - item: NCSixthStreetCombatBoots
+    category: NCShopCatShoes
+    price: 110
+    stock: 3
+  - item: NCSixthStreetFingerlessGloves
+    category: NCShopCatGloves
+    price: 35
+    stock: 4
+  - item: NCSixthStreetFieldCap
+    category: NCShopCatHeadwear
+    price: 35
+    stock: 3
+  - item: NCSixthStreetBandana
+    category: NCShopCatAccessories
+    price: 25
+    stock: 4
+  - item: NCSixthStreetBallisticGoggles
+    category: NCShopCatAccessories
+    price: 80
+    stock: 2
+  - item: NCSixthStreetUtilityBelt
+    category: NCShopCatAccessories
+    price: 60
+    stock: 3
+  - item: NCSixthStreetPatrolBackpack
+    category: NCShopCatAccessories
+    price: 90
+    stock: 2
+  # Edgerunner and evening wear.
+  - item: NCClothingOuterJacketEdgerunnerBlack
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerMaroon
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerRed
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerTurquoise
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterJacketEdgerunnerViolet
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: ClothingHandsGlovesEdgeRunners
+    category: NCShopCatGloves
+    price: 120
+    stock: 2
+  - item: ClothingOuterCoatCloakBlack
+    category: NCShopCatOuterwear
+    price: 150
+    stock: 2
+  - item: ClothingOuterCoatCloakWhite
+    category: NCShopCatOuterwear
+    price: 150
+    stock: 2
+  - item: ClothingOuterCoatExpensive
+    category: NCShopCatOuterwear
+    price: 400
+    stock: 1
+  - item: ClothingOuterCoatDetective
+    category: NCShopCatOuterwear
+    price: 200
+    stock: 2
+  - item: ClothingUniformJumpsuitTacticool
+    category: NCShopCatTops
+    price: 90
+    stock: 3
+  - item: ClothingUniformJumpskirtTacticool
+    category: NCShopCatTops
+    price: 90
+    stock: 3
+  # Everyday basics.
+  - item: ClothingOuterFlannelBlue
+    category: NCShopCatOuterwear
+    price: 80
+    stock: 3
+  - item: ClothingOuterFlannelGreen
+    category: NCShopCatOuterwear
+    price: 80
+    stock: 3
+  - item: ClothingOuterPoncho
+    category: NCShopCatOuterwear
+    price: 70
+    stock: 2
+  - item: ClothingOuterWinterColorBlack
+    category: NCShopCatOuterwear
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorGray
+    category: NCShopCatOuterwear
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorRed
+    category: NCShopCatOuterwear
+    price: 160
+    stock: 2
+  - item: ClothingOuterWinterColorWhite
+    category: NCShopCatOuterwear
+    price: 160
+    stock: 2
+  - item: ClothingUniformJumpsuitCasualBlue
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitCasualPurple
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitCasualRed
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpskirtCasualBlue
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: ClothingUniformJumpsuitColorPurple
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorGreen
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorDarkBlue
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorOrange
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorPink
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorYellow
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitColorTeal
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpskirtColorWhite
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpskirtColorRed
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: ClothingUniformJumpsuitFlannel
+    category: NCShopCatTops
+    price: 60
+    stock: 3
+  - item: ClothingUniformJumpsuitLoungewear
+    category: NCShopCatTops
+    price: 50
+    stock: 3
+  - item: ClothingShoesBootsCombat
+    category: NCShopCatShoes
+    price: 110
+    stock: 3
+  - item: ClothingShoesBootsCowboyBlack
+    category: NCShopCatShoes
+    price: 120
+    stock: 2
+  - item: ClothingShoesBootsLaceup
+    category: NCShopCatShoes
+    price: 90
+    stock: 3
+  - item: ClothingShoesColorRed
+    category: NCShopCatShoes
+    price: 40
+    stock: 4
+  - item: ClothingShoesLeather
+    category: NCShopCatShoes
+    price: 80
+    stock: 3
+  - item: ClothingShoesSlippers
+    category: NCShopCatShoes
+    price: 20
+    stock: 4
+  - item: ClothingShoesBootsWinter
+    category: NCShopCatShoes
+    price: 90
+    stock: 3
+  - item: ClothingHandsGlovesLeather
+    category: NCShopCatGloves
+    price: 50
+    stock: 4
+  - item: ClothingHandsGlovesColorWhite
+    category: NCShopCatGloves
+    price: 25
+    stock: 4
+  - item: ClothingHeadHatFedoraBrown
+    category: NCShopCatHeadwear
+    price: 60
+    stock: 2
+  - item: ClothingHeadHatCowboyBlack
+    category: NCShopCatHeadwear
+    price: 70
+    stock: 2
+  - item: ClothingHeadHatBowlerHat
+    category: NCShopCatHeadwear
+    price: 50
+    stock: 2
+  - item: ClothingHeadHatTophat
+    category: NCShopCatHeadwear
+    price: 90
+    stock: 1
+  - item: ClothingHeadBandBlack
+    category: NCShopCatHeadwear
+    price: 20
+    stock: 4
+  - item: ClothingHeadBandRed
+    category: NCShopCatHeadwear
+    price: 20
+    stock: 4
+  - item: ClothingNeckScarfStripedBlack
+    category: NCShopCatAccessories
+    price: 25
+    stock: 4
+  - item: ClothingNeckScarfStripedBlue
+    category: NCShopCatAccessories
+    price: 25
+    stock: 4
+  - item: ClothingNeckTieRed
+    category: NCShopCatAccessories
+    price: 30
+    stock: 3
+  - item: ClothingEyesGlassesCheapSunglasses
+    category: NCShopCatAccessories
+    price: 15
+    stock: 5
+  - item: ClothingEyesGlassesJensen
+    category: NCShopCatAccessories
+    price: 120
+    stock: 2
+  - item: ClothingEyesGlassesOutlawGlasses
+    category: NCShopCatAccessories
+    price: 60
+    stock: 2
+  - item: ClothingMaskBandBlack
+    category: NCShopCatAccessories
+    price: 20
+    stock: 4
+  - item: ClothingMaskBandRed
+    category: NCShopCatAccessories
+    price: 20
+    stock: 4
+  - item: ClothingMaskNeckGaiter
+    category: NCShopCatAccessories
+    price: 30
+    stock: 4
+  # Street collection: outerwear and trousers.
+  - item: NCClothingOuterStreetNeonBomber
+    category: NCShopCatOuterwear
+    price: 260
+    stock: 3
+  - item: NCClothingOuterStreetChromeRacer
+    category: NCShopCatOuterwear
+    price: 320
+    stock: 2
+  - item: NCClothingOuterStreetTrackJacketLime
+    category: NCShopCatOuterwear
+    price: 120
+    stock: 3
+  - item: NCClothingOuterStreetGlowHoodie
+    category: NCShopCatOuterwear
+    price: 180
+    stock: 3
+  - item: NCClothingOuterStreetCroppedVinyl
+    category: NCShopCatOuterwear
+    price: 210
+    stock: 3
+  - item: NCClothingOuterStreetPufferOrange
+    category: NCShopCatOuterwear
+    price: 230
+    stock: 3
+  - item: NCClothingOuterStreetWindbreakerStripes
+    category: NCShopCatOuterwear
+    price: 110
+    stock: 3
+  - item: NCClothingOuterStreetReflectiveShell
+    category: NCShopCatOuterwear
+    price: 160
+    stock: 3
+  - item: NCClothingOuterStreetHoloVarsity
+    category: NCShopCatOuterwear
+    price: 280
+    stock: 3
+  - item: NCClothingOuterStreetMeshShirtJacket
+    category: NCShopCatOuterwear
+    price: 140
+    stock: 3
+  - item: NCClothingOuterStreetTigerSouvenir
+    category: NCShopCatOuterwear
+    price: 300
+    stock: 2
+  - item: NCClothingOuterStreetValentinoSilk
+    category: NCShopCatOuterwear
+    price: 340
+    stock: 2
+  - item: NCClothingOuterStreetMaelstromVest
+    category: NCShopCatOuterwear
+    price: 240
+    stock: 3
+  - item: NCClothingOuterStreetClownPatchwork
+    category: NCShopCatOuterwear
+    price: 200
+    stock: 3
+  - item: NCClothingOuterStreetVampyreFrock
+    category: NCShopCatOuterwear
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetScavRags
+    category: NCShopCatOuterwear
+    price: 60
+    stock: 3
+  - item: NCClothingOuterStreetDenimCut
+    category: NCShopCatOuterwear
+    price: 90
+    stock: 3
+  - item: NCClothingOuterStreetAnimalRubber
+    category: NCShopCatOuterwear
+    price: 150
+    stock: 3
+  - item: NCClothingOuterStreetNomadDuster
+    category: NCShopCatOuterwear
+    price: 360
+    stock: 2
+  - item: NCClothingOuterStreetNomadCanvas
+    category: NCShopCatOuterwear
+    price: 190
+    stock: 3
+  - item: NCClothingOuterStreetNomadPoncho
+    category: NCShopCatOuterwear
+    price: 170
+    stock: 3
+  - item: NCClothingOuterStreetNomadFlannel
+    category: NCShopCatOuterwear
+    price: 130
+    stock: 3
+  - item: NCClothingOuterStreetNomadLeatherBrown
+    category: NCShopCatOuterwear
+    price: 260
+    stock: 3
+  - item: NCClothingOuterStreetCorpoOvercoat
+    category: NCShopCatOuterwear
+    price: 520
+    stock: 2
+  - item: NCClothingOuterStreetCorpoTrenchWhite
+    category: NCShopCatOuterwear
+    price: 600
+    stock: 2
+  - item: NCClothingOuterStreetCorpoBlazer
+    category: NCShopCatOuterwear
+    price: 340
+    stock: 2
+  - item: NCClothingOuterStreetCorpoHighcollar
+    category: NCShopCatOuterwear
+    price: 480
+    stock: 2
+  - item: NCClothingOuterStreetCorpoCamel
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterStreetCorpoSecurity
+    category: NCShopCatOuterwear
+    price: 200
+    stock: 3
+  - item: NCClothingOuterStreetCorpoTealSuit
+    category: NCShopCatOuterwear
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetCorpoPufferBlack
+    category: NCShopCatOuterwear
+    price: 420
+    stock: 2
+  - item: NCClothingOuterStreetFieldJacketWood
+    category: NCShopCatOuterwear
+    price: 180
+    stock: 3
+  - item: NCClothingOuterStreetFieldJacketUrban
+    category: NCShopCatOuterwear
+    price: 190
+    stock: 3
+  - item: NCClothingOuterStreetFlightJacket
+    category: NCShopCatOuterwear
+    price: 210
+    stock: 3
+  - item: NCClothingOuterStreetTacticalCoat
+    category: NCShopCatOuterwear
+    price: 420
+    stock: 2
+  - item: NCClothingOuterStreetDigitalParka
+    category: NCShopCatOuterwear
+    price: 240
+    stock: 3
+  - item: NCClothingOuterStreetDesertSmock
+    category: NCShopCatOuterwear
+    price: 170
+    stock: 3
+  - item: NCClothingOuterStreetOfficerGreatcoat
+    category: NCShopCatOuterwear
+    price: 400
+    stock: 2
+  - item: NCClothingOuterStreetAsymCoatRed
+    category: NCShopCatOuterwear
+    price: 560
+    stock: 2
+  - item: NCClothingOuterStreetLatexJacketViolet
+    category: NCShopCatOuterwear
+    price: 330
+    stock: 2
+  - item: NCClothingOuterStreetKimonoCoat
+    category: NCShopCatOuterwear
+    price: 470
+    stock: 2
+  - item: NCClothingOuterStreetGoldCapeCoat
+    category: NCShopCatOuterwear
+    price: 590
+    stock: 2
+  - item: NCClothingOuterStreetWhiteFurCoat
+    category: NCShopCatOuterwear
+    price: 540
+    stock: 2
+  - item: NCClothingOuterStreetPrismJacket
+    category: NCShopCatOuterwear
+    price: 360
+    stock: 2
+  - item: NCClothingOuterStreetNetrunnerHoodie
+    category: NCShopCatOuterwear
+    price: 220
+    stock: 3
+  - item: NCClothingOuterStreetTechwearShell
+    category: NCShopCatOuterwear
+    price: 380
+    stock: 2
+  - item: NCClothingOuterStreetTechwearCloak
+    category: NCShopCatOuterwear
+    price: 450
+    stock: 2
+  - item: NCClothingOuterStreetDataJacket
+    category: NCShopCatOuterwear
+    price: 290
+    stock: 3
+  - item: NCClothingOuterStreetCoolingVest
+    category: NCShopCatOuterwear
+    price: 250
+    stock: 3
+  - item: NCClothingOuterStreetMonoJacketWhite
+    category: NCShopCatOuterwear
+    price: 310
+    stock: 2
+  - item: NCClothingPantsStreetNeonTrackPants
+    category: NCShopCatPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetChromeRacerPants
+    category: NCShopCatPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetLimeTrackPants
+    category: NCShopCatPants
+    price: 80
+    stock: 3
+  - item: NCClothingPantsStreetVioletJoggers
+    category: NCShopCatPants
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetVinylPantsPink
+    category: NCShopCatPants
+    price: 160
+    stock: 3
+  - item: NCClothingPantsStreetOrangeCargo
+    category: NCShopCatPants
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetStripedPants
+    category: NCShopCatPants
+    price: 100
+    stock: 3
+  - item: NCClothingPantsStreetReflectivePants
+    category: NCShopCatPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetWhiteFlares
+    category: NCShopCatPants
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetMeshPants
+    category: NCShopCatPants
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTigerSatinPants
+    category: NCShopCatPants
+    price: 170
+    stock: 3
+  - item: NCClothingPantsStreetGoldChainSlacks
+    category: NCShopCatPants
+    price: 190
+    stock: 3
+  - item: NCClothingPantsStreetBikerLeathers
+    category: NCShopCatPants
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetPatchworkPants
+    category: NCShopCatPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetVelvetTrousers
+    category: NCShopCatPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetScavWraps
+    category: NCShopCatPants
+    price: 40
+    stock: 3
+  - item: NCClothingPantsStreetFadedJeans
+    category: NCShopCatPants
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetRubberShorts
+    category: NCShopCatPants
+    price: 90
+    stock: 3
+  - item: NCClothingPantsStreetNomadChaps
+    category: NCShopCatPants
+    price: 200
+    stock: 3
+  - item: NCClothingPantsStreetCanvasWorkPants
+    category: NCShopCatPants
+    price: 110
+    stock: 3
+  - item: NCClothingPantsStreetDesertTrousers
+    category: NCShopCatPants
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetPlaidWoolPants
+    category: NCShopCatPants
+    price: 120
+    stock: 3
+  - item: NCClothingPantsStreetRoadLeathersBrown
+    category: NCShopCatPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetCharcoalSuitTrousers
+    category: NCShopCatPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetWhiteSuitTrousers
+    category: NCShopCatPants
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetNavySlacks
+    category: NCShopCatPants
+    price: 180
+    stock: 3
+  - item: NCClothingPantsStreetBlackTailored
+    category: NCShopCatPants
+    price: 300
+    stock: 3
+  - item: NCClothingPantsStreetCamelTrousers
+    category: NCShopCatPants
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetSecurityTrousers
+    category: NCShopCatPants
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTealSuitTrousers
+    category: NCShopCatPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetExecutiveJoggers
+    category: NCShopCatPants
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetWoodlandFatigues
+    category: NCShopCatPants
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetUrbanFatigues
+    category: NCShopCatPants
+    price: 130
+    stock: 3
+  - item: NCClothingPantsStreetFlightTrousers
+    category: NCShopCatPants
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetTacticalPants
+    category: NCShopCatPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetDigitalFatigues
+    category: NCShopCatPants
+    price: 140
+    stock: 3
+  - item: NCClothingPantsStreetDesertCombatPants
+    category: NCShopCatPants
+    price: 150
+    stock: 3
+  - item: NCClothingPantsStreetOfficerBreeches
+    category: NCShopCatPants
+    price: 180
+    stock: 3
+  - item: NCClothingPantsStreetRedWideTrousers
+    category: NCShopCatPants
+    price: 240
+    stock: 3
+  - item: NCClothingPantsStreetVioletLatexPants
+    category: NCShopCatPants
+    price: 220
+    stock: 3
+  - item: NCClothingPantsStreetHakamaTrousers
+    category: NCShopCatPants
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetGoldLamePants
+    category: NCShopCatPants
+    price: 280
+    stock: 3
+  - item: NCClothingPantsStreetWhiteSilkPants
+    category: NCShopCatPants
+    price: 250
+    stock: 3
+  - item: NCClothingPantsStreetPrismPants
+    category: NCShopCatPants
+    price: 230
+    stock: 3
+  - item: NCClothingPantsStreetNetrunnerJoggers
+    category: NCShopCatPants
+    price: 160
+    stock: 3
+  - item: NCClothingPantsStreetTechwearCargo
+    category: NCShopCatPants
+    price: 260
+    stock: 3
+  - item: NCClothingPantsStreetTechwearWraps
+    category: NCShopCatPants
+    price: 280
+    stock: 3
+  - item: NCClothingPantsStreetCircuitPants
+    category: NCShopCatPants
+    price: 200
+    stock: 3
+  - item: NCClothingPantsStreetCoolingPants
+    category: NCShopCatPants
+    price: 210
+    stock: 3
+  - item: NCClothingPantsStreetWhiteMonoPants
+    category: NCShopCatPants
+    price: 220
+    stock: 3
+  - item: NCClothingTopStreetNeonLogoTee
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetTiedyeTee
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetStripedLongsleeve
+    category: NCShopCatTops
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetCropTopPink
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetMeshLongsleeve
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetSmileyTee
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetHoloTank
+    category: NCShopCatTops
+    price: 80
+    stock: 4
+  - item: NCClothingTopStreetBandTee
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetCyberHoodieTee
+    category: NCShopCatTops
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetLimeTank
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetTigerPrintShirt
+    category: NCShopCatTops
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetSilkShirtGold
+    category: NCShopCatTops
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetChromeVestTop
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetClownStripeShirt
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetLaceBlouse
+    category: NCShopCatTops
+    price: 120
+    stock: 4
+  - item: NCClothingTopStreetScavWrapTop
+    category: NCShopCatTops
+    price: 20
+    stock: 4
+  - item: NCClothingTopStreetDenimShirt
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetRubberTank
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetFlannelShirtRed
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetFlannelShirtGreen
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetHenleyTan
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetNomadTee
+    category: NCShopCatTops
+    price: 40
+    stock: 4
+  - item: NCClothingTopStreetThermalShirt
+    category: NCShopCatTops
+    price: 50
+    stock: 4
+  - item: NCClothingTopStreetWhiteDressShirt
+    category: NCShopCatTops
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetBlueDressShirt
+    category: NCShopCatTops
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetBlackTurtleneck
+    category: NCShopCatTops
+    price: 110
+    stock: 4
+  - item: NCClothingTopStreetWaistcoatShirt
+    category: NCShopCatTops
+    price: 160
+    stock: 4
+  - item: NCClothingTopStreetGlowTieShirt
+    category: NCShopCatTops
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetSilkBlouseTeal
+    category: NCShopCatTops
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetPoloNavy
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetOliveTee
+    category: NCShopCatTops
+    price: 35
+    stock: 4
+  - item: NCClothingTopStreetCamoTee
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetCombatShirt
+    category: NCShopCatTops
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetUrbanCamoTee
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetBlackTacticalTee
+    category: NCShopCatTops
+    price: 55
+    stock: 4
+  - item: NCClothingTopStreetDesertTee
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetDogTagTank
+    category: NCShopCatTops
+    price: 45
+    stock: 4
+  - item: NCClothingTopStreetRedBodysuitTop
+    category: NCShopCatTops
+    price: 160
+    stock: 4
+  - item: NCClothingTopStreetVioletLatexTop
+    category: NCShopCatTops
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetKimonoTop
+    category: NCShopCatTops
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetGoldLameTop
+    category: NCShopCatTops
+    price: 150
+    stock: 4
+  - item: NCClothingTopStreetWhiteSilkTop
+    category: NCShopCatTops
+    price: 130
+    stock: 4
+  - item: NCClothingTopStreetPrismTop
+    category: NCShopCatTops
+    price: 140
+    stock: 4
+  - item: NCClothingTopStreetHeartTee
+    category: NCShopCatTops
+    price: 60
+    stock: 4
+  - item: NCClothingTopStreetNetrunnerUndersuit
+    category: NCShopCatTops
+    price: 150
+    stock: 4
+  - item: NCClothingTopStreetCompressionTop
+    category: NCShopCatTops
+    price: 90
+    stock: 4
+  - item: NCClothingTopStreetCircuitTee
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+  - item: NCClothingTopStreetStrapTop
+    category: NCShopCatTops
+    price: 110
+    stock: 4
+  - item: NCClothingTopStreetDataTee
+    category: NCShopCatTops
+    price: 75
+    stock: 4
+  - item: NCClothingTopStreetWhiteMonoTee
+    category: NCShopCatTops
+    price: 70
+    stock: 4
+
+- type: ncShopCatalog
+  id: NCShopGroceries
+  name: nc-shop-groceries
+  entries:
+  - item: FoodBreadPlain
+    category: NCShopCatProduce
+    price: 50
+    stock: 8
+  - item: FoodBurgerCheese
+    category: NCShopCatProduce
+    price: 75
+    stock: 6
+  - item: FoodBurgerBig
+    category: NCShopCatMeals
+    price: 95
+    stock: 4
+  - item: FoodPizzaMargherita
+    category: NCShopCatMeals
+    price: 120
+    stock: 4
+  - item: FoodSoupTomato
+    category: NCShopCatProduce
+    price: 85
+    stock: 5
+  - item: FoodNoodlesBoiled
+    category: NCShopCatMeals
+    price: 30
+    stock: 8
+  - item: FoodRiceBoiled
+    category: NCShopCatMeals
+    price: 25
+    stock: 8
+  - item: FoodEgg
+    category: NCShopCatProduce
+    price: 8
+    stock: 12
+  - item: FoodMeat
+    category: NCShopCatProduce
+    price: 35
+    stock: 8
+  - item: FoodCheese
+    category: NCShopCatProduce
+    price: 25
+    stock: 6
+  - item: FoodTomato
+    category: NCShopCatProduce
+    price: 20
+    stock: 10
+  - item: FoodPotato
+    category: NCShopCatProduce
+    price: 20
+    stock: 10
+  - item: FoodApple
+    category: NCShopCatProduce
+    price: 20
+    stock: 10
+  - item: FoodBanana
+    category: NCShopCatProduce
+    price: 15
+    stock: 10
+  - item: FoodSnackChips
+    category: NCShopCatSnacks
+    price: 10
+    stock: 10
+  - item: FoodSnackRaisins
+    category: NCShopCatSnacks
+    price: 10
+    stock: 10
+  - item: FoodSnackChocolate
+    category: NCShopCatSnacks
+    price: 12
+    stock: 10
+  - item: FoodSnackPistachios
+    category: NCShopCatSnacks
+    price: 15
+    stock: 8
+  - item: FoodSnackPopcorn
+    category: NCShopCatSnacks
+    price: 10
+    stock: 8
+  - item: FoodSnackNutribrick
+    category: NCShopCatSnacks
+    price: 12
+    stock: 10
+  - item: FoodDonutPlain
+    category: NCShopCatSnacks
+    price: 12
+    stock: 8
+  - item: DrinkWaterBottleFull
+    category: NCShopCatDrinks
+    price: 5
+    stock: 15
+  - item: DrinkColaCan
+    category: NCShopCatDrinks
+    price: 8
+    stock: 12
+  - item: DrinkSpaceUpCan
+    category: NCShopCatDrinks
+    price: 8
+    stock: 12
+  - item: DrinkEnergyDrinkCan
+    category: NCShopCatDrinks
+    price: 15
+    stock: 10
+
+- type: ncShopCatalog
+  id: NCShopBar
+  name: nc-shop-bar
+  entries:
+  - item: DrinkBeerBottleFull
+    category: NCShopCatAlcohol
+    price: 15
+    stock: 10
+  - item: DrinkBeerCan
+    category: NCShopCatAlcohol
+    price: 10
+    stock: 12
+  - item: DrinkWineBottleFull
+    category: NCShopCatAlcohol
+    price: 70
+    stock: 4
+  - item: DrinkVodkaBottleFull
+    category: NCShopCatAlcohol
+    price: 80
+    stock: 4
+  - item: DrinkRumBottleFull
+    category: NCShopCatAlcohol
+    price: 90
+    stock: 3
+  - item: DrinkGinBottleFull
+    category: NCShopCatAlcohol
+    price: 90
+    stock: 3
+  - item: DrinkTequilaBottleFull
+    category: NCShopCatAlcohol
+    price: 100
+    stock: 3
+  - item: DrinkWhiskeyBottleFull
+    category: NCShopCatAlcohol
+    price: 120
+    stock: 3
+  - item: DrinkCoffee
+    category: NCShopCatHotDrinks
+    price: 10
+    stock: 10
+  - item: DrinkTeacup
+    category: NCShopCatHotDrinks
+    price: 8
+    stock: 10
+  - item: CigPackGreen
+    category: NCShopCatTobacco
+    price: 25
+    stock: 8
+  - item: CigPackRed
+    category: NCShopCatTobacco
+    price: 25
+    stock: 8
+  - item: CigPackBlack
+    category: NCShopCatTobacco
+    price: 30
+    stock: 6
+  - item: CigarCase
+    category: NCShopCatTobacco
+    price: 120
+    stock: 2
+  - item: Lighter
+    category: NCShopCatTobacco
+    price: 20
+    stock: 6
+  - item: CheapLighter
+    category: NCShopCatTobacco
+    price: 5
+    stock: 10
+  - item: Matchbox
+    category: NCShopCatTobacco
+    price: 3
+    stock: 10
+
+- type: ncShopCatalog
+  id: NCShopTools
+  name: nc-shop-tools
+  entries:
+  - item: FlashlightLantern
+    category: NCShopCatElectronics
+    price: 30
+    stock: 6
+  - item: Screwdriver
+    category: NCShopCatHandTools
+    price: 25
+    stock: 6
+  - item: Wrench
+    category: NCShopCatHandTools
+    price: 30
+    stock: 6
+  - item: Crowbar
+    category: NCShopCatHandTools
+    price: 40
+    stock: 6
+  - item: Wirecutter
+    category: NCShopCatHandTools
+    price: 30
+    stock: 6
+  - item: Multitool
+    category: NCShopCatHandTools
+    price: 120
+    stock: 4
+  - item: WelderMini
+    category: NCShopCatHandTools
+    price: 60
+    stock: 4
+  - item: Welder
+    category: NCShopCatHandTools
+    price: 80
+    stock: 3
+  - item: ToolboxMechanicalFilled
+    category: NCShopCatKits
+    price: 200
+    stock: 2
+  - item: ToolboxElectricalFilled
+    category: NCShopCatKits
+    price: 250
+    stock: 2
+  - item: ClothingBeltUtilityFilled
+    category: NCShopCatKits
+    price: 280
+    stock: 2
+  - item: RadioHandheld
+    category: NCShopCatElectronics
+    price: 80
+    stock: 4
+  - item: HandheldGPSBasic
+    category: NCShopCatElectronics
+    price: 100
+    stock: 3
+  - item: PowerCellSmall
+    category: NCShopCatElectronics
+    price: 40
+    stock: 6
+  - item: PowerCellMedium
+    category: NCShopCatElectronics
+    price: 80
+    stock: 4
+  - item: PowerCellHigh
+    category: NCShopCatElectronics
+    price: 160
+    stock: 2
+  - item: CableApcStack10
+    category: NCShopCatElectronics
+    price: 20
+    stock: 8
+  - item: SprayPainter
+    category: NCShopCatElectronics
+    price: 90
+    stock: 2
+  - item: Paper
+    category: NCShopCatSupplies
+    price: 2
+    stock: 20
+  - item: Pen
+    category: NCShopCatSupplies
+    price: 5
+    stock: 10
+  - item: Bucket
+    category: NCShopCatSupplies
+    price: 15
+    stock: 4
+  - item: TrashBag
+    category: NCShopCatSupplies
+    price: 5
+    stock: 10
+  - item: Soap
+    category: NCShopCatSupplies
+    price: 10
+    stock: 6
+
+# Building materials by the stack. Prices stay well above what pawn buyers pay for loose sheets.
+- type: ncShopCatalog
+  id: NCShopMaterials
+  name: nc-shop-materials
+  entries:
+  - item: SheetSteel10
+    category: NCShopCatMaterials
+    price: 60
+    stock: 15
+  - item: PartRodMetal10
+    category: NCShopCatMaterials
+    price: 30
+    stock: 10
+  - item: MaterialWoodPlank10
+    category: NCShopCatMaterials
+    price: 20
+    stock: 15
+  - item: SheetGlass10
+    category: NCShopCatMaterials
+    price: 40
+    stock: 10
+  - item: SheetPlastic10
+    category: NCShopCatMaterials
+    price: 40
+    stock: 10
+  - item: MaterialCloth10
+    category: NCShopCatMaterials
+    price: 20
+    stock: 10
+  - item: SheetPlasteel10
+    category: NCShopCatMaterials
+    price: 150
+    stock: 5
+  # Full stacks of 30.
+  - item: SheetRGlass
+    category: NCShopCatMaterials
+    price: 240
+    stock: 4
+  - item: MaterialDurathread
+    category: NCShopCatMaterials
+    price: 240
+    stock: 3
+
+- type: ncShopCatalog
+  id: NCShopPharmacy
+  name: nc-shop-pharmacy
+  entries:
+  - item: Gauze
+    category: NCShopCatMedical
+    price: 25
+    stock: 10
+  - item: Brutepack
+    category: NCShopCatMedical
+    price: 40
+    stock: 8
+  - item: Ointment
+    category: NCShopCatMedical
+    price: 40
+    stock: 8
+  - item: Tourniquet
+    category: NCShopCatMedical
+    price: 50
+    stock: 6
+  - item: MedicatedSuture
+    category: NCShopCatMedical
+    price: 80
+    stock: 5
+  - item: EmergencyMedipen
+    category: NCShopCatMedical
+    price: 150
+    stock: 4
+  - item: Syringe
+    category: NCShopCatMedical
+    price: 15
+    stock: 8
+  - item: MedkitFilled
+    category: NCShopCatMedical
+    price: 300
+    stock: 2
+  - item: BodyBag
+    category: NCShopCatMedical
+    price: 30
+    stock: 4
+
+- type: ncShopCatalog
+  id: NCShopGuns
+  name: nc-shop-guns
+  registersWeapons: true
+  entries:
+  - item: NCWeaponPistolStreetmaster
+    category: NCShopCatHandguns
+    price: 500
+    stock: 3
+  - item: NCWeaponPistolP35
+    category: NCShopCatHandguns
+    price: 600
+    stock: 3
+  - item: NCWeaponPistolCheesemaker
+    category: NCShopCatHandguns
+    price: 650
+    stock: 2
+  - item: NCWeaponPistolHelloCutie
+    category: NCShopCatHandguns
+    price: 700
+    stock: 2
+  - item: NCWeaponPistolFederalX9
+    category: NCShopCatHandguns
+    price: 900
+    stock: 2
+  - item: NCWeaponPistolMarkIII
+    category: NCShopCatHandguns
+    price: 1000
+    stock: 2
+  - item: NCWeaponPistolAvenger
+    category: NCShopCatHandguns
+    price: 1100
+    stock: 2
+  - item: NCWeaponPistolSuperChief
+    category: NCShopCatHandguns
+    price: 1200
+    stock: 2
+  - item: NCWeaponPistolBoomerBuster
+    category: NCShopCatHandguns
+    price: 1300
+    stock: 1
+  - item: NCWeaponPistolOverlord
+    category: NCShopCatHandguns
+    price: 1400
+    stock: 1
+  - item: NCMagazine9x19Pistol
+    category: NCShopCatMagazines
+    price: 60
+    stock: 8
+  - item: NCMagazine11mmPistol
+    category: NCShopCatMagazines
+    price: 80
+    stock: 6
+  - item: NCMagazine12mmPistol
+    category: NCShopCatMagazines
+    price: 100
+    stock: 4
+  - item: NCBox9x19
+    category: NCShopCatAmmo
+    price: 150
+    stock: 5
+  - item: NCBox11mm
+    category: NCShopCatAmmo
+    price: 180
+    stock: 4
+  - item: NCBox12mm
+    category: NCShopCatAmmo
+    price: 220
+    stock: 3
+
+- type: ncShopCatalog
+  id: NCShopImplants
+  name: nc-shop-implants
+  entries:
+  - item: NCCyberEyesStandard
+    category: NCShopCatNeural
+    price: 3000
+    stock: 2
+  - item: NCImplantNeuralLinkMk1
+    category: NCShopCatNeural
+    price: 2500
+    stock: 2
+  - item: NCNeuralChipSocketImplant
+    category: NCShopCatNeural
+    price: 2000
+    stock: 2
+  - item: NCBiomonitorImplant
+    category: NCShopCatInternal
+    price: 1500
+    stock: 2
+  - item: NCAutoInjectorImplant
+    category: NCShopCatInternal
+    price: 2500
+    stock: 1
+  - item: NCImplantCirculatoryAssistMk1
+    category: NCShopCatInternal
+    price: 3000
+    stock: 1
+  - item: NCToolHandImplant
+    category: NCShopCatArmModules
+    price: 2000
+    stock: 2
+  - item: NCArmMedicalImplant
+    category: NCShopCatArmModules
+    price: 2500
+    stock: 1
+  - item: NCArmStorageImplant
+    category: NCShopCatArmModules
+    price: 1800
+    stock: 2
+  - item: NCArmQuickSocketImplant
+    category: NCShopCatArmModules
+    price: 1500
+    stock: 2
+  - item: NCOrganHumanCivilianCyberArmLeft
+    category: NCShopCatCyberlimbs
+    price: 4000
+    stock: 1
+  - item: NCOrganHumanCivilianCyberArmRight
+    category: NCShopCatCyberlimbs
+    price: 4000
+    stock: 1
+  - item: NCCyberwareSyntheticSkinKit
+    category: NCShopCatFinishes
+    price: 800
+    stock: 2
+  - item: NCCyberwareChromeFinishKit
+    category: NCShopCatFinishes
+    price: 600
+    stock: 2
+
+# Black market: off-the-books pharmacology, production gear, heavier guns, combat chrome and a forged ID.
+# Prices sit well above what the city's pawn buyers pay for the same goods.
+- type: ncShopCatalog
+  id: NCShopBlackMarket
+  name: nc-shop-black-market
+  entries:
+  # clinical pharmacology
+  - item: NCSyringeTraumaAnalgesic
+    category: NCShopCatPharma
+    price: 350
+    stock: 4
+  - item: NCSyringeStimulant
+    category: NCShopCatPharma
+    price: 300
+    stock: 4
+  - item: NCSyringeProcoagulant
+    category: NCShopCatPharma
+    price: 350
+    stock: 3
+  - item: NCSyringeAntitoxin
+    category: NCShopCatPharma
+    price: 300
+    stock: 3
+  - item: NCSyringeVasopressor
+    category: NCShopCatPharma
+    price: 400
+    stock: 2
+  - item: NCSyringeImmunosuppressant
+    category: NCShopCatPharma
+    price: 450
+    stock: 3
+  - item: NCSyringeBroadAntibiotic
+    category: NCShopCatPharma
+    price: 350
+    stock: 3
+  - item: NCSyringeSyntheticOxygenCarrier
+    category: NCShopCatPharma
+    price: 500
+    stock: 2
+  # street pharmacology
+  - item: NCSyringeStimulantStreet
+    category: NCShopCatStreetDrugs
+    price: 150
+    stock: 6
+  - item: NCSyringeTraumaAnalgesicStreet
+    category: NCShopCatStreetDrugs
+    price: 170
+    stock: 6
+  - item: NCSyringeProcoagulantStreet
+    category: NCShopCatStreetDrugs
+    price: 170
+    stock: 4
+  - item: NCSyringeAntitoxinStreet
+    category: NCShopCatStreetDrugs
+    price: 150
+    stock: 4
+  - item: NCSyringeVasopressorStreet
+    category: NCShopCatStreetDrugs
+    price: 200
+    stock: 3
+  - item: NCSyringeSedativeStreet
+    category: NCShopCatStreetDrugs
+    price: 160
+    stock: 3
+  - item: NCPharmaKitStreetLab
+    category: NCShopCatPharma
+    price: 2500
+    stock: 1
+  # getting through a locked door
+  - item: NCLockpick
+    category: NCShopCatGear
+    price: 350
+    stock: 4
+  # following someone, and making sure nobody follows you
+  - item: NCGpsTracker
+    category: NCShopCatGear
+    price: 400
+    stock: 4
+  - item: NCGpsReceiver
+    category: NCShopCatGear
+    price: 300
+    stock: 2
+  - item: NCBugSweeper
+    category: NCShopCatGear
+    price: 450
+    stock: 2
+  # rare research stock a corporation would rather keep to itself
+  - item: NCPharmaAdrenalStackVial
+    category: NCShopCatPharma
+    price: 550
+    stock: 2
+  - item: NCPharmaNaniteSuspensionVial
+    category: NCShopCatPharma
+    price: 480
+    stock: 2
+  - item: NCPharmaNeuropeptideVial
+    category: NCShopCatPharma
+    price: 420
+    stock: 1
+  # street drugs
+  - item: NCStreetBlackLace
+    category: NCShopCatStreetDrugs
+    price: 900
+    stock: 2
+  - item: NCStreetBlueGlass
+    category: NCShopCatStreetDrugs
+    price: 450
+    stock: 3
+  - item: NCStreetSynthcoke
+    category: NCShopCatStreetDrugs
+    price: 300
+    stock: 4
+  - item: NCStreetGlitter
+    category: NCShopCatStreetDrugs
+    price: 250
+    stock: 4
+  - item: NCStreetBoost
+    category: NCShopCatStreetDrugs
+    price: 120
+    stock: 6
+  - item: NCStreetSmash
+    category: NCShopCatStreetDrugs
+    price: 100
+    stock: 6
+  # production gear
+  - item: NCWeaponFabricatorFlatpack
+    category: NCShopCatFabricators
+    price: 9000
+    stock: 1
+  - item: NCArmorFabricatorFlatpack
+    category: NCShopCatFabricators
+    price: 8000
+    stock: 1
+  - item: NCImplantFabricatorFlatpack
+    category: NCShopCatFabricators
+    price: 10000
+    stock: 1
+  - item: NCCyberwareWorkbenchFlatpack
+    category: NCShopCatFabricators
+    price: 6000
+    stock: 1
+  - item: NCPharmaSynthesizerStreetFlatpack
+    category: NCShopCatFabricators
+    price: 5000
+    stock: 1
+  # heavier guns and their ammunition
+  - item: NCWeaponSMGSaratoga
+    category: NCShopCatWeapons
+    price: 1800
+    stock: 2
+  - item: NCWeaponSMGShingen
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 2
+  - item: NCWeaponShotgunCrusher
+    category: NCShopCatWeapons
+    price: 2000
+    stock: 2
+  - item: NCWeaponRifleCopperhead
+    category: NCShopCatWeapons
+    price: 3200
+    stock: 1
+  - item: NCWeaponRifleNowaki
+    category: NCShopCatWeapons
+    price: 3000
+    stock: 1
+  - item: NCMagazine9x19SMG
+    category: NCShopCatAmmo
+    price: 120
+    stock: 6
+  - item: NCMagazine11mmSMG
+    category: NCShopCatAmmo
+    price: 140
+    stock: 6
+  - item: NCMagazine12GaugeCrusher
+    category: NCShopCatAmmo
+    price: 150
+    stock: 6
+  - item: NCMagazine556Rifle
+    category: NCShopCatAmmo
+    price: 180
+    stock: 6
+  - item: NCBox12Gauge
+    category: NCShopCatAmmo
+    price: 300
+    stock: 3
+  - item: NCBox556
+    category: NCShopCatAmmo
+    price: 350
+    stock: 3
+  # bringing an AV down
+  - item: NCAVEmpEmitter
+    category: NCShopCatWeapons
+    price: 18000
+    stock: 1
+  - item: NCAVEmpBattery
+    category: NCShopCatAmmo
+    price: 4000
+    stock: 3
+  # combat cyberware and armour
+  - item: NCSandevistanImplant
+    category: NCShopCatCombatCyberware
+    price: 6500
+    stock: 1
+  - item: NCKerenzikovImplant
+    category: NCShopCatCombatCyberware
+    price: 4800
+    stock: 1
+  - item: NCMantisBladeImplant
+    category: NCShopCatCombatCyberware
+    price: 4000
+    stock: 1
+  - item: NCArmBladeImplant
+    category: NCShopCatCombatCyberware
+    price: 3200
+    stock: 1
+  - item: NCArmClawsImplant
+    category: NCShopCatCombatCyberware
+    price: 2500
+    stock: 1
+  - item: NCArmMonowireImplant
+    category: NCShopCatCombatCyberware
+    price: 4000
+    stock: 1
+  - item: NCArmPistolImplant
+    category: NCShopCatCombatCyberware
+    price: 3200
+    stock: 1
+  - item: NCArmImpactImplant
+    category: NCShopCatCombatCyberware
+    price: 2900
+    stock: 1
+  - item: NCImplantSubdermalArmorTorso
+    category: NCShopCatCombatCyberware
+    price: 4000
+    stock: 1
+  - item: ClothingOuterArmorBulletproof
+    category: NCShopCatArmor
+    price: 1200
+    stock: 2
+  - item: ClothingHeadHelmetBasic
+    category: NCShopCatArmor
+    price: 500
+    stock: 2
+  # paperwork
+  - item: AgentIDCard
+    category: NCShopCatGear
+    price: 3000
+    stock: 1

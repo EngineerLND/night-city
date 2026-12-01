@@ -1,0 +1,304 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Militech clothes and gear pack. Each item keeps the behaviour of the stock item it is built on.
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechStandardJumpsuit
+  name: Militech standard jumpsuit
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_standard_jumpsuit.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_standard_jumpsuit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechCommandJumpsuit
+  name: Militech command jumpsuit
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_command_jumpsuit.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_command_jumpsuit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechMedicalJumpsuit
+  name: Militech medical jumpsuit
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_medical_jumpsuit.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_medical_jumpsuit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechNetrunnerJumpsuit
+  name: Militech netrunner suit
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_netrunner_jumpsuit.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_netrunner_jumpsuit.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechOfficewear
+  name: Militech officewear
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_officewear.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_officewear.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechOfficewearSlim
+  name: Militech officewear
+  suffix: slim
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_officewear_slim.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Jumpsuits/militech_officewear_slim.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechCasualBlue
+  name: Militech casual wear
+  suffix: blue
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/militech_casual_blue.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/militech_casual_blue.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: NCMilitechCasualTan
+  name: Militech casual wear
+  suffix: tan
+  description: Militech-issue clothing for its Night City field office.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Uniforms/Tops/militech_casual_tan.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Uniforms/Tops/militech_casual_tan.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: NCMilitechStandardHelmet
+  name: Militech standard helmet
+  description: A Militech combat helmet with the company's markings.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Head/Helmets/militech_standard_helmet.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Head/Helmets/militech_standard_helmet.rsi
+  - type: NCArmor
+    profile: NCArmorCombatHelmet
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: NCMilitechCommandHelmet
+  name: Militech command helmet
+  description: A Militech combat helmet with the company's markings.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Head/Helmets/militech_command_helmet.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Head/Helmets/militech_command_helmet.rsi
+  - type: NCArmor
+    profile: NCArmorCombatHelmet
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: NCMilitechMedicalHelmet
+  name: Militech medic helmet
+  description: A Militech combat helmet with the company's markings.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Head/Helmets/militech_medical_helmet.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Head/Helmets/militech_medical_helmet.rsi
+  - type: NCArmor
+    profile: NCArmorCombatHelmet
+
+- type: entity
+  parent: ClothingHeadHelmetArmoredBase
+  id: NCMilitechTechHelmet
+  name: Militech technician helmet
+  description: A Militech combat helmet with the company's markings.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Head/Helmets/militech_tech_helmet.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Head/Helmets/militech_tech_helmet.rsi
+  - type: NCArmor
+    profile: NCArmorCombatHelmet
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, NCClothingArmorSlotBase ]
+  id: NCMilitechStandardVest
+  name: Militech standard vest
+  description: Militech body armor made for its contractors.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Armor/militech_standard_vest.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Armor/militech_standard_vest.rsi
+    slots: [ armor ]
+  - type: NCArmor
+    profile: NCArmorLightArmorjack
+
+- type: entity
+  parent: [ ClothingOuterArmorBase, NCClothingArmorSlotBase ]
+  id: NCMilitechArmoredVest
+  name: Militech armored vest
+  description: Militech body armor made for its contractors.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Armor/militech_armored_vest.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Armor/militech_armored_vest.rsi
+    slots: [ armor ]
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.80
+  - type: NCArmor
+    profile: NCArmorPlateCarrier
+
+- type: entity
+  parent: ClothingBackpack
+  id: NCMilitechBackpack
+  name: Militech backpack
+  description: A rugged Militech pack for field work.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Back/Backpacks/militech_backpack.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Back/Backpacks/militech_backpack.rsi
+
+- type: entity
+  parent: ClothingBackpack
+  id: NCMilitechReinforcedBackpack
+  name: Militech reinforced backpack
+  description: A rugged Militech pack for field work.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Back/Backpacks/militech_reinforced_backpack.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Back/Backpacks/militech_reinforced_backpack.rsi
+  # One more column than a standard backpack.
+  - type: Storage
+    grid:
+    - 0,0,7,3
+
+- type: entity
+  parent: ClothingBeltSecurity
+  id: NCMilitechStandardBelt
+  name: Militech duty belt
+  description: A Militech belt with pouches for the job at hand.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Belt/militech_standard_belt.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Belt/militech_standard_belt.rsi
+
+- type: entity
+  parent: ClothingBeltMedical
+  id: NCMilitechMedicalBelt
+  name: Militech medical belt
+  description: A Militech belt with pouches for the job at hand.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Belt/militech_medical_belt.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Belt/militech_medical_belt.rsi
+
+- type: entity
+  parent: ClothingBeltUtility
+  id: NCMilitechTechBelt
+  name: Militech tool belt
+  description: A Militech belt with pouches for the job at hand.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Belt/militech_tech_belt.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Belt/militech_tech_belt.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesCombat
+  id: NCMilitechCombatGloves
+  name: Militech combat gloves
+  description: Militech-issue gloves.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Hands/Gloves/militech_combat_gloves.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Hands/Gloves/militech_combat_gloves.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesColorYellow
+  id: NCMilitechInsulatedGloves
+  name: Militech insulated gloves
+  description: Militech-issue gloves.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Hands/Gloves/militech_insulated_gloves.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Hands/Gloves/militech_insulated_gloves.rsi
+
+- type: entity
+  parent: ClothingHandsGlovesNitrile
+  id: NCMilitechMedicalGloves
+  name: Militech sterile gloves
+  description: Militech-issue gloves.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Hands/Gloves/militech_medical_gloves.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Hands/Gloves/militech_medical_gloves.rsi
+
+- type: entity
+  parent: ClothingShoesBootsJack
+  id: NCMilitechBoots
+  name: Militech boots
+  description: Heavy Militech-issue boots.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Shoes/Boots/militech_boots.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Shoes/Boots/militech_boots.rsi
+
+- type: entity
+  parent: ClothingBeltMedicalFilled
+  id: NCMilitechMedicalBeltFilled
+  name: Militech medical belt
+  suffix: Filled
+  description: A Militech belt with pouches for the job at hand.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Belt/militech_medical_belt.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Belt/militech_medical_belt.rsi
+
+- type: entity
+  parent: ClothingBeltUtilityEngineering
+  id: NCMilitechTechBeltFilled
+  name: Militech tool belt
+  suffix: Filled
+  description: A Militech belt with pouches for the job at hand.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Belt/militech_tech_belt.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/Belt/militech_tech_belt.rsi

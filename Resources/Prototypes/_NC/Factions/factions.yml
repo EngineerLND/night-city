@@ -1,0 +1,138 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Standings of characters with corporations and gangs (NCFactionStandingSystem). A character starts at `default`, or
+# at the value for their job's department; what they do to a faction moves it from there and fades back over active
+# world time. Levels: ally 60+, friendly 25+, neutral above -25, wary above -60, hostile below. Carrying an ID with a
+# `memberAccess` access makes the faction's guards treat anyone as an ally unless they are hostile. Enemies and friends
+# of a faction (for the share of every change that lands on them) come from the hostile and friendly lists of its NPC
+# factions in ai_factions.yml.
+
+- type: ncFaction
+  id: Militech
+  name: nc-faction-militech
+  order: 0
+  npcFactions: [ NCMilitechSecurity ]
+  memberAccess: [ Militech_General ]
+  owners: [ Militech ]
+  departments:
+    Militech: 30
+    NCPD: 10
+
+- type: ncFaction
+  id: Biotechnica
+  name: nc-faction-biotechnica
+  order: 1
+  npcFactions: [ NCBiotechnicaSecurity ]
+  memberAccess: [ Biotech_General ]
+  owners: [ Biotechnica ]
+  departments:
+    Biotechnica: 30
+
+- type: ncFaction
+  id: MedicalTechnologies
+  name: nc-faction-medical-technologies
+  order: 2
+  npcFactions: [ NCMedicalTechnologiesSecurity ]
+  owners: [ MedicalTechnologies ]
+
+- type: ncFaction
+  id: NightCityUniversity
+  name: nc-faction-night-city-university
+  order: 3
+  npcFactions: [ NCNightCityUniversitySecurity ]
+  owners: [ NightCityUniversity ]
+
+- type: ncFaction
+  id: Network54
+  name: nc-faction-network54
+  order: 4
+  npcFactions: [ NCNetwork54Security ]
+  owners: [ Network54 ]
+
+- type: ncFaction
+  id: MarinaSecurity
+  name: nc-faction-marina-security
+  order: 5
+  npcFactions: [ NCMarinaSecurity ]
+  owners: [ MarinaSecurity ]
+
+- type: ncFaction
+  id: ArasakaRemnant
+  name: nc-faction-arasaka-remnant
+  order: 6
+  npcFactions: [ NCArasakaRemnant ]
+  owners: [ ArasakaRemnant ]
+  default: -30
+  departments:
+    Militech: -70
+
+- type: ncFaction
+  id: SixthStreet
+  name: nc-faction-sixth-street
+  order: 10
+  npcFactions: [ NCSixthStreet ]
+  owners: [ SixthStreet ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: TygerClaws
+  name: nc-faction-tyger-claws
+  order: 11
+  npcFactions: [ NCTygerClaws ]
+  owners: [ TygerClaws ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: Maelstrom
+  name: nc-faction-maelstrom
+  order: 12
+  npcFactions: [ NCMaelstrom ]
+  owners: [ Maelstrom ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: Valentinos
+  name: nc-faction-valentinos
+  order: 13
+  npcFactions: [ NCValentinos ]
+  owners: [ Valentinos ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: Bozos
+  name: nc-faction-bozos
+  order: 14
+  npcFactions: [ NCBozos ]
+  owners: [ Bozos ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: Inquisitors
+  name: nc-faction-inquisitors
+  order: 15
+  npcFactions: [ NCInquisitors ]
+  owners: [ Inquisitors ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: PhilharmonicVampyres
+  name: nc-faction-philharmonic-vampyres
+  order: 16
+  npcFactions: [ NCPhilharmonicVampyres ]
+  owners: [ PhilharmonicVampyres ]
+  departments:
+    NCPD: -30
+
+- type: ncFaction
+  id: Scavengers
+  name: nc-faction-scavengers
+  order: 17
+  npcFactions: [ NCScavengers ]
+  owners: [ Scavengers, HotZone, ScavengerTunnels ]
+  default: -70

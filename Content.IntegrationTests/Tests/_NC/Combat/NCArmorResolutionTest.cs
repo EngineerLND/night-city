@@ -42,7 +42,7 @@ public sealed class NCArmorResolutionTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void MultipleLayersUseMaximumAndAllAblateOnPenetration()
+    public void LayersCombineAndOnlyPiercedLayersAblate()
     {
         var target = SSpawn(null);
         var kevlar = SSpawn(KevlarEntity);
@@ -53,34 +53,34 @@ public sealed class NCArmorResolutionTest : GameTest
             Assert.That(_coverage.TryBindSource(armorjack, target), Is.True);
         });
 
+        // Armorjack 11 and kevlar 7 add up to 18 and stop a 15-damage hit. The bullet goes through the outer
+        // armorjack (11 alone is not enough) and stops in the kevlar.
         var standard = new NCArmorResolveRequest(target, Chest, NCArmorDamageClass.Ballistic, 15, 1);
         var first = _armor.ResolveBound(standard);
 
         Assert.Multiple(() =>
         {
             Assert.That(first.HasArmor, Is.True);
-            Assert.That(first.EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
-            Assert.That(first.PostArmorDamage, Is.EqualTo(FixedPoint2.New(4)));
-            Assert.That(first.Stopped, Is.False);
-            Assert.That(first.Penetrated, Is.True);
-            Assert.That(first.AblationApplied, Is.EqualTo(1));
-            Assert.That(first.ParticipatingSections, Has.Length.EqualTo(2));
-            Assert.That(first.ParticipatingSections.Count(entry => entry.ProvidedEffectiveSp), Is.EqualTo(1));
-            Assert.That(_armor.ApplyAblation(first), Is.EqualTo(2));
-            Assert.That(CurrentSp(kevlar, KevlarSection), Is.EqualTo(FixedPoint2.New(6)));
+            Assert.That(first.EffectiveSp, Is.EqualTo(FixedPoint2.New(18)));
+            Assert.That(first.PostArmorDamage, Is.EqualTo(FixedPoint2.Zero));
+            Assert.That(first.Stopped, Is.True);
+            Assert.That(first.ParticipatingSections.Count(entry => entry.ProvidedEffectiveSp), Is.EqualTo(2));
+            Assert.That(_armor.ApplyAblation(first), Is.EqualTo(1));
             Assert.That(CurrentSp(armorjack, ArmorjackSection), Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(CurrentSp(kevlar, KevlarSection), Is.EqualTo(FixedPoint2.New(7)), "the stopping layer is spared");
         });
 
-        // Armor-piercing changes only ablation. It does not add body damage or stack section SP.
-        var armorPiercing = standard with { AblationAmount = 2 };
-        var second = _armor.ResolveBound(armorPiercing);
+        // A heavy armor-piercing hit goes through both: 10 and 7 make 17, the body takes the rest, both wear by 2.
+        var heavy = standard with { RawDamage = 27, AblationAmount = 2 };
+        var second = _armor.ResolveBound(heavy);
         Assert.Multiple(() =>
         {
-            Assert.That(second.EffectiveSp, Is.EqualTo(FixedPoint2.New(10)));
-            Assert.That(second.PostArmorDamage, Is.EqualTo(FixedPoint2.New(5)));
+            Assert.That(second.EffectiveSp, Is.EqualTo(FixedPoint2.New(17)));
+            Assert.That(second.PostArmorDamage, Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(second.Penetrated, Is.True);
             Assert.That(_armor.ApplyAblation(second), Is.EqualTo(2));
-            Assert.That(CurrentSp(kevlar, KevlarSection), Is.EqualTo(FixedPoint2.New(4)));
             Assert.That(CurrentSp(armorjack, ArmorjackSection), Is.EqualTo(FixedPoint2.New(8)));
+            Assert.That(CurrentSp(kevlar, KevlarSection), Is.EqualTo(FixedPoint2.New(5)));
         });
     }
 
@@ -297,35 +297,52 @@ public sealed class NCArmorRulesTest
     private static readonly ProtoId<NCTargetZonePrototype> Chest = "NCZoneChest";
 
     [Test]
-    public void EffectiveSpIsMaximumAndPenetrationAblatesEveryLayer()
+    public void LayersAddUpToThreeLayers()
     {
-        var request = new NCArmorResolveRequest(
-            new EntityUid(100),
-            Chest,
-            NCArmorDamageClass.Ballistic,
-            15,
-            1);
+        Assert.That(NCArmorRules.Combine(new FixedPoint2[] { 11, 11 }), Is.EqualTo(FixedPoint2.New(22)));
+
+        var request = new NCArmorResolveRequest(new EntityUid(100), Chest, NCArmorDamageClass.Ballistic, 40, 1);
         var sections = new[]
         {
-            Section(1, "NCArmorSectionKevlarBody", 7),
+            Section(1, "NCArmorSectionKevlarBody", 11),
             Section(2, "NCArmorSectionLightArmorjackBody", 11),
+            Section(3, "NCArmorSectionPlateCarrierTorso", 11),
+            Section(4, "NCArmorSectionCardboardBody", 2),
         };
 
+        // Three strongest layers make 33; the fourth, weakest one adds nothing, but the bullet still tears it.
         var result = NCArmorRules.Resolve(request, sections);
         Assert.Multiple(() =>
         {
-            Assert.That(result.EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
-            Assert.That(result.PostArmorDamage, Is.EqualTo(FixedPoint2.New(4)));
-            Assert.That(result.Penetrated, Is.True);
-            Assert.That(result.Stopped, Is.False);
-            Assert.That(result.AblationApplied, Is.EqualTo(1));
-            Assert.That(result.ParticipatingSections.Select(section => section.CurrentSpAfter),
-                Is.EquivalentTo(new[] { FixedPoint2.New(6), FixedPoint2.New(10) }));
+            Assert.That(result.EffectiveSp, Is.EqualTo(FixedPoint2.New(33)));
+            Assert.That(result.PostArmorDamage, Is.EqualTo(FixedPoint2.New(7)));
+            Assert.That(result.ParticipatingSections.Count(section => section.ProvidedEffectiveSp), Is.EqualTo(3));
+            Assert.That(result.ParticipatingSections.All(section => section.CurrentSpAfter < section.CurrentSpBefore),
+                Is.True);
         });
+    }
 
-        var armorPiercing = NCArmorRules.Resolve(request with { AblationAmount = 2 }, sections);
-        Assert.That(armorPiercing.ParticipatingSections.Select(section => section.CurrentSpAfter),
-            Is.EquivalentTo(new[] { FixedPoint2.New(5), FixedPoint2.New(9) }));
+    [Test]
+    public void TheOuterLayerIsHitFirst()
+    {
+        var request = new NCArmorResolveRequest(new EntityUid(100), Chest, NCArmorDamageClass.Ballistic, 14, 1);
+        var sections = new[]
+        {
+            Section(1, "NCArmorSectionSubdermal", 11, NCArmorRules.ImplantDepth),
+            Section(2, "NCArmorSectionLightArmorjackBody", 11, NCArmorRules.OuterGearDepth),
+        };
+
+        // The jacket alone cannot stop 14, the jacket and the implant together (22) can: only the jacket wears.
+        var result = NCArmorRules.Resolve(request, sections);
+        Assert.Multiple(() =>
+        {
+            Assert.That(result.Stopped, Is.True);
+            Assert.That(result.EffectiveSection?.Source, Is.EqualTo(new EntityUid(1)));
+            Assert.That(result.ParticipatingSections.Single(section => section.Handle.Source == new EntityUid(2))
+                .CurrentSpAfter, Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(result.ParticipatingSections.Single(section => section.Handle.Source == new EntityUid(1))
+                .CurrentSpAfter, Is.EqualTo(FixedPoint2.New(11)));
+        });
     }
 
     [Test]
@@ -390,13 +407,18 @@ public sealed class NCArmorRulesTest
         });
     }
 
-    private static NCArmorSectionSnapshot Section(int uid, string section, FixedPoint2 currentSp)
+    private static NCArmorSectionSnapshot Section(
+        int uid,
+        string section,
+        FixedPoint2 currentSp,
+        int depth = NCArmorRules.WornArmorDepth)
     {
         return new NCArmorSectionSnapshot(
             new NCArmorSectionHandle(new EntityUid(uid), section),
             currentSp,
             currentSp,
             false,
-            false);
+            false,
+            depth);
     }
 }

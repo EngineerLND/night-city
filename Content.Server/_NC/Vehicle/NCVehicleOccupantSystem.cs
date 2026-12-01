@@ -7,7 +7,15 @@ using Content.Shared._NC.Vehicle;
 using Content.Shared._NC.Vehicle.Components;
 using Content.Shared._NC.Vehicle.Prototypes;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Camera;
+using Content.Shared.DoAfter;
+using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.Mobs.Components;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -22,6 +30,8 @@ namespace Content.Server._NC.Vehicle;
 public sealed partial class NCVehicleOccupantSystem : EntitySystem
 {
     private const string DriverContainer = "nc-vehicle-driver";
+    private static readonly TimeSpan ForceEnterDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan PullOutDelay = TimeSpan.FromSeconds(3);
     [Dependency] private SharedContainerSystem _containers = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
@@ -31,11 +41,21 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
     [Dependency] private NCVehicleAssemblySystem _assemblies = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private NCVehicleAccessSystem _access = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedContentEyeSystem _contentEye = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+
+    /// <summary>The driver sees this much farther than on foot: the view is zoomed out by half.</summary>
+    public const float DriverZoom = 1.5f;
+
+    /// <summary>Zoom each driver had before taking the wheel, and the zoom the wheel applied.</summary>
+    private readonly Dictionary<EntityUid, (Vector2 Saved, Vector2 Applied)> _driverViews = new();
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<NCVehicleDriveComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<NCVehicleOccupantComponent, GetEyePvsScaleEvent>(OnDriverPvsScale);
         SubscribeLocalEvent<NCVehicleDriveComponent, GetVerbsEvent<AlternativeVerb>>(OnVerbs);
         SubscribeLocalEvent<NCVehicleDriveComponent, NCVehicleExitMessage>(OnExit);
         SubscribeLocalEvent<NCVehicleDriveComponent, NCVehicleBeltMessage>(OnBelt);
@@ -43,6 +63,8 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         SubscribeLocalEvent<NCVehicleDriveComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<NCVehicleDriveComponent, NCVehicleDriveShutdownEvent>(OnShutdown);
         SubscribeLocalEvent<NCVehicleDriveComponent, BoundUIClosedEvent>(OnUiClosed);
+        SubscribeLocalEvent<NCVehicleDriveComponent, NCVehicleForceEnterDoAfterEvent>(OnForceEnterDoAfter);
+        SubscribeLocalEvent<NCVehicleDriveComponent, NCVehiclePullOutDoAfterEvent>(OnPullOutDoAfter);
     }
 
     private void OnMapInit(Entity<NCVehicleDriveComponent> ent, ref MapInitEvent args)
@@ -65,21 +87,171 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         var user = args.User;
         if (TryComp<NCVehicleOccupantComponent>(user, out var occupant) && occupant.Vehicle == ent.Owner)
         {
-            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("nc-vehicle-exit"), Act = () => TryExit(ent, user) });
-            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("nc-vehicle-belt"), Act = () => TryToggleBelt(ent, user) });
+            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("nc-vehicle-exit"), TextLocalizationId = "nc-vehicle-exit", Act = () => TryExit(ent, user) });
+            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("nc-vehicle-belt"), TextLocalizationId = "nc-vehicle-belt", Act = () => TryToggleBelt(ent, user) });
             if (ent.Comp.Driver == user)
                 args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString("nc-vehicle-dashboard"),
+                    TextLocalizationId = "nc-vehicle-dashboard",
                     Act = () => _ui.TryOpenUi(ent.Owner, NCVehicleUiKey.Driver, user) });
             return;
         }
         if (!TryGetChassis(ent, out var chassis))
             return;
+        // Verbs are told apart by their localization key, so seats sharing a name (every passenger seat) would collapse
+        // into one verb bound to one seat. One verb per seat name takes whichever of those seats is free.
+        foreach (var group in chassis!.Seats.GroupBy(pair => pair.Value.Name))
+        {
+            var seatIds = group.Select(pair => pair.Key).ToArray();
+            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString(group.Key),
+                TextLocalizationId = group.Key.Id,
+                Act = () => TryEnterAny(ent, user, seatIds) });
+        }
+        AddForcedVerbs(ent, user, args);
+    }
+
+    private void AddForcedVerbs(Entity<NCVehicleDriveComponent> ent, EntityUid user, GetVerbsEvent<AlternativeVerb> args)
+    {
+        if (TryComp<PullerComponent>(user, out var puller) && puller.Pulling is { } pulled &&
+            CanForceEnter(ent, user, pulled))
+        {
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("nc-vehicle-force-enter", ("target", Content.Shared.IdentityManagement.Identity.Entity(pulled, EntityManager))),
+                Act = () => TryForceEnter(ent, user, pulled),
+            });
+        }
+
+        foreach (var occupant in GetOccupants(ent))
+        {
+            if (!CanPullOut(ent, user, occupant))
+                continue;
+            var target = occupant;
+            args.Verbs.Add(new AlternativeVerb
+            {
+                Text = Loc.GetString("nc-vehicle-pull-out", ("target", Content.Shared.IdentityManagement.Identity.Entity(target, EntityManager))),
+                Act = () => TryPullOut(ent, user, target),
+            });
+        }
+    }
+
+    /// <summary>
+    /// Whether <paramref name="user"/> can put the person they pull into a free passenger seat. The target does
+    /// not have to be conscious or a player; restraint is what keeps them inside afterwards.
+    /// </summary>
+    public bool CanForceEnter(EntityUid uid, EntityUid user, EntityUid target)
+    {
+        return user != target && HasComp<MobStateComponent>(target) &&
+               TryComp<PullerComponent>(user, out var puller) && puller.Pulling == target &&
+               !_containers.IsEntityInContainer(uid) && !_containers.IsEntityInContainer(user) &&
+               !_containers.IsEntityInContainer(target) && !HasComp<NCVehicleOccupantComponent>(user) &&
+               !HasComp<NCVehicleOccupantComponent>(target) && _access.CanOpen(uid) &&
+               _blocker.CanInteract(user, uid) && _interaction.InRangeUnobstructed(user, uid) &&
+               TryFindFreePassengerSeat(uid, out _);
+    }
+
+    public bool TryForceEnter(EntityUid uid, EntityUid user, EntityUid target)
+    {
+        if (!CanForceEnter(uid, user, target))
+            return false;
+        return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, ForceEnterDelay,
+            new NCVehicleForceEnterDoAfterEvent(), uid, target: target)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        });
+    }
+
+    private void OnForceEnterDoAfter(Entity<NCVehicleDriveComponent> ent, ref NCVehicleForceEnterDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || args.Target is not { } target ||
+            !CanForceEnter(ent, args.User, target) || !TryFindFreePassengerSeat(ent, out var seatId))
+            return;
+        args.Handled = TrySeat(ent, target, seatId, out _);
+    }
+
+    /// <summary>Whether someone outside can drag an occupant out through an unlocked door.</summary>
+    public bool CanPullOut(EntityUid uid, EntityUid user, EntityUid occupant)
+    {
+        return user != occupant && !HasComp<NCVehicleOccupantComponent>(user) &&
+               !_containers.IsEntityInContainer(user) &&
+               TryComp<NCVehicleOccupantComponent>(occupant, out var link) && link.Vehicle == uid &&
+               _access.CanOpen(uid) && _blocker.CanInteract(user, uid) && _interaction.InRangeUnobstructed(user, uid);
+    }
+
+    public bool TryPullOut(EntityUid uid, EntityUid user, EntityUid occupant)
+    {
+        if (!CanPullOut(uid, user, occupant))
+            return false;
+        // No do-after target: the occupant sits in a seat container that the generic range/access check cannot
+        // reach. CanPullOut re-checks range to the vehicle when the pull finishes.
+        return _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, PullOutDelay,
+            new NCVehiclePullOutDoAfterEvent(GetNetEntity(occupant)), uid)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        });
+    }
+
+    private void OnPullOutDoAfter(Entity<NCVehicleDriveComponent> ent, ref NCVehiclePullOutDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || GetEntity(args.Occupant) is not { Valid: true } occupant ||
+            !CanPullOut(ent, args.User, occupant))
+            return;
+        // The ordinary exit keeps its speed limit and door clearance checks; the puller standing at the door
+        // does not count as an obstacle.
+        args.Handled = TryExit(ent, occupant, ignore: args.User);
+        if (!args.Handled)
+            _popup.PopupEntity(Loc.GetString("nc-vehicle-pull-out-blocked"), ent, args.User);
+    }
+
+    private IEnumerable<EntityUid> GetOccupants(EntityUid uid)
+    {
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            yield break;
+        foreach (var (id, seat) in manager.Containers)
+        {
+            if (!id.StartsWith("nc-vehicle-", StringComparison.Ordinal))
+                continue;
+            foreach (var occupant in seat.ContainedEntities)
+                yield return occupant;
+        }
+    }
+
+    private bool TryFindFreePassengerSeat(EntityUid uid, out string seatId)
+    {
+        seatId = string.Empty;
+        if (!TryGetChassis(uid, out var chassis))
+            return false;
         foreach (var (id, definition) in chassis!.Seats)
         {
-            var seatId = id;
-            args.Verbs.Add(new AlternativeVerb { Text = Loc.GetString(definition.Name),
-                Act = () => TryEnter(ent, user, seatId) });
+            if (definition.Driver ||
+                !_containers.TryGetContainer(uid, "nc-vehicle-" + id, out var container) ||
+                container.ContainedEntities.Count != 0)
+            {
+                continue;
+            }
+
+            seatId = id;
+            return true;
         }
+
+        return false;
+    }
+
+    private bool TrySeat(EntityUid uid, EntityUid occupant, string seatId, out NCVehicleSeatDefinition? definition)
+    {
+        definition = null;
+        if (!TryGetChassis(uid, out var chassis) || !chassis!.Seats.TryGetValue(seatId, out definition) ||
+            !_containers.TryGetContainer(uid, "nc-vehicle-" + seatId, out var seat) || !_containers.Insert(occupant, seat))
+            return false;
+        var link = EnsureComp<NCVehicleOccupantComponent>(occupant);
+        link.Vehicle = uid;
+        link.Seat = seatId;
+        Dirty(occupant, link);
+        _transform.SetCoordinates(occupant, new EntityCoordinates(uid, definition.Position));
+        return true;
     }
 
     public bool CanEnter(EntityUid uid, EntityUid user, string seatId = "driver")
@@ -92,20 +264,27 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
             _interaction.InRangeUnobstructed(user, uid);
     }
 
+    /// <summary>Takes the first of <paramref name="seatIds"/> the user can enter, in the chassis' seat order.</summary>
+    public bool TryEnterAny(EntityUid uid, EntityUid user, IReadOnlyList<string> seatIds)
+    {
+        foreach (var seatId in seatIds)
+        {
+            if (CanEnter(uid, user, seatId))
+                return TryEnter(uid, user, seatId);
+        }
+
+        return false;
+    }
+
     public bool TryEnter(EntityUid uid, EntityUid user, string seatId = "driver")
     {
         if (!CanEnter(uid, user, seatId) || !TryComp<NCVehicleDriveComponent>(uid, out var drive) ||
-            !TryGetChassis(uid, out var chassis) || !chassis!.Seats.TryGetValue(seatId, out var definition) ||
-            !_containers.TryGetContainer(uid, "nc-vehicle-" + seatId, out var seat) || !_containers.Insert(user, seat))
+            !TrySeat(uid, user, seatId, out var definition))
             return false;
-        var occupant = EnsureComp<NCVehicleOccupantComponent>(user);
-        occupant.Vehicle = uid;
-        occupant.Seat = seatId;
-        Dirty(user, occupant);
-        _transform.SetCoordinates(user, new EntityCoordinates(uid, definition.Position));
-        if (!definition.Driver)
+        if (!definition!.Driver)
             return true;
         drive.Driver = user;
+        SetDriverView(user, true);
         drive.Authority++;
         drive.LastInput = 0;
         drive.SteeringTarget = 0;
@@ -118,7 +297,7 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         return true;
     }
 
-    public bool TryExit(EntityUid uid, EntityUid user, bool force = false)
+    public bool TryExit(EntityUid uid, EntityUid user, bool force = false, EntityUid? ignore = null)
     {
         if (!TryComp<NCVehicleDriveComponent>(uid, out var drive))
             return false;
@@ -139,12 +318,12 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         if (hasLink && TryGetChassis(uid, out var chassis) && chassis!.Seats.TryGetValue(occupant!.Seat, out var definition))
             exitOffset = definition.Exit;
         var exit = _transform.ToMapCoordinates(new EntityCoordinates(uid, exitOffset));
-        if (!force && !CanUseExit(uid, user, exit, tuning!.ExitClearance))
+        if (!force && !CanUseExit(uid, user, exit, tuning!.ExitClearance, ignore))
         {
             // If a wall blocks the assigned door, try the matching door on the other side.
             var mirrored = new Vector2(-exitOffset.X, exitOffset.Y);
             exit = _transform.ToMapCoordinates(new EntityCoordinates(uid, mirrored));
-            if (!CanUseExit(uid, user, exit, tuning.ExitClearance))
+            if (!CanUseExit(uid, user, exit, tuning.ExitClearance, ignore))
                 return false;
         }
         var destination = _transform.ToCoordinates(xform.ParentUid, exit);
@@ -167,14 +346,14 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         return true;
     }
 
-    private bool CanUseExit(EntityUid vehicle, EntityUid user, MapCoordinates exit, float clearance)
+    private bool CanUseExit(EntityUid vehicle, EntityUid user, MapCoordinates exit, float clearance, EntityUid? ignore = null)
     {
         // Query only the two door-sized areas, never all entities on the map.
         var radius = new Vector2(clearance);
         var bounds = new Box2(exit.Position - radius, exit.Position + radius);
         foreach (var candidate in _lookup.GetEntitiesIntersecting(exit.MapId, bounds))
         {
-            if (candidate == vehicle || candidate == user || !TryComp<PhysicsComponent>(candidate, out var obstacle) ||
+            if (candidate == vehicle || candidate == user || candidate == ignore || !TryComp<PhysicsComponent>(candidate, out var obstacle) ||
                 !obstacle.CanCollide || !TryComp<FixturesComponent>(candidate, out var fixtures))
                 continue;
             foreach (var fixture in fixtures.Fixtures.Values)
@@ -204,12 +383,44 @@ public sealed partial class NCVehicleOccupantSystem : EntitySystem
         ClearDriver(ent, args.Entity);
     }
 
+    /// <summary>
+    /// Zooms the driver's view out while they hold the wheel and widens what the server sends them to match.
+    /// A zoom the driver changed meanwhile is kept on leaving.
+    /// </summary>
+    private void SetDriverView(EntityUid user, bool driving)
+    {
+        if (!TryComp<ContentEyeComponent>(user, out var eye))
+            return;
+
+        if (driving)
+        {
+            var saved = _driverViews.TryGetValue(user, out var view) ? view.Saved : eye.TargetZoom;
+            var applied = saved * DriverZoom;
+            _driverViews[user] = (saved, applied);
+            _contentEye.SetZoom(user, applied, ignoreLimits: true, eye: eye);
+        }
+        else if (_driverViews.Remove(user, out var view))
+        {
+            if (eye.TargetZoom == view.Applied)
+                _contentEye.SetZoom(user, view.Saved, ignoreLimits: true, eye: eye);
+        }
+
+        _contentEye.UpdatePvsScale(user, eye);
+    }
+
+    private void OnDriverPvsScale(Entity<NCVehicleOccupantComponent> ent, ref GetEyePvsScaleEvent args)
+    {
+        if (_driverViews.ContainsKey(ent.Owner))
+            args.Scale += DriverZoom - 1f;
+    }
+
     private void ClearDriver(Entity<NCVehicleDriveComponent> ent, EntityUid user)
     {
         // Driver seats may have any chassis-defined ID; authority follows the occupant.
         if (ent.Comp.Driver != user)
             return;
         ent.Comp.Driver = null;
+        SetDriverView(user, false);
         ent.Comp.Cranking = false;
         ent.Comp.Authority++;
         ent.Comp.PendingShift = null;

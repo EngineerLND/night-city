@@ -145,6 +145,7 @@ public sealed partial class NCMedicalPersistenceSystem
         if (stored == null)
         {
             _loadingBodies.Remove(body);
+            RaiseRestoreCompleted(body, binding);
             return;
         }
 
@@ -159,7 +160,18 @@ public sealed partial class NCMedicalPersistenceSystem
         var restored = TryRestoreStoredMedicalState(body, stored);
         _loadingBodies.Remove(body);
         if (!restored)
+        {
             FailClosed(body, binding, "stored payload is corrupt or incompatible with the materialized body");
+            return;
+        }
+
+        RaiseRestoreCompleted(body, binding);
+    }
+
+    private void RaiseRestoreCompleted(EntityUid body, PlayerBinding binding)
+    {
+        var completed = new NCMedicalRestoreCompletedEvent(binding.CharacterId);
+        RaiseLocalEvent(body, ref completed);
     }
 
     private void OnPlayerDetached(PlayerDetachedEvent args)
@@ -246,12 +258,44 @@ public sealed partial class NCMedicalPersistenceSystem
         _disconnectedMedicalBodies.Clear();
     }
 
+    public IEnumerable<(NCCharacterId CharacterId, EntityUid Body)> GetRoundSnapshotPlayerBodies()
+    {
+        foreach (var (characterId, body) in _boundCharacters)
+        {
+            if (!TerminatingOrDeleted(body))
+                yield return (characterId, body);
+        }
+
+        foreach (var (body, binding) in _disconnectedMedicalBodies)
+        {
+            if (!_boundCharacters.ContainsKey(binding.CharacterId) &&
+                _saveStates.GetValueOrDefault(binding.CharacterId) == binding.State &&
+                !TerminatingOrDeleted(body))
+            {
+                yield return (binding.CharacterId, body);
+            }
+        }
+    }
+
     private void OnRoundSnapshotCapture(NCRoundSnapshotCaptureEvent args)
     {
         foreach (var body in _playerBindings.Keys.Concat(_disconnectedMedicalBodies.Keys).Distinct().ToArray())
         {
-            if (!CapturePlayerMemory(body, allowTerminating: TerminatingOrDeleted(body)))
-                args.Fail($"Medical capture failed for {ToPrettyString(body)}; refusing a mixed ownership checkpoint.");
+            if (CapturePlayerMemory(body, allowTerminating: TerminatingOrDeleted(body)))
+                continue;
+
+            // The whole character keeps its last committed state, so an old body never meets new belongings.
+            if (_playerBindings.TryGetValue(body, out var binding) ||
+                _disconnectedMedicalBodies.TryGetValue(body, out binding))
+            {
+                args.FailOwner(RoundSnapshotOwnerType,
+                    binding.CharacterId.Value.ToString(CultureInfo.InvariantCulture),
+                    $"Medical capture failed for {ToPrettyString(body)}.");
+            }
+            else
+            {
+                Log.Warning($"Medical capture skipped unbound body {ToPrettyString(body)}.");
+            }
         }
 
         foreach (var (characterId, pending) in _roundSnapshots.OrderBy(value => value.Key.Value))
@@ -264,7 +308,7 @@ public sealed partial class NCMedicalPersistenceSystem
                     1,
                     pending.Payload))
             {
-                return;
+                continue;
             }
         }
     }
@@ -495,6 +539,7 @@ public sealed partial class NCMedicalPersistenceSystem
                 NCMedicalSnapshotVersions.MedicalControllers or
                 NCMedicalSnapshotVersions.CyberOptics or
                 NCMedicalSnapshotVersions.NeuralModules or
+                NCMedicalSnapshotVersions.ModularArms or
                 NCMedicalSnapshotVersions.Current) ||
             runtimeAnchor < TimeSpan.Zero ||
             !HasNonNullSnapshotShape(source))

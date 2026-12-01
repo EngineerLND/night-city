@@ -452,6 +452,8 @@ public sealed partial class NCMedicalPersistenceSystem
                 !Finite(wound.InitialPain, wound.Pain, 1_000_000_000f) ||
                 !Finite(wound.LocalAnalgesia, 0f, 1f) ||
                 !Finite(wound.LocalHemostasis, 0f, 1f) ||
+                !Finite(wound.Clot, 0f, 1f) ||
+                !Finite(wound.InternalClot, 0f, 1f) ||
                 wound.LocalRemaining < TimeSpan.Zero ||
                 !Finite(wound.Contamination, 0f, 1f) ||
                 !Finite(wound.Infection, 0f, 1f) ||
@@ -1093,6 +1095,8 @@ public sealed partial class NCMedicalPersistenceSystem
                 PrimaryBleedKind = wound.PrimaryBleedKind,
                 LocalAnalgesia = wound.LocalAnalgesia,
                 LocalHemostasis = wound.LocalHemostasis,
+                Clot = wound.Clot,
+                InternalClot = wound.InternalClot,
                 LocalRemaining = wound.LocalRemaining,
                 Pain = wound.Pain,
                 InitialPain = wound.InitialPain,
@@ -1108,6 +1112,7 @@ public sealed partial class NCMedicalPersistenceSystem
                 EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
                 SourceProjectilePrototype = wound.SourceProjectilePrototype,
                 ExitWoundId = wound.ExitWoundId,
+                IsExitWound = wound.IsExitWound,
                 // Keep the migration field empty when cloning a validated persistence payload.
                 ForensicResolutionId = Guid.Empty,
                 VisualX = wound.VisualX,

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: latheRecipePack
+  id: NCWeaponsStatic
+  recipes:
+  - NCWeaponPistolStreetmaster
+  - NCWeaponPistolCheesemaker
+  - NCWeaponPistolHelloCutie
+  - NCWeaponPistolP35
+  - NCWeaponPistolFederalX9
+  - NCWeaponPistolAvenger
+  - NCWeaponPistolMarkIII
+  - NCWeaponPistolSuperChief
+  - NCWeaponPistolOverlord
+  - NCWeaponPistolBoomerBuster
+  - NCWeaponSMGSaratoga
+  - NCWeaponSMGShingen
+  - NCWeaponRifleCopperhead
+  - NCWeaponRifleNowaki
+  - NCWeaponRifleRonin
+  - NCWeaponRifleNomadSniper
+  - NCWeaponShotgunCrusher
+  - NCWeaponShotgunCarnage
+
+- type: latheRecipePack
+  id: NCWeaponBoardsStatic
+  recipes:
+  - NCWeaponFabricatorMachineCircuitboard
+
+- type: latheRecipePack
+  id: NCAVPartsStatic
+  recipes:
+  - NCAVLifterFlatpack
+  - NCAVFuelTankFlatpack
+  - NCAVPilotConsoleFlatpack
+  - NCAVGunnerConsoleTraumaTeamFlatpack
+  - NCAVGunnerConsoleMilitechFlatpack
+  - NCAVEmpEmitter
+  - NCAVEmpBattery

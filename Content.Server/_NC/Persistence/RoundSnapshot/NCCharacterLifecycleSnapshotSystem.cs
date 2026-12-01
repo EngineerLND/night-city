@@ -4,7 +4,9 @@
 
 using System.Globalization;
 using System.Text.Json;
-using Content.Server._NC.LivingCity.Lifecycle;
+using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Medical.Persistence;
+using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.Medical.Physiology;
@@ -16,8 +18,13 @@ namespace Content.Server._NC.Persistence.RoundSnapshot;
 
 /// <summary>
 /// Decides character survival at the common capture boundary and refreshes preference caches after commit.
-/// The medical system owns death rules; this system only consumes its irreversible result.
 /// </summary>
+/// <remarks>
+/// Only death is final: a character whose body is irreversibly dead is deleted when the round snapshot commits.
+/// A character who is critical, in clinical arrest or left for the lobby while down keeps living; their body is
+/// saved as it is and comes back that way next round, to be saved or to die. Those states are still recorded in the
+/// lifecycle section for diagnostics.
+/// </remarks>
 public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
 {
     private const string SectionType = "character-lifecycle";
@@ -25,20 +32,24 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
     private const int FormatVersion = 1;
 
     [Dependency] private IServerPreferencesManager _preferences = default!;
-    [Dependency] private NCDeathSuccessionSystem _deathSuccession = default!;
+    [Dependency] private NCMedicalPersistenceSystem _medicalPersistence = default!;
 
     private readonly Dictionary<EntityUid, CharacterBinding> _bindings = [];
     private readonly Dictionary<NCCharacterId, NetUserId> _owners = [];
     private readonly HashSet<NCCharacterId> _irreversiblyDead = [];
-    private readonly Dictionary<NCCharacterId, EstatePreparation> _estatePreparations = [];
+    private readonly HashSet<NCCharacterId> _clinicalDeathsAtClose = [];
+    private readonly HashSet<NCCharacterId> _criticalAtClose = [];
+    private readonly HashSet<NCCharacterId> _abandonedWhileDown = [];
 
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<PlayerDetachedEvent>(OnPlayerDetached);
+        SubscribeLocalEvent<PlayerJoinedLobbyEvent>(OnPlayerJoinedLobby);
         SubscribeLocalEvent<NCPhysiologyComponent, NCPhysiologyChangedEvent>(OnPhysiologyChanged);
         SubscribeLocalEvent<NCPhysiologyComponent, EntityTerminatingEvent>(OnBodyTerminating);
+        SubscribeLocalEvent<NCActiveWorldSessionClosingEvent>(OnSessionClosing, before: [typeof(NCRoundSnapshotCoordinatorSystem)]);
         SubscribeLocalEvent<NCRoundSnapshotCaptureEvent>(OnRoundSnapshotCapture);
         SubscribeLocalEvent<NCRoundSnapshotCommittedEvent>(OnRoundSnapshotCommitted);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
@@ -52,6 +63,24 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
         _bindings[args.Mob] = new CharacterBinding(characterId, args.Player.UserId);
         _owners[characterId] = args.Player.UserId;
         _irreversiblyDead.Remove(characterId);
+        _abandonedWhileDown.Remove(characterId);
+    }
+
+    /// <summary>
+    /// Going back to the lobby mid-round gives up every character of that player still lying down in the round.
+    /// </summary>
+    private void OnPlayerJoinedLobby(PlayerJoinedLobbyEvent args)
+    {
+        var userId = args.PlayerSession.UserId;
+        foreach (var (characterId, body) in _medicalPersistence.GetRoundSnapshotPlayerBodies())
+        {
+            if (_owners.GetValueOrDefault(characterId) == userId &&
+                TryComp<NCPhysiologyComponent>(body, out var physiology) &&
+                IsDown(physiology))
+            {
+                _abandonedWhileDown.Add(characterId);
+            }
+        }
     }
 
     private void OnPlayerDetached(PlayerDetachedEvent args)
@@ -74,15 +103,34 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
             RememberDeath(entity.Owner, binding.CharacterId);
     }
 
+    private void OnSessionClosing(NCActiveWorldSessionClosingEvent args)
+    {
+        _clinicalDeathsAtClose.Clear();
+        _criticalAtClose.Clear();
+        foreach (var (characterId, body) in _medicalPersistence.GetRoundSnapshotPlayerBodies())
+        {
+            if (!_owners.ContainsKey(characterId) || !TryComp<NCPhysiologyComponent>(body, out var physiology))
+                continue;
+
+            if (physiology.Irreversible)
+                _irreversiblyDead.Add(characterId);
+            else if (physiology.Condition == NCPhysiologicalCondition.ClinicalArrest)
+                _clinicalDeathsAtClose.Add(characterId);
+            else if (physiology.Condition == NCPhysiologicalCondition.Critical)
+                _criticalAtClose.Add(characterId);
+        }
+    }
+
     private void OnRoundSnapshotCapture(NCRoundSnapshotCaptureEvent args)
     {
-        foreach (var (body, binding) in _bindings)
-            RememberDeath(body, binding.CharacterId);
-
         foreach (var (characterId, _) in _owners)
         {
-            var deleted = _irreversiblyDead.Contains(characterId);
-            var payload = JsonSerializer.Serialize(new CharacterLifecycleDocument(deleted));
+            var irreversible = _irreversiblyDead.Contains(characterId);
+            var clinicalArrest = _clinicalDeathsAtClose.Contains(characterId);
+            var critical = _criticalAtClose.Contains(characterId);
+            var abandoned = _abandonedWhileDown.Contains(characterId);
+            var payload = JsonSerializer.Serialize(
+                new CharacterLifecycleDocument(irreversible, clinicalArrest, critical, abandoned));
             args.TryAddSection(
                 SectionType,
                 OwnerType,
@@ -90,18 +138,8 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
                 FormatVersion,
                 1,
                 payload);
-            if (deleted)
-            {
-                if (!_estatePreparations.TryGetValue(characterId, out var preparation) ||
-                    !preparation.Task.IsCompletedSuccessfully ||
-                    preparation.Task.GetAwaiter().GetResult() == null)
-                {
-                    args.Fail($"Character {characterId.Value} estate was not prepared before profile deletion.");
-                    continue;
-                }
-
+            if (irreversible)
                 args.DeleteCharacter(characterId.Value);
-            }
         }
     }
 
@@ -126,23 +164,15 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
     private void RememberDeath(EntityUid body, NCCharacterId characterId)
     {
         if (TryComp<NCPhysiologyComponent>(body, out var physiology) && physiology.Irreversible)
-        {
             _irreversiblyDead.Add(characterId);
-            EnsureEstatePreparation(characterId);
-        }
     }
 
-    private void EnsureEstatePreparation(NCCharacterId characterId)
+    private static bool IsDown(NCPhysiologyComponent physiology)
     {
-        if (_estatePreparations.ContainsKey(characterId))
-            return;
-
-        // The generated event id remains stable for every retry/read during this round, keeping estate opening
-        // and account collection idempotent without depending on the abandoned physical A-Life lifecycle.
-        var deathEventId = Guid.NewGuid();
-        _estatePreparations.Add(characterId, new EstatePreparation(
-            deathEventId,
-            _deathSuccession.OpenCharacterEstateAsync(characterId, deathEventId)));
+        return physiology.Irreversible ||
+               physiology.Condition is NCPhysiologicalCondition.Critical or
+                   NCPhysiologicalCondition.ClinicalArrest or
+                   NCPhysiologicalCondition.Dead;
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent args)
@@ -150,10 +180,15 @@ public sealed partial class NCCharacterLifecycleSnapshotSystem : EntitySystem
         _bindings.Clear();
         _owners.Clear();
         _irreversiblyDead.Clear();
-        _estatePreparations.Clear();
+        _clinicalDeathsAtClose.Clear();
+        _criticalAtClose.Clear();
+        _abandonedWhileDown.Clear();
     }
 
     private readonly record struct CharacterBinding(NCCharacterId CharacterId, NetUserId UserId);
-    private readonly record struct EstatePreparation(Guid DeathEventId, Task<NCEstateRecord?> Task);
-    private sealed record CharacterLifecycleDocument(bool IrreversiblyDead);
+    private sealed record CharacterLifecycleDocument(
+        bool IrreversiblyDead,
+        bool ClinicalArrestAtClose,
+        bool CriticalAtClose,
+        bool AbandonedWhileDown);
 }

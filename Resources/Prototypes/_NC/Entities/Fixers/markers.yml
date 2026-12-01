@@ -1,0 +1,630 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Generated: one marker per kind and owner, for the spawn menu while mapping.
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNeutral
+  suffix: Objective, Neutral
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Neutral
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveMilitech
+  suffix: Objective, Militech
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Militech
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveBiotechnica
+  suffix: Objective, Biotechnica
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Biotechnica
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNCPD
+  suffix: Objective, NCPD
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NCPD
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveSixthStreet
+  suffix: Objective, SixthStreet
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: SixthStreet
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveTygerClaws
+  suffix: Objective, TygerClaws
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: TygerClaws
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveMaelstrom
+  suffix: Objective, Maelstrom
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Maelstrom
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveValentinos
+  suffix: Objective, Valentinos
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Valentinos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveBozos
+  suffix: Objective, Bozos
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Bozos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveInquisitors
+  suffix: Objective, Inquisitors
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Inquisitors
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectivePhilharmonicVampyres
+  suffix: Objective, PhilharmonicVampyres
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: PhilharmonicVampyres
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropNeutral
+  suffix: DeadDrop, Neutral
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Neutral
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropMilitech
+  suffix: DeadDrop, Militech
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Militech
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropBiotechnica
+  suffix: DeadDrop, Biotechnica
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Biotechnica
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropNCPD
+  suffix: DeadDrop, NCPD
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: NCPD
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropSixthStreet
+  suffix: DeadDrop, SixthStreet
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: SixthStreet
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropTygerClaws
+  suffix: DeadDrop, TygerClaws
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: TygerClaws
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropMaelstrom
+  suffix: DeadDrop, Maelstrom
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Maelstrom
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropValentinos
+  suffix: DeadDrop, Valentinos
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Valentinos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropBozos
+  suffix: DeadDrop, Bozos
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Bozos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropInquisitors
+  suffix: DeadDrop, Inquisitors
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Inquisitors
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropPhilharmonicVampyres
+  suffix: DeadDrop, PhilharmonicVampyres
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: PhilharmonicVampyres
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNeutral
+  suffix: Guard, Neutral
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Neutral
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardMilitech
+  suffix: Guard, Militech
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Militech
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardBiotechnica
+  suffix: Guard, Biotechnica
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Biotechnica
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNCPD
+  suffix: Guard, NCPD
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NCPD
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardSixthStreet
+  suffix: Guard, SixthStreet
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: SixthStreet
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardTygerClaws
+  suffix: Guard, TygerClaws
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: TygerClaws
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardMaelstrom
+  suffix: Guard, Maelstrom
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Maelstrom
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardValentinos
+  suffix: Guard, Valentinos
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Valentinos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardBozos
+  suffix: Guard, Bozos
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Bozos
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardInquisitors
+  suffix: Guard, Inquisitors
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Inquisitors
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardPhilharmonicVampyres
+  suffix: Guard, PhilharmonicVampyres
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: PhilharmonicVampyres
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveHotZone
+  suffix: Objective, HotZone
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: HotZone
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropHotZone
+  suffix: DeadDrop, HotZone
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: HotZone
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardHotZone
+  suffix: Guard, HotZone
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: HotZone
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveScavengers
+  suffix: Objective, Scavengers
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Scavengers
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropScavengers
+  suffix: DeadDrop, Scavengers
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Scavengers
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardScavengers
+  suffix: Guard, Scavengers
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Scavengers
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveMedicalTechnologies
+  suffix: Objective, Medical Technologies
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: MedicalTechnologies
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropMedicalTechnologies
+  suffix: DeadDrop, Medical Technologies
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: MedicalTechnologies
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardMedicalTechnologies
+  suffix: Guard, Medical Technologies
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: MedicalTechnologies
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNightCityUniversity
+  suffix: Objective, Night City University
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: NightCityUniversity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropNightCityUniversity
+  suffix: DeadDrop, Night City University
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: NightCityUniversity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNightCityUniversity
+  suffix: Guard, Night City University
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: NightCityUniversity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveNetwork54
+  suffix: Objective, Network 54
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Network54
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropNetwork54
+  suffix: DeadDrop, Network 54
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Network54
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardNetwork54
+  suffix: Guard, Network 54
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Network54
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveMarinaSecurity
+  suffix: Objective, Marina Security
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: MarinaSecurity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropMarinaSecurity
+  suffix: DeadDrop, Marina Security
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: MarinaSecurity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardMarinaSecurity
+  suffix: Guard, Marina Security
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: MarinaSecurity
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveArasakaRemnant
+  suffix: Objective, Arasaka remnant
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: ArasakaRemnant
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropArasakaRemnant
+  suffix: DeadDrop, Arasaka remnant
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: ArasakaRemnant
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardArasakaRemnant
+  suffix: Guard, Arasaka remnant
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: ArasakaRemnant
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveScavengerTunnels
+  suffix: Objective, Scavenger tunnels
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: ScavengerTunnels
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropScavengerTunnels
+  suffix: DeadDrop, Scavenger tunnels
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: ScavengerTunnels
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardScavengerTunnels
+  suffix: Guard, Scavenger tunnels
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: ScavengerTunnels

@@ -38,7 +38,15 @@ public sealed record NCRoundSnapshotCommitRequest(
     DateTime CapturedAt,
     IReadOnlyList<NCRoundSnapshotSectionWrite> Sections,
     IReadOnlyList<int> DeletedCharacterIds,
-    int RetainCommittedSnapshots = 3);
+    int RetainCommittedSnapshots = 3,
+    string? CarryForwardCharacterOwnerType = null,
+    IReadOnlyList<NCRoundSnapshotCarry>? CarriedSections = null);
+
+/// <summary>
+/// A part of the world that failed to capture this round: every section of the owner, or only one section type,
+/// is copied from the previous committed snapshot.
+/// </summary>
+public sealed record NCRoundSnapshotCarry(string OwnerType, string OwnerId, string? SectionType = null);
 
 public sealed record NCRoundSnapshotCommitResult(
     NCRoundSnapshotCommitStatus Status,
@@ -85,11 +93,8 @@ public sealed partial class ServerDbManager
     public async Task<NCRoundSnapshotCommitResult> CommitNCRoundSnapshotAsync(NCRoundSnapshotCommitRequest request)
     {
         DbWriteOpsMetric.Inc();
-        var result = await RunNCPersistentDbCommand(true, NCPersistenceWriteClass.CoalescedCheckpoint,
+        return await RunNCPersistentDbCommand(true, NCPersistenceWriteClass.CoalescedCheckpoint,
             () => _db.CommitNCRoundSnapshotAsync(request));
-        if (result.Status is NCRoundSnapshotCommitStatus.Committed or NCRoundSnapshotCommitStatus.Duplicate)
-            NotifyNCPlayerEmploymentChanged();
-        return result;
     }
 
     public Task<NCRoundSnapshotManifestData?> GetLatestCommittedNCRoundSnapshotAsync()
@@ -149,7 +154,16 @@ public abstract partial class ServerDbBase
                 "The snapshot does not belong to the active world epoch.");
         }
 
-        var payloadBytes = request.Sections.Sum(value => (long) Encoding.UTF8.GetByteCount(value.Payload));
+        var previousSnapshotId = await db.DbContext.NCRoundSnapshots
+            .AsNoTracking()
+            .Where(value => value.Status == NCRoundSnapshotStatus.Committed)
+            .OrderByDescending(value => value.CommittedAt)
+            .Select(value => (Guid?) value.SnapshotId)
+            .FirstOrDefaultAsync();
+        var carried = await CollectFailedSectionsAsync(db.DbContext, request, previousSnapshotId);
+        carried.AddRange(await CollectCarriedCharacterSectionsAsync(db.DbContext, request, previousSnapshotId, carried));
+        var payloadBytes = request.Sections.Sum(value => (long) Encoding.UTF8.GetByteCount(value.Payload)) +
+                           carried.Sum(value => (long) Encoding.UTF8.GetByteCount(value.Payload));
         var now = DateTime.UtcNow;
         var manifest = new NCRoundSnapshot
         {
@@ -161,7 +175,7 @@ public abstract partial class ServerDbBase
             MapRevision = request.MapRevision,
             MapHash = request.MapHash,
             Status = NCRoundSnapshotStatus.Staging,
-            SectionCount = request.Sections.Count,
+            SectionCount = request.Sections.Count + carried.Count,
             PayloadBytes = payloadBytes,
             Checksum = request.Checksum,
             CapturedAt = request.CapturedAt,
@@ -182,8 +196,8 @@ public abstract partial class ServerDbBase
                 Checksum = section.Checksum,
             });
         }
+        db.DbContext.NCRoundSnapshotSections.AddRange(carried);
 
-        TrackNCMetaCheckpointBlobReferences(db.DbContext, request.SnapshotId, request.Sections);
         await db.DbContext.SaveChangesAsync();
 
         // Character death is part of publishing the world state. Keeping it in this transaction prevents
@@ -275,9 +289,17 @@ public abstract partial class ServerDbBase
             request.MapId.Length > 128 || request.MapHash.Length > 64 ||
             request.Checksum.Length != 64 || request.Sections.Count > MaximumRoundSnapshotSections ||
             request.DeletedCharacterIds.Count > 1024 ||
-            request.RetainCommittedSnapshots is < 1 or > 32)
+            request.RetainCommittedSnapshots is < 1 or > 32 ||
+            request.CarryForwardCharacterOwnerType is { } carryOwnerType &&
+            (string.IsNullOrWhiteSpace(carryOwnerType) || carryOwnerType.Length > 64) ||
+            request.CarriedSections is { Count: > MaximumRoundSnapshotSections })
         {
             throw new ArgumentException("The round snapshot manifest is invalid.", nameof(request));
+        }
+
+        foreach (var carry in request.CarriedSections ?? Array.Empty<NCRoundSnapshotCarry>())
+        {
+            ValidateSectionIdentity(carry.SectionType ?? "any", carry.OwnerType, carry.OwnerId);
         }
 
 
@@ -307,6 +329,154 @@ public abstract partial class ServerDbBase
         {
             throw new ArgumentException("The round snapshot payload is invalid.", nameof(request));
         }
+    }
+
+    /// <summary>
+    /// Copies the parts that failed to capture this round from the newest committed snapshot, every chunk of them,
+    /// so one broken domain keeps its last good state instead of voiding the whole world. Sections written this
+    /// round are never overwritten, and deleted or missing characters inherit nothing.
+    /// </summary>
+    private static async Task<List<NCRoundSnapshotSection>> CollectFailedSectionsAsync(
+        ServerDbContext context,
+        NCRoundSnapshotCommitRequest request,
+        Guid? previousSnapshotId)
+    {
+        if (previousSnapshotId is not { } previousId || request.CarriedSections is not { Count: > 0 } carries)
+            return [];
+
+        var characterOwnerType = request.CarryForwardCharacterOwnerType;
+        var deleted = request.DeletedCharacterIds
+            .Select(value => value.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            .ToHashSet(StringComparer.Ordinal);
+        var characterIds = carries
+            .Where(value => value.OwnerType == characterOwnerType)
+            .Select(value => int.TryParse(value.OwnerId, System.Globalization.NumberStyles.None,
+                System.Globalization.CultureInfo.InvariantCulture, out var id) ? id : 0)
+            .Where(value => value > 0)
+            .Distinct()
+            .ToList();
+        var existingCharacters = new HashSet<string>(StringComparer.Ordinal);
+        if (characterIds.Count != 0)
+        {
+            var existingIds = await context.Profile
+                .AsNoTracking()
+                .Where(value => characterIds.Contains(value.Id))
+                .Select(value => value.Id)
+                .ToListAsync();
+            foreach (var id in existingIds)
+            {
+                existingCharacters.Add(id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }
+        }
+
+        var written = request.Sections
+            .Select(value => (value.SectionType, value.OwnerType, value.OwnerId))
+            .ToHashSet();
+        var keys = new HashSet<(string, string, string, int)>();
+        var result = new List<NCRoundSnapshotSection>();
+        foreach (var carry in carries)
+        {
+            if (carry.OwnerType == characterOwnerType &&
+                (deleted.Contains(carry.OwnerId) || !existingCharacters.Contains(carry.OwnerId)))
+            {
+                continue;
+            }
+
+            var query = context.NCRoundSnapshotSections
+                .AsNoTracking()
+                .Where(value => value.SnapshotId == previousId &&
+                                value.OwnerType == carry.OwnerType &&
+                                value.OwnerId == carry.OwnerId);
+            if (carry.SectionType is { } sectionType)
+                query = query.Where(value => value.SectionType == sectionType);
+
+            foreach (var section in await query.ToListAsync())
+            {
+                if (written.Contains((section.SectionType, section.OwnerType, section.OwnerId)) ||
+                    !keys.Add((section.SectionType, section.OwnerType, section.OwnerId, section.ChunkIndex)))
+                {
+                    continue;
+                }
+
+                section.SnapshotId = request.SnapshotId;
+                result.Add(section);
+            }
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Copies every character-owned section of the newest committed snapshot for characters that wrote nothing
+    /// this round, so a character who skips a round keeps their body and belongings. A character that wrote any
+    /// section is captured in full by its own systems and never mixes in older state. Deleted or missing
+    /// profiles are dropped, which keeps reused profile ids from inheriting another character's data.
+    /// </summary>
+    private static async Task<List<NCRoundSnapshotSection>> CollectCarriedCharacterSectionsAsync(
+        ServerDbContext context,
+        NCRoundSnapshotCommitRequest request,
+        Guid? previousSnapshotId,
+        IReadOnlyList<NCRoundSnapshotSection> alreadyCarried)
+    {
+        if (request.CarryForwardCharacterOwnerType is not { } ownerType)
+            return [];
+
+        if (previousSnapshotId is not { } previousId)
+            return [];
+
+        var writtenOwners = request.Sections
+            .Select(value => (value.OwnerType, value.OwnerId))
+            .Concat(alreadyCarried.Select(value => (value.OwnerType, value.OwnerId)))
+            .Where(value => value.OwnerType == ownerType)
+            .Select(value => value.OwnerId)
+            .ToHashSet(StringComparer.Ordinal);
+        var deleted = request.DeletedCharacterIds.ToHashSet();
+        var previousOwners = await context.NCRoundSnapshotSections
+            .AsNoTracking()
+            .Where(value => value.SnapshotId == previousId && value.OwnerType == ownerType)
+            .Select(value => value.OwnerId)
+            .Distinct()
+            .ToListAsync();
+
+        var candidates = new Dictionary<int, string>();
+        foreach (var ownerId in previousOwners)
+        {
+            if (writtenOwners.Contains(ownerId) ||
+                !int.TryParse(ownerId, System.Globalization.NumberStyles.None,
+                    System.Globalization.CultureInfo.InvariantCulture, out var characterId) ||
+                characterId <= 0 || deleted.Contains(characterId))
+            {
+                continue;
+            }
+
+            candidates[characterId] = ownerId;
+        }
+
+        if (candidates.Count == 0)
+            return [];
+
+        var candidateIds = candidates.Keys.ToList();
+        var existingIds = await context.Profile
+            .AsNoTracking()
+            .Where(value => candidateIds.Contains(value.Id))
+            .Select(value => value.Id)
+            .ToListAsync();
+        var carriedOwners = existingIds.Select(value => candidates[value]).ToList();
+        if (carriedOwners.Count == 0)
+            return [];
+
+        var sections = await context.NCRoundSnapshotSections
+            .AsNoTracking()
+            .Where(value => value.SnapshotId == previousId &&
+                            value.OwnerType == ownerType &&
+                            carriedOwners.Contains(value.OwnerId))
+            .ToListAsync();
+        foreach (var section in sections)
+        {
+            section.SnapshotId = request.SnapshotId;
+        }
+
+        return sections;
     }
 
     private static async Task DeleteCharactersAsync(ServerDbContext context, IReadOnlyList<int> characterIds)

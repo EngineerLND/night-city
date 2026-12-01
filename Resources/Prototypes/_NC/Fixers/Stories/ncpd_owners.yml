@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Places of the NCPD case "A Call at Two". All of them are on the central island; mappers place their markers.
+
+# Where the "gang shootout" happened: a lot in the Old Combat Zone on Valentinos ground.
+- type: ncMissionOwner
+  id: NCPDCaseScene
+  name: nc-mission-owner-ncpd-case-scene
+
+# The city morgue at the MedCenter.
+- type: ncMissionOwner
+  id: NCPDCaseMorgue
+  name: nc-mission-owner-ncpd-case-morgue
+
+# The NCPD logistics depot in the Glen precinct: issue terminal, crates, the records server.
+- type: ncMissionOwner
+  id: NCPDCaseDepot
+  name: nc-mission-owner-ncpd-case-depot
+
+# A braindance studio downtown where the victim worked.
+- type: ncMissionOwner
+  id: NCPDCaseStudio
+  name: nc-mission-owner-ncpd-case-studio
+
+# Benny Ruiz's tech and parts shop: a Valentinos front.
+- type: ncMissionOwner
+  id: NCPDCaseShop
+  name: nc-mission-owner-ncpd-case-shop
+
+# The courier's route: corners, a noodle stand, a parking garage. Keep them on one floor.
+- type: ncMissionOwner
+  id: NCPDCaseStreets
+  name: nc-mission-owner-ncpd-case-streets
+
+# Where Mateo Reyes is lying low.
+- type: ncMissionOwner
+  id: NCPDCaseHideout
+  name: nc-mission-owner-ncpd-case-hideout
+
+# Quill's flat in Little China.
+- type: ncMissionOwner
+  id: NCPDCaseNetrunner
+  name: nc-mission-owner-ncpd-case-netrunner
+
+# An Internal Affairs drop box: somewhere quiet and away from the precinct.
+- type: ncMissionOwner
+  id: NCPDCaseInternalAffairs
+  name: nc-mission-owner-ncpd-case-internal-affairs

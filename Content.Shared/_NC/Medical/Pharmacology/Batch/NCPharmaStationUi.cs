@@ -20,11 +20,14 @@ public enum NCPharmaStationNotice : byte
     NoSource,
     NotEnoughSource,
     InvalidRequest,
+    WrongFeedstock,
+    MissingAdditive,
     ExperimentalLimit,
     Busy,
     Started,
     Finished,
     Failed,
+    LowPurity, // NC: the compound's tier needs purer raw material
 }
 
 /// <summary>
@@ -39,7 +42,12 @@ public sealed class NCPharmaStationState(
     bool busy,
     float progress,
     NCPharmaStationNotice notice,
-    NCPharmaFormulaSummary[] formulas) : BoundUserInterfaceState
+    NCPharmaFormulaSummary[] formulas,
+    string? sourceFeedstock = null,
+    NCPharmaReagentAmount[]? additive = null,
+    NCPharmaSourceSummary? secondSource = null,
+    int maximumUnits = 40,
+    int experimentalUnits = 5) : BoundUserInterfaceState
 {
     public readonly bool SourcePresent = sourcePresent;
     public readonly float SourceUnits = sourceUnits;
@@ -50,7 +58,26 @@ public sealed class NCPharmaStationState(
 
     /// <summary>Every formula that may be produced here, including versions developed in game.</summary>
     public readonly NCPharmaFormulaSummary[] Formulas = formulas;
+
+    /// <summary>The kind of raw material in the inserted canister, if any.</summary>
+    public readonly string? SourceFeedstock = sourceFeedstock;
+
+    /// <summary>What the vial in the additive slot holds, if there is one.</summary>
+    public readonly NCPharmaReagentAmount[] Additive = additive ?? [];
+
+    /// <summary>The second raw-material canister, if one is inserted.</summary>
+    public readonly NCPharmaSourceSummary? SecondSource = secondSource;
+
+    /// <summary>Most units this machine takes in one run.</summary>
+    public readonly int MaximumUnits = maximumUnits;
+
+    /// <summary>Most units of an experimental formula one run may make.</summary>
+    public readonly int ExperimentalUnits = experimentalUnits;
 }
+
+/// <summary>What a raw-material canister in a machine holds, as its window shows it.</summary>
+[Serializable, NetSerializable]
+public readonly record struct NCPharmaSourceSummary(float Units, float Purity, string Feedstock);
 
 /// <summary>Request to produce a known formula. The server revalidates every field.</summary>
 [Serializable, NetSerializable]

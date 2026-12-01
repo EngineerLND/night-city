@@ -1,0 +1,262 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Ripper, Maelstrom's Hot Zone salvage boss, his guard dog Skippy and his Diggers.
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobRipperCrewBase
+  components:
+  - type: NpcFactionMember
+    factions: [ NCMaelstrom ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+
+- type: entity
+  parent: NCMobRipperCrewBase
+  id: NCMobDiggerWorker
+  name: digger
+  description: A scrawny streetrat in filthy leathers, more afraid of Ripper than of you.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+  - type: Loadout
+    prototypes: [ NCDiggerWorkerGear ]
+  - type: NCMorale
+    retreatStress: 6
+    breakStress: 99
+    surrenders: false
+
+- type: entity
+  parent: NCMobRipperCrewBase
+  id: NCMobDiggerGuard
+  name: digger guard
+  description: A digger who lived long enough to get armour plates and a rifle. Still scared, but of different things.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+  - type: Loadout
+    prototypes: [ NCDiggerGuardGear ]
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 5
+    surrenders: true
+
+# Ripper at the table: he talks, his people are around, nobody draws first.
+- type: entity
+  parent: NCMobRipperCrewBase
+  id: NCMobRipperTalk
+  name: Ripper
+  description: Gaunt, shaven-headed, all elbows and twitching fingers in black and red Maelstrom leathers. A chrome arm with something folded inside it.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ ]
+  - type: Loadout
+    prototypes: [ NCRipperTalkGear ]
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false
+
+- type: entity
+  parent: NCMobRipperCrewBase
+  id: NCMobBossRipper
+  name: Ripper
+  description: Maelstrom's salvage boss of the Hot Zone, wired, high and dangerous, with claws in his chrome arm and a swarm in his blood.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ ]
+  - type: Loadout
+    prototypes: [ NCRipperGear ]
+  - type: NCMorale
+    retreatStress: 8
+    breakStress: 99
+    surrenders: false
+  - type: Stealth
+    lastVisibility: 1
+  - type: NCBoss
+    aggroRange: 12
+    endurance: 260
+    implants:
+    - NCImplantSubdermalArmorTorso
+    - NCImplantMuscleBoneLace
+    - NCKerenzikovImplant
+    - NCArmClawsImplant
+    abilities:
+    - kind: Ambush # waits in the dark of his den until somebody is close
+      range: 4
+      line: nc-boss-ripper-ambush
+    - kind: Bark
+      line: nc-boss-ripper-engage
+    - kind: Cyberware
+      module: NCKerenzikovAbility
+      range: 99
+    - kind: Cyberware
+      module: NCArmClawsAbility
+      range: 2.5
+    - kind: Burst # the pop-up shotgun in his other arm
+      spawn: PelletShotgun
+      count: 6
+      spread: 40
+      speed: 22
+      range: 4.5
+      cooldown: 7
+      line: nc-boss-ripper-shotgun
+      sound:
+        path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+    - kind: Burst # armour-piercing grenades from the belt
+      spawn: BulletGrenadeFrag
+      speed: 14
+      minRange: 5
+      range: 10
+      cooldown: 16
+      line: nc-boss-ripper-grenade
+    - kind: Swarm # the nanite incubator in his blood
+      spawn: NCHazardNaniteFog
+      count: 3
+      radius: 2.5
+      thresholds: [ 0.75, 0.5, 0.25 ]
+      line: nc-boss-ripper-swarm
+    - kind: Summon
+      spawn: NCMobDiggerGuard
+      count: 2
+      radius: 6
+      thresholds: [ 0.5 ]
+      line: nc-boss-ripper-summon
+    - kind: Bark
+      thresholds: [ 0.15 ]
+      line: nc-boss-ripper-desperate
+    - kind: Detonate # cornered, he brings the tower down on everyone
+      thresholds: [ 0.15 ]
+      radius: 25
+      line: nc-boss-ripper-detonate
+
+# Skippy: Ripper's guard dog. Kills the lights, hunts in the dark, never gives up.
+- type: entity
+  parent: MobHuman
+  id: NCMobBossSkippy
+  name: Skippy
+  description: A tall, heavy-set woman in dog-spotted leathers with cheap dog ears, a spiked chain collar and filed teeth. Her eyes glow in the dark.
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair ]
+  - type: NpcFactionMember
+    factions: [ NCMaelstrom ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: Loadout
+    prototypes: [ NCSkippyGear ]
+  - type: Stealth
+    lastVisibility: 1
+  - type: NCBoss
+    aggroRange: 14
+    endurance: 200
+    implants:
+    - NCImplantSkinweaveTorso
+    - NCImplantMuscleBoneLace
+    - NCOpticRadarImplantStandard
+    - NCSandevistanImplant
+    - NCMantisBladeImplant
+    abilities:
+    - kind: LightsOut
+      radius: 12
+      line: nc-boss-skippy-lights
+      sound:
+        path: /Audio/Effects/sparks2.ogg
+    - kind: Stealth
+      range: 3
+    - kind: Cyberware
+      module: NCMantisBladeAbility
+      range: 3
+    - kind: Cyberware
+      module: NCSandevistanAbility
+      range: 7
+    - kind: Pounce
+      minRange: 2.5
+      range: 7
+      speed: 14
+      cooldown: 6
+      knockdown: 2
+      line: nc-boss-skippy-pounce
+    - kind: Burst # she throws bowling balls
+      spawn: NCBossBowlingBall
+      speed: 16
+      minRange: 3
+      range: 9
+      cooldown: 9
+    - kind: Bark
+      thresholds: [ 0.5 ]
+      line: nc-boss-skippy-hurt
+
+- type: entity
+  parent: BulletGrenadeBaton
+  id: NCBossBowlingBall
+  categories: [ HideSpawnMenu ]
+  name: bowling ball
+  description: Sixteen pounds of resin, thrown hard.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/bowling_ball.rsi
+    layers:
+    - state: ball
+  - type: Projectile
+    deleteOnCollide: false
+    damage:
+      types:
+        Blunt: 12
+    soundHit:
+      path: /Audio/Effects/gen_hit.ogg
+
+# Ripper's prisoners. Nobody makes them walk: they are dragged out alive or not at all.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobRipperPrisonerBase
+  components:
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair ]
+
+- type: entity
+  parent: NCMobRipperPrisonerBase
+  id: NCMobPrisonerLago
+  name: Lago
+  description: A wasted, scarred man strapped into a wheeled rig of life support and surgical arms. Ripper's medtech, a prisoner in all but name. He cannot move by himself.
+  components:
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0
+    baseSprintSpeed: 0
+  - type: NCMissionBonus
+    kind: Rescue
+    reward: 1000
+    flag: hope-lago-rescued
+    message: nc-hope-bonus-lago
+
+- type: entity
+  parent: NCMobRipperPrisonerBase
+  id: NCMobPrisonerDustbunny
+  name: Dustbunny
+  description: A painfully thin young nomad with a metal collar and chain, bandaged hands and chrome fingers. Drugged, barely there.
+  components:
+  - type: NCShackled
+    key: NCRipperCageKey
+  - type: NCMissionBonus
+    kind: Rescue
+    reward: 1000
+    flag: hope-dustbunny-rescued
+    message: nc-hope-bonus-dustbunny

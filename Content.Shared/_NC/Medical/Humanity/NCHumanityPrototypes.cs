@@ -26,6 +26,9 @@ public sealed partial class NCHumanityProfilePrototype : IPrototype
     [DataField] public float OverloadPerSecond { get; private set; } = 0.15f;
     [DataField] public float OverburdenPerSecond { get; private set; } = 0.01f;
     [DataField] public float VulnerabilityScale { get; private set; } = 2f;
+
+    /// <summary>Scales every stress gain: overload, overburden, physiological strain and stimulus impulses.</summary>
+    [DataField] public float StressGainScale { get; private set; } = 1f;
     [DataField] public float StableMinimumPerfusion { get; private set; } = 0.7f;
     [DataField] public float StableMinimumOxygenation { get; private set; } = 0.8f;
     [DataField] public float StableMaximumShock { get; private set; } = 0.2f;

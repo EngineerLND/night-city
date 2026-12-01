@@ -1,0 +1,325 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Mission markers of the Hope Reborn places, one per kind and owner, for the spawn menu while mapping.
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveRedlineBar
+  suffix: Objective, RedlineBar
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: RedlineBar
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveZiggurat
+  suffix: Objective, Ziggurat
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: Ziggurat
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveHeywoodPort
+  suffix: Objective, HeywoodPort
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: HeywoodPort
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveMarinaOffice
+  suffix: Objective, MarinaOffice
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: MarinaOffice
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveRocklinDepot
+  suffix: Objective, RocklinDepot
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: RocklinDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveAshcroftHotel
+  suffix: Objective, AshcroftHotel
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropRedlineBar
+  suffix: DeadDrop, RedlineBar
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: RedlineBar
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropZiggurat
+  suffix: DeadDrop, Ziggurat
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: Ziggurat
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropHeywoodPort
+  suffix: DeadDrop, HeywoodPort
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: HeywoodPort
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropMarinaOffice
+  suffix: DeadDrop, MarinaOffice
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: MarinaOffice
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropRocklinDepot
+  suffix: DeadDrop, RocklinDepot
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: RocklinDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropAshcroftHotel
+  suffix: DeadDrop, AshcroftHotel
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardRedlineBar
+  suffix: Guard, RedlineBar
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: RedlineBar
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardZiggurat
+  suffix: Guard, Ziggurat
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: Ziggurat
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardHeywoodPort
+  suffix: Guard, HeywoodPort
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: HeywoodPort
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardMarinaOffice
+  suffix: Guard, MarinaOffice
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: MarinaOffice
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardRocklinDepot
+  suffix: Guard, RocklinDepot
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: RocklinDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardAshcroftHotel
+  suffix: Guard, AshcroftHotel
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropRedlineBar
+  suffix: Prop, RedlineBar
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: RedlineBar
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropZiggurat
+  suffix: Prop, Ziggurat
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: Ziggurat
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropHeywoodPort
+  suffix: Prop, HeywoodPort
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: HeywoodPort
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropMarinaOffice
+  suffix: Prop, MarinaOffice
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: MarinaOffice
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropRocklinDepot
+  suffix: Prop, RocklinDepot
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: RocklinDepot
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropAshcroftHotel
+  suffix: Prop, AshcroftHotel
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: AshcroftHotel
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerObjectiveAshcroftMaze
+  suffix: Objective, AshcroftMaze
+  components:
+  - type: Sprite
+    state: objective
+  - type: NCMissionMarker
+    kind: Objective
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerDeadDropAshcroftMaze
+  suffix: DeadDrop, AshcroftMaze
+  components:
+  - type: Sprite
+    state: drop
+  - type: NCMissionMarker
+    kind: DeadDrop
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerGuardAshcroftMaze
+  suffix: Guard, AshcroftMaze
+  components:
+  - type: Sprite
+    state: guard
+  - type: NCMissionMarker
+    kind: Guard
+    owner: AshcroftMaze
+
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerPropAshcroftMaze
+  suffix: Prop, AshcroftMaze
+  components:
+  - type: Sprite
+    state: prop
+  - type: NCMissionMarker
+    kind: Prop
+    owner: AshcroftMaze
+
+# The pit where a fighter Ripper calls out steps in; without it the bout is fought at his table.
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerArenaRedlineBar
+  suffix: Arena, RedlineBar
+  components:
+  - type: Sprite
+    state: arena
+  - type: NCMissionMarker
+    kind: Arena
+    owner: RedlineBar

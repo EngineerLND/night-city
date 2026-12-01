@@ -12,6 +12,12 @@ public static class NCPharmaBatchMath
 {
     public const int MaximumModifiers = 2;
 
+    /// <summary>Share of the concentration each core gets when a formula has two.</summary>
+    public const float SecondCoreShare = 0.6f;
+
+    /// <summary>A pair of cores is this much more toxic than a single one.</summary>
+    public const float CombinationToxicity = 1.25f;
+
     /// <summary>Extra toxicity of a batch whose raw material was entirely contaminated.</summary>
     public const float ContaminantToxicityAtFull = 2f;
 
@@ -33,6 +39,66 @@ public static class NCPharmaBatchMath
     }
 
     /// <summary>
+    /// The share of doses a source gives for a compound: 1 for its main feedstock, the listed share for an
+    /// alternative, and 0 when the material cannot make it at all. A compound with no feedstock accepts anything.
+    /// </summary>
+    public static float FeedstockYield(NCDrugProfilePrototype compound, string? sourceFeedstock)
+    {
+        if (compound.Feedstock is not { } required)
+            return 1f;
+        if (sourceFeedstock == null)
+            return 0f;
+        if (required.Id == sourceFeedstock)
+            return 1f;
+        foreach (var (id, share) in compound.AlternateFeedstocks)
+        {
+            if (id.Id == sourceFeedstock)
+                return Math.Clamp(share, 0f, 1f);
+        }
+
+        return 0f;
+    }
+
+    /// <summary>
+    /// Decides which of up to two canisters each core of a formula is made from. Every core takes the canister that
+    /// gives it the larger share of doses, the first on a tie; the run gives the share of its worst core. The yield is 0
+    /// when some core can be made from neither canister.
+    /// </summary>
+    public static NCPharmaSourcePlan PlanSources(
+        IEnumerable<NCDrugProfilePrototype> cores,
+        string? firstFeedstock,
+        bool firstPresent,
+        string? secondFeedstock,
+        bool secondPresent)
+    {
+        var yield = 1f;
+        var usesFirst = false;
+        var usesSecond = false;
+        var any = false;
+        foreach (var core in cores)
+        {
+            any = true;
+            var first = firstPresent ? FeedstockYield(core, firstFeedstock) : 0f;
+            var second = secondPresent ? FeedstockYield(core, secondFeedstock) : 0f;
+            if (first <= 0f && second <= 0f)
+                return default;
+
+            if (first >= second)
+            {
+                usesFirst = true;
+                yield = MathF.Min(yield, first);
+            }
+            else
+            {
+                usesSecond = true;
+                yield = MathF.Min(yield, second);
+            }
+        }
+
+        return any ? new NCPharmaSourcePlan(yield, usesFirst, usesSecond) : default;
+    }
+
+    /// <summary>
     /// Turns a formula, a production mode and the quality of inputs and equipment into a physical batch.
     /// Quality is a product of its inputs, so a better result must be paid for with yield, time or money.
     /// </summary>
@@ -42,14 +108,13 @@ public static class NCPharmaBatchMath
         NCPharmaProductionProfilePrototype profile,
         NCPharmaProductionInputs inputs)
     {
-        var concentrationFactor = 1f;
+        var concentrationFactor = ResolveConcentrationFactor(modifiers);
         var purityDelta = 0f;
         var stabilityDelta = 0f;
         var toxicity = 1f;
         var cost = profile.CostMultiplier;
         foreach (var modifier in modifiers)
         {
-            concentrationFactor *= modifier.ConcentrationMultiplier;
             purityDelta += modifier.PurityDelta;
             stabilityDelta += modifier.StabilityDelta;
             toxicity *= modifier.ToxicityMultiplier;
@@ -57,6 +122,8 @@ public static class NCPharmaBatchMath
         }
 
         toxicity *= 1f + Math.Clamp(inputs.Contaminants, 0f, 1f) * ContaminantToxicityAtFull;
+        if (formula.SecondCompound != null)
+            toxicity *= CombinationToxicity;
         var calibration = Math.Clamp(inputs.CalibrationError, -0.5f, 0.5f);
         var concentration = MathF.Max(
             0f,
@@ -70,6 +137,24 @@ public static class NCPharmaBatchMath
         var doses = (int) MathF.Floor(MathF.Max(0f, inputs.InputUnits) * MathF.Max(0f, profile.YieldMultiplier));
         return new NCPharmaProductionOutcome(quality, doses, toxicity, cost, profile.Duration);
     }
+
+    /// <summary>Combined effect of the modifiers on the strength of a dose.</summary>
+    public static float ResolveConcentrationFactor(IReadOnlyList<NCPharmaModifierPrototype> modifiers)
+    {
+        var factor = 1f;
+        foreach (var modifier in modifiers)
+            factor *= modifier.ConcentrationMultiplier;
+        return factor;
+    }
+
+    /// <summary>
+    /// The strength the producer writes on the label: what the formula with its modifiers is meant to deliver.
+    /// Drift of a rushed run and a miscalibrated machine are not on the label, so quality control can catch them.
+    /// </summary>
+    public static float ResolveLabelConcentration(
+        NCPharmaFormulaPrototype formula,
+        IReadOnlyList<NCPharmaModifierPrototype> modifiers) =>
+        formula.TargetConcentration * ResolveConcentrationFactor(modifiers);
 
     /// <summary>
     /// Resolves what one dose of a batch actually does. The dose index makes every dose of the same batch
@@ -267,9 +352,9 @@ public static class NCPharmaBatchMath
         NCPharmaProductionProfilePrototype profile,
         float compoundToxicConcentration)
     {
-        var concentration = formula.TargetConcentration;
+        var concentration = formula.TargetConcentration * (formula.SecondCompound != null ? SecondCoreShare : 1f);
         var stability = formula.BaseStability;
-        var toxicity = 1f;
+        var toxicity = formula.SecondCompound != null ? CombinationToxicity : 1f;
         var cost = profile.CostMultiplier;
         foreach (var modifier in modifiers)
         {
@@ -437,3 +522,6 @@ public static class NCPharmaBatchMath
     private static bool IsFiniteRange(float value, float minimum, float maximum) =>
         float.IsFinite(value) && value >= minimum && value <= maximum;
 }
+
+/// <summary>The share of doses a run gives and which canisters its cores are made from.</summary>
+public readonly record struct NCPharmaSourcePlan(float Yield, bool UsesFirst, bool UsesSecond);

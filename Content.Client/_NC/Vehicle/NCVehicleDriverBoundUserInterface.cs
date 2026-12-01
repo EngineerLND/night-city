@@ -35,6 +35,7 @@ public sealed partial class NCVehicleDriverBoundUserInterface(EntityUid owner, E
     private bool _gearDown;
     private bool _gearLeft;
     private bool _gearRight;
+    private bool _reverse;
 
     protected override void Open()
     {
@@ -75,6 +76,15 @@ public sealed partial class NCVehicleDriverBoundUserInterface(EntityUid owner, E
             return;
         if (_timing.RealTime < _nextInput)
             return;
+        if (EntMan.TryGetComponent<NCVehicleSirenComponent>(Owner, out var siren))
+        {
+            _hud.SirenAvailable = true;
+            _hud.SirenActive = siren.Active;
+        }
+        else
+        {
+            _hud.SirenAvailable = false;
+        }
         var speed = EntMan.TryGetComponent<PhysicsComponent>(Owner, out var body) ? body.LinearVelocity.Length() : 0;
         var gear = GetGearLabel(drive, tuning);
         _hud.TelemetryText = Loc.GetString("nc-vehicle-telemetry", ("speed", MathF.Round(speed * 3.6f)),
@@ -190,6 +200,7 @@ public sealed partial class NCVehicleDriverBoundUserInterface(EntityUid owner, E
         UpdateGearKey(NCVehicleKeyFunctions.GearDown, NCVehicleDriverAction.GearDown, focused, ref _gearDown);
         UpdateGearKey(NCVehicleKeyFunctions.GearLeft, NCVehicleDriverAction.GearLeft, focused, ref _gearLeft);
         UpdateGearKey(NCVehicleKeyFunctions.GearRight, NCVehicleDriverAction.GearRight, focused, ref _gearRight);
+        UpdateGearKey(NCVehicleKeyFunctions.Reverse, NCVehicleDriverAction.Reverse, focused, ref _reverse);
     }
 
     private void UpdateGearKey(BoundKeyFunction function, NCVehicleDriverAction action, bool focused, ref bool previous)

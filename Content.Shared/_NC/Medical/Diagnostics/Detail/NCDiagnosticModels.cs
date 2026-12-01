@@ -160,7 +160,10 @@ public readonly record struct NCMedicalVitalsSummary(
     NCDiagnosticBand ExternalBleeding,
     NCDiagnosticBand InternalBleeding,
     NCDiagnosticNumericRange? ExternalBleedMilliunits,
-    NCDiagnosticNumericRange? InternalBleedMilliunits);
+    NCDiagnosticNumericRange? InternalBleedMilliunits,
+    int? HeartRateBpm = null,
+    int? SystolicMmHg = null,
+    int? DiastolicMmHg = null);
 
 [Serializable, NetSerializable]
 public readonly record struct NCMedicalRegionSummary(
@@ -188,7 +191,8 @@ public readonly record struct NCMedicalWoundSummary(
     bool ForeignBody,
     byte VisualX,
     byte VisualY,
-    byte VisualDirection);
+    byte VisualDirection,
+    bool Exit = false);
 
 [Serializable, NetSerializable]
 public readonly record struct NCMedicalOrganSummary(
@@ -205,7 +209,6 @@ public readonly record struct NCMedicalCyberwarePartSummary(
     ProtoId<NCCyberwarePartSlotPrototype> Slot,
     EntProtoId? EntityPrototype,
     NCDiagnosticBand Integrity,
-    ProtoId<Content.Shared._NC.Medical.Cyberware.Internal.NCCyberwareQualityPrototype>? Quality = null,
     ProtoId<NCCyberwareFirmwarePrototype>? Firmware = null,
     bool Optional = false);
 
@@ -233,8 +236,7 @@ public readonly record struct NCMedicalCyberwareSummary(
     int? HardsuitAllowancePercent = null,
     NCSkeletalSurgeryStage SkeletalSurgeryCompleted = NCSkeletalSurgeryStage.None,
     bool SkeletalLoadTestPassed = false,
-    NCMedicalImplantSummary? Medical = null,
-    ProtoId<Content.Shared._NC.Medical.Cyberware.Internal.NCCyberwareQualityPrototype>? Quality = null);
+    NCMedicalImplantSummary? Medical = null);
 
 [Serializable, NetSerializable]
 public readonly record struct NCMedicalDrugSummary(

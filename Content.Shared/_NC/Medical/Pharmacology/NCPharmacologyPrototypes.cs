@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using Content.Shared._NC.Medical.Pharmacology.Lab;
 using Content.Shared._NC.Medical.Systemic;
 using Robust.Shared.Prototypes;
 
@@ -125,6 +126,17 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     [DataField(required: true)]
     public NCDrugCategory Category { get; private set; }
 
+    /// <summary>
+    /// The raw material this compound is made from. Empty for compounds that are never produced, such as
+    /// withdrawal states.
+    /// </summary>
+    [DataField]
+    public ProtoId<NCPharmaFeedstockPrototype>? Feedstock { get; private set; }
+
+    /// <summary>Other feedstocks the compound can be made from, each with the share of doses it gives.</summary>
+    [DataField]
+    public Dictionary<ProtoId<NCPharmaFeedstockPrototype>, float> AlternateFeedstocks { get; private set; } = new();
+
     [DataField(required: true)]
     public float MaximumConcentration { get; private set; }
 
@@ -224,4 +236,95 @@ public sealed partial class NCDrugProfilePrototype : IPrototype
     /// <summary>Tolerance and dependence rules of this compound. Absent for compounds that do not habituate.</summary>
     [DataField]
     public ProtoId<NCDependenceProfilePrototype>? Dependence { get; private set; }
+
+    /// <summary>
+    /// How hard the compound is to make, 1 to 4. Zero lets <see cref="NCPharmaComplexity"/> derive it from the
+    /// effects. A higher tier needs purer raw material and extra reagents in the synthesis and sells for more.
+    /// </summary>
+    [DataField]
+    public int Tier { get; private set; }
+
+    /// <summary>Beats per minute added to the heart rate at the therapeutic concentration; negative slows it.</summary>
+    [DataField]
+    public float HeartRateDeltaAtTherapeutic { get; private set; }
+
+    /// <summary>Systolic mmHg added to the blood pressure at the therapeutic concentration.</summary>
+    [DataField]
+    public float BloodPressureDeltaAtTherapeutic { get; private set; }
+
+    /// <summary>How an overdose of this compound harms the body. Absent means the generic overdose.</summary>
+    [DataField]
+    public NCDrugOverdoseProfile? Overdose { get; private set; }
+
+    /// <summary>Humanity lost per second at the therapeutic concentration, for compounds that erode the mind.</summary>
+    [DataField]
+    public float HumanityLossPerSecondAtTherapeutic { get; private set; }
+
+    // Fight effects. One (or zero for the resistance) leaves the body as it is; a combat stimulant pushes past it.
+
+    [DataField]
+    public float MovementSpeedMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float MeleeDamageMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float MeleeAttackRateMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Gun spread multiplier; below one aims tighter, above one shakier.</summary>
+    [DataField]
+    public float GunSpreadMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    [DataField]
+    public float FireRateMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Share of a hit's trauma that does not make the body flinch, 0 to 0.9.</summary>
+    [DataField]
+    public float StaggerResistanceAtTherapeutic { get; private set; }
+
+    /// <summary>Multiplier on the trauma that gets past the armor; below one the body takes less.</summary>
+    [DataField]
+    public float IncomingTraumaMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    // Recovery. Compounds that heal the body instead of only easing it.
+
+    /// <summary>Multiplier on how fast wounds heal; from 2.5 even an open wound closes by itself.</summary>
+    [DataField]
+    public float WoundHealingMultiplierAtTherapeutic { get; private set; } = 1f;
+
+    /// <summary>Organ capacity restored per second, as a share of the organ, to every damaged organ.</summary>
+    [DataField]
+    public float OrganRepairPerSecondAtTherapeutic { get; private set; }
+
+    /// <summary>Neural integrity restored per second to every installed implant.</summary>
+    [DataField]
+    public float CyberwareRepairPerSecondAtTherapeutic { get; private set; }
+
+    /// <summary>
+    /// Poisons: organ capacity destroyed per second at the therapeutic concentration, by organ function. Unlike an
+    /// overdose this harm comes with an ordinary dose.
+    /// </summary>
+    [DataField]
+    public Dictionary<Content.Shared._NC.Medical.Anatomy.NCOrganFunctionType, float> OrganToxicityPerSecondAtTherapeutic { get; private set; } = new();
+
+    // What the user sees and hears. Street compounds live on these.
+
+    /// <summary>How strongly each visual effect shows at the therapeutic concentration, 0 to 1.</summary>
+    [DataField]
+    public Dictionary<NCDrugVisualEffect, float> VisualsAtTherapeutic { get; private set; } = new();
+
+    /// <summary>How many times a minute each hallucination strikes at the therapeutic concentration.</summary>
+    [DataField]
+    public Dictionary<NCDrugHallucination, float> HallucinationsPerMinuteAtTherapeutic { get; private set; } = new();
+
+    /// <summary>
+    /// A service agent the dose hands straight to the body's cyberware, such as coolant. It acts once, when the dose
+    /// goes in, the way the agent's own reagent does.
+    /// </summary>
+    [DataField]
+    public ProtoId<Content.Shared._NC.Medical.Cyberware.NCCyberwareRepairProfilePrototype>? CyberwareServiceAgent { get; private set; }
+
+    /// <summary>Units of <see cref="CyberwareServiceAgent"/> delivered per unit of concentration dosed.</summary>
+    [DataField]
+    public float CyberwareServiceUnitsPerConcentration { get; private set; }
 }

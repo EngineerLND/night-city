@@ -14,7 +14,7 @@
   displayName: nc-target-zone-head
   externalOrganCategory: Head
   medicalRegionCategory: Head
-  automaticWeight: 10
+  automaticWeight: 4
   calledShotHitChance: 0.85
   calledShotRedirectChance: 0.32
   calledShotRedirectZones: [ NCZoneChest ]
@@ -36,23 +36,7 @@
   armorLocation: Face
   fallbackZone: NCZoneHead
   neighborZones: [ NCZoneHead, NCZoneMouth ]
-  hitBounds: { position: "0.39,0.84", size: "0.11,0.06" }
-  hitPriority: 20
-  downedWeightMultiplier: 0.8
-
-- type: ncTargetZone
-  id: NCZoneEyesRight
-  displayName: nc-optics-zone-right
-  externalOrganCategory: Head
-  medicalRegionCategory: EyesRight
-  automaticWeight: 0.5
-  calledShotHitChance: 0.05
-  calledShotRedirectChance: 0.28
-  calledShotRedirectZones: [ NCZoneHead, NCZoneChest ]
-  armorLocation: Face
-  fallbackZone: NCZoneHead
-  neighborZones: [ NCZoneHead, NCZoneMouth ]
-  hitBounds: { position: "0.5,0.84", size: "0.11,0.06" }
+  hitBounds: { position: "0.39,0.84", size: "0.22,0.06" }
   hitPriority: 20
   downedWeightMultiplier: 0.8
 
@@ -61,7 +45,7 @@
   displayName: nc-target-zone-mouth
   externalOrganCategory: Head
   medicalRegionCategory: Tongue
-  automaticWeight: 1
+  automaticWeight: 0.5
   calledShotHitChance: 0.05
   calledShotRedirectChance: 0.28
   calledShotRedirectZones: [ NCZoneHead, NCZoneChest ]
@@ -77,7 +61,7 @@
   displayName: nc-target-zone-chest
   externalOrganCategory: Torso
   medicalRegionCategory: Thorax
-  automaticWeight: 28
+  automaticWeight: 50
   calledShotHitChance: 1
   armorLocation: Chest
   neighborZones: [ NCZoneAbdomen, NCZoneHead, NCZoneArmLeft, NCZoneArmRight ]
@@ -89,7 +73,7 @@
   displayName: nc-target-zone-abdomen
   externalOrganCategory: Torso
   medicalRegionCategory: Abdomen
-  automaticWeight: 16
+  automaticWeight: 20
   calledShotHitChance: 0.8
   calledShotRedirectChance: 0.32
   calledShotRedirectZones: [ NCZoneChest ]
@@ -104,7 +88,7 @@
   displayName: nc-target-zone-groin
   externalOrganCategory: Torso
   medicalRegionCategory: PelvisGroin
-  automaticWeight: 4
+  automaticWeight: 3
   calledShotHitChance: 0.8
   calledShotRedirectChance: 0.32
   calledShotRedirectZones: [ NCZoneAbdomen, NCZoneChest ]
@@ -120,7 +104,7 @@
   displayName: nc-target-zone-arm-left
   externalOrganCategory: ArmLeft
   medicalRegionCategory: ArmLeft
-  automaticWeight: 8
+  automaticWeight: 5
   calledShotHitChance: 0.5
   calledShotRedirectChance: 0.32
   calledShotRedirectZones: [ NCZoneChest ]
@@ -136,7 +120,7 @@
   displayName: nc-target-zone-arm-right
   externalOrganCategory: ArmRight
   medicalRegionCategory: ArmRight
-  automaticWeight: 8
+  automaticWeight: 5
   calledShotHitChance: 0.5
   calledShotRedirectChance: 0.32
   calledShotRedirectZones: [ NCZoneChest ]
@@ -152,7 +136,7 @@
   displayName: nc-target-zone-hand-left
   externalOrganCategory: HandLeft
   medicalRegionCategory: HandLeft
-  automaticWeight: 2
+  automaticWeight: 1
   calledShotHitChance: 0.05
   calledShotRedirectChance: 0.28
   calledShotRedirectZones: [ NCZoneArmLeft, NCZoneChest ]
@@ -168,7 +152,7 @@
   displayName: nc-target-zone-hand-right
   externalOrganCategory: HandRight
   medicalRegionCategory: HandRight
-  automaticWeight: 2
+  automaticWeight: 1
   calledShotHitChance: 0.05
   calledShotRedirectChance: 0.28
   calledShotRedirectZones: [ NCZoneArmRight, NCZoneChest ]
@@ -184,7 +168,7 @@
   displayName: nc-target-zone-leg-left
   externalOrganCategory: LegLeft
   medicalRegionCategory: LegLeft
-  automaticWeight: 8
+  automaticWeight: 4
   calledShotHitChance: 0.3
   calledShotRedirectChance: 0.3
   calledShotRedirectZones: [ NCZoneChest ]
@@ -200,7 +184,7 @@
   displayName: nc-target-zone-leg-right
   externalOrganCategory: LegRight
   medicalRegionCategory: LegRight
-  automaticWeight: 8
+  automaticWeight: 4
   calledShotHitChance: 0.3
   calledShotRedirectChance: 0.3
   calledShotRedirectZones: [ NCZoneChest ]
@@ -216,7 +200,7 @@
   displayName: nc-target-zone-foot-left
   externalOrganCategory: FootLeft
   medicalRegionCategory: FootLeft
-  automaticWeight: 2
+  automaticWeight: 1
   calledShotHitChance: 0.05
   calledShotRedirectChance: 0.26
   calledShotRedirectZones: [ NCZoneLegLeft, NCZoneChest ]
@@ -232,7 +216,7 @@
   displayName: nc-target-zone-foot-right
   externalOrganCategory: FootRight
   medicalRegionCategory: FootRight
-  automaticWeight: 2
+  automaticWeight: 1
   calledShotHitChance: 0.05
   calledShotRedirectChance: 0.26
   calledShotRedirectZones: [ NCZoneLegRight, NCZoneChest ]

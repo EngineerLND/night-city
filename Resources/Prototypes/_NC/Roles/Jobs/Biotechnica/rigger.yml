@@ -14,7 +14,7 @@
   startingGear: BiotechnicaRiggerGear
   icon: JobIconBiotechnicaRigger
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_Tech ]
+  access: [ Biotech_Tech, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaRiggerGear
@@ -26,6 +26,7 @@
     eyes: ClothingEyesGogglesBiotechnicaTech
     gloves: ClothingHandsGlovesBiotechnica
     id: BiotechnicaRiggerPDA
+    ears: ClothingHeadsetScience
     belt: ClothingBeltUtilityFilled
   storage:
     back:

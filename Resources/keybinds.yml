@@ -249,6 +249,11 @@ binds:
 - function: OpenGuidebook
   type: State
   key: NumpadNum0
+# NC-Edit-Start: city map window.
+- function: NCOpenCityMap
+  type: State
+  key: M
+# NC-Edit-End
 - function: OpenAHelp
   type: State
   key: F1
@@ -690,4 +695,7 @@ binds:
 - function: NCVehicleSteerRight
   type: State
   key: D
+- function: NCVehicleReverse
+  type: State
+  key: R
 # NC-Edit-End

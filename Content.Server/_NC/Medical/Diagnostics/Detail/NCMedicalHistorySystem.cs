@@ -18,6 +18,9 @@ namespace Content.Server._NC.Medical.Diagnostics.Detail;
 /// </summary>
 public sealed partial class NCMedicalHistorySystem : EntitySystem
 {
+    /// <summary>Doses of one compound within this window are one entry in the history.</summary>
+    private static readonly TimeSpan MedicationMergeWindow = TimeSpan.FromSeconds(60);
+
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
@@ -67,13 +70,28 @@ public sealed partial class NCMedicalHistorySystem : EntitySystem
             EmergencyCare = args.Kind,
         });
 
-    private void OnPharmacology(Entity<NCMedicalHistoryComponent> entity, ref NCPharmacologyChangedEvent args) =>
+    private void OnPharmacology(Entity<NCMedicalHistoryComponent> entity, ref NCPharmacologyChangedEvent args)
+    {
+        // A dose is absorbed piece by piece and a reagent is metabolised every tick; the record is the dose, not
+        // each piece of it, so the same compound within the merge window keeps its one entry.
+        var now = _timing.CurTime;
+        for (var i = entity.Comp.Records.Count - 1; i >= 0; i--)
+        {
+            var record = entity.Comp.Records[i];
+            if (now - record.Timestamp > MedicationMergeWindow)
+                break;
+
+            if (record.Kind == NCMedicalHistoryKind.Medication && record.Drug == args.Profile)
+                return;
+        }
+
         Add(entity.Comp, new NCMedicalHistoryRecord
         {
-            Timestamp = _timing.CurTime,
+            Timestamp = now,
             Kind = NCMedicalHistoryKind.Medication,
             Drug = args.Profile,
         });
+    }
 
     private void OnSurgeryStarted(Entity<NCMedicalHistoryComponent> entity, ref NCSurgeryStartedEvent args) =>
         Add(entity.Comp, new NCMedicalHistoryRecord

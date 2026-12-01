@@ -47,14 +47,14 @@ public sealed partial class NCPharmaBatchSystem
                (GetKnowledge(compound) & NCAnalysisTier.Chemical) != 0;
     }
 
-    /// <summary>The compound of the batch a pack holds. False for a pack of an unknown or recalled batch.</summary>
-    public bool TryGetPackCompound(NCPharmaContainerComponent pack, out ProtoId<NCDrugProfilePrototype> compound)
+    /// <summary>The compounds of the batch a pack holds, the main one first. False for a pack of an unknown batch.</summary>
+    public bool TryGetPackCompounds(NCPharmaContainerComponent pack, out List<ProtoId<NCDrugProfilePrototype>> compounds)
     {
-        compound = default;
+        compounds = [];
         if (!_batches.TryGetValue(pack.BatchId, out var batch) || !TryGetFormula(batch.Formula, out var formula))
             return false;
 
-        compound = formula.Compound;
+        compounds.AddRange(Cores(formula));
         return true;
     }
 
@@ -71,13 +71,14 @@ public sealed partial class NCPharmaBatchSystem
     }
 
     /// <summary>Records a finished analysis and returns the knowledge after it.</summary>
-    public NCAnalysisTier RecordAnalysis(ProtoId<NCDrugProfilePrototype> compound, NCAnalysisTier performed)
+    public NCAnalysisTier RecordAnalysis(ProtoId<NCDrugProfilePrototype> compound, NCAnalysisTier performed, EntityUid? site = null)
     {
         if (!_prototypes.HasIndex(compound))
             return NCAnalysisTier.None;
 
         var updated = NCCompoundDossierMath.Include(GetKnowledge(compound), performed);
         _knowledge[compound] = updated;
+        RaiseResearch([NCPharmaNodeIds.Core(compound.Id)], site);
         return updated;
     }
 
@@ -160,6 +161,9 @@ public sealed partial class NCPharmaBatchSystem
 
     private bool LoadGenerated(string materialKey, string pool, out ProtoId<NCDrugProfilePrototype> compound)
     {
+        if (pool == InventedPool)
+            return LoadInvented(materialKey, out compound);
+
         compound = NCCompoundGenerator.IdFor(_worldSeed, materialKey);
         if (_prototypes.HasIndex<NCDrugProfilePrototype>(compound))
             return true;
@@ -198,14 +202,33 @@ public sealed partial class NCPharmaBatchSystem
         formula = default!;
         codename = string.Empty;
         var key = MetaData(material).EntityPrototype?.ID ?? string.Empty;
-        if (key.Length == 0 || !TryGetTuning(out var tuning) ||
+        if (key.Length == 0 || !TryGetTuning(out _) ||
             !TryResolveUnknown(pool, key, out var compound) ||
             !_prototypes.TryIndex(compound, out var drug) || drug.Codename == null)
         {
             return false;
         }
 
+        return TryRegisterCompoundFormula(compound, drug, author, "compound isolated from raw material", out formula, out codename);
+    }
+
+    /// <summary>
+    /// Gives the laboratory an experimental formula for a compound it has just isolated or invented, named by its
+    /// codename. Doing it again for the same compound finds the same formula.
+    /// </summary>
+    private bool TryRegisterCompoundFormula(
+        ProtoId<NCDrugProfilePrototype> compound,
+        NCDrugProfilePrototype drug,
+        string author,
+        string journalDetail,
+        out NCPharmaFormulaPrototype formula,
+        out string codename)
+    {
+        formula = default!;
         codename = CodenameOrId(compound);
+        if (!TryGetTuning(out var tuning))
+            return false;
+
         var id = $"NCPharmaFormulaIsolated.{compound.Id}";
         if (_derived.TryGetValue(id, out var existing))
         {
@@ -213,7 +236,8 @@ public sealed partial class NCPharmaBatchSystem
             return true;
         }
 
-        if (_derived.Count >= tuning.MaximumDerivedFormulas)
+        // A compound of its own starts a line of its own.
+        if (!TryMakeRoomForFormula(tuning, true))
             return false;
 
         formula = NCPharmaFormulaPrototype.Create(
@@ -232,7 +256,7 @@ public sealed partial class NCPharmaBatchSystem
             author,
             null);
         _derived.Add(id, formula);
-        AddJournal(NCPharmaJournalKind.VersionCreated, id, string.Empty, author, "compound isolated from raw material");
+        AddJournal(NCPharmaJournalKind.VersionCreated, id, string.Empty, author, journalDetail);
         return true;
     }
 
@@ -267,11 +291,12 @@ public sealed partial class NCPharmaBatchSystem
                     _worldSeed = seed;
             }
 
-            if (_worldSeed == 0)
-                return;
-
             foreach (var record in records.Where(record => record.Key != SeedKey))
             {
+                // Invented compounds need no seed: their numbers follow from their ingredients alone.
+                if (record.Compound != InventedPool && _worldSeed == 0)
+                    continue;
+
                 if (LoadGenerated(record.Key, record.Compound, out var compound))
                     _unknownAssignments[record.Key] = (compound, record.Compound);
             }

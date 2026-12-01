@@ -214,7 +214,8 @@ public sealed partial class NCHumanitySystem : EntitySystem
         var state = brain.Comp.State;
         if (!NCHumanityMath.Validate(state)) return false;
         var drugs = _pharmacology.GetModifiers(body);
-        if (state.Burden <= 0f && state.Stress <= 0f && state.Stage == NCCyberCrisisStage.Stable && state.Exhaustion <= 0f && state.SupportCooldown <= 0f && state.MotorInhibitSeconds <= 0f &&
+        var drugLoss = _pharmacology.GetEffects(body).HumanityLossPerSecond; // NC
+        if (drugLoss <= 0f && state.Burden <= 0f && state.Stress <= 0f && state.Stage == NCCyberCrisisStage.Stable && state.Exhaustion <= 0f && state.SupportCooldown <= 0f && state.MotorInhibitSeconds <= 0f &&
             !state.RecentImpulses.Any(memory => memory.RemainingSeconds > 0f) &&
             (state.Current >= NCHumanityMath.Base || drugs.HumanityRecoveryPerSecond <= 0f))
             return true;
@@ -235,6 +236,9 @@ public sealed partial class NCHumanitySystem : EntitySystem
         var cooldownAdvanced = seconds > 0f && state.RecentImpulses.Any(memory => memory.RemainingSeconds > 0f);
         NCHumanityMath.Advance(state, profile, seconds, drugs.HumanityRecoveryPerSecond,
             drugs.CrisisSuppressionPerSecond + (state.SupportSeconds > 0f ? .3f : 0f), overloaded, stable);
+        // NC: some compounds (and some overdoses) erode the mind; neurotherapy can bring it back later.
+        if (drugLoss > 0f)
+            state.Current = MathF.Max(0f, state.Current - drugLoss * seconds);
         if (profile.EpisodesEnabled && seconds > 0f) MarkChanged(body);
         ApplyEnhancementRestrictions(modules, state.Stage);
         if (before != (state.Current, state.Stress, state.Stage, state.StabilizingSeconds) || cooldownAdvanced)
@@ -260,7 +264,7 @@ public sealed partial class NCHumanitySystem : EntitySystem
         var profile = GetProfile();
         var previousStage = state.Stage;
         state.Stress = Math.Clamp(state.Stress + stimulus.Impulse *
-            (1f + profile.VulnerabilityScale * (1f - state.Current / NCHumanityMath.Base)), 0f, 100f);
+            (1f + profile.VulnerabilityScale * (1f - state.Current / NCHumanityMath.Base)) * profile.StressGainScale, 0f, 100f);
         NCHumanityMath.UpdateStage(state, profile, 0f);
         MarkChanged(body, previousStage != state.Stage);
         if (TryCollectPackages(body, new(StringComparer.Ordinal), out var modules))
@@ -313,10 +317,6 @@ public sealed partial class NCHumanitySystem : EntitySystem
     private void OnGetVerbs(Entity<NCHumanityMonitorComponent> body, ref GetVerbsEvent<InteractionVerb> args)
     {
         AddEpisodeVerbs(body, ref args);
-        if (args.User != body.Owner || !TryGetStatus(body, out _)) return;
-        var uid = body.Owner;
-        args.Verbs.Add(new InteractionVerb { Text = Loc.GetString("nc-humanity-check"),
-            Act = () => { if (TryGetStatus(uid, out var status)) _popup.PopupEntity(StatusText(status), uid, uid, PopupType.Large); } });
     }
     private void OnExamined(Entity<NCHumanityMonitorComponent> body, ref ExaminedEvent args)
     {

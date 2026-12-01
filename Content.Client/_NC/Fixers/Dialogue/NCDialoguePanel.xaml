@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              x:Class="Content.Client._NC.Fixers.Dialogue.NCDialoguePanel"
+              Orientation="Horizontal"
+              SeparationOverride="10"
+              HorizontalExpand="True"
+              VerticalExpand="True">
+    <!-- The speaker, drawn large. -->
+    <PanelContainer Name="PortraitFrame" MinSize="240 300" VerticalAlignment="Stretch">
+        <PanelContainer.PanelOverride>
+            <gfx:StyleBoxFlat BackgroundColor="#0A0D14" BorderColor="#FF2A8A" BorderThickness="1" />
+        </PanelContainer.PanelOverride>
+        <SpriteView Name="PortraitView" Stretch="Fill" OverrideDirection="South" Margin="6"
+                    HorizontalExpand="True" VerticalExpand="True" />
+        <TextureRect Name="PortraitTexture" Stretch="KeepAspectCentered" Margin="6" Visible="False"
+                     HorizontalExpand="True" VerticalExpand="True" />
+    </PanelContainer>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6">
+        <!-- Name plate. -->
+        <PanelContainer HorizontalAlignment="Left">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#1A0E19" BorderColor="#FF2A8A" BorderThickness="0 0 0 2" />
+            </PanelContainer.PanelOverride>
+            <Label Name="SpeakerLabel" Margin="10 4" StyleClasses="LabelHeading" FontColorOverride="#58E6D9" />
+        </PanelContainer>
+        <!-- The line itself; a click on it moves the scene on. -->
+        <PanelContainer Name="TextFrame" VerticalExpand="True" MouseFilter="Stop">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#0D1119E6" BorderColor="#3A2A40" BorderThickness="1" />
+            </PanelContainer.PanelOverride>
+            <ScrollContainer HScrollEnabled="False" VerticalExpand="True">
+                <RichTextLabel Name="TextLabel" Margin="12 10" />
+            </ScrollContainer>
+        </PanelContainer>
+        <BoxContainer Name="ChoicesContainer" Orientation="Vertical" SeparationOverride="4" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <Label Name="ProgressLabel" HorizontalExpand="True" FontColorOverride="#7A7F8C" />
+            <Button Name="NextButton" />
+        </BoxContainer>
+    </BoxContainer>
+</BoxContainer>

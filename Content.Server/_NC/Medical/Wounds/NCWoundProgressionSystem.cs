@@ -28,6 +28,9 @@ namespace Content.Server._NC.Medical.Wounds;
 /// </summary>
 public sealed partial class NCWoundProgressionSystem : EntitySystem
 {
+    /// <summary>NC: wound healing multiplier from which a regenerative compound closes open wounds too.</summary>
+    private const float OpenWoundRegenerationThreshold = 2.5f;
+
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private NCAnatomySystem _anatomy = default!;
@@ -91,11 +94,16 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         // excluded by its stable ID and the actual transition remains deferred to the scheduler boundary.
         foreach (var wound in entity.Comp.Wounds.Values)
         {
-            if (wound.WoundId == args.WoundId || wound.TargetZone != args.TargetZone ||
-                wound.ClosureState is NCWoundClosureState.Open or NCWoundClosureState.Healed)
-            {
+            if (wound.WoundId == args.WoundId || wound.TargetZone != args.TargetZone)
                 continue;
-            }
+
+            // NC: a fresh blow to the same place knocks part of the clot loose.
+            var tear = Math.Clamp(progression.ImpactClotLoss, 0f, 1f);
+            wound.Clot *= 1f - tear;
+            wound.InternalClot *= 1f - tear;
+
+            if (wound.ClosureState is NCWoundClosureState.Open or NCWoundClosureState.Healed)
+                continue;
 
             wound.ReopenStress = MathF.Max(0f, wound.ReopenStress + stress);
         }
@@ -105,6 +113,38 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
     /// Explicit deterministic entry point for the scheduler and tests.
     /// <paramref name="timestamp"/> is the interval end; acute state never advances while dematerialized.
     /// </summary>
+    /// <summary>
+    /// Attaches loose overflow bleeding, left by trauma past the wound limit or by older saves, to the body's
+    /// wounds of the same part, so it can be treated instead of draining the body forever.
+    /// </summary>
+    private bool FoldBleedingOverflow(
+        EntityUid body,
+        NCWoundContainerComponent container,
+        NCBleedingComponent? bleeding,
+        TimeSpan now)
+    {
+        if (bleeding == null ||
+            bleeding.OverflowExternalRate <= 0f && bleeding.OverflowInternalRate <= 0f ||
+            NCWoundOverflow.PickTarget(container.Wounds.Values, null, null, null) is not { } fallback ||
+            !_bleeding.TryTakeOverflow(body, out var external, out var unattributed, out var byRegion))
+        {
+            return false;
+        }
+
+        var touched = new HashSet<NCWoundRecord> { fallback };
+        NCWoundOverflow.AddBleeding(fallback, external, unattributed, now);
+        foreach (var (region, rate) in byRegion)
+        {
+            var target = NCWoundOverflow.PickTarget(container.Wounds.Values, null, region, null) ?? fallback;
+            NCWoundOverflow.AddBleeding(target, 0f, rate, now);
+            touched.Add(target);
+        }
+
+        foreach (var wound in touched)
+            _bleeding.SynchronizeWoundSources(body, wound);
+        return true;
+    }
+
     public NCWoundProgressionResult AdvanceBody(
         EntityUid body,
         TimeSpan elapsed,
@@ -129,7 +169,7 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         TryComp<NCBleedingComponent>(body, out var bleeding);
         var pharmacology = _pharmacology.GetModifiers(body);
 
-        var changed = false;
+        var changed = FoldBleedingOverflow(body, container, bleeding, now);
         var saturatedBandages = 0;
         var ischemicRegions = 0;
         var reopenedCount = 0;
@@ -591,6 +631,9 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
                 0f,
                 1f);
             wound.ScarRisk = Math.Clamp(wound.ScarRisk + progression.ReopenScarRisk, 0f, 1f);
+            // NC: a torn closure tears its clot with it.
+            wound.Clot = MathF.Min(wound.Clot, 1f - progression.ReopenBleedFraction);
+            wound.InternalClot = MathF.Min(wound.InternalClot, 1f - progression.ReopenBleedFraction);
             wound.ExternalBleedRate = MathF.Max(
                 wound.ExternalBleedRate,
                 wound.InitialExternalBleedRate * progression.ReopenBleedFraction);
@@ -608,6 +651,11 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
             reopened = true;
         }
 
+        // NC: the body's own clot closes the wound bit by bit, whether or not the wound can heal yet.
+        changed |= AdvanceClot(wound, progression, pharmacology, movementStress * woundPrototype.ReopenSusceptibility,
+            seconds);
+        sourceChanged |= ApplyBleedRates(wound, progression);
+
         if (wound.InfectionStage >= progression.HealingBlockedAtInfectionStage ||
             IsTourniquetActive(wound, treatment, treatmentProfile))
         {
@@ -619,7 +667,10 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         }
 
         var canNaturallyClose = wound.Severity <= progression.NaturalClosureMaximumSeverity;
-        var canHeal = wound.ClosureState != NCWoundClosureState.Open || canNaturallyClose;
+        // NC: a strong regenerative compound closes even an open wound and speeds every wound's healing.
+        var drugHealing = _pharmacology.GetEffects(body).WoundHealingMultiplier;
+        var canHeal = wound.ClosureState != NCWoundClosureState.Open || canNaturallyClose ||
+                      drugHealing >= OpenWoundRegenerationThreshold;
         var perfusion = TryComp<NCCirculationComponent>(body, out var circulation)
             ? Math.Clamp(circulation.Perfusion, 0f, 1f)
             : 0f;
@@ -631,8 +682,8 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
             var durationSeconds = Math.Max(0.001, duration.TotalSeconds);
             wound.HealingProgress = Math.Clamp(
                 wound.HealingProgress +
-                (float) (seconds / durationSeconds) * closureMultiplier *
-                woundPrototype.NaturalHealingMultiplier * perfusion,
+                (float) (seconds / durationSeconds) * MathF.Max(closureMultiplier, drugHealing >= OpenWoundRegenerationThreshold ? 0.5f : 0f) *
+                woundPrototype.NaturalHealingMultiplier * perfusion * drugHealing, // NC
                 0f,
                 1f);
             changed |= MathF.Abs(wound.HealingProgress - previousProgress) > FloatTolerance;
@@ -649,18 +700,7 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
                 wound.Stage = NCWoundStage.Healing;
             }
 
-            var bleedMultiplier = Math.Clamp(
-                1f - wound.HealingProgress * progression.HealingBleedReductionFraction,
-                0f,
-                1f);
-            // NC: a locally applied dose slows the bleeding of this wound and numbs it, for a while.
-            var localBleed = 1f - Math.Clamp(wound.LocalHemostasis, 0f, 0.9f);
-            var externalRate = wound.InitialExternalBleedRate * bleedMultiplier * localBleed;
-            var internalRate = wound.InitialInternalBleedRate * bleedMultiplier * localBleed;
-            sourceChanged |= MathF.Abs(wound.ExternalBleedRate - externalRate) > FloatTolerance ||
-                             MathF.Abs(wound.InternalBleedRate - internalRate) > FloatTolerance;
-            wound.ExternalBleedRate = externalRate;
-            wound.InternalBleedRate = internalRate;
+            sourceChanged |= ApplyBleedRates(wound, progression); // NC
             wound.Pain = MathF.Max(
                 0f,
                 wound.InitialPain *
@@ -855,6 +895,69 @@ public sealed partial class NCWoundProgressionSystem : EntitySystem
         return treatment != null && profile != null &&
                profile.TourniquetZoneRoots.TryGetValue(wound.TargetZone, out var root) &&
                treatment.Tourniquets.TryGetValue(root, out var tourniquet) && tourniquet.Active;
+    }
+
+    /// <summary>
+    /// NC: advances the wound's own clot. Capillary bleeds stop by themselves within minutes, venous ones slow
+    /// to a trickle, arterial ones do not clot at all; moving about knocks the clot loose and drugs speed it up
+    /// or slow it down. A closed wound clots completely.
+    /// </summary>
+    private static bool AdvanceClot(
+        NCWoundRecord wound,
+        NCWoundProgressionProfilePrototype progression,
+        NCPharmacologyModifiers pharmacology,
+        float movementStress,
+        float seconds)
+    {
+        if (seconds <= 0f && movementStress <= 0f)
+            return false;
+
+        var closed = wound.ClosureState != NCWoundClosureState.Open;
+        var speed = NCWoundClotMath.Speed(pharmacology.BleedingMultiplier, progression.MinimumClotSpeed,
+            progression.MaximumClotSpeed);
+        var loss = MathF.Max(0f, movementStress) * progression.ClotLossPerTile;
+        var changed = false;
+
+        if (wound.InitialExternalBleedRate > 0f)
+        {
+            var maximum = closed ? 1f : progression.ClotMaximumBySeverity.GetValueOrDefault(wound.Severity);
+            var halfLife = progression.ClotHalfLife.GetValueOrDefault(wound.PrimaryBleedKind);
+            changed |= SetIfDifferent(ref wound.Clot,
+                NCWoundClotMath.Advance(wound.Clot, maximum, halfLife, seconds, speed, loss));
+        }
+
+        if (wound.InitialInternalBleedRate > 0f)
+        {
+            // Closing the skin does nothing for a bleed inside the body.
+            var maximum = progression.InternalClotMaximumBySeverity.GetValueOrDefault(wound.Severity);
+            var halfLife = progression.ClotHalfLife.GetValueOrDefault(NCBleedKind.Internal);
+            changed |= SetIfDifferent(ref wound.InternalClot,
+                NCWoundClotMath.Advance(wound.InternalClot, maximum, halfLife, seconds, speed, 0f));
+        }
+
+        return changed;
+    }
+
+    /// <summary>
+    /// NC: current bleeding from the untreated baseline, less what healing, a local dose and the clot have
+    /// stopped. A sutured or sealed wound no longer bleeds outward.
+    /// </summary>
+    private static bool ApplyBleedRates(NCWoundRecord wound, NCWoundProgressionProfilePrototype progression)
+    {
+        var healing = Math.Clamp(1f - wound.HealingProgress * progression.HealingBleedReductionFraction, 0f, 1f);
+        var local = 1f - Math.Clamp(wound.LocalHemostasis, 0f, 0.9f);
+        var external = wound.ClosureState is NCWoundClosureState.Sutured or NCWoundClosureState.Sealed or
+            NCWoundClosureState.Healed
+            ? 0f
+            : wound.InitialExternalBleedRate * healing * local * (1f - Math.Clamp(wound.Clot, 0f, 1f));
+        var internalRate = wound.ClosureState == NCWoundClosureState.Healed
+            ? 0f
+            : wound.InitialInternalBleedRate * healing * local * (1f - Math.Clamp(wound.InternalClot, 0f, 1f));
+        var changed = MathF.Abs(wound.ExternalBleedRate - external) > FloatTolerance ||
+                      MathF.Abs(wound.InternalBleedRate - internalRate) > FloatTolerance;
+        wound.ExternalBleedRate = external;
+        wound.InternalBleedRate = internalRate;
+        return changed;
     }
 
     private static void InitializeLongitudinalBaselines(NCWoundRecord wound)

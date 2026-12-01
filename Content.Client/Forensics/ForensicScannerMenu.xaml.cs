@@ -70,6 +70,17 @@ namespace Content.Client.Forensics
             {
                 text.AppendLine(residue);
             }
+            // NC-Edit-Start
+            if (msg.Findings.Count > 0)
+            {
+                text.AppendLine();
+                text.AppendLine(Loc.GetString("nc-forensic-scanner-findings"));
+                foreach (var finding in msg.Findings)
+                {
+                    text.AppendLine(finding);
+                }
+            }
+            // NC-Edit-End
             Diagnostics.Text = text.ToString();
         }
     }

@@ -51,7 +51,8 @@ public static class NCMedicalSnapshotVersions
     public const ushort CyberOptics = 20;
     public const ushort NeuralModules = 21;
     public const ushort ModularArms = 22;
-    public const ushort Current = ModularArms;
+    public const ushort PairedOptics = 23;
+    public const ushort Current = PairedOptics;
 }
 
 /// <summary>
@@ -361,6 +362,8 @@ public sealed partial class NCWoundRecordSnapshot
     [DataField] public NCBleedKind PrimaryBleedKind;
     [DataField] public float LocalAnalgesia;
     [DataField] public float LocalHemostasis;
+    [DataField] public float Clot;
+    [DataField] public float InternalClot;
     [DataField] public TimeSpan LocalRemaining;
     [DataField] public float Pain;
     [DataField] public float InitialPain;
@@ -376,6 +379,7 @@ public sealed partial class NCWoundRecordSnapshot
     [DataField] public EntProtoId? EmbeddedObjectEntityPrototype;
     [DataField] public EntProtoId? SourceProjectilePrototype;
     [DataField] public Guid? ExitWoundId;
+    [DataField] public bool IsExitWound;
     /// <summary>
     /// Legacy migration slot. New captures always write an empty value and restore ignores it so combat-event
     /// provenance remains round-local instead of entering character storage.

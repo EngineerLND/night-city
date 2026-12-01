@@ -1,0 +1,238 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Hot Zone hazards and traps. Mappers place them; missions can spawn them too.
+
+# Harmful air. A breath mask or gas mask keeps most of it out.
+
+- type: entity
+  abstract: true
+  id: NCHazardZoneBase
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+  - type: Clickable
+
+- type: entity
+  parent: NCHazardZoneBase
+  id: NCHazardAshCloud
+  name: toxic ash
+  description: A slow grey drift of burnt everything. It stings the eyes and the lungs.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/ash_cloud.rsi
+    state: ash
+    scale: 2, 2
+  - type: NCHazardZone
+    radius: 2.5
+    warning: nc-hazard-ash-warning
+    damage:
+      types:
+        Caustic: 1
+        Poison: 0.5
+  - type: NCHazardSample # cell-growth agents of the burnt labs settle in the ash
+    reagent: NCPharmaGrowthFactor
+
+- type: entity
+  parent: NCHazardZoneBase
+  id: NCHazardSplinterDust
+  name: carbon splinter dust
+  description: Glittering black dust off shattered composite. Every breath of it cuts.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/splinter_dust.rsi
+    state: dust
+    scale: 2, 2
+  - type: NCHazardZone
+    radius: 2
+    maskedFactor: 0.2
+    warning: nc-hazard-splinter-warning
+    damage:
+      types:
+        Slash: 0.8
+        Asphyxiation: 0.5
+
+- type: entity
+  parent: NCHazardZoneBase
+  id: NCHazardNaniteFog
+  name: nanite fog
+  description: A red haze that moves against the wind. It eats skin, cloth and chrome alike.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/nanite_fog.rsi
+    scale: 2, 2
+    layers:
+    - state: fog
+      shader: unshaded
+  - type: NCHazardZone
+    radius: 2
+    maskedFactor: 0.5
+    warning: nc-hazard-nanite-warning
+    damage:
+      types:
+        Heat: 1.5
+        Slash: 1
+  - type: PointLight
+    radius: 2.5
+    energy: 0.8
+    color: "#D02020"
+  - type: NCHazardSample # the swarm itself, caught in a vial
+    reagent: NCPharmaNaniteSuspension
+    capacity: 10
+    stock: 10
+
+# A ruin about to come down: invisible in game, mappers see a marker.
+
+- type: entity
+  parent: MarkerBase
+  id: NCHazardCollapse
+  name: unstable ruin
+  description: Under this spot the ruin above is about to give way.
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: red
+  - type: NCCollapseHazard
+    radius: 2
+    rubble: NCHazardRubble
+    creakSound:
+      path: /Audio/Effects/metal_scrape2.ogg
+    fallSound:
+      path: /Audio/Effects/break_stone.ogg
+    damage:
+      types:
+        Blunt: 25
+
+- type: entity
+  parent: NCHazardCollapse
+  id: NCHazardCollapseRearming
+  suffix: Rearming
+  components:
+  - type: NCCollapseHazard
+    radius: 2
+    rearm: 300
+    rubble: NCHazardRubble
+    creakSound:
+      path: /Audio/Effects/metal_scrape2.ogg
+    fallSound:
+      path: /Audio/Effects/break_stone.ogg
+    damage:
+      types:
+        Blunt: 25
+
+- type: entity
+  id: NCHazardRubble
+  name: rubble
+  description: Concrete, rebar and somebody's kitchen, freshly fallen.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/rubble.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: rubble1
+      map: [ "random" ]
+  - type: RandomSprite
+    available:
+    - random:
+        rubble1: ""
+        rubble2: ""
+        rubble3: ""
+  - type: Clickable
+
+# Floor traps.
+
+- type: entity
+  abstract: true
+  id: NCHazardFloorTrapBase
+  components:
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      slips:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        hard: false
+        layer:
+        - LowImpassable
+  - type: StepTrigger
+    intersectRatio: 0.2
+    requiredTriggeredSpeed: 3.5
+
+- type: entity
+  parent: NCHazardFloorTrapBase
+  id: NCHazardPitfall
+  name: cracked ground
+  description: The ground here is cracked. Walk, don't run.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/pitfall.rsi
+    drawdepth: FloorObjects
+    state: crack
+  - type: NCPitfall
+    fallSound:
+      path: /Audio/Effects/falling.ogg
+    damage:
+      types:
+        Blunt: 15
+
+- type: entity
+  parent: NCHazardFloorTrapBase
+  id: NCHazardShockPlate
+  name: floor plate
+  description: A steel plate bolted to the floor, cables running under it.
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/shock_plate.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: plate
+    - state: sparks
+      shader: unshaded
+  - type: StepTrigger
+    intersectRatio: 0.2
+    requiredTriggeredSpeed: 0
+  - type: NCShockTrap
+  - type: NCTrap
+    network: maze
+
+- type: entity
+  id: NCHazardBladeArm
+  name: blade arm
+  description: A salvaged industrial arm with a sharpened cutting blade, spinning on a motion sensor.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/blade_arm.rsi
+    drawdepth: Mobs
+    state: arm
+  - type: Physics
+    bodyType: Static
+  - type: NCBladeTrap
+    swingSound:
+      path: /Audio/Weapons/bladeslice.ogg
+    damage:
+      types:
+        Slash: 18
+  - type: NCTrap
+    network: maze
+
+- type: entity
+  id: NCHazardTrapPanel
+  name: trap control panel
+  description: A jury-rigged panel with cables to every trap in the place. Somebody could switch them off.
+  components:
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/trap_panel.rsi
+    drawdepth: WallMountedItems
+    state: panel
+  - type: NCTrapControl
+    network: maze

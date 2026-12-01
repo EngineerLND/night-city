@@ -34,6 +34,9 @@ public sealed partial class NCVehicleDriverHud : LayoutContainer
     public string GripStatusText { set => Steering.ToolTip = value; }
     public string GearText { set => Shifter.ToolTip = value; }
     public float SteeringValue { get => Steering.Value; set => Steering.Value = value; }
+    /// <summary>Shows the light-bar switch only on vehicles that carry one.</summary>
+    public bool SirenAvailable { set => Siren.Visible = value; }
+    public bool SirenActive { set => Siren.Pressed = value; }
     public bool SteeringHeld => Steering.Held;
     public float SteeringMaximumAngle { set => Steering.MaximumAngle = value; }
 
@@ -47,6 +50,7 @@ public sealed partial class NCVehicleDriverHud : LayoutContainer
         Ignition.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Ignition);
         Lights.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Lights);
         Horn.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Horn);
+        Siren.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Siren);
         Wash.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Wash);
         Seatbelt.OnPressed += _ => BeltRequested?.Invoke();
         Neutral.OnPressed += _ => DriverAction?.Invoke(NCVehicleDriverAction.Neutral);

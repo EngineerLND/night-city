@@ -14,7 +14,7 @@
   startingGear: BiotechnicaNetrunnerGear
   icon: JobIconBiotechnicaNetrunner
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_Tech ]
+  access: [ Biotech_Tech, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaNetrunnerGear
@@ -25,6 +25,7 @@
     head: ClothingHeadHatBiotechCap
     eyes: ClothingEyesGlasses
     id: BiotechnicaNetrunnerPDA
+    ears: ClothingHeadsetScience
     outerClothing: ClothingOuterCoatBiotechnicaMedtechRadiation
   storage:
     back:

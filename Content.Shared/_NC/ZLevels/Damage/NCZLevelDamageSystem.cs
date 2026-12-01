@@ -29,6 +29,7 @@ public sealed partial class NCZLevelDamageSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
 
     public float BaseFallingDamage { get; private set; }
+    public float FallingDamageThreshold { get; private set; }
     public float BaseFallingOtherDamage { get; private set; }
     public float BaseFallingStunTime { get; private set; }
     public float BaseFallingOtherStunTime { get; private set; }
@@ -43,6 +44,7 @@ public sealed partial class NCZLevelDamageSystem : EntitySystem
         SubscribeLocalEvent<PhysicsComponent, NCZLevelHitEvent>(OnFallDamage);
 
         _config.OnValueChanged(CCVars.NCBaseFallingDamage, i => BaseFallingDamage = i, true);
+        _config.OnValueChanged(CCVars.NCFallingDamageThreshold, i => FallingDamageThreshold = i, true);
         _config.OnValueChanged(CCVars.NCBaseFallingOtherDamage, i => BaseFallingOtherDamage = i, true);
         _config.OnValueChanged(CCVars.NCBaseFallingStunTime, i => BaseFallingStunTime = i, true);
         _config.OnValueChanged(CCVars.NCBaseFallingOtherStunTime, i => BaseFallingOtherStunTime = i, true);
@@ -111,7 +113,7 @@ public sealed partial class NCZLevelDamageSystem : EntitySystem
         damageModifier *= victimDamageModifier;
         stunModifier *= victimStunModifier;
 
-        var damageAmount = args.ImpactPower * args.ImpactPower * BaseFallingDamage * damageModifier;
+        var damageAmount = SelfDamage(args.ImpactPower, BaseFallingDamage, FallingDamageThreshold) * damageModifier;
         if (damageAmount > 0)
         {
             var selfDmgSpec = new DamageSpecifier(_prototypes.Index(PhysicalDamageType), (int) damageAmount);
@@ -134,6 +136,21 @@ public sealed partial class NCZLevelDamageSystem : EntitySystem
 
         if (_net.IsClient && _timing.IsFirstTimePredicted) //Only visuals so client only
             SpawnAtPosition(FallVFX, Transform(ent).Coordinates);
+    }
+}
+
+public sealed partial class NCZLevelDamageSystem
+{
+    /// <summary>
+    /// Damage a falling body takes from its landing speed: nothing below the threshold, then growing with the
+    /// square of the speed, so each extra floor hurts more than the one before.
+    /// </summary>
+    public static float SelfDamage(float impactSpeed, float baseDamage, float threshold)
+    {
+        if (!float.IsFinite(impactSpeed) || !float.IsFinite(baseDamage) || !float.IsFinite(threshold))
+            return 0f;
+
+        return MathF.Max(0f, impactSpeed * impactSpeed - threshold) * baseDamage;
     }
 }
 

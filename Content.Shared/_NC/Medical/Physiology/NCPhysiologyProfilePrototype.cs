@@ -23,6 +23,18 @@ public sealed partial class NCPhysiologyProfilePrototype : IPrototype
     [DataField(required: true)]
     public float NominalBloodVolume { get; private set; }
 
+    /// <summary>Blood the body makes back per second, up to the nominal volume. Zero turns it off.</summary>
+    [DataField]
+    public float BloodRegenerationPerSecond { get; private set; }
+
+    /// <summary>The body only makes blood back while its total bleeding stays below this rate.</summary>
+    [DataField]
+    public float BloodRegenerationMaximumBleeding { get; private set; } = 0.1f;
+
+    /// <summary>Perfusion the body needs to make blood back; a body in arrest or dead makes none.</summary>
+    [DataField]
+    public float BloodRegenerationMinimumPerfusion { get; private set; } = 0.35f;
+
     /// <summary>
     /// Persistence-safe default recipient token used by data-driven emergency transfusion compatibility.
     /// </summary>

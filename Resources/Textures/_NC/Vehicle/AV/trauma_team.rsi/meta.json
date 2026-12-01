@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "CC-BY-NC-SA-4.0",
+    "copyright": "Pixel art drawn for Night City 2045 after reference renders supplied by the team, 2026.",
+    "size": {
+        "x": 160,
+        "y": 320
+    },
+    "states": [
+        {
+            "name": "roof"
+        },
+        {
+            "name": "door-left-open"
+        },
+        {
+            "name": "door-right-open"
+        }
+    ]
+}

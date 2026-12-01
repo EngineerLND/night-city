@@ -5,6 +5,7 @@
 using System.Linq;
 using Content.Shared._NC.Medical.Pharmacology.Batch;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
@@ -25,6 +26,9 @@ namespace Content.Server._NC.Medical.Pharmacology.Batch;
 public sealed partial class NCPharmaReactorSystem : EntitySystem
 {
     private static readonly TimeSpan Step = TimeSpan.FromSeconds(1);
+
+    /// <summary>How close a scrubber must be to draw a reactor's fumes away.</summary>
+    private const float ScrubberRange = 5f;
     private static readonly ProtoId<NCPharmaProductionProfilePrototype> ManualProfile = "NCPharmaProductionManual";
     private static readonly EntProtoId SmokeEntity = "Smoke";
     private static readonly ProtoId<Content.Shared.Chemistry.Reagent.ReagentPrototype> Fumes = "NCReactorFumes";
@@ -32,11 +36,15 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
+    [Dependency] private NCPharmaSourceSystem _sources = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private SmokeSystem _smoke = default!;
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private NCPharmaBatchSystem _batches = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private Content.Shared.Power.EntitySystems.SharedPowerReceiverSystem _power = default!;
 
     public override void Initialize()
     {
@@ -141,8 +149,11 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
     {
         if (HasComp<NCPharmaReactorRunComponent>(reactor))
             return NCPharmaReactorNotice.Busy;
-        if (!TryGetSource(reactor, out var sourceUid, out var source))
+        if (!_sources.TryReadSlot(reactor, reactor.Comp.SourceSlot, out _) &&
+            !_sources.TryReadSlot(reactor, reactor.Comp.SecondSourceSlot, out _))
+        {
             return NCPharmaReactorNotice.NoSource;
+        }
         if (!_batches.TryGetTuning(out var tuning) ||
             !_batches.TryGetFormula(formulaId, out var formula))
         {
@@ -153,17 +164,25 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
             return NCPharmaReactorNotice.NotExperimental;
         if (units < 1 || units > tuning.MaximumReactorUnits)
             return NCPharmaReactorNotice.UnitsLimit;
-        if (source.Units < units)
-            return NCPharmaReactorNotice.NotEnoughSource;
+        // NC: each compound can only be made from the raw material it accepts, a formula of two compounds may take
+        // each of them from its own canister.
+        if (!_batches.TryGetCoreProfiles(formula, out var cores))
+            return NCPharmaReactorNotice.InvalidRequest;
+        switch (_sources.TryPlanDraw(cores, reactor, reactor.Comp.SourceSlot, reactor.Comp.SecondSourceSlot, units, out var draw))
+        {
+            case NCPharmaDrawResult.NoSource:
+                return NCPharmaReactorNotice.NoSource;
+            case NCPharmaDrawResult.NotEnoughSource:
+                return NCPharmaReactorNotice.NotEnoughSource;
+            case NCPharmaDrawResult.WrongFeedstock:
+                return NCPharmaReactorNotice.WrongFeedstock;
+        }
 
         var reactionId = formula.Reaction ?? tuning.DefaultReaction;
         if (!_prototypes.TryIndex(reactionId, out var profile))
             return NCPharmaReactorNotice.InvalidRequest;
 
-        source.Units -= units;
-        Dirty(sourceUid, source);
-        if (source.Units <= 0f)
-            QueueDel(sourceUid);
+        _sources.Consume(draw, units);
 
         var run = EnsureComp<NCPharmaReactorRunComponent>(reactor);
         run.Formula = formula.ID;
@@ -171,10 +190,27 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
         run.State = NCReactorMath.Start(profile);
         run.Controls = default;
         run.Ventilation = false;
-        run.CatalystLeft = tuning.CatalystCharges;
-        run.SourcePurity = source.Purity;
-        run.SourceContaminants = TryComp<NCPharmaSourceHiddenComponent>(sourceUid, out var hidden) ? hidden.Contaminants : 0f; // NC
+        // NC: the catalyst is a reagent in a real vial in the catalyst slot. The run draws its charges out of the vial
+        // and the vial stays, to be refilled or emptied like any other; with no catalyst in it there is nothing to add.
+        run.CatalystLeft = 0;
+        if (_itemSlots.TryGetSlot(reactor, reactor.Comp.CatalystSlot, out var catalystSlot) &&
+            catalystSlot.Item is { } vial &&
+            _solutions.TryGetDrainableSolution(vial, out var vialSolution, out var contents))
+        {
+            var available = (float) contents.GetTotalPrototypeQuantity(reactor.Comp.CatalystReagent);
+            var charges = Math.Min((int) MathF.Floor(available / reactor.Comp.UnitsPerCharge), tuning.CatalystCharges);
+            if (charges > 0)
+            {
+                _solutions.RemoveReagent(
+                    vialSolution.Value, reactor.Comp.CatalystReagent.Id, FixedPoint2.New(charges * reactor.Comp.UnitsPerCharge));
+                run.CatalystLeft = charges;
+            }
+        }
+
+        run.SourcePurity = draw.Purity;
+        run.SourceContaminants = draw.Contaminants; // NC
         run.Units = units;
+        run.FeedstockYield = draw.Plan.Yield;
         run.Operator = ToPrettyString(user);
         run.NextStep = _timing.CurTime + Step;
         run.Warned = false;
@@ -191,7 +227,9 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
             return false;
         }
 
-        NCReactorMath.Step(profile, run.State, run.Controls, 1f);
+        // The reaction does not wait for the power: without it the heater, cooler, stirrer and vent are dead.
+        var controls = _power.IsPowered(reactor.Owner) ? run.Controls : default;
+        NCReactorMath.Step(profile, run.State, controls, 1f);
         if (CheckAccidents(reactor, run, profile))
             return false;
 
@@ -242,12 +280,32 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
 
     private void ReleaseFumes(Entity<NCPharmaReactorComponent> reactor, NCPharmaReactorRunComponent run)
     {
-        var amount = reactor.Comp.FumesPerRelease * (run.Ventilation ? 0.4f : 1f);
+        // Switching extraction on only helps when a working scrubber is there to draw the fumes away.
+        var ventilated = run.Ventilation && HasWorkingScrubber(reactor);
+        var amount = reactor.Comp.FumesPerRelease * (ventilated ? 0.4f : 1f);
         var solution = new Solution();
         solution.AddReagent(Fumes, FixedPoint2.New(amount));
         var smoke = Spawn(SmokeEntity, Transform(reactor).Coordinates);
-        _smoke.StartSmoke(smoke, solution, 12f, run.Ventilation ? 3 : 7);
+        _smoke.StartSmoke(smoke, solution, 12f, ventilated ? 3 : 7);
         _popup.PopupEntity(Loc.GetString("nc-pharma-reactor-popup-release"), reactor, PopupType.LargeCaution);
+    }
+
+    /// <summary>A scrubber near the reactor that is switched on, anchored, powered and drawing air in.</summary>
+    private bool HasWorkingScrubber(EntityUid reactor)
+    {
+        foreach (var scrubber in _lookup.GetEntitiesInRange<Content.Server.Atmos.Piping.Unary.Components.GasVentScrubberComponent>(
+                     Transform(reactor).Coordinates, ScrubberRange))
+        {
+            if (scrubber.Comp.Enabled &&
+                scrubber.Comp.PumpDirection == Content.Shared.Atmos.Piping.Unary.Components.ScrubberPumpDirection.Scrubbing &&
+                Transform(scrubber).Anchored &&
+                _power.IsPowered(scrubber.Owner))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void Rupture(
@@ -281,7 +339,7 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
     {
         var formula = run.Formula;
         var outcome = NCReactorMath.Evaluate(run.State);
-        var units = (int) MathF.Floor(run.Units * outcome.YieldFactor);
+        var units = (int) MathF.Floor(run.Units * run.FeedstockYield * outcome.YieldFactor);
         var sourcePurity = run.SourcePurity;
         var sourceContaminants = run.SourceContaminants;
         var producer = run.Operator;
@@ -323,28 +381,14 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
         UpdateUi(reactor, degraded ? NCPharmaReactorNotice.Degraded : notice);
     }
 
-    private bool TryGetSource(
-        Entity<NCPharmaReactorComponent> reactor,
-        out EntityUid sourceUid,
-        out NCPharmaSourceComponent source)
-    {
-        sourceUid = default;
-        source = default!;
-        if (!_itemSlots.TryGetSlot(reactor, reactor.Comp.SourceSlot, out var slot) ||
-            slot.Item is not { } item ||
-            !TryComp(item, out NCPharmaSourceComponent? found))
-        {
-            return false;
-        }
-
-        sourceUid = item;
-        source = found;
-        return true;
-    }
-
     private void UpdateUi(Entity<NCPharmaReactorComponent> reactor, NCPharmaReactorNotice notice)
     {
-        var hasSource = TryGetSource(reactor, out _, out var source);
+        // A run steps every second; the window is only rebuilt for someone looking at it.
+        if (!_ui.IsUiOpen(reactor.Owner, NCPharmaReactorUiKey.Key))
+            return;
+
+        var hasSource = _sources.TryReadSlot(reactor, reactor.Comp.SourceSlot, out var source);
+        var hasSecond = _sources.TryReadSlot(reactor, reactor.Comp.SecondSourceSlot, out var second);
         var formulas = _batches.BuildFormulaSummaries(false)
             .Where(formula => formula.Status == NCPharmaRegulatoryStatus.Experimental)
             .ToArray();
@@ -379,6 +423,8 @@ public sealed partial class NCPharmaReactorSystem : EntitySystem
                 hasSource ? source.Purity : 0f,
                 warnings,
                 notice,
-                formulas));
+                formulas,
+                hasSource ? source.Feedstock : null,
+                hasSecond ? new NCPharmaSourceSummary(second.Units, second.Purity, second.Feedstock) : null));
     }
 }

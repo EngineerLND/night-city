@@ -13,6 +13,7 @@ namespace Content.Shared.Forensics
         public readonly string LastScannedName = string.Empty;
         public readonly TimeSpan PrintCooldown = TimeSpan.Zero;
         public readonly TimeSpan PrintReadyAt = TimeSpan.Zero;
+        public readonly List<string> Findings = new(); // NC
 
         public ForensicScannerBoundUserInterfaceState(
             List<string> fingerprints,
@@ -22,7 +23,8 @@ namespace Content.Shared.Forensics
             List<string> residues,
             string lastScannedName,
             TimeSpan printCooldown,
-            TimeSpan printReadyAt)
+            TimeSpan printReadyAt,
+            List<string>? findings = null) // NC
         {
             Fingerprints = fingerprints;
             Fibers = fibers;
@@ -32,6 +34,7 @@ namespace Content.Shared.Forensics
             LastScannedName = lastScannedName;
             PrintCooldown = printCooldown;
             PrintReadyAt = printReadyAt;
+            Findings = findings ?? new(); // NC
         }
     }
 

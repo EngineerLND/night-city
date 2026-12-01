@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# John "Insider" Doe never shows up in person: players talk to him through this net terminal.
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerInsider
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/insider_terminal.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 0.6
+    color: "#7affd8"
+  - type: NCFixer
+    fixer: NCFixerInsider
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerVlad
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_vlad.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerVlad
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropInsider
+  suffix: NCFixerInsider
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerInsider
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropVlad
+  suffix: NCFixerVlad
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerVlad
+
+# Spawned at a dead drop marker for deliveries that do not end at the fixer; removed after the mission.
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerMissionDeadDrop
+  components:
+  - type: NCFixerDeadDrop
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerTabitha
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_tabitha.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerTabitha
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropTabitha
+  suffix: NCFixerTabitha
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerTabitha
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerFeng
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_feng.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerFeng
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropFeng
+  suffix: NCFixerFeng
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerFeng
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerVance
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_vance.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerVance
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropVance
+  suffix: NCFixerVance
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerVance
+
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerBotha
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/fixer_botha.rsi
+    layers:
+    - state: fixer
+    - state: fixer-unshaded
+      shader: unshaded
+  - type: NCFixer
+    fixer: NCFixerBotha
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropBotha
+  suffix: NCFixerBotha
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerBotha
+
+# Militech field operations console: the field office's list of operations for its staff.
+- type: entity
+  parent: NCFixerBase
+  id: NCFixerMilitechOps
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: comm
+      shader: unshaded
+    - state: generic_keys
+      shader: unshaded
+  - type: PointLight
+    radius: 1.5
+    energy: 0.6
+    color: "#FF1744"
+  - type: NCFixer
+    fixer: NCFixerMilitechOps
+
+- type: entity
+  parent: NCFixerDeadDropBase
+  id: NCFixerDeadDropMilitechOps
+  suffix: NCFixerMilitechOps
+  components:
+  - type: NCFixerDeadDrop
+    fixer: NCFixerMilitechOps

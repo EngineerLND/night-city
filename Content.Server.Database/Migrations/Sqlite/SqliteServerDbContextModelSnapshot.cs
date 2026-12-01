@@ -963,367 +963,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                         });
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCAgentBlock", b =>
-                {
-                    b.Property<int>("OwnerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
-
-                    b.Property<int>("BlockedProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("blocked_profile_id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.HasKey("OwnerProfileId", "BlockedProfileId")
-                        .HasName("PK_nc_agent_block");
-
-                    b.HasIndex("BlockedProfileId");
-
-                    b.ToTable("nc_agent_block", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentCallLog", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_agent_call_log_id");
-
-                    b.Property<DateTime?>("AnsweredAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("answered_at");
-
-                    b.Property<int>("CallerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("caller_profile_id");
-
-                    b.Property<DateTime>("EndedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("ended_at");
-
-                    b.Property<byte>("Outcome")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("outcome");
-
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("started_at");
-
-                    b.Property<int>("TargetProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("target_profile_id");
-
-                    b.Property<DateTime?>("TargetReadAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("target_read_at");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_agent_call_log");
-
-                    b.HasIndex("CallerProfileId");
-
-                    b.HasIndex("EndedAt");
-
-                    b.HasIndex("TargetProfileId", "TargetReadAt");
-
-                    b.ToTable("nc_agent_call_log", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentContact", b =>
-                {
-                    b.Property<int>("OwnerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
-
-                    b.Property<int>("ContactProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("contact_profile_id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.HasKey("OwnerProfileId", "ContactProfileId")
-                        .HasName("PK_nc_agent_contact");
-
-                    b.HasIndex("ContactProfileId");
-
-                    b.ToTable("nc_agent_contact", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentDirectConversationState", b =>
-                {
-                    b.Property<int>("OwnerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
-
-                    b.Property<int>("PeerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("peer_profile_id");
-
-                    b.Property<DateTime?>("ClearedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("cleared_at");
-
-                    b.HasKey("OwnerProfileId", "PeerProfileId")
-                        .HasName("PK_nc_agent_direct_conversation_state");
-
-                    b.HasIndex("PeerProfileId");
-
-                    b.ToTable("nc_agent_direct_conversation_state", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroup", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_agent_group_id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(48)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("name");
-
-                    b.Property<int>("OwnerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_agent_group");
-
-                    b.HasIndex("OwnerProfileId");
-
-                    b.HasIndex("UpdatedAt");
-
-                    b.ToTable("nc_agent_group", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupInvite", b =>
-                {
-                    b.Property<long>("GroupId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("group_id");
-
-                    b.Property<int>("InviteeProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("invitee_profile_id");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("expires_at");
-
-                    b.Property<int>("InviterProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("inviter_profile_id");
-
-                    b.HasKey("GroupId", "InviteeProfileId")
-                        .HasName("PK_nc_agent_group_invite");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("InviteeProfileId");
-
-                    b.HasIndex("InviterProfileId");
-
-                    b.ToTable("nc_agent_group_invite", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupMember", b =>
-                {
-                    b.Property<long>("GroupId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("group_id");
-
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<DateTime?>("ClearedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("cleared_at");
-
-                    b.Property<DateTime>("JoinedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("joined_at");
-
-                    b.Property<DateTime?>("LastReadAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("last_read_at");
-
-                    b.Property<byte>("Role")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("role");
-
-                    b.HasKey("GroupId", "ProfileId")
-                        .HasName("PK_nc_agent_group_member");
-
-                    b.HasIndex("ProfileId")
-                        .HasDatabaseName("IX_nc_agent_group_member_profile_id");
-
-                    b.ToTable("nc_agent_group_member", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupMessage", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_agent_group_message_id");
-
-                    b.Property<string>("Body")
-                        .IsRequired()
-                        .HasMaxLength(1024)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("body");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("expires_at");
-
-                    b.Property<long>("GroupId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("group_id");
-
-                    b.Property<int>("SenderProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("sender_profile_id");
-
-                    b.Property<DateTime>("SentAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("sent_at");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_agent_group_message");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("SenderProfileId");
-
-                    b.HasIndex("GroupId", "SentAt");
-
-                    b.ToTable("nc_agent_group_message", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentMessage", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_agent_message_id");
-
-                    b.Property<string>("Body")
-                        .IsRequired()
-                        .HasMaxLength(1024)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("body");
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("expires_at");
-
-                    b.Property<DateTime?>("ReadAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("read_at");
-
-                    b.Property<int>("RecipientProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("recipient_profile_id");
-
-                    b.Property<int>("SenderProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("sender_profile_id");
-
-                    b.Property<DateTime>("SentAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("sent_at");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_agent_message");
-
-                    b.HasIndex("ExpiresAt");
-
-                    b.HasIndex("RecipientProfileId");
-
-                    b.HasIndex("SenderProfileId", "RecipientProfileId", "SentAt");
-
-                    b.ToTable("nc_agent_message", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentProfile", b =>
-                {
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<string>("Address")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("address");
-
-                    b.Property<string>("Alias")
-                        .HasMaxLength(32)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("alias");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<string>("NormalizedAlias")
-                        .HasMaxLength(32)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("normalized_alias");
-
-                    b.Property<bool>("NotificationSoundEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasDefaultValue(true)
-                        .HasColumnName("notification_sound_enabled");
-
-                    b.Property<bool>("OverlayNotificationsEnabled")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasDefaultValue(true)
-                        .HasColumnName("overlay_notifications_enabled");
-
-                    b.Property<byte>("Presence")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("presence");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("ProfileId")
-                        .HasName("PK_nc_agent_profile");
-
-                    b.HasIndex("Address")
-                        .IsUnique();
-
-                    b.HasIndex("NormalizedAlias")
-                        .IsUnique();
-
-                    b.ToTable("nc_agent_profile", (string)null);
-                });
-
             modelBuilder.Entity("Content.Server.Database.NCAggregateSnapshot", b =>
                 {
                     b.Property<string>("AggregateType")
@@ -1364,167 +1003,120 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasKey("AggregateType", "AggregateId")
                         .HasName("PK_nc_aggregate_snapshot");
 
-                    b.HasIndex("AggregateType", "AggregateVersion", "CreatedAt", "AggregateId");
-
                     b.ToTable("nc_aggregate_snapshot", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCCharacterBankAccount", b =>
+            modelBuilder.Entity("Content.Server.Database.NCBankAccount", b =>
                 {
-                    b.Property<int>("ProfileId")
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
+                        .HasColumnName("nc_bank_account_id");
 
-                    b.Property<string>("AccountNumber")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("account_number");
-
-                    b.Property<int>("Balance")
+                    b.Property<long>("Balance")
                         .HasColumnType("INTEGER")
                         .HasColumnName("balance");
 
-                    b.Property<string>("Pin")
-                        .IsRequired()
-                        .HasMaxLength(8)
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT")
-                        .HasColumnName("pin");
+                        .HasColumnName("created_at");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("ProfileId")
-                        .HasName("PK_nc_character_bank_account");
-
-                    b.HasIndex("AccountNumber")
-                        .IsUnique();
-
-                    b.ToTable("nc_character_bank_account", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCharacterEmployment", b =>
-                {
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<string>("JobPrototypeId")
-                        .IsRequired()
+                    b.Property<string>("DepartmentId")
                         .HasMaxLength(64)
                         .HasColumnType("TEXT")
-                        .HasColumnName("job_prototype_id");
+                        .HasColumnName("department_id");
 
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("started_at");
-
-                    b.Property<byte>("State")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("state");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("ProfileId")
-                        .HasName("PK_nc_character_employment");
-
-                    b.HasIndex("JobPrototypeId");
-
-                    b.ToTable("nc_character_employment", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetComment", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_citinet_comment_id");
-
-                    b.Property<int>("AuthorProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("author_profile_id");
-
-                    b.Property<string>("Body")
+                    b.Property<string>("Number")
                         .IsRequired()
-                        .HasMaxLength(1024)
+                        .HasMaxLength(16)
                         .HasColumnType("TEXT")
-                        .HasColumnName("body");
+                        .HasColumnName("number");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<long>("PostId")
+                    b.Property<int?>("ProfileId")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("post_id");
+                        .HasColumnName("profile_id");
 
                     b.HasKey("Id")
-                        .HasName("PK_nc_citinet_comment");
+                        .HasName("PK_nc_bank_account");
 
-                    b.HasIndex("AuthorProfileId")
-                        .HasDatabaseName("IX_nc_citinet_comment_author_profile_id");
+                    b.HasIndex("DepartmentId")
+                        .IsUnique();
 
-                    b.HasIndex("PostId", "CreatedAt");
+                    b.HasIndex("Number")
+                        .IsUnique();
 
-                    b.ToTable("nc_citinet_comment", (string)null);
+                    b.HasIndex("ProfileId")
+                        .IsUnique();
+
+                    b.ToTable("nc_bank_account", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetPost", b =>
+            modelBuilder.Entity("Content.Server.Database.NCBankFeeRate", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_citinet_post_id");
-
-                    b.Property<int>("AuthorProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("author_profile_id");
-
-                    b.Property<string>("Body")
-                        .IsRequired()
-                        .HasMaxLength(2048)
+                    b.Property<string>("Category")
+                        .HasMaxLength(64)
                         .HasColumnType("TEXT")
-                        .HasColumnName("body");
+                        .HasColumnName("category");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
+                    b.Property<int>("BasisPoints")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("basis_points");
 
-                    b.HasKey("Id")
-                        .HasName("PK_nc_citinet_post");
+                    b.HasKey("Category")
+                        .HasName("PK_nc_bank_fee_rate");
 
-                    b.HasIndex("AuthorProfileId")
-                        .HasDatabaseName("IX_nc_citinet_post_author_profile_id");
-
-                    b.HasIndex("CreatedAt");
-
-                    b.ToTable("nc_citinet_post", (string)null);
+                    b.ToTable("nc_bank_fee_rate", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetReaction", b =>
+            modelBuilder.Entity("Content.Server.Database.NCBankSalary", b =>
                 {
-                    b.Property<long>("PostId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("post_id");
+                    b.Property<string>("DepartmentId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("department_id");
 
+                    b.Property<string>("JobId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("job_id");
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("amount");
+
+                    b.HasKey("DepartmentId", "JobId")
+                        .HasName("PK_nc_bank_salary");
+
+                    b.ToTable("nc_bank_salary", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCCharacterSkillProgress", b =>
+                {
                     b.Property<int>("ProfileId")
                         .HasColumnType("INTEGER")
                         .HasColumnName("profile_id");
 
-                    b.Property<DateTime>("CreatedAt")
+                    b.Property<long>("ActiveTicks")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("active_ticks");
+
+                    b.Property<int?>("LastSurvivedRound")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("last_survived_round");
+
+                    b.Property<string>("LearnedSkills")
+                        .IsRequired()
                         .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
+                        .HasColumnName("learned_skills");
 
-                    b.HasKey("PostId", "ProfileId")
-                        .HasName("PK_nc_citinet_reaction");
+                    b.Property<int>("SurvivedRounds")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("survived_rounds");
 
-                    b.HasIndex("ProfileId")
-                        .HasDatabaseName("IX_nc_citinet_reaction_profile_id");
+                    b.HasKey("ProfileId")
+                        .HasName("PK_nc_character_skill_progress");
 
-                    b.ToTable("nc_citinet_reaction", (string)null);
+                    b.ToTable("nc_character_skill_progress", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCCommandReceipt", b =>
@@ -1595,211 +1187,21 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("nc_command_receipt", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCDungeonExtractedItemRecord", b =>
+            modelBuilder.Entity("Content.Server.Database.NCCyberwarePresetGrant", b =>
                 {
-                    b.Property<Guid>("ItemId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("item_id");
-
-                    b.Property<DateTime>("ExtractedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("extracted_at");
-
-                    b.Property<int?>("ExtractedByProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("extracted_by_profile_id");
-
-                    b.Property<string>("PersistentState")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("persistent_state");
-
-                    b.Property<Guid>("RunId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("run_id");
-
-                    b.HasKey("ItemId")
-                        .HasName("PK_nc_dungeon_extracted_item");
-
-                    b.HasIndex("ExtractedByProfileId");
-
-                    b.HasIndex("RunId");
-
-                    b.ToTable("nc_dungeon_extracted_item", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonObjectiveRecord", b =>
-                {
-                    b.Property<Guid>("RunId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("run_id");
-
-                    b.Property<string>("ObjectiveId")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("objective_id");
-
-                    b.Property<string>("State")
-                        .IsRequired()
-                        .HasMaxLength(1024)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("state");
-
-                    b.HasKey("RunId", "ObjectiveId")
-                        .HasName("PK_nc_dungeon_objective");
-
-                    b.ToTable("nc_dungeon_objective", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonRunParticipant", b =>
-                {
-                    b.Property<Guid>("RunId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("run_id");
-
                     b.Property<int>("ProfileId")
                         .HasColumnType("INTEGER")
                         .HasColumnName("profile_id");
 
-                    b.HasKey("RunId", "ProfileId")
-                        .HasName("PK_nc_dungeon_run_participant");
-
-                    b.HasIndex("ProfileId");
-
-                    b.ToTable("nc_dungeon_run_participant", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonRunRecord", b =>
-                {
-                    b.Property<Guid>("RunId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("run_id");
-
-                    b.Property<DateTime?>("CompletedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("completed_at");
-
-                    b.Property<string>("DefinitionId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("definition_id");
-
-                    b.Property<Guid>("DeploymentId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deployment_id");
-
-                    b.Property<Guid>("DungeonSlotId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("dungeon_slot_id");
-
-                    b.Property<string>("Error")
-                        .HasMaxLength(1024)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("error");
-
-                    b.Property<int>("Result")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("result");
-
-                    b.Property<int>("Seed")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("seed");
-
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("started_at");
-
-                    b.Property<int>("State")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("state");
-
-                    b.Property<string>("TemplateId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("template_id");
-
-                    b.Property<int>("TemplateRevision")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("template_revision");
-
-                    b.Property<int>("Version")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("version");
-
-                    b.HasKey("RunId")
-                        .HasName("PK_nc_dungeon_run");
-
-                    b.HasIndex("DeploymentId")
-                        .IsUnique();
-
-                    b.HasIndex("DungeonSlotId", "State");
-
-                    b.ToTable("nc_dungeon_run", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCEmploymentEvent", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_employment_event_id");
-
-                    b.Property<string>("ActorName")
-                        .IsRequired()
+                    b.Property<string>("PresetId")
                         .HasMaxLength(128)
                         .HasColumnType("TEXT")
-                        .HasColumnName("actor_name");
+                        .HasColumnName("preset_id");
 
-                    b.Property<int?>("ActorProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("actor_profile_id");
+                    b.HasKey("ProfileId", "PresetId")
+                        .HasName("PK_nc_cyberware_preset_grant");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<byte>("EventType")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("event_type");
-
-                    b.Property<string>("NewJobPrototypeId")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("new_job_prototype_id");
-
-                    b.Property<byte>("NewState")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("new_state");
-
-                    b.Property<string>("PreviousJobPrototypeId")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("previous_job_prototype_id");
-
-                    b.Property<byte?>("PreviousState")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("previous_state");
-
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("reason");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_employment_event");
-
-                    b.HasIndex("ProfileId", "CreatedAt");
-
-                    b.ToTable("nc_employment_event", (string)null);
+                    b.ToTable("nc_cyberware_preset_grant", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCEventJournalEntry", b =>
@@ -1875,6 +1277,31 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("nc_event_journal", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.NCFactionStanding", b =>
+                {
+                    b.Property<int>("ProfileId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("profile_id");
+
+                    b.Property<string>("Faction")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT")
+                        .HasColumnName("faction");
+
+                    b.Property<long>("UpdatedTicks")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("updated_ticks");
+
+                    b.Property<int>("Value")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("value");
+
+                    b.HasKey("ProfileId", "Faction")
+                        .HasName("PK_nc_faction_standing");
+
+                    b.ToTable("nc_faction_standing", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.NCMedicalCharacterSnapshot", b =>
                 {
                     b.Property<int>("ProfileId")
@@ -1914,332 +1341,6 @@ namespace Content.Server.Database.Migrations.Sqlite
 
                             t.HasCheckConstraint("CK_nc_medical_snapshot_version", "snapshot_version > 0");
                         });
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaAggregateBlobReference", b =>
-                {
-                    b.Property<string>("AggregateType")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_type");
-
-                    b.Property<string>("AggregateId")
-                        .HasMaxLength(128)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_id");
-
-                    b.Property<long>("AggregateVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("aggregate_version");
-
-                    b.Property<string>("Digest")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("digest");
-
-                    b.HasKey("AggregateType", "AggregateId", "AggregateVersion", "Digest")
-                        .HasName("PK_nc_meta_blob_reference");
-
-                    b.HasIndex("Digest")
-                        .HasDatabaseName("IX_nc_meta_blob_reference_digest");
-
-                    b.ToTable("nc_meta_blob_reference", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaAggregateRevision", b =>
-                {
-                    b.Property<string>("AggregateType")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_type");
-
-                    b.Property<string>("AggregateId")
-                        .HasMaxLength(128)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_id");
-
-                    b.Property<long>("AggregateVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("aggregate_version");
-
-                    b.Property<long>("ActiveWorldTicks")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("active_world_ticks");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<int>("FormatVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("format_version");
-
-                    b.Property<string>("Payload")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("payload");
-
-                    b.Property<int>("ReferencePolicyVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("reference_policy_version");
-
-                    b.Property<Guid>("SessionEpoch")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("session_epoch");
-
-                    b.HasKey("AggregateType", "AggregateId", "AggregateVersion")
-                        .HasName("PK_nc_meta_revision");
-
-                    b.HasIndex("CreatedAt")
-                        .HasDatabaseName("IX_nc_meta_revision_created_at");
-
-                    b.HasIndex("ReferencePolicyVersion", "AggregateType", "AggregateId", "AggregateVersion");
-
-                    b.ToTable("nc_meta_revision", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaBlob", b =>
-                {
-                    b.Property<string>("Digest")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("digest");
-
-                    b.Property<long>("AdmittedUntilUtcTicks")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("admitted_until_utc_ticks");
-
-                    b.Property<int>("ByteCount")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("byte_count");
-
-                    b.Property<byte[]>("Bytes")
-                        .IsRequired()
-                        .HasColumnType("BLOB")
-                        .HasColumnName("bytes");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.HasKey("Digest")
-                        .HasName("PK_nc_meta_blob");
-
-                    b.HasIndex("CreatedAt")
-                        .HasDatabaseName("IX_nc_meta_blob_created_at");
-
-                    b.ToTable("nc_meta_blob", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaBlobMaintenance", b =>
-                {
-                    b.Property<byte>("Id")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_meta_blob_maintenance_id");
-
-                    b.Property<string>("AggregateIdCursor")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_id_cursor");
-
-                    b.Property<string>("AggregateTypeCursor")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("aggregate_type_cursor");
-
-                    b.Property<bool>("AggregatesComplete")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("aggregates_complete");
-
-                    b.Property<int>("PolicyVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("policy_version");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_meta_blob_maintenance");
-
-                    b.ToTable("nc_meta_blob_maintenance", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaBlobStorage", b =>
-                {
-                    b.Property<byte>("Id")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_meta_blob_storage_id");
-
-                    b.Property<long>("AllocatedBytes")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("allocated_bytes");
-
-                    b.Property<long>("AllocatedCount")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("allocated_count");
-
-                    b.Property<bool>("BackfillComplete")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("backfill_complete");
-
-                    b.Property<string>("BackfillCursor")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("backfill_cursor");
-
-                    b.Property<double>("ByteTokens")
-                        .HasColumnType("REAL")
-                        .HasColumnName("byte_tokens");
-
-                    b.Property<double>("CountTokens")
-                        .HasColumnType("REAL")
-                        .HasColumnName("count_tokens");
-
-                    b.Property<long>("RefilledAtUtcTicks")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("refilled_at_utc_ticks");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_meta_blob_storage");
-
-                    b.ToTable("nc_meta_blob_storage", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = (byte)1,
-                            AllocatedBytes = 0L,
-                            AllocatedCount = 0L,
-                            BackfillComplete = false,
-                            BackfillCursor = "",
-                            ByteTokens = 0.0,
-                            CountTokens = 0.0,
-                            RefilledAtUtcTicks = 0L
-                        });
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaCheckpointBlobBackfill", b =>
-                {
-                    b.Property<Guid>("SnapshotId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("snapshot_id");
-
-                    b.Property<bool>("Complete")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("complete");
-
-                    b.Property<string>("DigestCursor")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("digest_cursor");
-
-                    b.Property<int>("NextChunk")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("next_chunk");
-
-                    b.Property<int>("PolicyVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("policy_version");
-
-                    b.HasKey("SnapshotId")
-                        .HasName("PK_nc_meta_checkpoint_blob_backfill");
-
-                    b.ToTable("nc_meta_checkpoint_blob_backfill", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaCheckpointBlobReference", b =>
-                {
-                    b.Property<Guid>("SnapshotId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("snapshot_id");
-
-                    b.Property<string>("Digest")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("digest");
-
-                    b.HasKey("SnapshotId", "Digest")
-                        .HasName("PK_nc_meta_checkpoint_blob_reference");
-
-                    b.HasIndex("Digest")
-                        .HasDatabaseName("IX_nc_meta_checkpoint_blob_reference_digest");
-
-                    b.ToTable("nc_meta_checkpoint_blob_reference", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCOrganizationBankAccount", b =>
-                {
-                    b.Property<string>("OrganizationPrototypeId")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("organization_prototype_id");
-
-                    b.Property<int>("Balance")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("balance");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("OrganizationPrototypeId")
-                        .HasName("PK_nc_organization_bank_account");
-
-                    b.ToTable("nc_organization_bank_account", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCOrganizationBankTransaction", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("nc_organization_bank_transaction_id");
-
-                    b.Property<string>("ActorName")
-                        .IsRequired()
-                        .HasMaxLength(128)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("actor_name");
-
-                    b.Property<int?>("ActorProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("actor_profile_id");
-
-                    b.Property<int>("Amount")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("amount");
-
-                    b.Property<int>("BalanceAfter")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("balance_after");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<string>("OrganizationPrototypeId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("organization_prototype_id");
-
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("reason");
-
-                    b.Property<byte>("Type")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("type");
-
-                    b.HasKey("Id")
-                        .HasName("PK_nc_organization_bank_transaction");
-
-                    b.HasIndex("OrganizationPrototypeId", "CreatedAt");
-
-                    b.ToTable("nc_organization_bank_transaction", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCOutboxMessage", b =>
@@ -2718,258 +1819,49 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("nc_police_warrant", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCPropertyAccessGrant", b =>
+            modelBuilder.Entity("Content.Server.Database.NCProperty", b =>
                 {
-                    b.Property<Guid>("GrantId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("grant_id");
-
-                    b.Property<int>("AccessRevision")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("access_revision");
-
-                    b.Property<DateTime>("IssuedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("issued_at");
-
-                    b.Property<int>("Permissions")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("permissions");
-
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<Guid>("PropertyId")
+                    b.Property<string>("PropertyId")
+                        .HasMaxLength(64)
                         .HasColumnType("TEXT")
                         .HasColumnName("property_id");
 
-                    b.Property<DateTime?>("RevokedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("revoked_at");
-
-                    b.Property<DateTime?>("ValidUntil")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("valid_until");
-
-                    b.HasKey("GrantId")
-                        .HasName("PK_nc_property_access_grant");
-
-                    b.HasIndex("ProfileId");
-
-                    b.HasIndex("PropertyId", "ProfileId", "RevokedAt");
-
-                    b.ToTable("nc_property_access_grant", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyEvent", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<bool>("IsHome")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("nc_property_event_id");
+                        .HasColumnName("is_home");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
-
-                    b.Property<byte>("EventType")
+                    b.Property<int>("KeyVersion")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("event_type");
+                        .HasColumnName("key_version");
 
-                    b.Property<Guid>("PropertyId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("property_id");
-
-                    b.Property<string>("Reason")
-                        .IsRequired()
-                        .HasMaxLength(512)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("reason");
-
-                    b.Property<int?>("SubjectProfileId")
+                    b.Property<long>("PaidUntil")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("subject_profile_id");
+                        .HasColumnName("paid_until");
 
-                    b.HasKey("Id")
-                        .HasName("PK_nc_property_event");
-
-                    b.HasIndex("PropertyId", "CreatedAt");
-
-                    b.ToTable("nc_property_event", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyRecord", b =>
-                {
-                    b.Property<Guid>("PropertyId")
-                        .ValueGeneratedOnAdd()
+                    b.Property<string>("ResaleBuyer")
+                        .HasMaxLength(32)
                         .HasColumnType("TEXT")
-                        .HasColumnName("property_id");
+                        .HasColumnName("resale_buyer");
 
-                    b.Property<string>("AccessPolicyId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("access_policy_id");
-
-                    b.Property<int>("AccessRevision")
+                    b.Property<long?>("ResalePrice")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("access_revision");
+                        .HasColumnName("resale_price");
 
-                    b.Property<DateTime?>("AcquiredAt")
+                    b.Property<string>("ResaleSeller")
+                        .HasMaxLength(32)
                         .HasColumnType("TEXT")
-                        .HasColumnName("acquired_at");
+                        .HasColumnName("resale_seller");
 
-                    b.Property<Guid?>("ActiveDeploymentId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("active_deployment_id");
-
-                    b.Property<Guid>("BuildingId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("building_id");
-
-                    b.Property<string>("CurrentTemplateId")
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("current_template_id");
-
-                    b.Property<int?>("CurrentTemplateRevision")
+                    b.Property<int?>("TenantProfileId")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("current_template_revision");
-
-                    b.Property<string>("InteriorState")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("interior_state");
-
-                    b.Property<DateTime?>("NextRentDueAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("next_rent_due_at");
-
-                    b.Property<int?>("OwnerProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
-
-                    b.Property<int>("PurchasePrice")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("purchase_price");
-
-                    b.Property<string>("RentPolicyId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("rent_policy_id");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("status");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.Property<int>("Version")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("version");
+                        .HasColumnName("tenant_profile_id");
 
                     b.HasKey("PropertyId")
-                        .HasName("PK_nc_property_record");
+                        .HasName("PK_nc_property");
 
-                    b.HasIndex("OwnerProfileId");
+                    b.HasIndex("TenantProfileId");
 
-                    b.HasIndex("Status", "BuildingId");
-
-                    b.ToTable("nc_property_record", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyRoom", b =>
-                {
-                    b.Property<Guid>("PropertyId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("property_id");
-
-                    b.Property<Guid>("RoomId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("room_id");
-
-                    b.HasKey("PropertyId", "RoomId")
-                        .HasName("PK_nc_property_room");
-
-                    b.ToTable("nc_property_room", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertySnapshot", b =>
-                {
-                    b.Property<Guid>("PropertyId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("property_id");
-
-                    b.Property<int>("EntityCount")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("entity_count");
-
-                    b.Property<int>("FormatVersion")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("format_version");
-
-                    b.Property<string>("Payload")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("payload");
-
-                    b.Property<int>("ResidentEntityCount")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("resident_entity_count");
-
-                    b.Property<string>("TemplateId")
-                        .IsRequired()
-                        .HasMaxLength(64)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("template_id");
-
-                    b.Property<int>("TemplateRevision")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("template_revision");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("PropertyId")
-                        .HasName("PK_nc_property_snapshot");
-
-                    b.ToTable("nc_property_snapshot", (string)null);
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyTenant", b =>
-                {
-                    b.Property<Guid>("PropertyId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("property_id");
-
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("profile_id");
-
-                    b.Property<DateTime?>("RevokedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("revoked_at");
-
-                    b.Property<DateTime>("StartedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("started_at");
-
-                    b.Property<DateTime?>("ValidUntil")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("valid_until");
-
-                    b.HasKey("PropertyId", "ProfileId")
-                        .HasName("PK_nc_property_tenant");
-
-                    b.HasIndex("ProfileId");
-
-                    b.ToTable("nc_property_tenant", (string)null);
+                    b.ToTable("nc_property", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCRoundSnapshot", b =>
@@ -3101,79 +1993,59 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("nc_round_snapshot_section", (string)null);
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCZoneDeploymentJournal", b =>
+            modelBuilder.Entity("Content.Server.Database.NCStoryState", b =>
                 {
-                    b.Property<Guid>("DeploymentId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("deployment_id");
-
-                    b.Property<int>("BaseZ")
+                    b.Property<int>("ProfileId")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("base_z");
+                        .HasColumnName("profile_id");
 
-                    b.Property<string>("BaselineState")
+                    b.Property<string>("Payload")
                         .IsRequired()
                         .HasColumnType("TEXT")
-                        .HasColumnName("baseline_state");
+                        .HasColumnName("payload");
 
-                    b.Property<DateTime?>("CompletedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("completed_at");
+                    b.HasKey("ProfileId")
+                        .HasName("PK_nc_story_state");
 
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("created_at");
+                    b.ToTable("nc_story_state", (string)null);
+                });
 
-                    b.Property<Guid?>("DungeonRunId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("dungeon_run_id");
-
-                    b.Property<string>("Error")
-                        .HasMaxLength(1024)
-                        .HasColumnType("TEXT")
-                        .HasColumnName("error");
-
-                    b.Property<int>("ExpectedZoneVersion")
+            modelBuilder.Entity("Content.Server.Database.NCStreetReputation", b =>
+                {
+                    b.Property<int>("ProfileId")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("expected_zone_version");
+                        .HasColumnName("profile_id");
 
-                    b.Property<int?>("OwnerProfileId")
+                    b.Property<int>("Value")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("owner_profile_id");
+                        .HasColumnName("value");
 
-                    b.Property<int>("Purpose")
+                    b.HasKey("ProfileId")
+                        .HasName("PK_nc_street_reputation");
+
+                    b.ToTable("nc_street_reputation", (string)null);
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCTraumaSubscription", b =>
+                {
+                    b.Property<int>("ProfileId")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("purpose");
+                        .HasColumnName("profile_id");
 
-                    b.Property<int>("State")
+                    b.Property<long>("PaidUntil")
                         .HasColumnType("INTEGER")
-                        .HasColumnName("state");
+                        .HasColumnName("paid_until");
 
-                    b.Property<Guid>("TargetZoneId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("target_zone_id");
-
-                    b.Property<string>("TemplateId")
+                    b.Property<string>("PlanId")
                         .IsRequired()
                         .HasMaxLength(64)
                         .HasColumnType("TEXT")
-                        .HasColumnName("template_id");
+                        .HasColumnName("plan_id");
 
-                    b.Property<int>("TemplateRevision")
-                        .HasColumnType("INTEGER")
-                        .HasColumnName("template_revision");
+                    b.HasKey("ProfileId")
+                        .HasName("PK_nc_trauma_subscription");
 
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("updated_at");
-
-                    b.HasKey("DeploymentId")
-                        .HasName("PK_nc_zone_deployment_journal");
-
-                    b.HasIndex("TargetZoneId", "State");
-
-                    b.ToTable("nc_zone_deployment_journal", (string)null);
+                    b.ToTable("nc_trauma_subscription", (string)null);
                 });
 
             modelBuilder.Entity("Content.Server.Database.PlayTime", b =>
@@ -3340,10 +2212,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Property<byte[]>("Markings")
                         .HasColumnType("jsonb")
                         .HasColumnName("markings");
-
-                    b.Property<string>("NCDepartmentPreference")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("ncdepartment_preference");
 
                     b.Property<byte[]>("OrganMarkings")
                         .HasColumnType("jsonb")
@@ -4117,342 +2985,45 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Profile");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCAgentBlock", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Blocked")
-                        .WithMany()
-                        .HasForeignKey("BlockedProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_block_blocked_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_block_owner_profile_id");
-
-                    b.Navigation("Blocked");
-
-                    b.Navigation("Owner");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentCallLog", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Caller")
-                        .WithMany()
-                        .HasForeignKey("CallerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_call_log_caller_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Target")
-                        .WithMany()
-                        .HasForeignKey("TargetProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_call_log_target_profile_id");
-
-                    b.Navigation("Caller");
-
-                    b.Navigation("Target");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentContact", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Contact")
-                        .WithMany()
-                        .HasForeignKey("ContactProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_contact_contact_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Owner")
-                        .WithMany("Contacts")
-                        .HasForeignKey("OwnerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_contact_owner_profile_id");
-
-                    b.Navigation("Contact");
-
-                    b.Navigation("Owner");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentDirectConversationState", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_direct_state_owner_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Peer")
-                        .WithMany()
-                        .HasForeignKey("PeerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_direct_state_peer_profile_id");
-
-                    b.Navigation("Owner");
-
-                    b.Navigation("Peer");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroup", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_owner_profile_id");
-
-                    b.Navigation("Owner");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupInvite", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentGroup", "Group")
-                        .WithMany()
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_invite_group_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Invitee")
-                        .WithMany()
-                        .HasForeignKey("InviteeProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_invite_invitee_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Inviter")
-                        .WithMany()
-                        .HasForeignKey("InviterProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_invite_inviter_profile_id");
-
-                    b.Navigation("Group");
-
-                    b.Navigation("Invitee");
-
-                    b.Navigation("Inviter");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupMember", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentGroup", "Group")
-                        .WithMany("Members")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_member_group_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Profile")
-                        .WithMany()
-                        .HasForeignKey("ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_member_profile_id");
-
-                    b.Navigation("Group");
-
-                    b.Navigation("Profile");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroupMessage", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentGroup", "Group")
-                        .WithMany("Messages")
-                        .HasForeignKey("GroupId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_message_group_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Sender")
-                        .WithMany()
-                        .HasForeignKey("SenderProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_group_message_sender_profile_id");
-
-                    b.Navigation("Group");
-
-                    b.Navigation("Sender");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentMessage", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Recipient")
-                        .WithMany()
-                        .HasForeignKey("RecipientProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_message_recipient_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Sender")
-                        .WithMany()
-                        .HasForeignKey("SenderProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_message_sender_profile_id");
-
-                    b.Navigation("Recipient");
-
-                    b.Navigation("Sender");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentProfile", b =>
-                {
-                    b.HasOne("Content.Server.Database.Profile", "Profile")
-                        .WithOne()
-                        .HasForeignKey("Content.Server.Database.NCAgentProfile", "ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_agent_profile_profile_profile_id");
-
-                    b.Navigation("Profile");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCharacterBankAccount", b =>
+            modelBuilder.Entity("Content.Server.Database.NCBankAccount", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", null)
                         .WithOne()
-                        .HasForeignKey("Content.Server.Database.NCCharacterBankAccount", "ProfileId")
+                        .HasForeignKey("Content.Server.Database.NCBankAccount", "ProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_character_bank_account_profile_profile_id");
+                        .HasConstraintName("FK_nc_bank_account_profile_profile_id");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCCharacterEmployment", b =>
+            modelBuilder.Entity("Content.Server.Database.NCCharacterSkillProgress", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", "Profile")
-                        .WithOne("NCEmployment")
-                        .HasForeignKey("Content.Server.Database.NCCharacterEmployment", "ProfileId")
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.NCCharacterSkillProgress", "ProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_nc_character_employment_profile_profile_id");
+                        .HasConstraintName("FK_nc_character_skill_progress_profile_profile_id");
 
                     b.Navigation("Profile");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetComment", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Author")
-                        .WithMany()
-                        .HasForeignKey("AuthorProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_citinet_comment_author_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCCitiNetPost", "Post")
-                        .WithMany("Comments")
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_citinet_comment_post_id");
-
-                    b.Navigation("Author");
-
-                    b.Navigation("Post");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetPost", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Author")
-                        .WithMany()
-                        .HasForeignKey("AuthorProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_citinet_post_author_profile_id");
-
-                    b.Navigation("Author");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetReaction", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCCitiNetPost", "Post")
-                        .WithMany("Reactions")
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_citinet_reaction_post_id");
-
-                    b.HasOne("Content.Server.Database.NCAgentProfile", "Profile")
-                        .WithMany()
-                        .HasForeignKey("ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_citinet_reaction_profile_id");
-
-                    b.Navigation("Post");
-
-                    b.Navigation("Profile");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonExtractedItemRecord", b =>
-                {
-                    b.HasOne("Content.Server.Database.Profile", null)
-                        .WithMany()
-                        .HasForeignKey("ExtractedByProfileId")
-                        .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("FK_nc_dungeon_extracted_item_profile_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCDungeonRunRecord", "Run")
-                        .WithMany("ExtractedItems")
-                        .HasForeignKey("RunId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_dungeon_extracted_item_nc_dungeon_run_run_temp_id");
-
-                    b.Navigation("Run");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonObjectiveRecord", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCDungeonRunRecord", "Run")
-                        .WithMany("Objectives")
-                        .HasForeignKey("RunId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_dungeon_objective_nc_dungeon_run_run_temp_id1");
-
-                    b.Navigation("Run");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonRunParticipant", b =>
+            modelBuilder.Entity("Content.Server.Database.NCCyberwarePresetGrant", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", null)
                         .WithMany()
                         .HasForeignKey("ProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_nc_dungeon_run_participant_profile_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCDungeonRunRecord", "Run")
-                        .WithMany("Participants")
-                        .HasForeignKey("RunId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_dungeon_run_participant_nc_dungeon_run_run_temp_id2");
-
-                    b.Navigation("Run");
+                        .HasConstraintName("FK_nc_cyberware_preset_grant_profile_profile_id");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCEmploymentEvent", b =>
+            modelBuilder.Entity("Content.Server.Database.NCFactionStanding", b =>
                 {
-                    b.HasOne("Content.Server.Database.NCCharacterEmployment", "Employment")
-                        .WithMany("Events")
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithMany()
                         .HasForeignKey("ProfileId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
-                        .HasConstraintName("FK_nc_employment_event_nc_character_employment_employment_profile_id");
-
-                    b.Navigation("Employment");
+                        .HasConstraintName("FK_nc_faction_standing_profile_profile_id");
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCMedicalCharacterSnapshot", b =>
@@ -4465,62 +3036,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasConstraintName("FK_nc_medical_character_snapshot_profile_profile_id");
 
                     b.Navigation("Profile");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaAggregateBlobReference", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCMetaBlob", null)
-                        .WithMany()
-                        .HasForeignKey("Digest")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_meta_blob_reference_nc_meta_blob_digest");
-
-                    b.HasOne("Content.Server.Database.NCMetaAggregateRevision", null)
-                        .WithMany()
-                        .HasForeignKey("AggregateType", "AggregateId", "AggregateVersion")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_meta_blob_reference_nc_meta_revision_aggregate_type_aggregate_id_aggregate_version");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaCheckpointBlobBackfill", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCRoundSnapshot", null)
-                        .WithMany()
-                        .HasForeignKey("SnapshotId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_meta_checkpoint_blob_backfill_nc_round_snapshot_ncround_snapshot_snapshot_id");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCMetaCheckpointBlobReference", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCMetaBlob", null)
-                        .WithMany()
-                        .HasForeignKey("Digest")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_meta_checkpoint_blob_reference_nc_meta_blob_digest");
-
-                    b.HasOne("Content.Server.Database.NCRoundSnapshot", null)
-                        .WithMany()
-                        .HasForeignKey("SnapshotId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_meta_checkpoint_blob_reference_nc_round_snapshot_snapshot_id");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCOrganizationBankTransaction", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCOrganizationBankAccount", "Organization")
-                        .WithMany("Transactions")
-                        .HasForeignKey("OrganizationPrototypeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_organization_bank_transaction_nc_organization_bank_account_organization_prototype_id1");
-
-                    b.Navigation("Organization");
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCOutboxMessage", b =>
@@ -4602,85 +3117,13 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Case");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCPropertyAccessGrant", b =>
+            modelBuilder.Entity("Content.Server.Database.NCProperty", b =>
                 {
                     b.HasOne("Content.Server.Database.Profile", null)
                         .WithMany()
-                        .HasForeignKey("ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_access_grant_profile_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCPropertyRecord", "Property")
-                        .WithMany("AccessGrants")
-                        .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_access_grant_nc_property_record_property_temp_id");
-
-                    b.Navigation("Property");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyEvent", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCPropertyRecord", "Property")
-                        .WithMany("Events")
-                        .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_event_nc_property_record_property_temp_id1");
-
-                    b.Navigation("Property");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyRecord", b =>
-                {
-                    b.HasOne("Content.Server.Database.Profile", null)
-                        .WithMany()
-                        .HasForeignKey("OwnerProfileId")
+                        .HasForeignKey("TenantProfileId")
                         .OnDelete(DeleteBehavior.SetNull)
-                        .HasConstraintName("FK_nc_property_record_profile_profile_id");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyRoom", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCPropertyRecord", "Property")
-                        .WithMany("Rooms")
-                        .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_room_nc_property_record_property_id");
-
-                    b.Navigation("Property");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertySnapshot", b =>
-                {
-                    b.HasOne("Content.Server.Database.NCPropertyRecord", null)
-                        .WithOne()
-                        .HasForeignKey("Content.Server.Database.NCPropertySnapshot", "PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_snapshot_nc_property_record_ncproperty_record_property_id");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyTenant", b =>
-                {
-                    b.HasOne("Content.Server.Database.Profile", null)
-                        .WithMany()
-                        .HasForeignKey("ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_tenant_profile_profile_id");
-
-                    b.HasOne("Content.Server.Database.NCPropertyRecord", "Property")
-                        .WithMany("Tenants")
-                        .HasForeignKey("PropertyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("FK_nc_property_tenant_nc_property_record_property_id");
-
-                    b.Navigation("Property");
+                        .HasConstraintName("FK_nc_property_profile_tenant_profile_id");
                 });
 
             modelBuilder.Entity("Content.Server.Database.NCRoundSnapshotSection", b =>
@@ -4691,6 +3134,36 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_nc_round_snapshot_section_nc_round_snapshot_snapshot_id");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCStoryState", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.NCStoryState", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_nc_story_state_profile_profile_id");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCStreetReputation", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.NCStreetReputation", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_nc_street_reputation_profile_profile_id");
+                });
+
+            modelBuilder.Entity("Content.Server.Database.NCTraumaSubscription", b =>
+                {
+                    b.HasOne("Content.Server.Database.Profile", null)
+                        .WithOne()
+                        .HasForeignKey("Content.Server.Database.NCTraumaSubscription", "ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_nc_trauma_subscription_profile_profile_id");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Player", b =>
@@ -4903,44 +3376,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Options");
                 });
 
-            modelBuilder.Entity("Content.Server.Database.NCAgentGroup", b =>
-                {
-                    b.Navigation("Members");
-
-                    b.Navigation("Messages");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCAgentProfile", b =>
-                {
-                    b.Navigation("Contacts");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCharacterEmployment", b =>
-                {
-                    b.Navigation("Events");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCCitiNetPost", b =>
-                {
-                    b.Navigation("Comments");
-
-                    b.Navigation("Reactions");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCDungeonRunRecord", b =>
-                {
-                    b.Navigation("ExtractedItems");
-
-                    b.Navigation("Objectives");
-
-                    b.Navigation("Participants");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCOrganizationBankAccount", b =>
-                {
-                    b.Navigation("Transactions");
-                });
-
             modelBuilder.Entity("Content.Server.Database.NCPoliceCase", b =>
                 {
                     b.Navigation("Entries");
@@ -4958,17 +3393,6 @@ namespace Content.Server.Database.Migrations.Sqlite
             modelBuilder.Entity("Content.Server.Database.NCPoliceRecord", b =>
                 {
                     b.Navigation("Events");
-                });
-
-            modelBuilder.Entity("Content.Server.Database.NCPropertyRecord", b =>
-                {
-                    b.Navigation("AccessGrants");
-
-                    b.Navigation("Events");
-
-                    b.Navigation("Rooms");
-
-                    b.Navigation("Tenants");
                 });
 
             modelBuilder.Entity("Content.Server.Database.Player", b =>
@@ -5018,8 +3442,6 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.Navigation("Jobs");
 
                     b.Navigation("Loadouts");
-
-                    b.Navigation("NCEmployment");
 
                     b.Navigation("Traits");
                 });

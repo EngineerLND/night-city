@@ -4,7 +4,7 @@
   description: job-description-passenger
   playTimeTracker: JobPassenger
   startingGear: PassengerGear
-  icon: "JobIconPassenger"
+  icon: NCJobIconPassenger # NC
   supervisors: job-supervisors-everyone
   access:
   - NCGeneral # NC
@@ -12,8 +12,8 @@
 - type: startingGear
   id: PassengerGear
   equipment:
-    id: PassengerPDA
-    # NC: Residents start without a radio headset.
+    id: NCResidentPDA # NC
+    ears: ClothingHeadsetGrey # NC: the city's common channel
   #storage:
     #back:
     #- Stuff

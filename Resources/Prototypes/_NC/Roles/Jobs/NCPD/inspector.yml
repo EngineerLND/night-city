@@ -9,8 +9,6 @@
   playTimeTracker: NCJobNCPDInspector
   supervisors: nc-job-supervisors-ncpd-lieutenants
   weight: 80
-  salary: 200
-  setPreference: false
   startingGear: NCPDInspectorGear
   icon: JobIconNCPDInspector
   accessGroups: [ NCPDBasic ]
@@ -26,6 +24,7 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesForensic
     id: NCPDInspectorPDA
+    ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterVestDetective
     neck: NCPDBadgeSilverGold
@@ -35,6 +34,11 @@
     - ForensicScanner
     - WantedListCartridge
     - LogProbeCartridge
+    - NCBoxEvidenceBags
+    - NCGpsTrackerPolice
+    - NCGpsTrackerPolice
+    - NCGpsReceiver
+    - NCBugSweeper
     belt:
     - Handcuffs
     - Handcuffs

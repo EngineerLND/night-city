@@ -9,21 +9,19 @@
   playTimeTracker: NCJobMilitechQuartermaster
   supervisors: nc-job-supervisors-militech-command
   weight: 45
-  salary: 300
-  setPreference: false
   startingGear: MilitechQuartermasterGear
   icon: JobIconMilitechQuartermaster
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Armory ]
+  access: [ Militech_Armory, Militech_General ]
 
 - type: startingGear
   id: MilitechQuartermasterGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackCargo
-    shoes: ClothingShoesBootsWork
-    head: ClothingHeadHatMilitechCap
+    jumpsuit: NCMilitechOfficewear
+    back: NCMilitechBackpack
+    shoes: NCMilitechBoots
     id: MilitechQuartermasterPDA
+    ears: ClothingHeadsetEngineering
     belt: BoxFolderClipboardThreePapers
     pocket1: AppraisalTool
     outerClothing: ClothingOuterWinterQM

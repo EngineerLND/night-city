@@ -1,0 +1,499 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# A Call at Two: an NCPD story inspired by a CD PROJEKT RED short story, retold in our own words with our own
+# names. It is the precinct's tutorial: each chapter puts one police tool to work on a real case. Lu Vega, the
+# player's informant and Mateo Reyes's girlfriend, dies in a "Valentinos shootout" in the Old Combat Zone. The
+# casings lead to the NCPD's own logistics depot, which has been selling MaxTac combat processors through a
+# Sixth Street middleman; the shootout was a cleanup, and Detective Brian Mercer is the one keeping it closed.
+# Only NCPD staff take it (Olivia and Brian work for the NCPD), and its missions have weight 0.
+
+# ---------- Encounters ----------
+
+- type: ncFixerEncounter
+  id: NCPDCaseShopCrew
+  warnings: [ nc-gang-valentinos-warning-1, nc-gang-valentinos-warning-2 ]
+  alarms: [ nc-gang-valentinos-alarm-1, nc-gang-valentinos-alarm-2 ]
+  entries:
+  - mob: NCMobHumanGangValentinosGanger
+    min: 2
+    max: 2
+  - mob: NCMobHumanGangValentinosEnforcer
+    min: 0
+    max: 1
+
+- type: ncFixerEncounter
+  id: NCPDCaseHideoutGuards
+  warnings: [ nc-gang-valentinos-warning-1, nc-gang-valentinos-warning-2 ]
+  alarms: [ nc-gang-valentinos-alarm-1, nc-gang-valentinos-alarm-2 ]
+  entries:
+  - mob: NCMobHumanGangValentinosEnforcer
+    min: 2
+    max: 2
+
+# Sixth Street muscle sent to clean up after Quill: they shoot first.
+- type: ncFixerEncounter
+  id: NCPDCaseAmbush
+  extraPerLevel: 1
+  aggressive: true
+  entries:
+  - mob: NCMobHumanSixthStreetVeteran
+    min: 1
+    max: 1
+  - mob: NCMobHumanSixthStreetGuard
+    min: 2
+    max: 3
+
+# ---------- Conversations ----------
+
+# Kade Marlowe on the studio floor: scared, vain, and the last one to see Lu working.
+- type: ncConversation
+  id: NCConvCaseActor
+  goal: 3
+  failAt: -2
+  start: door
+  won: nc-conv-case-actor-won
+  lost: nc-conv-case-actor-lost
+  nodes:
+  - id: door
+    line: nc-conv-case-actor-door
+    options:
+    - text: nc-conv-case-actor-badge
+      chance: 0.6
+      success: nc-conv-case-actor-badge-ok
+      failure: nc-conv-case-actor-badge-bad
+      next: night
+    - text: nc-conv-case-actor-fan
+      chance: 0.5
+      success: nc-conv-case-actor-fan-ok
+      failure: nc-conv-case-actor-fan-bad
+      next: night
+    - text: nc-conv-case-actor-lu
+      chance: 0.7
+      success: nc-conv-case-actor-lu-ok
+      failure: nc-conv-case-actor-lu-bad
+      next: night
+    - text: nc-conv-case-actor-threat
+      chance: 0.3
+      penalty: 2
+      success: nc-conv-case-actor-threat-ok
+      failure: nc-conv-case-actor-threat-bad
+      next: night
+  - id: night
+    line: nc-conv-case-actor-night
+    options:
+    - text: nc-conv-case-actor-where
+      chance: 0.6
+      success: nc-conv-case-actor-where-ok
+      failure: nc-conv-case-actor-where-bad
+    - text: nc-conv-case-actor-who
+      chance: 0.5
+      success: nc-conv-case-actor-who-ok
+      failure: nc-conv-case-actor-who-bad
+    - text: nc-conv-case-actor-boots
+      chance: 0.4
+      rapport: 2
+      success: nc-conv-case-actor-boots-ok
+      failure: nc-conv-case-actor-boots-bad
+    - text: nc-conv-case-actor-pay
+      cost: 200
+      success: nc-conv-case-actor-pay-ok
+
+# Mateo in his hideout: the player lies to Brian for him, but first has to get him out of the city alive.
+- type: ncConversation
+  id: NCConvCaseMateo
+  goal: 3
+  failAt: -2
+  lostEffect: Hostile
+  start: gun
+  won: nc-conv-case-mateo-won
+  lost: nc-conv-case-mateo-lost
+  nodes:
+  - id: gun
+    line: nc-conv-case-mateo-gun
+    options:
+    - text: nc-conv-case-mateo-lu
+      chance: 0.7
+      success: nc-conv-case-mateo-lu-ok
+      failure: nc-conv-case-mateo-lu-bad
+      next: truth
+    - text: nc-conv-case-mateo-badge
+      chance: 0.3
+      penalty: 2
+      success: nc-conv-case-mateo-badge-ok
+      failure: nc-conv-case-mateo-badge-bad
+      next: truth
+    - text: nc-conv-case-mateo-hands
+      chance: 0.5
+      success: nc-conv-case-mateo-hands-ok
+      failure: nc-conv-case-mateo-hands-bad
+      next: truth
+  - id: truth
+    line: nc-conv-case-mateo-truth
+    options:
+    - text: nc-conv-case-mateo-depot
+      chance: 0.6
+      success: nc-conv-case-mateo-depot-ok
+      failure: nc-conv-case-mateo-depot-bad
+    - text: nc-conv-case-mateo-leave
+      chance: 0.5
+      success: nc-conv-case-mateo-leave-ok
+      failure: nc-conv-case-mateo-leave-bad
+    - text: nc-conv-case-mateo-revenge
+      chance: 0.4
+      rapport: 2
+      success: nc-conv-case-mateo-revenge-ok
+      failure: nc-conv-case-mateo-revenge-bad
+    - text: nc-conv-case-mateo-money
+      cost: 500
+      success: nc-conv-case-mateo-money-ok
+
+# ---------- Missions ----------
+
+# 1. The call: shots fired somewhere in the Old Combat Zone. Find the scene inside the search area.
+- type: ncFixerMission
+  id: NCPDCaseCall
+  fixer: NCFixerOlivia
+  tier: NCMissionTierLow
+  kind: Recon
+  name: nc-case-mission-call
+  description: nc-case-mission-call-desc
+  weight: 0
+  owner: NCPDCaseScene
+  reconPoints: 1
+  searchRadius: 18
+  reward: 200
+  reputationGain: 1
+  reputationLoss: 1
+  timeLimit: 1200
+
+# 2. The scene: read every clue with the scanner and bag the casings and the wafer for the evidence locker.
+- type: ncFixerMission
+  id: NCPDCaseScene
+  fixer: NCFixerOlivia
+  tier: NCMissionTierLow
+  kind: Investigation
+  name: nc-case-mission-scene
+  description: nc-case-mission-scene-desc
+  weight: 0
+  owner: NCPDCaseScene
+  dropFixer: NCFixerBrian
+  props:
+  - spawn: NCCaseBodyLu
+  - spawn: NCCaseCasing
+    count: 3
+  - spawn: NCCaseBraindanceWafer
+  reward: 300
+  reputationGain: 2
+  reputationLoss: 1
+  timeLimit: 1800
+
+# 3. The body: the coroner's report and a second look at Lu. Brian wants the file closed.
+- type: ncFixerMission
+  id: NCPDCaseMorgue
+  fixer: NCFixerBrian
+  tier: NCMissionTierLow
+  kind: Investigation
+  name: nc-case-mission-morgue
+  description: nc-case-mission-morgue-desc
+  weight: 0
+  owner: NCPDCaseMorgue
+  props:
+  - spawn: NCCaseBodyLuMorgue
+  - spawn: NCCaseCoronerTablet
+  reward: 300
+  reputationGain: 2
+  reputationLoss: 1
+  timeLimit: 1800
+
+# 4. The database: the serial off the casings belongs to the NCPD's own depot. Read what the depot kept.
+- type: ncFixerMission
+  id: NCPDCaseDepot
+  fixer: NCFixerOlivia
+  tier: NCMissionTierModerate
+  kind: Investigation
+  name: nc-case-mission-depot
+  description: nc-case-mission-depot-desc
+  weight: 0
+  owner: NCPDCaseDepot
+  props:
+  - spawn: NCCaseDepotTerminal
+  - spawn: NCCaseEmptyRifleCrate
+  reward: 400
+  reputationGain: 2
+  reputationLoss: 2
+  timeLimit: 1800
+
+# 5. The witness: talk Kade Marlowe round at the studio.
+- type: ncFixerMission
+  id: NCPDCaseWitness
+  fixer: NCFixerOlivia
+  tier: NCMissionTierModerate
+  kind: Talk
+  name: nc-case-mission-witness
+  description: nc-case-mission-witness-desc
+  weight: 0
+  owner: NCPDCaseStudio
+  item: NCMobCaseActor
+  conversation: NCConvCaseActor
+  reward: 400
+  reputationGain: 2
+  reputationLoss: 2
+  timeLimit: 1800
+
+# 6. The shop: search Benny Ruiz's place (ram or picks for the doors), and seize the processors.
+- type: ncFixerMission
+  id: NCPDCaseShop
+  fixer: NCFixerOlivia
+  tier: NCMissionTierHigh
+  kind: Retrieval
+  name: nc-case-mission-shop
+  description: nc-case-mission-shop-desc
+  weight: 0
+  owner: NCPDCaseShop
+  item: NCCaseProcessorCrate
+  encounter: NCPDCaseShopCrew
+  dropFixer: NCFixerBrian
+  reward: 700
+  reputationGain: 3
+  reputationLoss: 2
+  timeLimit: 2400
+
+# 7. The tail: Benny's runner goes to warn the jefe. Get a tracker on him and keep your distance.
+- type: ncFixerMission
+  id: NCPDCaseTail
+  fixer: NCFixerOlivia
+  tier: NCMissionTierModerate
+  kind: Tail
+  name: nc-case-mission-tail
+  description: nc-case-mission-tail-desc
+  weight: 0
+  owner: NCPDCaseStreets
+  tailDestination: NCPDCaseHideout
+  item: NCMobCaseCourier
+  reconPoints: 3
+  searchRadius: 10
+  reward: 500
+  reputationGain: 3
+  reputationLoss: 2
+  timeLimit: 2400
+
+# 8. The netrunner: Quill pulled the depot's ledgers for Mateo and paid for it. Get his deck's data out.
+- type: ncFixerMission
+  id: NCPDCaseNetrunner
+  fixer: NCFixerOlivia
+  tier: NCMissionTierHigh
+  kind: Retrieval
+  name: nc-case-mission-netrunner
+  description: nc-case-mission-netrunner-desc
+  weight: 0
+  owner: NCPDCaseNetrunner
+  terminal: NCCaseQuillDeck
+  item: NCMissionDataShard
+  encounter: NCPDCaseAmbush
+  dropFixer: NCFixerOlivia
+  props:
+  - spawn: NCCaseBodyQuill
+  reward: 900
+  reputationGain: 4
+  reputationLoss: 3
+  timeLimit: 2400
+
+# 9a. Take Brian's deal: wipe the depot's records server.
+- type: ncFixerMission
+  id: NCPDCaseCoverUp
+  fixer: NCFixerBrian
+  tier: NCMissionTierModerate
+  kind: Sabotage
+  name: nc-case-mission-cover-up
+  description: nc-case-mission-cover-up-desc
+  weight: 0
+  owner: NCPDCaseDepot
+  item: NCCaseDepotServer
+  reward: 3000
+  reputationGain: 2
+  reputationLoss: 2
+  timeLimit: 1800
+
+# 9b. Refuse him: carry Olivia's dossier to an Internal Affairs drop.
+- type: ncFixerMission
+  id: NCPDCaseInternalAffairs
+  fixer: NCFixerOlivia
+  tier: NCMissionTierModerate
+  kind: Delivery
+  name: nc-case-mission-internal-affairs
+  description: nc-case-mission-internal-affairs-desc
+  weight: 0
+  owner: NCPDCaseInternalAffairs
+  item: NCCaseDossier
+  itemFromFixer: true
+  dropAtMarker: true
+  reward: 800
+  reputationGain: 4
+  reputationLoss: 2
+  timeLimit: 1800
+
+# 9c. Lie for Mateo: tell Brian the jefe is dead, and get the real one out of the city before he finds out.
+- type: ncFixerMission
+  id: NCPDCaseMateo
+  fixer: NCFixerBrian
+  tier: NCMissionTierHigh
+  kind: Talk
+  name: nc-case-mission-mateo
+  description: nc-case-mission-mateo-desc
+  weight: 0
+  owner: NCPDCaseHideout
+  item: NCMobCaseMateo
+  conversation: NCConvCaseMateo
+  encounter: NCPDCaseHideoutGuards
+  reward: 1500
+  reputationGain: 5
+  reputationLoss: 3
+  timeLimit: 1800
+
+# ---------- The story ----------
+
+- type: ncStoryline
+  id: NCStoryNCPDTwoAm
+  name: nc-story-case-name
+  description: nc-story-case-desc
+  chapters:
+  - id: call
+    title: nc-story-case-chapter-call
+    options:
+    - mission: NCPDCaseCall
+      next: scene
+      retryDelay: 120
+      scene:
+      - text: nc-case-scene-call-1
+      - text: nc-case-scene-call-2
+      - speaker: Player
+        text: nc-case-scene-call-3
+      - text: nc-case-scene-call-4
+  - id: scene
+    title: nc-story-case-chapter-scene
+    start: Call
+    options:
+    - mission: NCPDCaseScene
+      next: morgue
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-scene-1
+      - text: nc-case-scene-scene-2
+      - speaker: Narrator
+        text: nc-case-scene-scene-3
+  - id: morgue
+    title: nc-story-case-chapter-morgue
+    delay: 300
+    options:
+    - mission: NCPDCaseMorgue
+      next: depot
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-morgue-1
+      - text: nc-case-scene-morgue-2
+      - speaker: Player
+        text: nc-case-scene-morgue-3
+      - text: nc-case-scene-morgue-4
+  - id: depot
+    title: nc-story-case-chapter-depot
+    delay: 300
+    options:
+    - mission: NCPDCaseDepot
+      next: witness
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-depot-1
+      - text: nc-case-scene-depot-2
+      - text: nc-case-scene-depot-3
+      - speaker: Player
+        text: nc-case-scene-depot-4
+      - text: nc-case-scene-depot-5
+  - id: witness
+    title: nc-story-case-chapter-witness
+    start: Call
+    delay: 300
+    options:
+    - mission: NCPDCaseWitness
+      next: shop
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-witness-1
+      - text: nc-case-scene-witness-2
+  - id: shop
+    title: nc-story-case-chapter-shop
+    start: Call
+    delay: 300
+    options:
+    - mission: NCPDCaseShop
+      next: tail
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-shop-1
+      - text: nc-case-scene-shop-2
+      - speaker: Narrator
+        text: nc-case-scene-shop-3
+  - id: tail
+    title: nc-story-case-chapter-tail
+    start: Call
+    delay: 300
+    options:
+    - mission: NCPDCaseTail
+      next: netrunner
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-tail-1
+      - text: nc-case-scene-tail-2
+      - speaker: Narrator
+        text: nc-case-scene-tail-3
+  - id: netrunner
+    title: nc-story-case-chapter-netrunner
+    start: Call
+    delay: 300
+    options:
+    - mission: NCPDCaseNetrunner
+      next: diner
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-netrunner-1
+      - text: nc-case-scene-netrunner-2
+      - text: nc-case-scene-netrunner-3
+  - id: diner
+    title: nc-story-case-chapter-diner
+    delay: 300
+    options:
+    - mission: NCPDCaseCoverUp
+      choice: nc-story-case-choice-cover-up
+      setFlags: [ ncpd-case-covered ]
+      ending: nc-story-case-ending-cover-up
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-diner-1
+      - text: nc-case-scene-diner-2
+      - text: nc-case-scene-diner-3
+      - text: nc-case-scene-diner-4
+      - speaker: Player
+        text: nc-case-scene-diner-5
+      - text: nc-case-scene-cover-up-1
+    - mission: NCPDCaseInternalAffairs
+      choice: nc-story-case-choice-internal-affairs
+      setFlags: [ ncpd-case-reported ]
+      ending: nc-story-case-ending-internal-affairs
+      retryDelay: 300
+      scene:
+      - text: nc-case-scene-internal-affairs-1
+      - text: nc-case-scene-internal-affairs-2
+      - speaker: Player
+        text: nc-case-scene-internal-affairs-3
+      - text: nc-case-scene-internal-affairs-4
+    - mission: NCPDCaseMateo
+      choice: nc-story-case-choice-mateo
+      setFlags: [ ncpd-case-mateo-saved ]
+      ending: nc-story-case-ending-mateo
+      onFail: End
+      failText: nc-story-case-ending-mateo-failed
+      failFlags: [ ncpd-case-mateo-lost ]
+      scene:
+      - speaker: Narrator
+        text: nc-case-scene-mateo-1

@@ -86,6 +86,14 @@ public sealed partial class NCWoundRecord
     [DataField]
     public TimeSpan LocalRemaining;
 
+    /// <summary>Share of the external bleeding the body's own clot has stopped, from 0 to 1.</summary>
+    [DataField]
+    public float Clot;
+
+    /// <summary>Share of the internal bleeding the body's own clot has stopped, from 0 to 1.</summary>
+    [DataField]
+    public float InternalClot;
+
     [DataField]
     public float Pain;
 
@@ -137,6 +145,12 @@ public sealed partial class NCWoundRecord
 
     [DataField]
     public Guid? ExitWoundId;
+
+    /// <summary>
+    /// True for the exit half of a through-and-through pair; presentation draws it larger and darker.
+    /// </summary>
+    [DataField]
+    public bool IsExitWound;
 
     [DataField]
     public Guid ForensicResolutionId;

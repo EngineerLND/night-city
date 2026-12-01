@@ -9,6 +9,7 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.Players.RateLimiting;
 using Content.Server._NC.Medical.Cyberware;
 using Content.Server._NC.Medical.Cyberware.Internal;
+using Content.Server._NC.Medical.Emergency;
 using Content.Server._NC.Medical.Pharmacology;
 using Content.Server._NC.Medical.Systemic;
 using Content.Server._NC.Medical.Diagnostics.Scanner;
@@ -70,6 +71,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
     [Dependency] private Content.Server._NC.Medical.Humanity.NCHumanitySystem _humanity = default!;
     [Dependency] private NCSystemicSystem _systemic = default!;
     [Dependency] private NCBodyScannerConsoleSystem _bodyScanner = default!;
+    [Dependency] private NCEmergencyCareInteractionSystem _emergencyInteraction = default!;
 
     private readonly Dictionary<NCDiagnosticTier, ProtoId<NCDiagnosticCapabilityPrototype>> _unassisted = [];
 
@@ -600,7 +602,10 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
                 : null,
             Has(disclosures, NCDiagnosticDisclosure.InternalBleeding)
                 ? Quantize(internalBleed, policy.BleedRateQuantum, 1000f)
-                : null);
+                : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.HeartRate) : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.SystolicPressure) : null,
+            hasManual && circulation != null ? (int) MathF.Round(circulation.DiastolicPressure) : null);
     }
 
     /// <summary>
@@ -821,7 +826,8 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
                 hasForeignBody && wound.EmbeddedObjectId != null,
                 wound.VisualX,
                 wound.VisualY,
-                wound.VisualDirection));
+                wound.VisualDirection,
+                wound.IsExitWound));
 
             if (hasForeignBody && wound.EmbeddedObjectId != null)
                 warnings.Add(NCDiagnosticWarning.ForeignBody);
@@ -947,8 +953,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
                         (profile.RequiresPower ? (module.CrisisBlocksActiveModes ? 0f : module.CrisisEfficiency) : 1f) * 100f) : null,
                 SkeletalSurgeryCompleted: module.SkeletalSurgeryCompleted,
                 SkeletalLoadTestPassed: module.SkeletalLoadTestPassed,
-                Medical: BuildMedicalImplant(moduleUid),
-                Quality: _cyberware.GetAssemblyQuality(moduleUid)));
+                Medical: BuildMedicalImplant(moduleUid)));
             disclosedEntities.Add(moduleUid);
         }
 
@@ -974,7 +979,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
         if (!TryComp<NCMedicalImplantComponent>(uid, out var medical)) return null;
         var state = medical.State;
         return new(medical.Injector, _cyberware.MedicalControllerReady(uid), state.Cartridge.Volume.Float(),
-            NCMedicalImplantMath.MeteredDose(state.Dose, _cyberware.MedicalPartQuality(uid, "NCMedicalPumpSlot").MeasurementStep), state.IntervalSeconds, state.Limit, state.Delivered, state.CooldownSeconds, state.Automatic);
+            NCMedicalImplantMath.MeteredDose(state.Dose, NCMedicalImplantMath.MeasurementStep), state.IntervalSeconds, state.Limit, state.Delivered, state.CooldownSeconds, state.Automatic);
     }
 
     private List<NCMedicalCyberwarePartSummary>? BuildCyberwareParts(EntityUid module)
@@ -987,17 +992,15 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
         {
             EntProtoId? prototype = null;
             var condition = NCDiagnosticBand.Critical;
-            ProtoId<NCCyberwareQualityPrototype>? quality = null;
             ProtoId<NCCyberwareFirmwarePrototype>? firmware = null;
             if (container.ContainedEntity is { } uid && HasComp<NCCyberwarePartComponent>(uid))
             {
                 prototype = MetaData(uid).EntityPrototype?.ID;
-                quality = _prototypes.Index(Comp<NCCyberwarePartComponent>(uid).Profile).Quality;
                 if (TryComp<NCMedicalControllerComponent>(uid, out var controller)) firmware = controller.Firmware;
                 if (TryComp<NCOrganIntegrityComponent>(uid, out var integrity))
                     condition = ToFunctionBand(SafeRatio(integrity.CurrentIntegrity, integrity.MaxIntegrity));
             }
-            parts.Add(new NCMedicalCyberwarePartSummary(slot, prototype, condition, quality, firmware, assembly.OptionalSlots.Contains(slot)));
+            parts.Add(new NCMedicalCyberwarePartSummary(slot, prototype, condition, firmware, assembly.OptionalSlots.Contains(slot)));
         }
         return parts;
     }
@@ -1374,6 +1377,7 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
         ref GetVerbsEvent<AlternativeVerb> args)
     {
         _medicalImplants.AddPatientVerbs(entity, ref args);
+        _emergencyInteraction.AddPatientVerbs(entity, ref args);
         if (!args.CanAccess || !TryComp<ActorComponent>(args.User, out var actor))
             return;
 
@@ -1382,20 +1386,13 @@ public sealed partial class NCDiagnosticsSystem : EntitySystem
         var session = actor.PlayerSession;
         var verbs = args.Verbs;
 
-        if (user == patient)
-        {
-            AddDiagnosticVerb(
-                "nc-medical-diagnostics-self-assessment-verb",
-                NCDiagnosticTier.SelfSensations,
-                3);
-        }
-
+        // Visual disclosure already includes subjective symptoms; one entry covers self inspection.
         AddDiagnosticVerb(
             "nc-medical-diagnostics-visual-examination-verb",
             NCDiagnosticTier.Visual,
             1);
 
-        if (args.CanInteract)
+        if (args.CanInteract && user != patient)
         {
             AddDiagnosticVerb(
                 "nc-medical-diagnostics-manual-examination-verb",

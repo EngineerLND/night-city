@@ -22,19 +22,16 @@ public sealed partial class NCOpticModuleComponent : Component
 [RegisterComponent]
 public sealed partial class NCCyberEyeComponent : Component
 {
-    [DataField] public bool Right;
     [DataField] public float MaximumZoom = 2;
     public NCOpticMode RequestedMode;
     public NCOpticMode ActiveMode;
     public bool AntiFlash;
     public bool AugmentedReality;
     public TimeSpan NextSample;
-    public TimeSpan CommandLease;
-    public float RuntimeLoad;
     public EntityUid? Body;
 }
 
-/// <summary>Removable META computer. Its durable device identity derives from the part identity.</summary>
+/// <summary>Removable optic controller board; a cybereye needs one installed to switch modes.</summary>
 [RegisterComponent]
 public sealed partial class NCOpticControllerComponent : Component
 {
@@ -72,7 +69,6 @@ public sealed class NCOpticViewEvent : EntityEventArgs
     public NetEntity Viewer;
     public MapId Map;
     public NCOpticMode Mode;
-    public float Quality = 1;
     public float Zoom = 1;
     public NCOpticContact[] Contacts = [];
     public string Telemetry = string.Empty;

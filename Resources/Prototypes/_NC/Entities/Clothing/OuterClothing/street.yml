@@ -1,0 +1,837 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# The Night City street collection: outerwear in the genre's fashion lines (street flash, gang colours, nomad,
+# corporate, neo-military, high fashion, techwear). Neon trim is a separate unshaded layer that can be switched off.
+- type: entity
+  abstract: true
+  parent: ClothingOuterStorageBase
+  id: NCClothingOuterStreetBase
+  components:
+  - type: Clothing
+
+- type: entity
+  abstract: true
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNeonBase
+  components:
+  - type: Appearance
+  - type: ItemToggle
+    activated: true
+    predictable: false
+    verbToggleOn: nc-street-clothing-lights-on
+    verbToggleOff: nc-street-clothing-lights-off
+  - type: ToggleableVisuals
+    spriteLayer: light
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-light
+        shader: unshaded
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.4
+    energy: 0.7
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetNeonBomber
+  name: neon bomber
+  description: A padded nylon bomber with glowing piping along the collar, sleeves and hem.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/neon_bomber.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/neon_bomber.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetChromeRacer
+  name: chrome racer jacket
+  description: A glossy racing jacket in mirrored silver panels with a cyan stripe across the chest.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/chrome_racer.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/chrome_racer.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 160
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetTrackJacketLime
+  name: lime track jacket
+  description: A lightweight track jacket with three stripes down each sleeve.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/track_jacket_lime.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/track_jacket_lime.rsi
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetGlowHoodie
+  name: glow hoodie
+  description: A heavy hoodie with luminous drawstrings and a reactive print on the back.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/glow_hoodie.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/glow_hoodie.rsi
+  - type: PointLight
+    color: "#B04DFF"
+  - type: StaticPrice
+    price: 90
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCroppedVinyl
+  name: cropped vinyl jacket
+  description: A short, shiny vinyl jacket that ends above the waist. Hot pink, no apologies.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/cropped_vinyl.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/cropped_vinyl.rsi
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetPufferOrange
+  name: orange puffer jacket
+  description: A bulky quilted puffer in safety orange. Warm, loud and hard to miss in a crowd.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/puffer_orange.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/puffer_orange.rsi
+  - type: StaticPrice
+    price: 115
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetWindbreakerStripes
+  name: striped windbreaker
+  description: A thin windbreaker with diagonal pink stripes and a contrast yoke.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/windbreaker_stripes.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/windbreaker_stripes.rsi
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetReflectiveShell
+  name: reflective shell
+  description: A grey shell crossed with reflective tape, popular with couriers and night cyclists.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/reflective_shell.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/reflective_shell.rsi
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetHoloVarsity
+  name: holo varsity jacket
+  description: A varsity jacket with leather sleeves and a holographic letter on the back.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/holo_varsity.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/holo_varsity.rsi
+  - type: PointLight
+    color: "#FFB02E"
+  - type: StaticPrice
+    price: 140
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetMeshShirtJacket
+  name: mesh overshirt
+  description: A see-through mesh overshirt with neon seams. Club wear, mostly.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/mesh_shirt_jacket.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/mesh_shirt_jacket.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 70
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetTigerSouvenir
+  name: tiger souvenir jacket
+  description: A satin souvenir jacket embroidered with a tiger, in the colours of the Japantown crews.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/tiger_souvenir.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/tiger_souvenir.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 150
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetValentinoSilk
+  name: gold-trim leather jacket
+  description: A fitted leather jacket with gold trim and a saint's medal on the back.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/valentino_silk.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/valentino_silk.rsi
+  - type: StaticPrice
+    price: 170
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetMaelstromVest
+  name: chromed biker vest
+  description: A sleeveless leather vest bristling with bolts and a red optic sigil.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/maelstrom_vest.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/maelstrom_vest.rsi
+  - type: PointLight
+    color: "#FF3B3B"
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetClownPatchwork
+  name: patchwork clown coat
+  description: A loud patchwork coat stitched from mismatched fabric. Someone thinks it is funny.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/clown_patchwork.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/clown_patchwork.rsi
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetVampyreFrock
+  name: velvet frock coat
+  description: A long velvet frock coat with a high collar, worn by those who prefer the night.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/vampyre_frock.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/vampyre_frock.rsi
+  - type: PointLight
+    color: "#FF3B3B"
+  - type: StaticPrice
+    price: 190
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetScavRags
+  name: scavenger rag jacket
+  description: A jacket of rags, tape and tarp, patched together from whatever was lying around.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/scav_rags.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/scav_rags.rsi
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetDenimCut
+  name: cut-off denim vest
+  description: A faded denim vest with the sleeves ripped off and gang patches sewn on.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/denim_cut.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/denim_cut.rsi
+  - type: StaticPrice
+    price: 45
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetAnimalRubber
+  name: rubberised muscle jacket
+  description: A tight, short-sleeved rubber jacket that shows off chrome and muscle alike.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/animal_rubber.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/animal_rubber.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNomadDuster
+  name: nomad duster
+  description: A long leather duster with a fur collar, made for dust storms on the open road.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_duster.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_duster.rsi
+  - type: StaticPrice
+    price: 180
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNomadCanvas
+  name: canvas road jacket
+  description: A waxed canvas jacket with leather patches on the elbows and shoulders.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_canvas.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_canvas.rsi
+  - type: StaticPrice
+    price: 95
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNomadPoncho
+  name: desert poncho coat
+  description: A sand-coloured poncho coat with a hood against the sun and grit.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_poncho.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_poncho.rsi
+  - type: StaticPrice
+    price: 85
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNomadFlannel
+  name: lined flannel jacket
+  description: A heavy red plaid flannel jacket with a sheepskin collar.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_flannel.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_flannel.rsi
+  - type: StaticPrice
+    price: 65
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetNomadLeatherBrown
+  name: road leather jacket
+  description: A battered brown leather jacket with a belted waist and a clan sigil on the back.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_leather_brown.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/nomad_leather_brown.rsi
+  - type: StaticPrice
+    price: 130
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoOvercoat
+  name: corporate overcoat
+  description: A long double-breasted overcoat in charcoal wool with a crimson lining.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_overcoat.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_overcoat.rsi
+  - type: StaticPrice
+    price: 260
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoTrenchWhite
+  name: white executive trench
+  description: A pristine white trench coat. Nobody who wears one has ever cleaned it themselves.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_trench_white.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_trench_white.rsi
+  - type: StaticPrice
+    price: 300
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetCorpoBlazer
+  name: slim blazer
+  description: A slim navy blazer with a holographic lapel pin.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_blazer.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_blazer.rsi
+  - type: PointLight
+    color: "#3B8BFF"
+  - type: StaticPrice
+    price: 170
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetCorpoHighcollar
+  name: high-collar coat
+  description: A severe black coat with a tall collar and hidden fastening.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_highcollar.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_highcollar.rsi
+  - type: PointLight
+    color: "#E8F4FF"
+  - type: StaticPrice
+    price: 240
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoCamel
+  name: camel overcoat
+  description: A warm camel-hair overcoat, the uniform of people who own buildings.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_camel.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_camel.rsi
+  - type: StaticPrice
+    price: 225
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoSecurity
+  name: security windcheater
+  description: A dark windcheater with a reflective band and an embroidered corporate badge.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_security.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_security.rsi
+  - type: StaticPrice
+    price: 100
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoTealSuit
+  name: teal suit jacket
+  description: A sharp teal suit jacket with black lapels for the evening crowd.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_teal_suit.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_teal_suit.rsi
+  - type: StaticPrice
+    price: 190
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetCorpoPufferBlack
+  name: executive puffer
+  description: A sleek matte-black down jacket with a subtle logo on the chest.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_puffer_black.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/corpo_puffer_black.rsi
+  - type: StaticPrice
+    price: 210
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetFieldJacketWood
+  name: woodland field jacket
+  description: A surplus field jacket in woodland camouflage with four pockets.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/field_jacket_wood.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/field_jacket_wood.rsi
+  - type: StaticPrice
+    price: 90
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetFieldJacketUrban
+  name: urban camo jacket
+  description: A field jacket in grey urban camouflage, popular with private security.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/field_jacket_urban.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/field_jacket_urban.rsi
+  - type: StaticPrice
+    price: 95
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetFlightJacket
+  name: flight jacket
+  description: A sage nylon flight jacket with an orange lining and a utility sleeve pocket.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/flight_jacket.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/flight_jacket.rsi
+  - type: StaticPrice
+    price: 105
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetTacticalCoat
+  name: tactical longcoat
+  description: A long coat with a webbing harness and plenty of loops for gear.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/tactical_coat.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/tactical_coat.rsi
+  - type: PointLight
+    color: "#FFB02E"
+  - type: StaticPrice
+    price: 210
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetDigitalParka
+  name: digital camo parka
+  description: A hooded parka in blue digital camouflage.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/digital_parka.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/digital_parka.rsi
+  - type: StaticPrice
+    price: 120
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetDesertSmock
+  name: desert smock
+  description: A pullover smock in desert camouflage with a padded yoke.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/desert_smock.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/desert_smock.rsi
+  - type: StaticPrice
+    price: 85
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetOfficerGreatcoat
+  name: officer greatcoat
+  description: A heavy olive greatcoat with brass buttons and shoulder boards.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/officer_greatcoat.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/officer_greatcoat.rsi
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetAsymCoatRed
+  name: asymmetric red coat
+  description: A sculpted red coat cut on a bias, closed by one diagonal zip.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/asym_coat_red.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/asym_coat_red.rsi
+  - type: PointLight
+    color: "#E8F4FF"
+  - type: StaticPrice
+    price: 280
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetLatexJacketViolet
+  name: violet latex jacket
+  description: A skin-tight violet latex jacket with a glowing seam down each sleeve.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/latex_jacket_violet.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/latex_jacket_violet.rsi
+  - type: PointLight
+    color: "#B04DFF"
+  - type: StaticPrice
+    price: 165
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetKimonoCoat
+  name: neo-kimono coat
+  description: A wrap coat inspired by the kimono, belted with a wide obi.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/kimono_coat.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/kimono_coat.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 235
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetGoldCapeCoat
+  name: gold cape coat
+  description: A metallic gold coat with a short cape over the shoulders.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/gold_cape_coat.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/gold_cape_coat.rsi
+  - type: StaticPrice
+    price: 295
+
+- type: entity
+  parent: NCClothingOuterStreetBase
+  id: NCClothingOuterStreetWhiteFurCoat
+  name: white faux-fur coat
+  description: A long white faux-fur coat. Real fur went extinct along with most animals.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/white_fur_coat.rsi
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/white_fur_coat.rsi
+  - type: StaticPrice
+    price: 270
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetPrismJacket
+  name: prism jacket
+  description: A jacket of angular panels that shift from cyan to pink under the lights.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/prism_jacket.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/prism_jacket.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 180
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetNetrunnerHoodie
+  name: netrunner hoodie
+  description: A black hoodie with cooling mesh and a cyan line down the zip.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/netrunner_hoodie.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/netrunner_hoodie.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 110
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetTechwearShell
+  name: techwear shell
+  description: A waterproof shell with taped seams, sleeve zips and a chest harness.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/techwear_shell.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/techwear_shell.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 190
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetTechwearCloak
+  name: techwear cloak
+  description: A long hooded cloak with articulated sleeves and a glowing hem.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/techwear_cloak.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/techwear_cloak.rsi
+  - type: PointLight
+    color: "#2DE2E6"
+  - type: StaticPrice
+    price: 225
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetDataJacket
+  name: data-line jacket
+  description: A jacket printed with circuit traces that pulse with light.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/data_jacket.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/data_jacket.rsi
+  - type: PointLight
+    color: "#7CFF4F"
+  - type: StaticPrice
+    price: 145
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetCoolingVest
+  name: cooling vest
+  description: A padded vest with coolant tubes for runners who stay jacked in for hours.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/cooling_vest.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/cooling_vest.rsi
+  - type: PointLight
+    color: "#3B8BFF"
+  - type: StaticPrice
+    price: 125
+
+- type: entity
+  parent: NCClothingOuterStreetNeonBase
+  id: NCClothingOuterStreetMonoJacketWhite
+  name: white mono jacket
+  description: A minimalist white jacket with hidden pockets and a single glowing seam.
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/OuterClothing/Street/mono_jacket_white.rsi
+    layers:
+    - state: icon
+    - state: icon-light
+      shader: unshaded
+      map: [ "light" ]
+  - type: Clothing
+    sprite: _NC/Clothing/OuterClothing/Street/mono_jacket_white.rsi
+  - type: PointLight
+    color: "#FF2F9A"
+  - type: StaticPrice
+    price: 155

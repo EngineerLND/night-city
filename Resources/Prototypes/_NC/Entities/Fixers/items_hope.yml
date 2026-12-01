@@ -1,0 +1,156 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Props of the Hope Reborn jobs: evidence, keys, loot and Ripper's escape hatch.
+
+- type: entity
+  parent: BaseItem
+  id: NCRipperLaptop
+  name: Ripper's laptop
+  description: A battered laptop with a Maelstrom sticker. Notes on his "experiments", and every deal he cut with Rocklin behind Maelstrom's back.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/ripper_laptop.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+  - type: NCMissionBonus
+    kind: Deliver
+    reward: 1000
+    flag: hope-ripper-evidence
+    message: nc-hope-bonus-laptop
+
+- type: entity
+  parent: BaseItem
+  id: NCRipperCageKey
+  name: cage key
+  description: A big rusty key on a little bone skull. It fits the cage in Ripper's workshop.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/cage_key.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: NCMissionHotZoneTechCrate
+  id: NCLootRipperSalvage
+  name: skimmed salvage
+  description: Hot Zone tech Ripper kept back from Maelstrom to sell to Rocklin. A carryall's worth.
+  components:
+  - type: NCMissionLoot
+
+- type: entity
+  parent: NCMissionHotZoneTechCrate
+  id: NCLootRocklinPartsBin
+  name: labelled parts bin
+  description: A bin of reverse-engineered pre-war parts from Rocklin's shelves. Tidy labels, no dust.
+  components:
+  - type: NCMissionLoot
+
+- type: entity
+  parent: BaseItem
+  id: NCLootPreWarConsole
+  name: pre-war console
+  description: A beige computer from before the war, still working. Collectors pay real money for these.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/prewar_console.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Large
+  - type: StaticPrice
+    price: 0
+  - type: NCMissionLoot
+
+- type: entity
+  parent: BaseItem
+  id: NCLootNaniteIncubator
+  name: nanite incubator
+  description: An armoured cylinder full of red swarm. The thing that fed the fog in Ripper's blood. Worth a fortune to the right buyer.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/nanite_incubator.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 0
+  - type: NCMissionLoot
+
+- type: entity
+  id: NCRipperEscapeHatch
+  name: escape hatch
+  description: A floor hatch with an aerial lift below, and a charge wired to it with plenty of tape. Ripper's way out, and a way to take everyone with him.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/escape_hatch.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: hatch
+    - state: hatch-unshaded
+      shader: unshaded
+  - type: NCSelfDestruct
+    radius: 16
+    rubble: NCHazardRubble
+    alarmSound:
+      path: /Audio/Effects/sparks2.ogg
+    blastSound:
+      path: /Audio/Effects/break_stone.ogg
+    damage:
+      types:
+        Blunt: 150
+
+# The wall section the Diggers cut through in a break-in; it comes down when the breach is done.
+- type: entity
+  id: NCHeistBreachWall
+  name: reinforced wall panel
+  description: A corporate-grade wall panel. Somebody on the other side is cutting a door into it.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _NC/Structures/Hazards/breach_wall.rsi
+    drawdepth: Walls
+    layers:
+    - state: wall
+    - state: cutting
+      shader: unshaded
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Occluder

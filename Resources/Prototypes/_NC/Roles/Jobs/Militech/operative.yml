@@ -9,23 +9,24 @@
   playTimeTracker: NCJobMilitechOperative
   supervisors: nc-job-supervisors-militech-command
   weight: 70
-  salary: 300
-  setPreference: false
   startingGear: MilitechOperativeGear
   icon: JobIconMilitechOperative
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Operative, Militech_Armory ]
+  access: [ Militech_Operative, Militech_Armory, Militech_General ]
 
 - type: startingGear
   id: MilitechOperativeGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackSecurity
-    shoes: ClothingShoesBootsJack
+    jumpsuit: NCMilitechStandardJumpsuit
+    back: NCMilitechBackpack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesGlassesSecurity
     id: MilitechOperativePDA
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    gloves: NCMilitechCombatGloves
+    head: NCMilitechStandardHelmet
+    ears: ClothingHeadsetEngineering
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
   storage:
     belt:
     - Handcuffs

@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Tabs of the shop windows. A shop shows the tabs of the categories it sells, lowest priority first.
+
+# ---- clothing
+- type: ncShopCategory
+  id: NCShopCatOuterwear
+  name: nc-shop-category-outerwear
+  priority: 0
+
+- type: ncShopCategory
+  id: NCShopCatTops
+  name: nc-shop-category-tops
+  priority: 1
+
+- type: ncShopCategory
+  id: NCShopCatPants
+  name: nc-shop-category-pants
+  priority: 2
+
+- type: ncShopCategory
+  id: NCShopCatShoes
+  name: nc-shop-category-shoes
+  priority: 3
+
+- type: ncShopCategory
+  id: NCShopCatHeadwear
+  name: nc-shop-category-headwear
+  priority: 4
+
+- type: ncShopCategory
+  id: NCShopCatGloves
+  name: nc-shop-category-gloves
+  priority: 5
+
+- type: ncShopCategory
+  id: NCShopCatAccessories
+  name: nc-shop-category-accessories
+  priority: 6
+
+# ---- furniture
+- type: ncShopCategory
+  id: NCShopCatBeds
+  name: nc-shop-category-beds
+  priority: 10
+
+- type: ncShopCategory
+  id: NCShopCatSeating
+  name: nc-shop-category-seating
+  priority: 11
+
+- type: ncShopCategory
+  id: NCShopCatTables
+  name: nc-shop-category-tables
+  priority: 12
+
+- type: ncShopCategory
+  id: NCShopCatStorage
+  name: nc-shop-category-storage
+  priority: 13
+
+- type: ncShopCategory
+  id: NCShopCatAppliances
+  name: nc-shop-category-appliances
+  priority: 14
+
+- type: ncShopCategory
+  id: NCShopCatDecor
+  name: nc-shop-category-decor
+  priority: 15
+
+# ---- food and drink
+- type: ncShopCategory
+  id: NCShopCatMeals
+  name: nc-shop-category-meals
+  priority: 20
+
+- type: ncShopCategory
+  id: NCShopCatProduce
+  name: nc-shop-category-produce
+  priority: 21
+
+- type: ncShopCategory
+  id: NCShopCatSnacks
+  name: nc-shop-category-snacks
+  priority: 22
+
+- type: ncShopCategory
+  id: NCShopCatDrinks
+  name: nc-shop-category-drinks
+  priority: 23
+
+- type: ncShopCategory
+  id: NCShopCatAlcohol
+  name: nc-shop-category-alcohol
+  priority: 24
+
+- type: ncShopCategory
+  id: NCShopCatHotDrinks
+  name: nc-shop-category-hot-drinks
+  priority: 25
+
+- type: ncShopCategory
+  id: NCShopCatTobacco
+  name: nc-shop-category-tobacco
+  priority: 26
+
+# ---- tools and materials
+- type: ncShopCategory
+  id: NCShopCatHandTools
+  name: nc-shop-category-hand-tools
+  priority: 30
+
+- type: ncShopCategory
+  id: NCShopCatKits
+  name: nc-shop-category-kits
+  priority: 31
+
+- type: ncShopCategory
+  id: NCShopCatElectronics
+  name: nc-shop-category-electronics
+  priority: 32
+
+- type: ncShopCategory
+  id: NCShopCatSupplies
+  name: nc-shop-category-supplies
+  priority: 33
+
+- type: ncShopCategory
+  id: NCShopCatMaterials
+  name: nc-shop-category-materials
+  priority: 34
+
+# ---- medicine and pharmacology
+- type: ncShopCategory
+  id: NCShopCatMedical
+  name: nc-shop-category-medical
+  priority: 40
+
+- type: ncShopCategory
+  id: NCShopCatPharma
+  name: nc-shop-category-pharma
+  priority: 41
+
+- type: ncShopCategory
+  id: NCShopCatStreetDrugs
+  name: nc-shop-category-street-drugs
+  priority: 42
+
+# ---- weapons and gear
+- type: ncShopCategory
+  id: NCShopCatHandguns
+  name: nc-shop-category-handguns
+  priority: 50
+
+- type: ncShopCategory
+  id: NCShopCatWeapons
+  name: nc-shop-category-weapons
+  priority: 51
+
+- type: ncShopCategory
+  id: NCShopCatMagazines
+  name: nc-shop-category-magazines
+  priority: 52
+
+- type: ncShopCategory
+  id: NCShopCatAmmo
+  name: nc-shop-category-ammo
+  priority: 53
+
+- type: ncShopCategory
+  id: NCShopCatArmor
+  name: nc-shop-category-armor
+  priority: 54
+
+- type: ncShopCategory
+  id: NCShopCatGear
+  name: nc-shop-category-gear
+  priority: 55
+
+- type: ncShopCategory
+  id: NCShopCatFabricators
+  name: nc-shop-category-fabricators
+  priority: 56
+
+# ---- cyberware
+- type: ncShopCategory
+  id: NCShopCatNeural
+  name: nc-shop-category-neural
+  priority: 60
+
+- type: ncShopCategory
+  id: NCShopCatInternal
+  name: nc-shop-category-internal
+  priority: 61
+
+- type: ncShopCategory
+  id: NCShopCatArmModules
+  name: nc-shop-category-arm-modules
+  priority: 62
+
+- type: ncShopCategory
+  id: NCShopCatCyberlimbs
+  name: nc-shop-category-cyberlimbs
+  priority: 63
+
+- type: ncShopCategory
+  id: NCShopCatCombatCyberware
+  name: nc-shop-category-combat-cyberware
+  priority: 64
+
+- type: ncShopCategory
+  id: NCShopCatFinishes
+  name: nc-shop-category-finishes
+  priority: 65

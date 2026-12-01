@@ -2,6 +2,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
 using Content.Server.Chat.Systems;
+using Content.Shared._NC.Medical.Physiology; // NC
 using Content.Shared.Body.Systems;
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
@@ -89,7 +90,7 @@ public sealed partial class RespiratorSystem : EntitySystem
 
             UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds, respirator);
 
-            if (!_mobState.IsIncapacitated(uid)) // cannot breathe in crit.
+            if (!CannotBreathe(uid)) // cannot breathe in crit. // NC: NC bodies keep breathing until clinical death
             {
                 switch (respirator.Status)
                 {
@@ -182,12 +183,30 @@ public sealed partial class RespiratorSystem : EntitySystem
         RaiseLocalEvent(entity, ref ev);
     }
 
+    // NC-Edit-Start
+    /// <summary>
+    /// Night City medicine sends a body into critical state for shock or unconsciousness, and an unconscious or
+    /// shocked person still breathes. Only clinical death or an irreversible state stops breathing there; bodies
+    /// without NC physiology keep the upstream rule that nothing breathes in crit.
+    /// </summary>
+    private bool CannotBreathe(EntityUid uid)
+    {
+        if (TryComp<NCPhysiologyComponent>(uid, out var physiology))
+        {
+            return physiology.Irreversible ||
+                   physiology.Condition is NCPhysiologicalCondition.ClinicalArrest or NCPhysiologicalCondition.Dead;
+        }
+
+        return _mobState.IsIncapacitated(uid);
+    }
+    // NC-Edit-End
+
     /// <summary>
     /// Returns true if the entity is above their SuffocationThreshold and alive.
     /// </summary>
     public bool IsBreathing(Entity<RespiratorComponent?> ent)
     {
-        if (_mobState.IsIncapacitated(ent))
+        if (CannotBreathe(ent)) // NC
             return false;
 
         if (!Resolve(ent, ref ent.Comp))

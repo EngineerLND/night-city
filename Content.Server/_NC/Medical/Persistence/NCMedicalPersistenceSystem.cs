@@ -137,6 +137,7 @@ public sealed partial class NCMedicalPersistenceSystem : EntitySystem
     {
         if (!TryMigrateSnapshot(snapshot, out var current) ||
             !TryGetBodyContext(character, out var medical, out _, out var initial) ||
+            !DropRemovedCyberware(character, current) ||
             !CompleteLegacyOrganIdentity(initial, current, snapshot.Version) ||
             snapshot.Version < NCMedicalSnapshotVersions.Humanity && !_humanity.TryPrepareLegacyState(character, current) ||
             !PrepareAbilityMigration(character, snapshot.Version, current) ||
@@ -309,6 +310,8 @@ public sealed partial class NCMedicalPersistenceSystem : EntitySystem
             case NCMedicalSnapshotVersions.NeuralFoundations:
             case NCMedicalSnapshotVersions.MedicalControllers:
             case NCMedicalSnapshotVersions.CyberOptics:
+            case NCMedicalSnapshotVersions.NeuralModules:
+            case NCMedicalSnapshotVersions.ModularArms:
             case NCMedicalSnapshotVersions.Current:
                 migrated = CloneSnapshot(snapshot);
                 migrated.Version = NCMedicalSnapshotVersions.Current;

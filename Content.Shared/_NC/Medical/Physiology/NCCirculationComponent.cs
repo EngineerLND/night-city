@@ -40,6 +40,18 @@ public sealed partial class NCCirculationComponent : Component
     [DataField]
     public string TransfusionCompatibility = string.Empty;
 
+    /// <summary>Beats per minute; zero in arrest. Derived every evaluation from perfusion, pain and compounds.</summary>
+    [ViewVariables]
+    public float HeartRate = 72f;
+
+    /// <summary>Systolic blood pressure, mmHg. Derived every evaluation.</summary>
+    [ViewVariables]
+    public float SystolicPressure = 118f;
+
+    /// <summary>Diastolic blood pressure, mmHg. Derived every evaluation.</summary>
+    [ViewVariables]
+    public float DiastolicPressure = 76f;
+
     [ViewVariables]
     public TimeSpan LastEvaluation;
 }
@@ -51,6 +63,7 @@ public enum NCBloodPressureState : byte
     Hypotensive,
     Critical,
     Absent,
+    Hypertensive, // NC: kept last so saved states keep their values
 }
 
 public enum NCHeartRhythm : byte

@@ -97,6 +97,8 @@
   - type: NCCavityFluid
     cavity: Cranial
     maximumBloodVolume: 300
+    # Only a wound that breaks through the skull bleeds inside it; lighter head wounds bleed outward.
+    minimumPenetratingSeverity: Severe
     pressureFullScaleVolume: 150
     compressionFullScaleVolume: 100
   - type: NCNerve
@@ -445,14 +447,8 @@
   - type: NCOrganIntegrity
   - type: NCOrganFunction
     functionType: Vision
-    baseCapacity: 0.5
+    baseCapacity: 1
   - type: NCSurgicalSite
-
-  - type: VisualOrgan
-    layer: enum.HumanoidVisualLayers.Eyes
-    data:
-      sprite: _NC/Objects/Cyberware/optics.rsi
-      state: worn_left
 
 - type: entity
   id: NCOrganHumanTongue

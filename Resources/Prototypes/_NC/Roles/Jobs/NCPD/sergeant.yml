@@ -9,8 +9,6 @@
   playTimeTracker: NCJobNCPDSergeant
   supervisors: nc-job-supervisors-ncpd-lieutenants
   weight: 45
-  salary: 160
-  setPreference: false
   startingGear: NCPDSergeantGear
   icon: JobIconNCPDSergeant
   accessGroups: [ NCPDBasic ]
@@ -25,12 +23,21 @@
     head: ClothingHeadHatBeretSecurity
     eyes: ClothingEyesGlassesSecurity
     id: NCPDSergeantPDA
+    ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBulletproof
     neck: NCPDBadgeSilverGold
   storage:
     back:
     - WantedListCartridge
+    - NCDoorRam
+    - NCEvidenceBag
+    - NCEvidenceBag
+    - ForensicScanner
+    - ForensicPad
+    - NCGpsTrackerPolice
+    - NCGpsTrackerPolice
+    - NCGpsReceiver
     belt:
     - Handcuffs
     - Handcuffs

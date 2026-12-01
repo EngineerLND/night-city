@@ -15,7 +15,7 @@
   startingGear: BiotechnicaChiefGear
   icon: JobIconBiotechnicaChief
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_Director, Biotech_HeadOfDepartment, Biotech_Botany, Biotech_MedTech, Biotech_Tech, Biotech_Operative ]
+  access: [ Biotech_Director, Biotech_HeadOfDepartment, Biotech_Botany, Biotech_MedTech, Biotech_Tech, Biotech_Operative, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaChiefGear
@@ -26,6 +26,7 @@
     head: ClothingHeadHatBiotechCap
     eyes: ClothingEyesGlasses
     gloves: ClothingHandsGlovesBiotechnica
+    ears: ClothingHeadsetScience
     id: BiotechnicaChiefPDA
     armor: ClothingOuterArmorBiotechBulletproof
     outerClothing: ClothingOuterCoatBiotechnicaMedtechAdvanced

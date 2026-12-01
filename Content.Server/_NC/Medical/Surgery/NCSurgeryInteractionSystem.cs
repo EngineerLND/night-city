@@ -137,10 +137,12 @@ public sealed partial class NCSurgeryInteractionSystem : EntitySystem
             return false;
         }
 
-        if (!_cyberware.TryFindInstallHost(patient, targetRegion, module, out var host, out _))
+        if (!_cyberware.TryFindInstallHost(patient, targetRegion, module, out _, out _))
             return false;
         // Player surgery uses physical bay compatibility, not the legacy procedure catalogue's profile allowlist.
-        BindStagedProcedure(user, patient, "NCSurgeryCyberwareInstallation", selectedZone, host, module);
+        // The operation stays on the opened region; a host organ inside it (the spine under the chest) only takes
+        // the module when it is fitted, so the surgeon's incision is not left on another site.
+        BindStagedProcedure(user, patient, "NCSurgeryCyberwareInstallation", selectedZone, targetRegion, module);
         return true;
     }
 

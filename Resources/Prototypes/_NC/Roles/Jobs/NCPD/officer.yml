@@ -9,8 +9,6 @@
   playTimeTracker: NCJobNCPDOfficer
   supervisors: nc-job-supervisors-ncpd-sergeants
   weight: 40
-  salary: 120
-  setPreference: false
   startingGear: NCPDOfficerGear
   icon: JobIconNCPDOfficer
   accessGroups: [ NCPDBasic ]
@@ -23,12 +21,15 @@
     shoes: ClothingShoesBootsJack
     eyes: ClothingEyesGlassesSecurity
     id: NCPDOfficerPDA
+    ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBasic
     neck: NCPDBadgeSilver
   storage:
     back:
     - WantedListCartridge
+    - NCEvidenceBag
+    - NCEvidenceBag
     belt:
     - Handcuffs
     - Handcuffs

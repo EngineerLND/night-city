@@ -10,7 +10,14 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     public static readonly CVarDef<float>
-        NCBaseFallingDamage = CVarDef.Create("zlevels.nc_base_falling_damage", 0.75f, CVar.SERVER | CVar.REPLICATED);
+        NCBaseFallingDamage = CVarDef.Create("zlevels.nc_base_falling_damage", 0.95f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    /// Squared landing speed a body shrugs off before a fall hurts. One floor lands at about 19.6, two at 39.2,
+    /// so the default leaves a one-floor drop as bruises and makes every further floor count.
+    /// </summary>
+    public static readonly CVarDef<float>
+        NCFallingDamageThreshold = CVarDef.Create("zlevels.nc_falling_damage_threshold", 14f, CVar.SERVER | CVar.REPLICATED);
 
     public static readonly CVarDef<float>
         NCBaseFallingOtherDamage = CVarDef.Create("zlevels.nc_base_falling_other_damage", 0.4f, CVar.SERVER | CVar.REPLICATED);

@@ -66,7 +66,8 @@ public sealed partial class NCPharmaBatchSystem
             var payload = JsonSerializer.Serialize(chunk);
             if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
             {
-                args.Fail("Pharmaceutical batch chunk exceeds the section size limit.");
+                args.FailSection(SnapshotSectionType, SnapshotOwnerType, SnapshotOwnerId,
+                    "Pharmaceutical batch chunk exceeds the section size limit.");
                 return;
             }
 
@@ -103,23 +104,40 @@ public sealed partial class NCPharmaBatchSystem
         if (_restore.Manifest?.SnapshotId is not { } snapshotId)
             return;
 
-        try
+        // Each section comes back on its own: a broken one is left empty instead of leaving its neighbours half loaded.
+        // Formulas first: a batch is only valid if the version it was made from exists.
+        RestoreSection("formulas", snapshotId, () => RestoreFormulas(snapshotId), _derived.Clear);
+        RestoreSection("batches", snapshotId, () =>
         {
             var read = _database.GetNCRoundSnapshotSectionsAsync(
                     snapshotId, SnapshotSectionType, SnapshotOwnerType, SnapshotOwnerId)
                 .WaitAsync(TimeSpan.FromSeconds(30));
             _tasks.BlockWaitOnTask(read);
-            // Formulas first: a batch is only valid if the version it was made from exists.
-            RestoreFormulas(snapshotId);
             Restore(read.GetAwaiter().GetResult());
-            RestoreJournal(snapshotId);
-            RestoreKnowledge(snapshotId);
-            RestoreExperiments(snapshotId);
+        }, () =>
+        {
+            _batches.Clear();
+            _nextBatchNumber = 1;
+        });
+        RestoreSection("journal", snapshotId, () => RestoreJournal(snapshotId), _journal.Clear);
+        RestoreSection("knowledge", snapshotId, () => RestoreKnowledge(snapshotId), _knowledge.Clear);
+        RestoreSection("experiments", snapshotId, () => RestoreExperiments(snapshotId), () =>
+        {
+            _experiments.Clear();
+            _nextExperiment = 1;
+        });
+    }
+
+    private void RestoreSection(string name, Guid snapshotId, Action restore, Action clear)
+    {
+        try
+        {
+            restore();
         }
         catch (Exception exception)
         {
-            _batches.Clear();
-            Log.Error($"Pharmaceutical batches of snapshot {snapshotId} could not be restored: {exception}");
+            clear();
+            Log.Error($"Pharmaceutical {name} of snapshot {snapshotId} could not be restored: {exception}");
         }
     }
 
@@ -192,6 +210,11 @@ public sealed partial class NCPharmaBatchSystem
             QcState = batch.QcState,
             QcPerformed = batch.LastQc?.Performed,
             QcFailed = batch.LastQc?.Failed,
+            QcConcentration = batch.LastQc?.Concentration,
+            QcPurity = batch.LastQc?.Purity,
+            QcSterility = batch.LastQc?.Sterility,
+            QcHomogeneity = batch.LastQc?.Homogeneity,
+            QcStability = batch.LastQc?.Stability,
             ModifierToxicity = batch.ModifierToxicity,
             Masking = batch.Masking,
             Contaminants = batch.Contaminants,
@@ -201,6 +224,8 @@ public sealed partial class NCPharmaBatchSystem
             DosesProduced = batch.DosesProduced,
             DosesPacked = batch.DosesPacked,
             DosesAdministered = batch.DosesAdministered,
+            DosesSampled = batch.DosesSampled,
+            DosesLost = batch.DosesLost,
             Audit = audit
                 .Select(entry => new NCPharmaAuditSnapshot
                 {
@@ -235,7 +260,8 @@ public sealed partial class NCPharmaBatchSystem
             !Enum.IsDefined(value.QcState) ||
             value.DosesProduced < 0 ||
             value.DosesPacked < 0 || value.DosesPacked > value.DosesProduced ||
-            value.DosesAdministered < 0 || value.DosesAdministered > value.DosesPacked ||
+            value.DosesAdministered < 0 || value.DosesSampled < 0 || value.DosesLost < 0 ||
+            (long) value.DosesAdministered + value.DosesSampled + value.DosesLost > value.DosesPacked ||
             value.CreatedTicks < 0 ||
             !IsText(value.Producer, 0) || !IsText(value.Facility, 0) ||
             value.Audit == null || value.Audit.Count > PersistedAuditEntries)
@@ -278,35 +304,52 @@ public sealed partial class NCPharmaBatchSystem
             DosesProduced = value.DosesProduced,
             DosesPacked = value.DosesPacked,
             DosesAdministered = value.DosesAdministered,
+            DosesSampled = value.DosesSampled,
+            DosesLost = value.DosesLost,
         };
         batch.Audit.AddRange(audit);
+        // The last quality-control report comes back with the batch; saves made before it was kept have none.
+        if (value.QcPerformed is { } performed && value.QcFailed is { } failed &&
+            IsReading(value.QcConcentration, 1000f) && IsReading(value.QcPurity, 1f) && IsReading(value.QcSterility, 1f) &&
+            IsReading(value.QcHomogeneity, 1f) && IsReading(value.QcStability, 1f))
+        {
+            batch.LastQc = new NCPharmaQcReport(value.BatchId, performed & NCPharmaQcTests.All, failed & NCPharmaQcTests.All,
+                value.QcConcentration, value.QcPurity, value.QcSterility, value.QcHomogeneity, value.QcStability);
+        }
+
         return true;
     }
+
+    private static bool IsReading(float? value, float maximum) => value is not { } reading || IsRange(reading, 0f, maximum * 2f);
 
     private void CaptureFormulas(NCRoundSnapshotCaptureEvent args)
     {
         var records = _derived.Values
             .OrderBy(formula => formula.ID, StringComparer.Ordinal)
-            .Select(formula => new NCPharmaFormulaSnapshot
-            {
-                Id = formula.ID,
-                Name = formula.Name.Id,
-                Version = formula.Version,
-                Compound = formula.Compound.Id,
-                DeliveryForm = formula.DeliveryForm.Id,
-                Target = formula.TargetConcentration,
-                Modifiers = formula.Modifiers.Select(modifier => modifier.Id).ToList(),
-                Profile = formula.DefaultProductionProfile.Id,
-                Stability = formula.BaseStability,
-                Status = formula.RegulatoryStatus,
-                DerivedFrom = formula.DerivedFrom,
-                CustomName = formula.CustomName,
-                Author = formula.Author,
-                Reaction = formula.Reaction?.Id,
-            })
+            .Select(SnapshotOf)
             .ToArray();
         AddSimpleSection(args, FormulaSectionType, records);
     }
+
+    /// <summary>The plain, entity-free shape in which a developed formula is saved.</summary>
+    public static NCPharmaFormulaSnapshot SnapshotOf(NCPharmaFormulaPrototype formula) => new()
+    {
+        Id = formula.ID,
+        Name = formula.Name.Id,
+        Version = formula.Version,
+        Compound = formula.Compound.Id,
+        SecondCompound = formula.SecondCompound?.Id,
+        DeliveryForm = formula.DeliveryForm.Id,
+        Target = formula.TargetConcentration,
+        Modifiers = formula.Modifiers.Select(modifier => modifier.Id).ToList(),
+        Profile = formula.DefaultProductionProfile.Id,
+        Stability = formula.BaseStability,
+        Status = formula.RegulatoryStatus,
+        DerivedFrom = formula.DerivedFrom,
+        CustomName = formula.CustomName,
+        Author = formula.Author,
+        Reaction = formula.Reaction?.Id,
+    };
 
     private void CaptureJournal(NCRoundSnapshotCaptureEvent args)
     {
@@ -329,7 +372,8 @@ public sealed partial class NCPharmaBatchSystem
         var payload = JsonSerializer.Serialize(records);
         if (Encoding.UTF8.GetByteCount(payload) > MaximumChunkBytes)
         {
-            args.Fail($"Pharmaceutical section {sectionType} exceeds the section size limit.");
+            args.FailSection(sectionType, SnapshotOwnerType, SnapshotOwnerId,
+                $"Pharmaceutical section {sectionType} exceeds the section size limit.");
             return;
         }
 
@@ -404,12 +448,14 @@ public sealed partial class NCPharmaBatchSystem
         }
     }
 
-    private bool TryFormulaFromSnapshot(NCPharmaFormulaSnapshot value, out NCPharmaFormulaPrototype formula)
+    public bool TryFormulaFromSnapshot(NCPharmaFormulaSnapshot value, out NCPharmaFormulaPrototype formula)
     {
         formula = default!;
         if (!IsText(value.Id, 1) || !IsText(value.Name, 1) ||
             value.Version < 1 ||
             !_prototypes.HasIndex<NCDrugProfilePrototype>(value.Compound) ||
+            (value.SecondCompound != null && (value.SecondCompound == value.Compound ||
+                                              !_prototypes.HasIndex<NCDrugProfilePrototype>(value.SecondCompound))) ||
             !_prototypes.HasIndex<NCPharmaDeliveryFormPrototype>(value.DeliveryForm) ||
             !_prototypes.HasIndex<NCPharmaProductionProfilePrototype>(value.Profile) ||
             !IsRange(value.Target, 0.0001f, 1000f) ||
@@ -439,7 +485,8 @@ public sealed partial class NCPharmaBatchSystem
             value.DerivedFrom,
             value.CustomName,
             value.Author,
-            value.Reaction == null ? (ProtoId<NCPharmaReactionProfilePrototype>?) null : new ProtoId<NCPharmaReactionProfilePrototype>(value.Reaction));
+            value.Reaction == null ? (ProtoId<NCPharmaReactionProfilePrototype>?) null : new ProtoId<NCPharmaReactionProfilePrototype>(value.Reaction),
+            value.SecondCompound == null ? (ProtoId<NCDrugProfilePrototype>?) null : new ProtoId<NCDrugProfilePrototype>(value.SecondCompound));
         return true;
     }
 
@@ -476,6 +523,13 @@ public sealed class NCPharmaBatchSnapshot
     public NCPharmaQcState QcState { get; set; }
     public NCPharmaQcTests? QcPerformed { get; set; }
     public NCPharmaQcTests? QcFailed { get; set; }
+
+    /// <summary>The values the last quality-control run read. Absent in saves made before they were kept.</summary>
+    public float? QcConcentration { get; set; }
+    public float? QcPurity { get; set; }
+    public float? QcSterility { get; set; }
+    public float? QcHomogeneity { get; set; }
+    public float? QcStability { get; set; }
     public float ModifierToxicity { get; set; } = 1f;
     public float Masking { get; set; }
     public float Contaminants { get; set; }
@@ -485,6 +539,12 @@ public sealed class NCPharmaBatchSnapshot
     public int DosesProduced { get; set; }
     public int DosesPacked { get; set; }
     public int DosesAdministered { get; set; }
+
+    /// <summary>Absent, so zero, in saves made before samples were counted.</summary>
+    public int DosesSampled { get; set; }
+
+    /// <summary>Absent, so zero, in saves made before spilled doses were counted.</summary>
+    public int DosesLost { get; set; }
     public List<NCPharmaAuditSnapshot> Audit { get; set; } = [];
 }
 
@@ -502,6 +562,10 @@ public sealed class NCPharmaFormulaSnapshot
     public string Name { get; set; } = string.Empty;
     public int Version { get; set; }
     public string Compound { get; set; } = string.Empty;
+
+    /// <summary>Absent in saves made before formulas could have two cores.</summary>
+    public string? SecondCompound { get; set; }
+
     public string DeliveryForm { get; set; } = string.Empty;
     public float Target { get; set; }
     public List<string> Modifiers { get; set; } = [];

@@ -29,10 +29,13 @@ namespace Content.Client._NC.Medical.Surgery;
 public sealed partial class NCFreeformSurgeryFieldControl : Container
 {
     private const float CanvasPadding = 12f;
+    // Fraction of the aperture width by which each half of an opened skull is pushed outwards.
+    private const float OpenedBoneGap = 0.13f;
 
     private static readonly Color Canvas = Color.FromHex("#030B0F");
     private static readonly Color Grid = Color.FromHex("#16404458");
     private static readonly Color Border = Color.FromHex("#36D7C8C0");
+    private static readonly Color HoverOutline = Color.FromHex("#FFE66DDD");
 
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IResourceCache _resources = default!;
@@ -232,6 +235,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         private bool _awaitingInteractionResult;
         private ProtoId<NCTargetZonePrototype> _pendingZone;
         private NCWoundSurface _pendingSurface;
+        private int _hoverHandle;
         private Vector2? _pendingPosition;
         private NCFreeformSurgeryAction? _pendingAction;
 
@@ -352,6 +356,15 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
             if (args.Function == EngineKeyFunctions.UseSecondary)
             {
+                // NC: RMB keeps attaching clamps and retractors. With any other tool it lists every exposed
+                // structure under the cursor so an overlapped organ can be targeted explicitly.
+                if (action != null && !ResolveSelectedAttachable() && !hitWound &&
+                    TryOpenStructureMenu(pointer, args.PointerLocation.Position, action.Value))
+                {
+                    args.Handle();
+                    return;
+                }
+
                 AttachRequested?.Invoke(zone, surface, local);
                 args.Handle();
                 return;
@@ -366,6 +379,26 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 args.Handle();
                 return;
             }
+            SubmitInteraction(
+                zone,
+                surface,
+                woundId,
+                hitStructure ? screenStructure : null,
+                local,
+                action.Value,
+                hitIncision);
+            args.Handle();
+        }
+
+        private void SubmitInteraction(
+            ProtoId<NCTargetZonePrototype> zone,
+            NCWoundSurface surface,
+            Guid? woundId,
+            NCFreeformSurgeryStructureSummary? structure,
+            Vector2 local,
+            NCFreeformSurgeryAction action,
+            bool hitIncision)
+        {
             if (!TryGetZone(zone, out var projection))
                 return;
             // NC: The server authors the static cut geometry. Cutting actions still transmit the real cursor
@@ -384,16 +417,106 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                 zone,
                 surface,
                 woundId,
-                hitStructure ? screenStructure.Handle : null,
-                hitStructure ? screenStructure.MinimumDepth : 0f,
+                structure?.Handle,
+                structure?.MinimumDepth ?? 0f,
                 contact);
-            args.Handle();
+        }
+
+        private bool ResolveSelectedAttachable()
+        {
+            if (_state == null)
+                return false;
+            foreach (var capability in _state.Capabilities)
+            {
+                if (capability.Selected)
+                    return capability.Attachable;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// NC: Every exposed structure under the cursor, deepest first. Unlike the left click, which follows the
+        /// depth slider, this lets the surgeon choose an organ that a larger neighbour overlaps.
+        /// </summary>
+        private bool TryResolveStructuresAtScreen(
+            Vector2 screenPoint,
+            out ProtoId<NCTargetZonePrototype> zone,
+            out NCWoundSurface surface,
+            out Vector2 local,
+            out List<NCFreeformSurgeryStructureSummary> structures)
+        {
+            zone = default;
+            surface = default;
+            if (!TryGetStructureCandidates(screenPoint, out var incision, out local, out structures))
+                return false;
+
+            structures = structures
+                .OrderByDescending(value => value.MinimumDepth)
+                .ThenByDescending(value => value.Handle)
+                .ToList();
+            zone = incision.Zone;
+            surface = incision.Surface;
+            return true;
+        }
+
+        private bool TryOpenStructureMenu(Vector2 contentPoint, Vector2 menuPosition, NCFreeformSurgeryAction action)
+        {
+            if (!TryResolveStructuresAtScreen(contentPoint, out var zone, out var surface, out var local,
+                    out var structures) ||
+                structures.Count == 0)
+            {
+                return false;
+            }
+
+            var popup = new Popup();
+            var list = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, SeparationOverride = 2 };
+            list.AddChild(new Label { Text = Loc.GetString("nc-surgery-structure-menu-header") });
+            foreach (var structure in structures)
+            {
+                var chosen = structure;
+                var button = new Button
+                {
+                    Text = chosen.Name,
+                    HorizontalExpand = true,
+                    TextAlign = Label.AlignMode.Left,
+                };
+                button.OnPressed += _ =>
+                {
+                    popup.Close();
+                    if (!_awaitingInteractionResult)
+                        SubmitInteraction(zone, surface, null, chosen, local, action, false);
+                };
+                list.AddChild(button);
+            }
+            popup.AddChild(new PanelContainer
+            {
+                PanelOverride = new StyleBoxFlat
+                {
+                    BackgroundColor = Color.FromHex("#061519F0"),
+                    BorderColor = Border,
+                    BorderThickness = new Thickness(1f),
+                    ContentMarginLeftOverride = 6f,
+                    ContentMarginRightOverride = 6f,
+                    ContentMarginTopOverride = 4f,
+                    ContentMarginBottomOverride = 4f,
+                },
+                Children = { list },
+            });
+            UserInterfaceManager.ModalRoot.AddChild(popup);
+            popup.Open(UIBox2.FromDimensions(menuPosition, Vector2.One));
+            return true;
         }
 
         protected override void MouseMove(GUIMouseMoveEventArgs args)
         {
             base.MouseMove(args);
             ToolTip = ResolveStructureTooltip(ViewToContent(args.RelativePixelPosition));
+        }
+
+        protected override void MouseExited()
+        {
+            base.MouseExited();
+            _hoverHandle = 0;
         }
 
         protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -603,8 +726,12 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             {
                 // NC: Use the co-registered full-body skeleton crop that matched the old presentation. Correct
                 // source normalization keeps ribs, skull and long bones pixel-locked to the silhouette.
+                DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false,
+                    NCFreeformSurgeryStructureLayer.Behind);
                 DrawBodyLayerRegion(handle, _visuals.Profile.BodySkeletonSprite, aperture, Color.White);
                 DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false);
+                DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: false,
+                    NCFreeformSurgeryStructureLayer.Front);
                 return;
             }
 
@@ -614,16 +741,21 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
                     cavityCell, aperture, Color.White);
             }
 
+            DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
+                NCFreeformSurgeryStructureLayer.Behind);
             DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true);
             if (incision.BoneCasingOpen)
                 DrawOpenedBoneLayerRegion(handle, aperture);
+            DrawAuthoritativeStructures(handle, incision, aperture, drawOrgans: true,
+                NCFreeformSurgeryStructureLayer.Front);
         }
 
         private void DrawAuthoritativeStructures(
             DrawingHandleScreen handle,
             NCFreeformSurgeryIncisionSummary incision,
             UIBox2 aperture,
-            bool drawOrgans)
+            bool drawOrgans,
+            NCFreeformSurgeryStructureLayer? overlay = null)
         {
             if (_state == null || _visuals == null || incision.Zone != _state.SelectedZone ||
                 incision.Surface != _state.Surface)
@@ -631,7 +763,11 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
             foreach (var structure in _state.Structures
                          .Where(value => value.Exposed && value.Kind != NCFreeformSurgeryStructureKind.Region)
-                         .Where(value => drawOrgans || value.Kind is
+                         // NC: Inside sprites keep their old pass. Behind/Front sprites are drawn in their own
+                         // passes around the skeleton crop, so the bone halves can overlap them correctly.
+                         .Where(value => value.Layer == (overlay ?? NCFreeformSurgeryStructureLayer.Inside))
+                         .Where(value => drawOrgans || value.Layer != NCFreeformSurgeryStructureLayer.Inside ||
+                                         value.Kind is
                              NCFreeformSurgeryStructureKind.Bone or
                              NCFreeformSurgeryStructureKind.Tendon or
                              NCFreeformSurgeryStructureKind.Nerve or
@@ -654,11 +790,26 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
                 var center = aperture.TopLeft + Vector2.Clamp(structure.Position, Vector2.Zero, Vector2.One) *
                     aperture.Size;
-                var size = Vector2.Clamp(structure.Size, new Vector2(0.04f), Vector2.One) * aperture.Size;
+                var size = EffectiveStructureSize(structure, incision.BoneCasingOpen) * aperture.Size;
                 var destination = UIBox2.FromDimensions(center - size * 0.5f, size);
                 DrawCell(handle, _visuals.AnatomyAtlas, _visuals.Profile.AnatomyAtlasGrid,
                     cell, destination, ResolveStructureTint(structure.DamageVisual));
                 DrawStructureDamage(handle, structure, aperture);
+            }
+
+            // NC: The structure a left click would currently target is outlined, so overlapped organs are readable.
+            if (_hoverHandle <= 0)
+                return;
+            foreach (var hovered in _state.Structures)
+            {
+                if (hovered.Handle != _hoverHandle || !hovered.Exposed)
+                    continue;
+                var size = EffectiveStructureSize(hovered, incision.BoneCasingOpen) * aperture.Size;
+                var center = aperture.TopLeft + Vector2.Clamp(hovered.Position, Vector2.Zero, Vector2.One) *
+                    aperture.Size;
+                var box = UIBox2.FromDimensions(center - size * 0.5f, size);
+                handle.DrawRect(box, HoverOutline, false);
+                handle.DrawRect(new UIBox2(box.TopLeft + Vector2.One, box.BottomRight - Vector2.One), HoverOutline, false);
             }
         }
 
@@ -706,7 +857,7 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         {
             if (_visuals == null)
                 return;
-            var gap = aperture.Width * 0.13f;
+            var gap = aperture.Width * OpenedBoneGap;
             var halfWidth = aperture.Width * 0.5f;
             var leftSource = UIBox2.FromDimensions(aperture.TopLeft, new Vector2(halfWidth, aperture.Height));
             var rightSource = UIBox2.FromDimensions(
@@ -865,14 +1016,15 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
 
         private string? ResolveStructureTooltip(Vector2 screenPoint)
         {
-            if (_state == null || !TryResolveOperativePoint(screenPoint, out var zone, out var local) ||
+            _hoverHandle = 0;
+            if (_state == null ||
+                !TryResolveStructureAtScreen(screenPoint, out var zone, out _, out _, out var picked) ||
                 zone != _state.SelectedZone)
             {
                 return null;
             }
 
-            var picked = PickStructureAtDepth(_state.Structures
-                .Where(structure => structure.Exposed && Contains(structure.Position, structure.Size, local)));
+            _hoverHandle = picked.Handle;
             return picked.Handle > 0 ? picked.Name : null;
         }
 
@@ -886,10 +1038,21 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
             IEnumerable<NCFreeformSurgeryStructureSummary> candidates)
         {
             var list = candidates.ToList();
+            // NC: While installing an implant the click is aimed at an implant bay. Bays sit over larger organs and
+            // overlay sprites, so they take priority whatever the depth slider currently reaches.
+            if (ResolveSelectedAction() == NCFreeformSurgeryAction.Cyberware)
+            {
+                var bays = list.Where(value => value.Kind == NCFreeformSurgeryStructureKind.Cyberware).ToList();
+                if (bays.Count > 0)
+                    list = bays;
+            }
             var reached = list.Where(value => value.MinimumDepth <= _predictedDepth + 0.001f).ToList();
             return (reached.Count > 0
                     ? reached.OrderByDescending(value => value.MinimumDepth)
                     : list.OrderBy(value => value.MinimumDepth))
+                // NC: A sprite in front of the skull (the eyes in their orbits) must win the tie with the bone
+                // behind it; sprites behind the skull (ears) keep ranking below bone.
+                .ThenByDescending(value => value.Layer == NCFreeformSurgeryStructureLayer.Front)
                 .ThenByDescending(value => value.Kind == NCFreeformSurgeryStructureKind.Bone)
                 .ThenByDescending(value => value.Handle)
                 .FirstOrDefault();
@@ -973,29 +1136,55 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         {
             zone = default;
             surface = default;
-            local = default;
             structure = default;
-            if (_state == null || _visuals == null ||
-                !TryResolveOpenIncision(_state.SelectedZone, _state.Surface, out var incision) ||
-                !TryOpeningRects(incision, out _, out var aperture) || !aperture.Contains(screenPoint))
-            {
+            if (!TryGetStructureCandidates(screenPoint, out var incision, out local, out var candidates))
                 return false;
-            }
 
-            var operativePoint = Vector2.Clamp(
-                (screenPoint - aperture.TopLeft) / aperture.Size,
-                Vector2.Zero,
-                Vector2.One);
-            local = operativePoint;
-            structure = PickStructureAtDepth(_state.Structures
-                .Where(value => value.Exposed && value.Kind != NCFreeformSurgeryStructureKind.Region &&
-                                Contains(value.Position, value.Size, operativePoint)));
+            structure = PickStructureAtDepth(candidates);
             if (structure.Handle <= 0)
                 return false;
 
             zone = incision.Zone;
             surface = incision.Surface;
             return true;
+        }
+
+        /// <summary>
+        /// NC: Every exposed structure under the cursor. Overlay sprites (eyes in the orbits, ears beside the
+        /// skull) extend past the aperture, so the reach is wider than the aperture itself.
+        /// </summary>
+        private bool TryGetStructureCandidates(
+            Vector2 screenPoint,
+            out NCFreeformSurgeryIncisionSummary incision,
+            out Vector2 local,
+            out List<NCFreeformSurgeryStructureSummary> candidates)
+        {
+            local = default;
+            candidates = new List<NCFreeformSurgeryStructureSummary>();
+            incision = default;
+            if (_state == null || _visuals == null ||
+                !TryResolveOpenIncision(_state.SelectedZone, _state.Surface, out incision) ||
+                !TryOpeningRects(incision, out _, out var aperture))
+            {
+                return false;
+            }
+
+            var reach = new UIBox2(
+                aperture.Left - aperture.Width,
+                aperture.Top,
+                aperture.Right + aperture.Width,
+                aperture.Bottom);
+            if (!reach.Contains(screenPoint))
+                return false;
+
+            var raw = (screenPoint - aperture.TopLeft) / aperture.Size;
+            local = Vector2.Clamp(raw, Vector2.Zero, Vector2.One);
+            var casingOpen = incision.BoneCasingOpen;
+            candidates = _state.Structures
+                .Where(value => value.Exposed && value.Kind != NCFreeformSurgeryStructureKind.Region &&
+                                Contains(value.Position, EffectiveStructureSize(value, casingOpen), raw))
+                .ToList();
+            return candidates.Count > 0;
         }
 
         private bool TryResolveIncisionAtScreen(
@@ -1242,6 +1431,23 @@ public sealed partial class NCFreeformSurgeryFieldControl : Container
         private float BallisticMarkerRadius => MathF.Max(
             (_visuals?.Profile.BallisticMarkerRadius ?? 1.8f) * CanvasScale,
             3f);
+
+        /// <summary>
+        /// NC: Overlay sprites are authored for the opened skull, where each half is pushed outwards by
+        /// <see cref="OpenedBoneGap"/>. While the casing is closed the halves are together, so the same sprite is
+        /// narrowed by the two gaps to keep sitting in the orbits and beside the skull.
+        /// </summary>
+        private static Vector2 EffectiveStructureSize(NCFreeformSurgeryStructureSummary structure, bool casingOpen)
+        {
+            var size = structure.Size;
+            if (structure.Layer != NCFreeformSurgeryStructureLayer.Inside)
+            {
+                if (!casingOpen)
+                    size.X = MathF.Max(0.1f, size.X - OpenedBoneGap * 2f);
+                return Vector2.Clamp(size, new Vector2(0.04f), new Vector2(2.4f, 1f));
+            }
+            return Vector2.Clamp(size, new Vector2(0.04f), Vector2.One);
+        }
 
         private static bool Contains(Vector2 center, Vector2 size, Vector2 point)
         {

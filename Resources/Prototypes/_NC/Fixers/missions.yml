@@ -1,0 +1,294 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# A mission only shows up when the map has what it needs: markers, the fixer's drop, or a player target.
+
+# ---- John "Insider" Doe: names, blueprints, leaks. Data goes into his drop, money comes by wire.
+
+- type: ncFixerMission
+  id: NCFixerInsiderLeak
+  fixer: NCFixerInsider
+  tier: NCMissionTierLow
+  kind: Retrieval
+  name: nc-fixer-mission-insider-leak
+  description: nc-fixer-mission-insider-leak-desc
+  owner: Neutral
+  item: NCMissionDataShard
+  reward: 1200
+  timeLimit: 1200
+
+- type: ncFixerMission
+  id: NCFixerInsiderTygerNames
+  fixer: NCFixerInsider
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-fixer-mission-insider-tyger-names
+  description: nc-fixer-mission-insider-tyger-names-desc
+  minimumReputation: 10
+  owner: TygerClaws
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: GangTygerClawsPost
+  reward: 2500
+  reputationGain: 4
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCFixerInsiderMaelstromNames
+  fixer: NCFixerInsider
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-fixer-mission-insider-maelstrom-names
+  description: nc-fixer-mission-insider-maelstrom-names-desc
+  minimumReputation: 10
+  owner: Maelstrom
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: GangMaelstromPost
+  reward: 2500
+  reputationGain: 4
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCFixerInsiderArrests
+  fixer: NCFixerInsider
+  tier: NCMissionTierLow
+  kind: Retrieval
+  name: nc-fixer-mission-insider-arrests
+  description: nc-fixer-mission-insider-arrests-desc
+  minimumReputation: 10
+  owner: NCPD
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  reward: 3000
+  reputationGain: 4
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCFixerInsiderMilitechOps
+  fixer: NCFixerInsider
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-fixer-mission-insider-militech-ops
+  description: nc-fixer-mission-insider-militech-ops-desc
+  minimumReputation: 25
+  owner: Militech
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: SecurityMilitechPost
+  reward: 4000
+  reputationGain: 5
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCFixerInsiderBiotechTrials
+  fixer: NCFixerInsider
+  tier: NCMissionTierModerate
+  kind: Retrieval
+  name: nc-fixer-mission-insider-biotech-trials
+  description: nc-fixer-mission-insider-biotech-trials-desc
+  minimumReputation: 25
+  owner: Biotechnica
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: SecurityBiotechnicaPost
+  props:
+  - spawn: NCLootResearchSampleCase
+  reward: 4000
+  reputationGain: 5
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCFixerInsiderBiotechLab
+  fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
+  kind: Retrieval
+  name: nc-fixer-mission-insider-biotech-lab
+  description: nc-fixer-mission-insider-biotech-lab-desc
+  minimumReputation: 50
+  owner: Biotechnica
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: SecurityBiotechnicaStronghold
+  props:
+  - spawn: NCLootResearchSampleCase
+  reward: 7000
+  reputationGain: 7
+  reputationLoss: 5
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCFixerInsiderMedTechBoosters
+  fixer: NCFixerInsider
+  tier: NCMissionTierVeryHigh
+  kind: Retrieval
+  name: nc-fixer-mission-insider-medtech-boosters
+  description: nc-fixer-mission-insider-medtech-boosters-desc
+  minimumReputation: 25
+  owner: MedicalTechnologies
+  terminal: NCMissionIntelTerminal
+  item: NCMissionDataShard
+  encounter: SecurityMedicalTechnologiesLab
+  props:
+  - spawn: NCLootResearchSampleCase
+  reward: 5000
+  reputationGain: 6
+  reputationLoss: 5
+  timeLimit: 2400
+
+- type: ncFixerMission
+  id: NCFixerInsiderCorporatePda
+  fixer: NCFixerInsider
+  tier: NCMissionTierLow
+  kind: Retrieval
+  name: nc-fixer-mission-insider-corporate-pda
+  description: nc-fixer-mission-insider-corporate-pda-desc
+  minimumReputation: 25
+  targetDepartments: [ Militech, Biotechnica ]
+  reward: 4000
+  reputationGain: 5
+  timeLimit: 2400
+
+# ---- Vladimir "Vlad" Grigoriev: dope to push, goods to find, debts to collect. Pays cash in person.
+
+- type: ncFixerMission
+  id: NCFixerVladPush
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Delivery
+  name: nc-fixer-mission-vlad-push
+  description: nc-fixer-mission-vlad-push-desc
+  itemFromFixer: true
+  dropAtMarker: true
+  owner: Neutral
+  item: NCMissionDrugBrick
+  reward: 1000
+  timeLimit: 1200
+
+- type: ncFixerMission
+  id: NCFixerVladPushMaelstrom
+  fixer: NCFixerVlad
+  tier: NCMissionTierModerate
+  kind: Delivery
+  name: nc-fixer-mission-vlad-push-maelstrom
+  description: nc-fixer-mission-vlad-push-maelstrom-desc
+  minimumReputation: 25
+  itemFromFixer: true
+  dropAtMarker: true
+  owner: Maelstrom
+  item: NCMissionDrugBrick
+  encounter: GangMaelstromPost
+  reward: 2500
+  reputationGain: 4
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCFixerVladGuns
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Collection
+  name: nc-fixer-mission-vlad-guns
+  description: nc-fixer-mission-vlad-guns-desc
+  reward: 2000
+  timeLimit: 2400
+  requirements:
+  - !type:NCCorpItemRequirement
+    item: NCWeaponPistolStreetmaster
+    amount: 4
+
+- type: ncFixerMission
+  id: NCFixerVladAmmo
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Collection
+  name: nc-fixer-mission-vlad-ammo
+  description: nc-fixer-mission-vlad-ammo-desc
+  reward: 900
+  timeLimit: 2400
+  requirements:
+  - !type:NCCorpItemRequirement
+    item: NCMagazine9x19Pistol
+    amount: 6
+
+- type: ncFixerMission
+  id: NCFixerVladDope
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Collection
+  name: nc-fixer-mission-vlad-dope
+  description: nc-fixer-mission-vlad-dope-desc
+  minimumReputation: 10
+  reward: 1800
+  reputationGain: 3
+  timeLimit: 2400
+  requirements:
+  - !type:NCCorpDrugRequirement
+    formula: NCPharmaFormulaEuphoric
+    amount: 10
+    minimumGrade: Street
+    certified: false
+
+- type: ncFixerMission
+  id: NCFixerVladMeds
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Collection
+  name: nc-fixer-mission-vlad-meds
+  description: nc-fixer-mission-vlad-meds-desc
+  minimumReputation: 10
+  reward: 2000
+  reputationGain: 3
+  timeLimit: 2400
+  requirements:
+  - !type:NCCorpDrugRequirement
+    formula: NCPharmaFormulaTraumaAnalgesic
+    amount: 10
+    minimumGrade: Street
+    certified: false
+
+- type: ncFixerMission
+  id: NCFixerVladDebtor
+  fixer: NCFixerVlad
+  tier: NCMissionTierLow
+  kind: Beating
+  name: nc-fixer-mission-vlad-debtor
+  description: nc-fixer-mission-vlad-debtor-desc
+  owner: Neutral
+  item: NCMobHumanDebtor
+  reward: 1200
+  reputationGain: 3
+  reputationLoss: 4
+  timeLimit: 1200
+
+- type: ncFixerMission
+  id: NCFixerVladDebtorValentinos
+  fixer: NCFixerVlad
+  tier: NCMissionTierModerate
+  kind: Beating
+  name: nc-fixer-mission-vlad-debtor-valentinos
+  description: nc-fixer-mission-vlad-debtor-valentinos-desc
+  minimumReputation: 25
+  owner: Valentinos
+  item: NCMobHumanDebtor
+  encounter: GangValentinosPost
+  reward: 3000
+  reputationGain: 5
+  reputationLoss: 5
+  timeLimit: 1800
+
+- type: ncFixerMission
+  id: NCFixerVladMedTechVats
+  fixer: NCFixerVlad
+  tier: NCMissionTierVeryHigh
+  kind: Sabotage
+  name: nc-fixer-mission-vlad-medtech-vats
+  description: nc-fixer-mission-vlad-medtech-vats-desc
+  minimumReputation: 25
+  owner: MedicalTechnologies
+  item: NCMedTechVatController
+  encounter: SecurityMedicalTechnologiesLab
+  props:
+  - spawn: NCLootResearchSampleCase
+  reward: 4500
+  reputationGain: 6
+  reputationLoss: 5
+  timeLimit: 2400

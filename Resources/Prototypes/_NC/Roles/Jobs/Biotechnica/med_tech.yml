@@ -14,7 +14,7 @@
   startingGear: BiotechnicaMedTechGear
   icon: JobIconBiotechnicaMedTech
   accessGroups: [ BiotechBasic ]
-  access: [ Biotech_MedTech ]
+  access: [ Biotech_MedTech, Biotech_General ]
 
 - type: startingGear
   id: BiotechnicaMedTechGear
@@ -27,6 +27,7 @@
     mask: ClothingMaskBiotechnicaMedtech
     gloves: ClothingHandsGlovesBiotechnica
     id: BiotechnicaMedTechPDA
+    ears: ClothingHeadsetScience
     belt: ClothingBeltMedicalFilled
     outerClothing: ClothingOuterCoatBiotechnicaMedtech
   storage:

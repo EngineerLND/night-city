@@ -1,0 +1,85 @@
+# SPDX-FileCopyrightText: 2026 Astro
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+# SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
+
+# Gang and corporate NPCs fight the factions in their hostile lists on sight. Keep the lists symmetric. Players are
+# not in these factions: how guards treat a character comes from the character's standing (ncFaction, factions.yml).
+
+- type: npcFaction
+  id: NCSixthStreet
+  friendly: [NCSixthStreet]
+  hostile: [NCValentinos, NCScavengers]
+
+- type: npcFaction
+  id: NCTygerClaws
+  friendly: [NCTygerClaws]
+  hostile: [NCMaelstrom, NCScavengers]
+
+- type: npcFaction
+  id: NCMaelstrom
+  friendly: [NCMaelstrom]
+  hostile: [NCTygerClaws, NCValentinos, NCScavengers]
+
+- type: npcFaction
+  id: NCValentinos
+  friendly: [NCValentinos]
+  hostile: [NCSixthStreet, NCMaelstrom, NCScavengers]
+
+- type: npcFaction
+  id: NCBozos
+  friendly: [NCBozos]
+  hostile: [NCInquisitors, NCScavengers]
+
+- type: npcFaction
+  id: NCInquisitors
+  friendly: [NCInquisitors]
+  hostile: [NCBozos, NCPhilharmonicVampyres, NCScavengers]
+
+- type: npcFaction
+  id: NCPhilharmonicVampyres
+  friendly: [NCPhilharmonicVampyres]
+  hostile: [NCInquisitors, NCScavengers]
+
+- type: npcFaction
+  id: NCMilitechSecurity
+  friendly: [NCMilitechSecurity]
+  hostile: [NCArasakaRemnant, NCScavengers]
+
+- type: npcFaction
+  id: NCBiotechnicaSecurity
+  friendly: [NCBiotechnicaSecurity]
+  hostile: [NCScavengers]
+
+- type: npcFaction
+  id: NCCivilian
+  friendly: [NCCivilian]
+
+- type: npcFaction
+  id: NCScavengers
+  friendly: [NCScavengers]
+  hostile: [NCArasakaRemnant, NCBiotechnicaSecurity, NCBozos, NCInquisitors, NCMaelstrom, NCMarinaSecurity, NCMedicalTechnologiesSecurity, NCMilitechSecurity, NCNetwork54Security, NCNightCityUniversitySecurity, NCPhilharmonicVampyres, NCSixthStreet, NCTygerClaws, NCValentinos]
+
+- type: npcFaction
+  id: NCMedicalTechnologiesSecurity
+  friendly: [NCMedicalTechnologiesSecurity]
+  hostile: [NCScavengers]
+
+- type: npcFaction
+  id: NCNightCityUniversitySecurity
+  friendly: [NCNightCityUniversitySecurity]
+  hostile: [NCScavengers]
+
+- type: npcFaction
+  id: NCNetwork54Security
+  friendly: [NCNetwork54Security]
+  hostile: [NCScavengers]
+
+- type: npcFaction
+  id: NCMarinaSecurity
+  friendly: [NCMarinaSecurity]
+  hostile: [NCScavengers]
+
+- type: npcFaction
+  id: NCArasakaRemnant
+  friendly: [NCArasakaRemnant]
+  hostile: [NCMilitechSecurity, NCScavengers]

@@ -15,20 +15,20 @@
   startingGear: MilitechChiefGear
   icon: JobIconMilitechChief
   accessGroups: [ MilitechBasic ]
-  access: [ Militech_Command, Militech_Operative, Militech_Armory, Militech_Tech, Militech_Medical ]
+  access: [ Militech_Command, Militech_Operative, Militech_Armory, Militech_Tech, Militech_Medical, Militech_General ]
 
 - type: startingGear
   id: MilitechChiefGear
   equipment:
-    jumpsuit: ClothingUniformMilitech
-    back: ClothingBackpackSecurity
-    shoes: ClothingShoesBootsJack
-    head: ClothingHeadHatMilitechCap
+    jumpsuit: NCMilitechOfficewear
+    back: NCMilitechReinforcedBackpack
+    shoes: NCMilitechBoots
     eyes: ClothingEyesGlassesSecurity
-    gloves: ClothingHandsGlovesCombat
+    gloves: NCMilitechCombatGloves
     id: MilitechChiefPDA
-    belt: ClothingBeltSecurity
-    armor: ClothingOuterArmorMilitechBulletproof
+    ears: ClothingHeadsetEngineering
+    belt: NCMilitechStandardBelt
+    armor: NCMilitechArmoredVest
     outerClothing: ClothingOuterCoatHoSTrench
   storage:
     belt:

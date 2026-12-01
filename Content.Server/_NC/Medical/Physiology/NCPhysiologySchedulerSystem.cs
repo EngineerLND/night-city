@@ -128,6 +128,7 @@ public sealed partial class NCPhysiologySchedulerSystem : EntitySystem
             var scheduledUpdate = new NCMedicalScheduledUpdateEvent(elapsed);
             RaiseLocalEvent(body, ref scheduledUpdate);
             _bleeding.AdvanceBody(body, elapsed);
+            _bleeding.RegenerateBlood(body, elapsed); // NC
             _systemic.AdvanceBody(body, elapsed);
             if (!_physiology.EvaluateBody(body, elapsed))
                 return false;
@@ -220,7 +221,8 @@ public sealed partial class NCPhysiologySchedulerSystem : EntitySystem
             next = profile.ActiveBleedingUpdateInterval;
         }
         else if (TryComp<NCWoundContainerComponent>(body, out var wounds) &&
-                 (wounds.Wounds.Count > 0 || wounds.OverflowTraumaByZone.Count > 0))
+                 (wounds.Wounds.Count > 0 || wounds.OverflowTraumaByZone.Count > 0) ||
+                 _bleeding.NeedsBloodRegeneration(body)) // NC: keep ticking until the lost blood is back
         {
             next = profile.StableInjuredUpdateInterval;
         }

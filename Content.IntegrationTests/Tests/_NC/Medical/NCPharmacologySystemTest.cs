@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -84,10 +85,16 @@ public sealed class NCPharmacologySystemTest : GameTest
             {
                 var other = _prototypes.Index(otherId);
                 Assert.That(other.Interactions.TryGetValue(drug.ID, out var reverse), Is.True, drug.ID);
+                // An antidote acts on the other drug and not the other way round, so those pairs are one-sided.
+                var oneSided = IsReversalAgent(drug.ID) || IsReversalAgent(other.ID);
                 Assert.Multiple(() =>
                 {
-                    Assert.That(reverse!.TherapeuticMultiplier, Is.EqualTo(rule.TherapeuticMultiplier), drug.ID);
-                    Assert.That(reverse.ToxicityMultiplier, Is.EqualTo(rule.ToxicityMultiplier), drug.ID);
+                    if (!oneSided)
+                    {
+                        Assert.That(reverse!.TherapeuticMultiplier, Is.EqualTo(rule.TherapeuticMultiplier), drug.ID);
+                        Assert.That(reverse.ToxicityMultiplier, Is.EqualTo(rule.ToxicityMultiplier), drug.ID);
+                    }
+
                     Assert.That(rule.TherapeuticMultiplier, Is.LessThanOrEqualTo(humanProfile.MaximumInteractionMultiplier));
                     Assert.That(rule.ToxicityMultiplier, Is.LessThanOrEqualTo(humanProfile.MaximumInteractionMultiplier));
                 });
@@ -102,7 +109,10 @@ public sealed class NCPharmacologySystemTest : GameTest
             .OfType<NCApplyMedicalDrug>()
             .Select(effect => effect.Profile)
             .ToHashSet();
-        Assert.That(bridged, Is.EquivalentTo(drugs.Select(drug => (ProtoId<NCDrugProfilePrototype>) drug.ID)));
+        // Compounds made as pharmaceutical batches (recreational drugs, antidotes, targeted antibiotics) reach the body
+        // through the batch system and need no reagent; every reagent that does exist must point at a real profile.
+        Assert.That(bridged, Is.SubsetOf(drugs.Select(drug => (ProtoId<NCDrugProfilePrototype>) drug.ID)));
+        Assert.That(bridged, Has.Count.GreaterThanOrEqualTo(14));
 
         var coolantBridge = _prototypes.Index(CyberwareCoolantAgent)
             .Metabolisms!.Metabolisms.Values
@@ -116,6 +126,124 @@ public sealed class NCPharmacologySystemTest : GameTest
                 _prototypes.TryIndex<NCCyberwareRepairProfilePrototype>(coolantBridge.ServiceProfile, out _),
                 Is.True);
         });
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void StreetDrugsColourTheWorldAndPushTheBody()
+    {
+        var user = SSpawn(HumanMob);
+        _pharmacology.ApplyDose(user, "NCDrugBlackLace", 5f);
+
+        var visuals = SComp<NCDrugVisualsComponent>(user);
+        var enhancement = SComp<NCDrugEnhancementComponent>(user);
+        Assert.Multiple(() =>
+        {
+            Assert.That(visuals.Intensities.GetValueOrDefault(NCDrugVisualEffect.TintRed), Is.GreaterThan(0.3f),
+                "Black Lace paints the world red");
+            Assert.That(visuals.Intensities.GetValueOrDefault(NCDrugVisualEffect.Pulse), Is.GreaterThan(0.3f));
+            Assert.That(enhancement.MovementSpeed, Is.GreaterThan(1.15f));
+            Assert.That(enhancement.IncomingTrauma, Is.LessThan(0.9f));
+            Assert.That(_pharmacology.GetEffects(user).HumanityLossPerSecond, Is.GreaterThan(0f), "and eats humanity");
+            Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>("NCDrugBlackLace")),
+                Is.EqualTo(4));
+        });
+
+        var pack = SSpawn("NCStreetBlueGlass");
+        Assert.That(SComp<Content.Shared._NC.Medical.Pharmacology.Batch.NCPharmaContainerComponent>(pack).Doses,
+            Is.GreaterThan(0), "a street pack comes filled");
+
+        SEntMan.DeleteEntity(user);
+        SEntMan.DeleteEntity(pack);
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void FightCompoundsRegenerativesAndPoisonsActOnTheBody()
+    {
+        var fighter = SSpawn(HumanMob);
+        var baseSprint = SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(fighter).CurrentSprintSpeed;
+        _pharmacology.ApplyDose(fighter, "NCDrugCombatStimulant", 5f);
+        var enhancement = SComp<NCDrugEnhancementComponent>(fighter);
+        Assert.Multiple(() =>
+        {
+            Assert.That(enhancement.MovementSpeed, Is.GreaterThan(1.1f));
+            Assert.That(enhancement.MeleeDamage, Is.GreaterThan(1.1f));
+            Assert.That(enhancement.StaggerResistance, Is.GreaterThan(0.3f));
+            Assert.That(SComp<Content.Shared.Movement.Components.MovementSpeedModifierComponent>(fighter).CurrentSprintSpeed,
+                Is.GreaterThan(baseSprint), "the stimulant makes the body run faster");
+        });
+
+        var poisoned = SSpawn(HumanMob);
+        var liver = Organ(poisoned, NCOrganFunctionType.Metabolism);
+        _pharmacology.ApplyDose(poisoned, "NCDrugToxinHepatic", 5f);
+        _pharmacology.AdvanceBody(poisoned, TimeSpan.FromSeconds(30));
+        Assert.That(liver.CurrentCapacity, Is.LessThan(liver.BaseCapacity),
+            "a poison harms its organ at an ordinary dose");
+
+        var mending = SSpawn(HumanMob);
+        var kidney = Organ(mending, NCOrganFunctionType.Filtration);
+        kidney.CurrentCapacity = 0.5f;
+        _pharmacology.ApplyDose(mending, "NCDrugOrganRestorative", 5f);
+        _pharmacology.AdvanceBody(mending, TimeSpan.FromSeconds(30));
+        Assert.That(kidney.CurrentCapacity, Is.GreaterThan(0.5f), "a restorative mends a damaged organ");
+
+        // Drugged bodies keep the medical scheduler busy; leave none behind for the tests that share this server.
+        SEntMan.DeleteEntity(fighter);
+        SEntMan.DeleteEntity(poisoned);
+        SEntMan.DeleteEntity(mending);
+    }
+
+    private NCOrganFunctionComponent Organ(EntityUid body, NCOrganFunctionType type)
+    {
+        foreach (var organ in SComp<BodyComponent>(body).Organs!.ContainedEntities)
+        {
+            if (SEntMan.TryGetComponent<NCOrganFunctionComponent>(organ, out var function) && function.FunctionType == type)
+                return function;
+        }
+
+        Assert.Fail($"no {type} organ");
+        return default!;
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void EachCompoundOverdosesItsOwnWayAndMovesTheHeart()
+    {
+        var opioid = SSpawn(HumanMob);
+        var stimulant = SSpawn(HumanMob);
+
+        // Far past the toxic concentration: the overdose builds while each compound clears.
+        _pharmacology.ApplyDose(opioid, "NCDrugTraumaAnalgesic", 28f);
+        _pharmacology.ApplyDose(stimulant, "NCDrugStimulant", 30f);
+        for (var i = 0; i < 20; i++)
+        {
+            _pharmacology.AdvanceBody(opioid, TimeSpan.FromSeconds(1));
+            _pharmacology.AdvanceBody(stimulant, TimeSpan.FromSeconds(1));
+        }
+
+        var opioidWeights = _pharmacology.GetEffects(opioid).Overdose;
+        var stimulantWeights = _pharmacology.GetEffects(stimulant).Overdose;
+        Assert.Multiple(() =>
+        {
+            Assert.That(SComp<NCPharmacologyComponent>(opioid).OverdoseBurden, Is.GreaterThan(0f));
+            Assert.That(opioidWeights.Respiratory, Is.GreaterThan(opioidWeights.Cardiac),
+                "an analgesic overdose stops the breathing first");
+            Assert.That(stimulantWeights.Cardiac, Is.GreaterThan(stimulantWeights.Respiratory),
+                "a stimulant overdose strains the heart first");
+            Assert.That(_pharmacology.GetModifiers(opioid).RespiratoryTransferMultiplier,
+                Is.LessThan(_pharmacology.GetModifiers(stimulant).RespiratoryTransferMultiplier));
+        });
+
+        var awake = SSpawn(HumanMob);
+        _pharmacology.ApplyDose(awake, "NCDrugStimulant", 4f);
+        Assert.That(_scheduler.ProcessNow(awake, TimeSpan.Zero), Is.True);
+        Assert.That(SComp<NCCirculationComponent>(awake).HeartRate, Is.GreaterThan(NCHeartRateMath.RestingHeartRate + 15f),
+            "a therapeutic stimulant dose speeds the heart up");
+
+        SEntMan.DeleteEntity(opioid);
+        SEntMan.DeleteEntity(stimulant);
+        SEntMan.DeleteEntity(awake);
     }
 
     [Test]
@@ -295,4 +423,7 @@ public sealed class NCPharmacologySystemTest : GameTest
             SEntMan.TryGetComponent<NCOrganFunctionComponent>(organ, out var function) &&
             function.FunctionType == type);
     }
+
+    private static bool IsReversalAgent(string drugId) =>
+        drugId is "NCDrugSedationReversal" or "NCDrugStimulantReversal";
 }

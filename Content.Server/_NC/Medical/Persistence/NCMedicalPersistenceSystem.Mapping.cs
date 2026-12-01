@@ -299,6 +299,8 @@ public sealed partial class NCMedicalPersistenceSystem
             PrimaryBleedKind = wound.PrimaryBleedKind,
             LocalAnalgesia = wound.LocalAnalgesia,
             LocalHemostasis = wound.LocalHemostasis,
+            Clot = wound.Clot,
+            InternalClot = wound.InternalClot,
             LocalRemaining = wound.LocalRemaining,
             Pain = wound.Pain,
             InitialPain = wound.InitialPain,
@@ -314,6 +316,7 @@ public sealed partial class NCMedicalPersistenceSystem
             EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
             SourceProjectilePrototype = wound.SourceProjectilePrototype,
             ExitWoundId = wound.ExitWoundId,
+            IsExitWound = wound.IsExitWound,
             // Combat provenance is intentionally round-local and never enters character persistence.
             ForensicResolutionId = Guid.Empty,
             VisualX = wound.VisualX,
@@ -521,7 +524,13 @@ public sealed partial class NCMedicalPersistenceSystem
                 integrity.FunctionalEfficiency = integrityState.FunctionalEfficiency;
                 integrity.Recoverable = integrityState.Recoverable;
                 integrity.Necrosis = integrityState.Necrosis;
-                integrity.Material = integrityState.Material;
+                // A part whose prototype is machinery (a cyberarm's hand) stays machinery even if an older save
+                // recorded it as organic tissue.
+                if (integrity.Material != NCAnatomicalMaterialKind.Mechanical ||
+                    integrityState.Material != NCAnatomicalMaterialKind.Organic)
+                {
+                    integrity.Material = integrityState.Material;
+                }
             }
 
             if (state.Cavity is { } cavityState && TryComp<NCCavityFluidComponent>(organ, out var cavity))
@@ -681,6 +690,8 @@ public sealed partial class NCMedicalPersistenceSystem
             PrimaryBleedKind = wound.PrimaryBleedKind,
             LocalAnalgesia = wound.LocalAnalgesia,
             LocalHemostasis = wound.LocalHemostasis,
+            Clot = wound.Clot,
+            InternalClot = wound.InternalClot,
             LocalRemaining = wound.LocalRemaining,
             Pain = wound.Pain,
             InitialPain = wound.InitialPain > 0f ? wound.InitialPain : wound.Pain,
@@ -696,6 +707,7 @@ public sealed partial class NCMedicalPersistenceSystem
             EmbeddedObjectEntityPrototype = wound.EmbeddedObjectEntityPrototype,
             SourceProjectilePrototype = wound.SourceProjectilePrototype,
             ExitWoundId = wound.ExitWoundId,
+            IsExitWound = wound.IsExitWound,
             // Ignore legacy stored provenance when materializing a new round-local wound record.
             ForensicResolutionId = Guid.Empty,
             VisualX = wound.VisualX,

@@ -1,0 +1,215 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: BoxCardboard
+  id: NCMissionPackage
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/mission_package.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+
+- type: entity
+  parent: ResearchDisk
+  id: NCMissionDataShard
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/data_shard.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: StaticPrice
+    price: 0
+
+# Something to wreck: a rack of hardware that breaks apart under enough damage.
+- type: entity
+  parent: BaseStructure
+  id: NCMissionSabotageTarget
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    state: server
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# Vlad's merchandise, handed to the courier for the buyer.
+- type: entity
+  parent: BaseItem
+  id: NCMissionDrugBrick
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/drug_brick.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+# A terminal spawned for a hacking job. Hacking it takes a while and gives the mission's data shard.
+- type: entity
+  parent: BaseStructure
+  id: NCMissionIntelTerminal
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: generic
+      shader: unshaded
+  - type: InteractionOutline
+  - type: NCMissionTerminal
+
+# Goods a fixer hands over: a peace offering for a gang boss and a crate for a club party.
+- type: entity
+  parent: BaseItem
+  id: NCMissionPeaceOffering
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/peace_offering.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: NCMissionPartyCrate
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/party_crate.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: NCMissionCashEnvelope
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/cash_envelope.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Tiny
+  - type: StaticPrice
+    price: 0
+
+# Finds from the Hot Zone ruins.
+- type: entity
+  parent: BaseItem
+  id: NCMissionHotZoneTechCrate
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/tech_crate.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: NCMissionMilitaryPrototype
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/military_prototype.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Normal
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: NCMissionCorporateFiles
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Fixers/corporate_files.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+# A pre-war terminal of the old Net, hacked for what is left on it.
+- type: entity
+  parent: NCMissionIntelTerminal
+  id: NCMissionOldNetTerminal
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/old_terminal.rsi
+    layers:
+    - state: terminal
+    - state: terminal-unshaded
+      shader: unshaded
+
+# Sabotage targets: a rival club's sound system and a competitor's books.
+- type: entity
+  parent: NCMissionSabotageTarget
+  id: NCMissionClubSoundSystem
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/club_sound_system.rsi
+    layers:
+    - state: speakers
+    - state: speakers-unshaded
+      shader: unshaded
+
+- type: entity
+  parent: NCMissionSabotageTarget
+  id: NCMissionLedgerCabinet
+  components:
+  - type: Sprite
+    sprite: _NC/Structures/Fixers/ledger_cabinet.rsi
+    layers:
+    - state: cabinet
+  - type: Flammable
+    fireSpread: true
+    damage:
+      types:
+        Heat: 5
+  - type: Appearance
+  - type: FireVisuals
+    sprite: Effects/fire.rsi
+    normalState: 1

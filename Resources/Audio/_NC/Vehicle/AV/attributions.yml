@@ -1,0 +1,25 @@
+- files:
+  - av_hover_loop.ogg
+  - av_spool_up.ogg
+  - av_spool_down.ogg
+  - av_touchdown.ogg
+  - av_cannon.ogg
+  - av_stall_alarm.ogg
+  copyright: "Ducted lift fans, turbine, touchdown, 30 mm cannon and stall alarm synthesized from scratch for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city
+
+- files:
+  - av_emp_charge.ogg
+  - av_emp_pulse.ogg
+  - av_emp_burnout.ogg
+  - av_emp_powerdown.ogg
+  copyright: "Anti-AV EMP emitter charge and pulse, electronics burnout and AV power-down synthesized from scratch for Night City 2045, 2026."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city
+
+- files:
+  - av_crash.ogg
+  copyright: "AV crash mixed for Night City 2045, 2026, from Resources/Audio/Effects: largethud.ogg by philRacoIndie (freesound.org), modified by brainfood1183 (CC0-1.0); explosion1.ogg (low end only) from vgstation at c5edbfd7179288080f081e2b8ac2496b7e4455db; metal_slam1-3.ogg based on sounds from OpenSourceWeb at edb003dc8ff5009476a9bcb74e79206039fb3390; metal_thud1-2.ogg, glass_smash.ogg, glass_break2.ogg and glass_break4.ogg from CM-SS13 at 84dc482572649ae7c2264c71ea1fe9fd169e4774; metal_scrape1-2.ogg from Baystation 12 at 23c0d851246ebbaeb0df647318ce9874da895d3d; break_stone.ogg from tgstation."
+  license: CC-BY-SA-3.0
+  source: https://github.com/NightCity2045/night-city

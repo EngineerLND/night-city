@@ -9,8 +9,6 @@
   playTimeTracker: NCJobNCPDCadet
   supervisors: nc-job-supervisors-ncpd-officers
   weight: 10
-  salary: 80
-  setPreference: false
   startingGear: NCPDCadetGear
   icon: JobIconNCPDCadet
   accessGroups: [ NCPDBasic ]
@@ -23,6 +21,7 @@
     shoes: ClothingShoesBootsJack
     eyes: ClothingEyesGlassesSecurity
     id: NCPDCadetPDA
+    ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBasicSlim
     pocket2: BookSecurity

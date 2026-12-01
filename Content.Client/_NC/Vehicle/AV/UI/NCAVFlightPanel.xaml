@@ -14,7 +14,7 @@ SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY
         </PanelContainer.PanelOverride>
         <BoxContainer Margin="10 6" Orientation="Vertical" SeparationOverride="6">
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Text="{Loc 'nc-av-console-header'}" FontColorOverride="#79FFF5" HorizontalExpand="True" />
+                <RichTextLabel Text="{Loc 'nc-av-console-header'}" Modulate="#79FFF5" HorizontalExpand="True" />
                 <Label Text="{Loc 'nc-av-console-channel'}" FontColorOverride="#517E84" Margin="0 0 10 0" />
                 <Label Name="StatusLabel" FontColorOverride="#F3BA58" />
             </BoxContainer>
@@ -54,8 +54,47 @@ SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY
                 </PanelContainer>
             </BoxContainer>
 
-            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                <Label Name="WarningLabel" Visible="False" FontColorOverride="#FF657D" HorizontalExpand="True" />
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="7">
+                <PanelContainer HorizontalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0A2027" BorderColor="#245E62" BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Margin="8 5" Orientation="Vertical">
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'nc-av-console-fuel'}" FontColorOverride="#5FA9AA" HorizontalExpand="True" />
+                            <Label Name="FuelValue" FontColorOverride="#D8FFFB" />
+                        </BoxContainer>
+                        <ProgressBar Name="FuelBar" MinValue="0" MaxValue="1" Value="1" SetHeight="6" Margin="0 4 0 0" />
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer HorizontalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0A2027" BorderColor="#245E62" BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Margin="8 5" Orientation="Vertical">
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'nc-av-console-fans'}" FontColorOverride="#5FA9AA" HorizontalExpand="True" />
+                            <Label Name="FansValue" FontColorOverride="#D8FFFB" />
+                        </BoxContainer>
+                        <ProgressBar Name="FansBar" MinValue="0" MaxValue="1" Value="1" SetHeight="6" Margin="0 4 0 0" />
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer HorizontalExpand="True">
+                    <PanelContainer.PanelOverride>
+                        <gfx:StyleBoxFlat BackgroundColor="#0A2027" BorderColor="#245E62" BorderThickness="1" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Margin="8 5" Orientation="Vertical">
+                        <BoxContainer Orientation="Horizontal">
+                            <Label Text="{Loc 'nc-av-console-avionics'}" FontColorOverride="#5FA9AA" HorizontalExpand="True" />
+                            <Label Name="AvionicsValue" FontColorOverride="#D8FFFB" />
+                        </BoxContainer>
+                        <ProgressBar Name="AvionicsBar" MinValue="0" MaxValue="1" Value="1" SetHeight="6" Margin="0 4 0 0" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
+                <RichTextLabel Name="WarningLabel" Visible="False" Modulate="#FF657D" HorizontalExpand="True" />
                 <Label Text="{Loc 'nc-av-console-controls'}" FontColorOverride="#729297" />
             </BoxContainer>
         </BoxContainer>

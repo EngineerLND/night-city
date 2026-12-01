@@ -12,4 +12,8 @@ public sealed partial class NCAVLifterComponent : Component
 {
     [DataField(required: true)]
     public float Lift;
+
+    /// <summary>Structural damage at which the fan gives no lift; it breaks there. Lift falls off linearly before.</summary>
+    [DataField]
+    public float BreakDamage = 200f;
 }

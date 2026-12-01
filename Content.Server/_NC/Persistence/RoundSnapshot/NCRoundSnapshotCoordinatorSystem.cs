@@ -23,10 +23,14 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
     private const string MetadataSection = "system-metadata";
     private const string WorldOwnerType = "world";
 
+    /// <summary>Owner type of per-character sections; characters absent from a round keep their last ones.</summary>
+    private const string CharacterOwnerType = "character";
+
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private IGameMapManager _maps = default!;
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private ITaskManager _taskManager = default!;
+    [Dependency] private NCCityMapDeltaSnapshotSystem _cityDelta = default!;
 
     private NCSessionEpoch _capturedEpoch;
     private Task _pendingCommit = Task.CompletedTask;
@@ -90,6 +94,14 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
             return;
         }
 
+        // Parts that could not be captured keep their previous committed state instead of voiding the world.
+        if (capture.SectionErrors.Count != 0)
+        {
+            LastError = string.Join(" ", capture.SectionErrors);
+            Log.Error($"Round snapshot {LastSnapshotId} keeps {capture.FailedSections.Count} part(s) from the " +
+                      $"previous snapshot: {LastError}");
+        }
+
         State = NCRoundSnapshotCoordinatorState.Writing;
         var sections = capture.Sections
             .Select(value => new NCRoundSnapshotSectionWrite(
@@ -110,12 +122,16 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
             SnapshotSchemaVersion,
             mapId,
             0,
-            string.Empty,
+            _cityDelta.GetSelectedMapHash(),
             checksum,
             DateTime.UtcNow,
             sections,
             capture.DeletedCharacterIds.ToArray(),
-            RetainedSnapshots);
+            RetainedSnapshots,
+            CharacterOwnerType,
+            capture.FailedSections
+                .Select(value => new NCRoundSnapshotCarry(value.OwnerType, value.OwnerId, value.SectionType))
+                .ToArray());
         _pendingCommit = CommitAsync(request);
         args.AddPendingWrite(_pendingCommit);
     }

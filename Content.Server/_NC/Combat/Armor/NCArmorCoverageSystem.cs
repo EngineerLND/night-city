@@ -18,6 +18,7 @@ namespace Content.Server._NC.Combat.Armor;
 public sealed partial class NCArmorCoverageSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private Content.Shared.Inventory.InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -254,8 +255,29 @@ public sealed partial class NCArmorCoverageSystem : EntitySystem
                 maxSp,
                 currentSp,
                 definition.Rigid,
-                definition.Sealed));
+                definition.Sealed,
+                GetDepth(source)));
         }
+    }
+
+    /// <summary>
+    /// Where the armor sits on the body, outermost highest: implanted armor under the skin, the jumpsuit, the
+    /// vest in the armor slot, then the jacket over it, helmets and other outer gear.
+    /// </summary>
+    private int GetDepth(EntityUid source)
+    {
+        if (HasComp<Content.Shared._NC.Medical.Cyberware.NCCyberwareComponent>(source))
+            return NCArmorRules.ImplantDepth;
+
+        if (!_inventory.TryGetContainingSlot(source, out var slot))
+            return NCArmorRules.WornArmorDepth;
+
+        return slot.Name switch
+        {
+            "jumpsuit" => NCArmorRules.UnderClothingDepth,
+            "armor" => NCArmorRules.WornArmorDepth,
+            _ => NCArmorRules.OuterGearDepth,
+        };
     }
 
     private static bool TryFindState(

@@ -1,0 +1,500 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Gang wear, one set per gang split over the NC slots: top (jumpsuit), pants, armor vest, jacket and mask.
+# Only Maelstrom (red optics) and Tyger Claws (Japantown neon) wear glowing pieces: their sets carry a flickering
+# unshaded layer. The other gangs' accents are painted into the base sprite.
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangTygerClawsJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/TygerClaws/jacket.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/TygerClaws/jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangTygerClawsTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/TygerClaws/top.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/TygerClaws/top.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+      - state: equipped-INNERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangTygerClawsPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/TygerClaws/pants.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/TygerClaws/pants.rsi
+    clothingVisuals:
+      pants:
+      - state: equipped-LEGS
+      - state: equipped-LEGS-unshaded
+        shader: unshaded
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangTygerClawsVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/TygerClaws/vest.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/TygerClaws/vest.rsi
+    clothingVisuals:
+      armor:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorLightArmorjack
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangTygerClawsMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/TygerClaws/mask.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/TygerClaws/mask.rsi
+    clothingVisuals:
+      mask:
+      - state: equipped-MASK
+      - state: equipped-MASK-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangMaelstromJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Maelstrom/jacket.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Maelstrom/jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangMaelstromTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Maelstrom/top.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Maelstrom/top.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-INNERCLOTHING
+      - state: equipped-INNERCLOTHING-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangMaelstromPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Maelstrom/pants.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Maelstrom/pants.rsi
+    clothingVisuals:
+      pants:
+      - state: equipped-LEGS
+      - state: equipped-LEGS-unshaded
+        shader: unshaded
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangMaelstromVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Maelstrom/vest.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Maelstrom/vest.rsi
+    clothingVisuals:
+      armor:
+      - state: equipped-OUTERCLOTHING
+      - state: equipped-OUTERCLOTHING-unshaded
+        shader: unshaded
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorPlateCarrier
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.8
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangMaelstromMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Maelstrom/mask.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Maelstrom/mask.rsi
+    clothingVisuals:
+      mask:
+      - state: equipped-MASK
+      - state: equipped-MASK-unshaded
+        shader: unshaded
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangValentinosJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Valentinos/jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Valentinos/jacket.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangValentinosTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Valentinos/top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Valentinos/top.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangValentinosPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Valentinos/pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Valentinos/pants.rsi
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangValentinosVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Valentinos/vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Valentinos/vest.rsi
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorLightArmorjack
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangValentinosMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Valentinos/mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Valentinos/mask.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangBozosJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Bozos/jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Bozos/jacket.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangBozosTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Bozos/top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Bozos/top.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangBozosPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Bozos/pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Bozos/pants.rsi
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangBozosVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Bozos/vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Bozos/vest.rsi
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorLightArmorjack
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangBozosMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Bozos/mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Bozos/mask.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangInquisitorsJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Inquisitors/jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Inquisitors/jacket.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangInquisitorsTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Inquisitors/top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Inquisitors/top.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangInquisitorsPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Inquisitors/pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Inquisitors/pants.rsi
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangInquisitorsVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Inquisitors/vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Inquisitors/vest.rsi
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorPlateCarrier
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.8
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangInquisitorsMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Inquisitors/mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Inquisitors/mask.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangPhilharmonicVampyresJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/jacket.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangPhilharmonicVampyresTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/top.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangPhilharmonicVampyresPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/pants.rsi
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangPhilharmonicVampyresVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/vest.rsi
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorLightArmorjack
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangPhilharmonicVampyresMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/PhilharmonicVampyres/mask.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: NCGangScavengersJacket
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Scavengers/jacket.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Scavengers/jacket.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangScavengersTop
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Scavengers/top.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Scavengers/top.rsi
+
+- type: entity
+  parent: UnsensoredClothingUniformBase
+  id: NCGangScavengersPants
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Scavengers/pants.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Scavengers/pants.rsi
+    slots:
+    - legs
+
+- type: entity
+  parent:
+  - ClothingOuterArmorBase
+  - NCClothingArmorSlotBase
+  id: NCGangScavengersVest
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Scavengers/vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Scavengers/vest.rsi
+    slots:
+    - armor
+  - type: NCArmor
+    profile: NCArmorPlateCarrier
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.8
+
+- type: entity
+  parent: ClothingMaskBase
+  id: NCGangScavengersMask
+  components:
+  - type: Sprite
+    sprite: _NC/Clothing/Gangs/Scavengers/mask.rsi
+    state: icon
+  - type: Clothing
+    sprite: _NC/Clothing/Gangs/Scavengers/mask.rsi

@@ -120,8 +120,12 @@ public sealed partial class NCDiagnosticWindow : FancyWindow
             _selectedCyberware = null;
         }
 
-        var sameSnapshot = _snapshot?.MedicalRevision == snapshot.MedicalRevision && _patient == patient &&
-                           _snapshot?.Disclosures == snapshot.Disclosures && _snapshot?.Tier == snapshot.Tier;
+        // A fresh scan can report a different wound or bleeding band at the same medical revision.
+        var sameSnapshot = _snapshot is { } previous && _patient == patient &&
+                           previous.MedicalRevision == snapshot.MedicalRevision &&
+                           previous.Disclosures == snapshot.Disclosures && previous.Tier == snapshot.Tier &&
+                           previous.WoundsOmitted == snapshot.WoundsOmitted &&
+                           previous.Wounds.SequenceEqual(snapshot.Wounds);
         _snapshot = snapshot;
         _patient = patient;
         _secondsSinceUpdate = 0f;
@@ -304,9 +308,9 @@ public sealed partial class NCDiagnosticWindow : FancyWindow
             snapshot.Vitals.NominalBloodVolumeUnits);
         SetRatioVital(PerfusionValue, PerfusionBar, snapshot.Vitals.PerfusionPermille);
 
-        SetValue(PressureValue, snapshot.Vitals.BloodPressure is { } pressure ? Value(pressure) : Unknown(),
+        SetValue(PressureValue, snapshot.Vitals.BloodPressure is { } pressure ? PressureText(pressure, snapshot.Vitals) : Unknown(),
             snapshot.Vitals.BloodPressure is { } pressureState ? PressureColor(pressureState) : MutedColor);
-        SetValue(RhythmValue, snapshot.Vitals.HeartRhythm is { } rhythm ? Value(rhythm) : Unknown(),
+        SetValue(RhythmValue, snapshot.Vitals.HeartRhythm is { } rhythm ? RhythmText(rhythm, snapshot.Vitals) : Unknown(),
             snapshot.Vitals.HeartRhythm is { } rhythmState ? RhythmColor(rhythmState) : MutedColor);
         SetValue(PainValue, BandName(snapshot.Vitals.Pain), BandColor(snapshot.Vitals.Pain));
         SetValue(ShockValue, BandName(snapshot.Vitals.Shock), BandColor(snapshot.Vitals.Shock));
@@ -1110,9 +1114,22 @@ public sealed partial class NCDiagnosticWindow : FancyWindow
         _ => CriticalColor,
     };
 
+    // NC: the state with the measured numbers next to it, when the device reads them.
+    private static string PressureText(NCBloodPressureState pressure, NCMedicalVitalsSummary vitals) =>
+        vitals is { SystolicMmHg: { } systolic, DiastolicMmHg: { } diastolic } && pressure != NCBloodPressureState.Absent
+            ? Loc.GetString("nc-medical-diagnostics-pressure-numbers",
+                ("state", Value(pressure)), ("systolic", systolic), ("diastolic", diastolic))
+            : Value(pressure);
+
+    private static string RhythmText(NCHeartRhythm rhythm, NCMedicalVitalsSummary vitals) =>
+        vitals.HeartRateBpm is { } rate && rate > 0
+            ? Loc.GetString("nc-medical-diagnostics-rhythm-rate", ("state", Value(rhythm)), ("rate", rate))
+            : Value(rhythm);
+
     private static Color PressureColor(NCBloodPressureState pressure) => pressure switch
     {
         NCBloodPressureState.Normal => HealthyColor,
+        NCBloodPressureState.Hypertensive => ModerateColor,
         NCBloodPressureState.CompensatedLow => ModerateColor,
         NCBloodPressureState.Hypotensive => HighColor,
         _ => CriticalColor,

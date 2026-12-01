@@ -1,0 +1,656 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangTygerClawsBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCTygerClaws ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 5
+    surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugSynthcoke
+    chance: 0.35
+    droppedItem: NCStreetSynthcoke
+
+- type: entity
+  parent: NCMobHumanGangTygerClawsBase
+  id: NCMobHumanGangTygerClawsGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangTygerClawsGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangTygerClawsBase
+  id: NCMobHumanGangTygerClawsEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangTygerClawsEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangTygerClawsBase
+  id: NCMobHumanGangTygerClawsBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangTygerClawsBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangMaelstromBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCMaelstrom ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 4
+    breakStress: 7
+    surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugBlackLace
+    chance: 0.5
+    droppedItem: NCStreetBlackLace
+
+- type: entity
+  parent: NCMobHumanGangMaelstromBase
+  id: NCMobHumanGangMaelstromGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangMaelstromGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangMaelstromBase
+  id: NCMobHumanGangMaelstromEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangMaelstromEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangMaelstromBase
+  id: NCMobHumanGangMaelstromBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangMaelstromBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangValentinosBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCValentinos ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 5
+    surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugBoost
+    chance: 0.35
+    droppedItem: NCStreetBoost
+
+- type: entity
+  parent: NCMobHumanGangValentinosBase
+  id: NCMobHumanGangValentinosGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangValentinosGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangValentinosBase
+  id: NCMobHumanGangValentinosEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangValentinosEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangValentinosBase
+  id: NCMobHumanGangValentinosBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangValentinosBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangBozosBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCBozos ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 4
+    surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugGlitter
+    chance: 0.3
+    droppedItem: NCStreetGlitter
+
+- type: entity
+  parent: NCMobHumanGangBozosBase
+  id: NCMobHumanGangBozosGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangBozosGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangBozosBase
+  id: NCMobHumanGangBozosEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangBozosEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangBozosBase
+  id: NCMobHumanGangBozosBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangBozosBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangInquisitorsBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCInquisitors ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 4
+    breakStress: 7
+    surrenders: false
+
+- type: entity
+  parent: NCMobHumanGangInquisitorsBase
+  id: NCMobHumanGangInquisitorsGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangInquisitorsGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangInquisitorsBase
+  id: NCMobHumanGangInquisitorsEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangInquisitorsEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangInquisitorsBase
+  id: NCMobHumanGangInquisitorsBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangInquisitorsBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangPhilharmonicVampyresBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCPhilharmonicVampyres ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugBlueGlass
+    chance: 0.3
+    droppedItem: NCStreetBlueGlass
+
+- type: entity
+  parent: NCMobHumanGangPhilharmonicVampyresBase
+  id: NCMobHumanGangPhilharmonicVampyresGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangPhilharmonicVampyresGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangPhilharmonicVampyresBase
+  id: NCMobHumanGangPhilharmonicVampyresEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangPhilharmonicVampyresEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangPhilharmonicVampyresBase
+  id: NCMobHumanGangPhilharmonicVampyresBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangPhilharmonicVampyresBossGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityMilitechBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCMilitechSecurity ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 3
+    breakStress: 6
+    surrenders: false
+  - type: NCCombatDose
+    drug: NCDrugCombatStimulant
+    chance: 0.3
+
+- type: entity
+  parent: NCMobHumanSecurityMilitechBase
+  id: NCMobHumanSecurityMilitechGuard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMilitechGuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMilitechBase
+  id: NCMobHumanSecurityMilitechHeavy
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMilitechHeavyGear ]
+
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityBiotechnicaBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCBiotechnicaSecurity ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 5
+    surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugReflexBooster
+    chance: 0.3
+
+- type: entity
+  parent: NCMobHumanSecurityBiotechnicaBase
+  id: NCMobHumanSecurityBiotechnicaGuard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityBiotechnicaGuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityBiotechnicaBase
+  id: NCMobHumanSecurityBiotechnicaHeavy
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityBiotechnicaHeavyGear ]
+
+# Someone who owes money to the wrong people. Fights back when beaten.
+- type: entity
+  parent: MobHuman
+  id: NCMobHumanDebtor
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCCivilian ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 1
+    breakStress: 3
+    surrenders: true
+  - type: Loadout
+    prototypes: [ NCDebtorGear ]
+
+# Scavengers: scrap-armoured looters of the Hot Zone ruins who strip tech and people for parts.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanGangScavengersBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCScavengers ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: NCStreetHumanoidHostileCompound
+  - type: NCMorale
+    retreatStress: 2
+    breakStress: 4
+    surrenders: true
+  - type: NCCombatDose
+    drug: NCDrugSmash
+    chance: 0.35
+    droppedItem: NCStreetSmash
+
+- type: entity
+  parent: NCMobHumanGangScavengersBase
+  id: NCMobHumanGangScavengersGanger
+  components:
+  - type: Loadout
+    prototypes: [ NCGangScavengersGangerGear ]
+
+- type: entity
+  parent: NCMobHumanGangScavengersBase
+  id: NCMobHumanGangScavengersEnforcer
+  components:
+  - type: Loadout
+    prototypes: [ NCGangScavengersEnforcerGear ]
+
+- type: entity
+  parent: NCMobHumanGangScavengersBase
+  id: NCMobHumanGangScavengersBoss
+  components:
+  - type: Loadout
+    prototypes: [ NCGangScavengersBossGear ]
+
+# Fixer targets: a snitch and a club troublemaker. Both fight back when cornered.
+- type: entity
+  parent: NCMobHumanDebtor
+  id: NCMobHumanSnitch
+
+- type: entity
+  parent: NCMobHumanDebtor
+  id: NCMobHumanTroublemaker
+
+# Medical Technologies: grows replacement limbs and quietly sells cyberware to boostergangs.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityMedicalTechnologiesBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCMedicalTechnologiesSecurity ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+  - type: NCCombatDose
+    drug: NCDrugReflexBooster
+    chance: 0.3
+
+- type: entity
+  parent: NCMobHumanSecurityMedicalTechnologiesBase
+  id: NCMobHumanSecurityMedicalTechnologiesGuard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMedicalTechnologiesGuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMedicalTechnologiesBase
+  id: NCMobHumanSecurityMedicalTechnologiesOrderly
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMedicalTechnologiesOrderlyGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMedicalTechnologiesBase
+  id: NCMobHumanSecurityMedicalTechnologiesSurgeon
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMedicalTechnologiesSurgeonGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMedicalTechnologiesBase
+  id: NCMobHumanSecurityMedicalTechnologiesChief
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMedicalTechnologiesChiefGear ]
+
+# Night City University campus security: the "fortress of learning" guards its knowledge seriously.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityNightCityUniversityBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCNightCityUniversitySecurity ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+
+- type: entity
+  parent: NCMobHumanSecurityNightCityUniversityBase
+  id: NCMobHumanSecurityNightCityUniversityOfficer
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNightCityUniversityOfficerGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNightCityUniversityBase
+  id: NCMobHumanSecurityNightCityUniversityGuard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNightCityUniversityGuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNightCityUniversityBase
+  id: NCMobHumanSecurityNightCityUniversityResponder
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNightCityUniversityResponderGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNightCityUniversityBase
+  id: NCMobHumanSecurityNightCityUniversityChief
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNightCityUniversityChiefGear ]
+
+# Network 54 news bureau security: suits, earpieces and real guns.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityNetwork54Base
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCNetwork54Security ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+
+- type: entity
+  parent: NCMobHumanSecurityNetwork54Base
+  id: NCMobHumanSecurityNetwork54Doorman
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNetwork54DoormanGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNetwork54Base
+  id: NCMobHumanSecurityNetwork54Guard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNetwork54GuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNetwork54Base
+  id: NCMobHumanSecurityNetwork54Responder
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNetwork54ResponderGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityNetwork54Base
+  id: NCMobHumanSecurityNetwork54Chief
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityNetwork54ChiefGear ]
+
+# Upper Marina private security: white suits for the residents, guns for everyone else.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanSecurityMarinaBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCMarinaSecurity ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+
+- type: entity
+  parent: NCMobHumanSecurityMarinaBase
+  id: NCMobHumanSecurityMarinaConcierge
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMarinaConciergeGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMarinaBase
+  id: NCMobHumanSecurityMarinaGuard
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMarinaGuardGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMarinaBase
+  id: NCMobHumanSecurityMarinaResponder
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMarinaResponderGear ]
+
+- type: entity
+  parent: NCMobHumanSecurityMarinaBase
+  id: NCMobHumanSecurityMarinaChief
+  components:
+  - type: Loadout
+    prototypes: [ NCSecurityMarinaChiefGear ]
+
+# Arasaka remnant: the sleepers who never left the Black Vault under ground zero.
+- type: entity
+  abstract: true
+  parent: MobHuman
+  id: NCMobHumanArasakaRemnantBase
+  components:
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+    allowedMarkingLayers: [ Hair, FacialHair, UndergarmentTop, UndergarmentBottom ]
+  - type: NpcFactionMember
+    factions: [ NCArasakaRemnant ]
+  - type: FactionException
+  - type: NPCRetaliation
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+
+- type: entity
+  parent: NCMobHumanArasakaRemnantBase
+  id: NCMobHumanArasakaRemnantSleeper
+  components:
+  - type: Loadout
+    prototypes: [ NCArasakaRemnantSleeperGear ]
+
+- type: entity
+  parent: NCMobHumanArasakaRemnantBase
+  id: NCMobHumanArasakaRemnantNinja
+  components:
+  - type: Loadout
+    prototypes: [ NCArasakaRemnantNinjaGear ]
+
+- type: entity
+  parent: NCMobHumanArasakaRemnantBase
+  id: NCMobHumanArasakaRemnantNetrunner
+  components:
+  - type: Loadout
+    prototypes: [ NCArasakaRemnantNetrunnerGear ]
+
+- type: entity
+  parent: NCMobHumanArasakaRemnantBase
+  id: NCMobHumanArasakaRemnantCommander
+  components:
+  - type: Loadout
+    prototypes: [ NCArasakaRemnantCommanderGear ]
+
+# Vault defence turret. Neutral until the vault's guards are alarmed, then it fires at the intruder.
+- type: entity
+  parent: WeaponTurretHostile
+  id: NCArasakaRemnantTurret
+  components:
+  - type: NpcFactionMember
+    factions: [ NCArasakaRemnant ]
+  - type: FactionException

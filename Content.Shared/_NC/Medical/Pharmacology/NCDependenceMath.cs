@@ -48,6 +48,13 @@ public sealed partial class NCDrugDependenceState
     [DataField]
     public float Tolerance;
 
+    /// <summary>
+    /// Tolerance the last dose has earned but not yet applied. A dose never weakens itself: its tolerance takes
+    /// effect from the next dose on, so a single dose is always at full strength.
+    /// </summary>
+    [DataField]
+    public float PendingTolerance;
+
     [DataField]
     public float Dependence;
 
@@ -65,7 +72,7 @@ public sealed partial class NCDrugDependenceState
     [DataField]
     public float Comedown;
 
-    /// <summary>Phase last announced. Runtime only: it is recomputed on the first tick after a restore.</summary>
+    /// <summary>Phase last announced. It is saved, so a restart does not announce the same phase again.</summary>
     [ViewVariables]
     public NCDrugPhase Phase;
 
@@ -82,6 +89,12 @@ public readonly record struct NCWithdrawalOutcome(NCWithdrawalStage Stage, float
 /// </summary>
 public static class NCDependenceMath
 {
+    /// <summary>
+    /// Pieces of a dose that arrive within this long of each other count as one dose. Absorption hands a dose over
+    /// once a second, so a few seconds of slack keep any gap in delivery from splitting it.
+    /// </summary>
+    public static readonly TimeSpan DoseMergeWindow = TimeSpan.FromSeconds(3);
+
     /// <summary>Share of the therapeutic effect that is still delivered at the given tolerance.</summary>
     public static float EffectFactor(NCDependenceProfilePrototype profile, NCDrugDependenceState state) =>
         1f - Math.Clamp(state.Tolerance, 0f, Math.Clamp(profile.MaximumTolerance, 0f, 0.95f));
@@ -96,10 +109,21 @@ public static class NCDependenceMath
         if (!float.IsFinite(concentration) || concentration <= 0f)
             return;
 
-        state.Tolerance = Math.Clamp(
-            state.Tolerance + concentration * profile.ToleranceGainPerConcentration,
-            0f,
-            Math.Clamp(profile.MaximumTolerance, 0f, 0.95f));
+        // A dose arrives in pieces (an injector or a pill is absorbed over seconds, a reagent is metabolised every
+        // tick). Pieces that follow each other closely are one dose: they add to the tolerance it will earn instead
+        // of turning the earlier pieces' tolerance against the rest of the same dose.
+        var sameDose = state.LastDose > TimeSpan.Zero && now - state.LastDose <= DoseMergeWindow;
+        if (!sameDose)
+        {
+            // The tolerance of earlier doses applies now; this dose's own is held back until the next one.
+            state.Tolerance = Math.Clamp(
+                state.Tolerance + state.PendingTolerance,
+                0f,
+                Math.Clamp(profile.MaximumTolerance, 0f, 0.95f));
+            state.PendingTolerance = 0f;
+        }
+
+        state.PendingTolerance += concentration * profile.ToleranceGainPerConcentration;
         state.Dependence = Math.Clamp(state.Dependence + concentration * profile.DependenceGainPerConcentration, 0f, 1f);
         state.Craving = 0f;
         state.LastDose = now;
@@ -165,6 +189,8 @@ public static class NCDependenceMath
             return;
 
         state.Tolerance = MathF.Max(0f, state.Tolerance - profile.ToleranceDecayPerSecond * seconds);
+        // Tolerance a dose earned but never passed on to a later dose fades the same way.
+        state.PendingTolerance = MathF.Max(0f, state.PendingTolerance - profile.ToleranceDecayPerSecond * seconds);
         var dependenceDecay = profile.DependenceDecayPerSecond * seconds *
                               (replacementActive ? MathF.Max(1f, profile.ReplacementDecayMultiplier) : 1f);
         state.Dependence = MathF.Max(0f, state.Dependence - dependenceDecay);
@@ -242,6 +268,7 @@ public static class NCDependenceMath
 
     public static bool Validate(NCDrugDependenceState state) =>
         IsRange(state.Tolerance, 0f, 1f) &&
+        IsRange(state.PendingTolerance, 0f, 1000f) &&
         IsRange(state.Dependence, 0f, 1f) &&
         IsRange(state.Craving, 0f, 1f) &&
         IsRange(state.Comedown, 0f, 1000f) &&

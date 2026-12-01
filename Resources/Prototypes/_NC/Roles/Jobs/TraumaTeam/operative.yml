@@ -9,12 +9,15 @@
   playTimeTracker: NCJobTraumaTeamOperative
   supervisors: nc-job-supervisors-trauma-team-command
   weight: 60
-  salary: 400
-  setPreference: false
   startingGear: TraumaTeamOperativeGear
   icon: NCJobIconTraumaTeamOperative
   accessGroups: [ TraumaBasic ]
   access: [ Trauma_Operative ]
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NCCyberwarePreset
+      preset: NCPresetTraumaTeamFrame
 
 - type: startingGear
   id: TraumaTeamOperativeGear
@@ -25,11 +28,10 @@
     eyes: ClothingEyesGlassesSecurity
     gloves: ClothingHandsGlovesCombat
     id: TraumaTeamOperativePDA
+    ears: ClothingHeadsetCargo
     belt: ClothingBeltSecurity
     outerClothing: ClothingOuterHardsuitTraumaArmored
   storage:
-    back:
-    - NCTraumaResponseCartridge
     belt:
     - Handcuffs
     - Handcuffs

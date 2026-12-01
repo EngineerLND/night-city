@@ -8,10 +8,12 @@ using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Database;
 using Content.Shared._NC.Persistence.Time;
+using Content.Shared.Preferences;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Robust.Shared.Configuration;
 using Robust.Shared.Log;
+using Robust.Shared.Network;
 using Robust.Shared.Serialization.Manager;
 using Robust.UnitTesting;
 
@@ -22,69 +24,6 @@ namespace Content.IntegrationTests.Tests._NC.Persistence;
 public sealed class NCPersistentMutationPersistenceTest : GameTest
 {
     [Test]
-    public async Task MetaSingleAndBatchJournalAttestationsRejectTamperedStateMissingEventsAndTruncatedCheckpoint()
-    {
-        var db = GetDb(Pair.Server, out var connection, out var options);
-        await using var databaseConnection = connection;
-        var epoch = NCSessionEpoch.New();
-        var clock = await db.StartNCActiveWorldSessionAsync(epoch);
-        var firstRequest = CreateRequest(epoch, clock.Time, 0, "{\"text\":\"durable 😀\"}") with
-        {
-            AggregateType = "meta.project", EventPayload = "{\"business\":1,\"_ncMetaSnapshot\":\"caller-forged\"}",
-        };
-        Assert.That((await db.ApplyNCPersistentMutationAsync(firstRequest)).Status, Is.EqualTo(NCPersistentMutationStatus.Applied));
-        var baseline = await db.GetNCAggregateSnapshotAsync(firstRequest.AggregateType, firstRequest.AggregateId);
-        Assert.That((await db.ApplyNCPersistentMutationAsync(firstRequest with
-        {
-            CommandId = Guid.NewGuid(), EventId = Guid.NewGuid(), ExpectedAggregateVersion = 1, SnapshotPayload = "{\"text\":\"second\"}",
-        })).Status, Is.EqualTo(NCPersistentMutationStatus.Applied));
-        var batch = new NCPersistentBatchMutationRequest(Guid.NewGuid(), "test.meta-batch", "test", "owner-1",
-            [new(Guid.NewGuid(), "meta.project.changed", "meta.project", firstRequest.AggregateId, 2, 1, "{\"text\":\"third\"}", "{}"),
-                new(Guid.NewGuid(), "meta.device.changed", "meta.device", "other-device", 0, 1, "{}", "{}")],
-            "{}", Guid.NewGuid(), null, epoch, clock.Time, []);
-        Assert.That((await db.ApplyNCPersistentBatchMutationAsync(batch)).Status, Is.EqualTo(NCPersistentMutationStatus.Applied));
-        var current = await db.GetNCAggregateSnapshotAsync("meta.project", firstRequest.AggregateId);
-        var tail = await db.GetNCPersistentEventPageAsync("meta.project", firstRequest.AggregateId, null, 4, 2);
-        Assert.That(NCMetaJournalIntegrity.CanValidateTail(current, baseline, tail), Is.True,
-            "Both single and ledger-style batch paths must bind the same contiguous state chain.");
-        var newDevice = await db.GetNCAggregateSnapshotAsync("meta.device", "other-device");
-        var deviceEvents = await db.GetNCPersistentEventPageAsync("meta.device", "other-device", null, 2, 1);
-        Assert.That(NCMetaJournalIntegrity.CanValidateTail(newDevice, null, deviceEvents), Is.True);
-
-        await using var context = new SqliteServerDbContext(options);
-        var row = await context.NCAggregateSnapshots.SingleAsync(value => value.AggregateType == "meta.project" && value.AggregateId == firstRequest.AggregateId);
-        row.Payload = "{\"injected\":true}";
-        await context.SaveChangesAsync();
-        var tampered = await db.GetNCAggregateSnapshotAsync("meta.project", firstRequest.AggregateId);
-        Assert.That(NCMetaJournalIntegrity.CanValidateTail(tampered, baseline, tail), Is.False,
-            "Changing live state while preserving its version and timestamp must not pass journal verification.");
-        row.Payload = current.Payload;
-        context.NCEventJournal.Remove(await context.NCEventJournal.SingleAsync(value => value.AggregateType == "meta.project" &&
-            value.AggregateId == firstRequest.AggregateId && value.AggregateVersion == 2));
-        await context.SaveChangesAsync();
-        var missingMiddle = await db.GetNCPersistentEventPageAsync("meta.project", firstRequest.AggregateId, null, 4, 2);
-        Assert.That(NCMetaJournalIntegrity.CanValidateTail(current, baseline, missingMiddle), Is.False);
-
-        var snapshotId = Guid.NewGuid();
-        var sections = new[]
-        {
-            new NCRoundSnapshotSectionWrite("meta-aggregates", "world", "city", 0, 1, 0, "[]", NCMetaJournalIntegrity.HashPayload("[]")),
-            new NCRoundSnapshotSectionWrite("meta-aggregates", "world", "city", 1, 1, 0, "[]", NCMetaJournalIntegrity.HashPayload("[]")),
-        };
-        var inventorySections = sections.Select(value => new NCRoundSnapshotInventorySection(value.SectionType, value.OwnerType,
-            value.OwnerId, value.ChunkIndex, value.FormatVersion, value.EntityCount, 2, value.Checksum)).ToArray();
-        Assert.That((await db.CommitNCRoundSnapshotAsync(new(snapshotId, epoch.Value, clock.Time.Ticks, 1, "test", 0, "",
-            NCRoundSnapshotInventoryIntegrity.Checksum(inventorySections), DateTime.UtcNow, sections, []))).Status,
-            Is.EqualTo(NCRoundSnapshotCommitStatus.Committed));
-        Assert.That(await db.GetNCRoundSnapshotInventoryAsync(snapshotId), Is.Not.Null);
-        context.NCRoundSnapshotSections.Remove(await context.NCRoundSnapshotSections.SingleAsync(value =>
-            value.SnapshotId == snapshotId && value.ChunkIndex == 1));
-        await context.SaveChangesAsync();
-        Assert.That(await db.GetNCRoundSnapshotInventoryAsync(snapshotId), Is.Null,
-            "A missing final META chunk must invalidate the complete selected manifest inventory.");
-    }
-
-    [Test]
     public async Task PinnedSnapshotSectionsDoNotDriftWhenANewerWorldCommits()
     {
         var db = GetDb(Pair.Server);
@@ -94,7 +33,7 @@ public sealed class NCPersistentMutationPersistenceTest : GameTest
         {
             var epoch = NCSessionEpoch.New();
             var clock = await db.StartNCActiveWorldSessionAsync(epoch);
-            var section = new NCRoundSnapshotSectionWrite("meta-devices", "world", "city", 0, 1, 1, payload, Hash(payload));
+            var section = new NCRoundSnapshotSectionWrite("test-section", "world", "city", 0, 1, 1, payload, Hash(payload));
             var checksum = Hash($"{section.SectionType}\u001f{section.OwnerType}\u001f{section.OwnerId}\u001f{section.ChunkIndex}\u001f{section.FormatVersion}\u001f{section.EntityCount}\u001f{section.Checksum}");
             var id = Guid.NewGuid();
             var committed = await db.CommitNCRoundSnapshotAsync(new(id, epoch.Value, clock.Time.Ticks, 1,
@@ -104,9 +43,9 @@ public sealed class NCPersistentMutationPersistenceTest : GameTest
         }
         var selected = await Commit("[{\"id\":\"first-world\"}]");
         var latest = await Commit("[{\"id\":\"next-world\"}]");
-        var oldSections = await db.GetNCRoundSnapshotSectionsAsync(selected, "meta-devices", "world", "city");
-        var freshSections = await db.GetNCRoundSnapshotSectionsAsync(latest, "meta-devices", "world", "city");
-        var missing = await db.GetNCRoundSnapshotSectionsAsync(Guid.NewGuid(), "meta-devices", "world", "city");
+        var oldSections = await db.GetNCRoundSnapshotSectionsAsync(selected, "test-section", "world", "city");
+        var freshSections = await db.GetNCRoundSnapshotSectionsAsync(latest, "test-section", "world", "city");
+        var missing = await db.GetNCRoundSnapshotSectionsAsync(Guid.NewGuid(), "test-section", "world", "city");
         Assert.Multiple(() =>
         {
             Assert.That(oldSections, Has.Count.EqualTo(1));
@@ -118,23 +57,72 @@ public sealed class NCPersistentMutationPersistenceTest : GameTest
     }
 
     [Test]
-    public async Task NCMetaContentAddressedBlobsAreDeduplicatedAndVerified()
+    public async Task AbsentCharactersKeepTheirSectionsAcrossRounds()
     {
         var db = GetDb(Pair.Server);
-        var bytes = System.Text.Encoding.UTF8.GetBytes("META: durable исходник 😀\n");
-        var digest = await db.StoreNCMetaBlobAsync(bytes);
-        var repeated = await db.StoreNCMetaBlobAsync(bytes.ToArray());
-        var restored = await db.ReadNCMetaBlobAsync(digest);
+        static string Hash(string value) => Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(
+            System.Text.Encoding.UTF8.GetBytes(value)));
+        static NCRoundSnapshotSectionWrite Section(string type, string ownerType, string owner, string payload)
+            => new(type, ownerType, owner, 0, 1, 1, payload, Hash(payload));
+        async Task<string> CreateCharacter()
+        {
+            var preference = await db.InitPrefsAsync(new NetUserId(Guid.NewGuid()), new HumanoidCharacterProfile());
+            return preference.Profiles.Single().Id.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+        async Task<Guid> Commit(IReadOnlyList<int> deleted, params NCRoundSnapshotSectionWrite[] sections)
+        {
+            var epoch = NCSessionEpoch.New();
+            var clock = await db.StartNCActiveWorldSessionAsync(epoch);
+            var checksum = Hash(string.Join('\n', sections
+                .OrderBy(value => value.SectionType, StringComparer.Ordinal)
+                .ThenBy(value => value.OwnerType, StringComparer.Ordinal)
+                .ThenBy(value => value.OwnerId, StringComparer.Ordinal)
+                .ThenBy(value => value.ChunkIndex)
+                .Select(value => $"{value.SectionType}\u001f{value.OwnerType}\u001f{value.OwnerId}\u001f{value.ChunkIndex}\u001f{value.FormatVersion}\u001f{value.EntityCount}\u001f{value.Checksum}")));
+            var id = Guid.NewGuid();
+            var committed = await db.CommitNCRoundSnapshotAsync(new(id, epoch.Value, clock.Time.Ticks, 1,
+                "test", 1, "", checksum, DateTime.UtcNow, sections, deleted,
+                CarryForwardCharacterOwnerType: "character"));
+            Assert.That(committed.Status, Is.EqualTo(NCRoundSnapshotCommitStatus.Committed));
+            return id;
+        }
+        async Task<string?> Payload(Guid snapshot, string type, string owner)
+            => (await db.GetNCRoundSnapshotSectionsAsync(snapshot, type, "character", owner)).SingleOrDefault()?.Payload;
+
+        var absent = await CreateCharacter();
+        var played = await CreateCharacter();
+        var died = await CreateCharacter();
+
+        await Commit([],
+            Section("player-medical", "character", absent, "absent-body"),
+            Section("player-possessions", "character", absent, "absent-items"),
+            Section("player-medical", "character", played, "played-old-body"),
+            Section("player-possessions", "character", played, "played-old-items"),
+            Section("player-medical", "character", died, "died-body"),
+            Section("map", "world", "city", "first-world"));
+        var second = await Commit([int.Parse(died)],
+            Section("player-medical", "character", played, "played-new-body"),
+            Section("map", "world", "city", "next-world"));
+        var third = await Commit([], Section("map", "world", "city", "last-world"));
+
+        var absentBody = await Payload(second, "player-medical", absent);
+        var absentItems = await Payload(second, "player-possessions", absent);
+        var absentBodyLater = await Payload(third, "player-medical", absent);
+        var playedBody = await Payload(second, "player-medical", played);
+        var playedItems = await Payload(second, "player-possessions", played);
+        var diedBody = await Payload(second, "player-medical", died);
+        var world = await db.GetNCRoundSnapshotSectionsAsync(second, "map", "world", "city");
         Assert.Multiple(() =>
         {
-            Assert.That(digest, Has.Length.EqualTo(64));
-            Assert.That(repeated, Is.EqualTo(digest));
-            Assert.That(restored, Is.EqualTo(bytes));
-            Assert.That(restored, Is.Not.SameAs(bytes));
+            Assert.That(absentBody, Is.EqualTo("absent-body"));
+            Assert.That(absentItems, Is.EqualTo("absent-items"));
+            Assert.That(absentBodyLater, Is.EqualTo("absent-body"));
+            Assert.That(playedBody, Is.EqualTo("played-new-body"));
+            // A character that played writes its own complete state; older sections must not resurrect.
+            Assert.That(playedItems, Is.Null);
+            Assert.That(diedBody, Is.Null);
+            Assert.That(world.Single().Payload, Is.EqualTo("next-world"));
         });
-        Assert.That(await db.ReadNCMetaBlobAsync(new string('0', 64)), Is.Null);
-        Assert.ThrowsAsync<ArgumentException>(async () => await db.ReadNCMetaBlobAsync("../../outside"));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(async () => await db.StoreNCMetaBlobAsync(new byte[1024 * 1024 + 1]));
     }
 
     [Test]

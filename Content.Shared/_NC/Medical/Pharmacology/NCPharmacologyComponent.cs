@@ -36,12 +36,46 @@ public sealed partial class NCPharmacologyComponent : Component
     [DataField]
     public int StrainEpisode;
 
+    /// <summary>
+    /// The body's own seed for its infection strains, drawn once. Zero means a body from before the seed existed; such a
+    /// body keeps deriving its strains from its name, as it always did.
+    /// </summary>
+    [DataField]
+    public int StrainSeed;
+
     /// <summary>Bacterial strain of the current infection, derived from the character and the episode.</summary>
     [ViewVariables]
     public ProtoId<Lab.NCPathogenStrainPrototype>? Strain;
 
     [ViewVariables]
     public NCPharmacologyModifiers CachedModifiers = NCPharmacologyModifiers.Neutral;
+
+    /// <summary>Heart rate, blood pressure, overdose make-up and mental effects of the active compounds.</summary>
+    [ViewVariables]
+    public NCDrugEffects CachedEffects = NCDrugEffects.Neutral;
+
+    /// <summary>
+    /// How much of the current overdose each compound caused. Scaled with the overdose so the shares always add up to
+    /// it; the make-up decides how the overdose harms the body. Rebuilt from scratch after a restore.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<ProtoId<NCDrugProfilePrototype>, float> OverdoseShares = new();
+
+    /// <summary>Fight effects of the active compounds, published to <see cref="NCDrugEnhancementComponent"/>.</summary>
+    [ViewVariables]
+    public NCDrugFightEffects CachedFight = NCDrugFightEffects.Neutral;
+
+    /// <summary>Organ capacity the active compounds destroy per second, by organ function.</summary>
+    [ViewVariables]
+    public Dictionary<Anatomy.NCOrganFunctionType, float> CachedOrganToxicity = new();
+
+    /// <summary>Visual effects of the active compounds and of the overdose, published to <see cref="NCDrugVisualsComponent"/>.</summary>
+    [ViewVariables]
+    public Dictionary<NCDrugVisualEffect, float> CachedVisuals = new();
+
+    /// <summary>Hallucinations a minute caused by the active compounds and the overdose.</summary>
+    [ViewVariables]
+    public Dictionary<NCDrugHallucination, float> CachedHallucinations = new();
 
     [ViewVariables]
     public readonly List<ProtoId<NCDrugProfilePrototype>> RemovalBuffer = [];

@@ -3,6 +3,7 @@
 // SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
@@ -113,49 +114,55 @@ public sealed class NCCombatTraumaDeliveryTest : GameTest
 
     [Test]
     [RunOnSide(Side.Server)]
-    public void AutomaticPhysicalContactsResolveConfiguredAnatomicalFootprint()
+    public void AutomaticAimIgnoresContactPointAndFavoursChestThenAbdomen()
     {
         var body = SSpawn("MobHuman");
+        var medicalBody = SComp<NCMedicalBodyComponent>(body);
         ProtoId<DamageTypePrototype> piercingId = "Piercing";
         var damage = new DamageSpecifier(_prototypes.Index(piercingId), 1);
-        var contacts = new (Vector2 LocalHit, string ExpectedZone)[]
-        {
-            (new Vector2(0f, 0.35f), "NCZoneEyes"),
-            (new Vector2(-0.4f, 0.1f), "NCZoneArmRight"),
-            (new Vector2(0.2f, -0.45f), "NCZoneFootLeft"),
-        };
+        var counts = new Dictionary<string, int>();
+        const int shots = 4000;
 
-        for (var i = 0; i < contacts.Length; i++)
+        for (ulong seed = 1; seed <= shots; seed++)
         {
+            // The contact point sits on the eyes; automatic aim must not follow it.
             var impact = new NCResolvedCombatImpact(
-                new NCActionResolutionId(new Guid(100 + i, 0, 0, new byte[8])),
-                (uint) i,
+                new NCActionResolutionId(new Guid((int) seed, 0, 0, new byte[8])),
                 0,
-                (ulong) i + 1UL,
+                0,
+                seed * 0x9E3779B97F4A7C15UL,
                 body,
                 null,
                 null,
                 null,
-                null,
+                body,
                 NCTargetingMode.Automatic,
                 null,
                 "NCBallisticStandard",
                 damage,
-                contacts[i].LocalHit,
-                Vector2.UnitY,
+                new Vector2(0f, 0.35f),
+                Vector2.Zero,
                 0f,
                 TimeSpan.FromSeconds(1))
             {
                 HasPhysicalHitPosition = true,
             };
 
-            Assert.That(_delivery.TryDeliver(impact, out var delivered), Is.True, contacts[i].ExpectedZone);
-            Assert.Multiple(() =>
-            {
-                Assert.That(delivered.ActualZone.Id, Is.EqualTo(contacts[i].ExpectedZone));
-                Assert.That(delivered.LocationSource, Is.EqualTo(NCHitLocationSource.Collision));
-            });
+            Assert.That(_hitLocations.TryResolve(impact, (body, medicalBody), out var zone, out _, out var source), Is.True);
+            Assert.That(source, Is.EqualTo(NCHitLocationSource.Weighted));
+            counts[zone.Id] = counts.GetValueOrDefault(zone.Id) + 1;
         }
+
+        var chest = counts.GetValueOrDefault("NCZoneChest");
+        var abdomen = counts.GetValueOrDefault("NCZoneAbdomen");
+        var otherMax = counts.Where(pair => pair.Key is not ("NCZoneChest" or "NCZoneAbdomen")).Max(pair => pair.Value);
+        Assert.Multiple(() =>
+        {
+            Assert.That(chest, Is.GreaterThan(shots * 0.4), "Automatic aim should land on the chest most of the time.");
+            Assert.That(abdomen, Is.GreaterThan(otherMax), "The abdomen should be the second most likely zone.");
+            Assert.That(chest, Is.GreaterThan(abdomen));
+            Assert.That(counts.GetValueOrDefault("NCZoneEyes"), Is.LessThan(shots * 0.02));
+        });
     }
 
     [Test]

@@ -9,6 +9,7 @@ nc-medical-emergency-started = Вы начинаете экстренное вм
 nc-medical-emergency-complete = Экстренное вмешательство завершено.
 nc-medical-transfusion-complete = Переливание завершено. Объём циркулирующей крови восстановлен на {$percent}%.
 nc-medical-emergency-failed = Экстренное вмешательство не удалось: {$reason}.
+nc-medical-cpr-verb = Провести СЛР
 nc-medical-cpr-started = Вы начинаете непрямой массаж сердца.
 nc-medical-surgery-start-failed = Операцию нельзя начать: {$reason}.
 nc-medical-surgery-wrong-tool = Этот инструмент не подходит для текущего этапа операции.
@@ -162,3 +163,5 @@ nc-medical-freeform-surgery-verb = Открыть хирургическое п�
 nc-medical-freeform-surgery-empty-hand = активная рука пуста
 nc-medical-freeform-surgery-extracted-organ-placed = Нет свободной руки; извлечённый орган оставлен рядом с пациентом.
 nc-medical-freeform-surgery-extracted-foreign-body-placed = Нет свободной руки; извлечённое инородное тело оставлено рядом с пациентом.
+
+nc-surgery-structure-menu-header = Выбрать структуру:

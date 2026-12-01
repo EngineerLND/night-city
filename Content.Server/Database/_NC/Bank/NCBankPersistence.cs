@@ -1,138 +1,237 @@
-// SPDX-FileCopyrightText: 2026 Astro
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-// SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
+using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
-using Content.Shared._NC.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Content.Server.Database;
 
-public sealed record NCBankCredentialData(
-    NCCharacterId CharacterId,
-    string AccountNumber,
-    string Pin);
+public sealed record NCBankAccountData(int Id, string Number, int? ProfileId, string? DepartmentId, long Balance);
+
+public sealed record NCBankAccountOpenResult(NCBankAccountData Account, bool Created);
+
+/// <summary>A balance change to write: <paramref name="Amount"/> is added to the account balance.</summary>
+public sealed record NCBankEntry(int AccountId, long Amount);
+
+public sealed record NCBankSalaryData(string DepartmentId, string JobId, int Amount);
 
 public partial interface IServerDbManager
 {
-    Task<NCBankCredentialData?> GetOrCreateNCBankCredentialAsync(
-        NCCharacterId characterId,
-        string accountPrefix,
-        int pinDigits);
-
-    Task<NCBankCredentialData?> GetNCBankCredentialAsync(NCCharacterId characterId);
-    Task<NCBankCredentialData?> AuthenticateNCBankCredentialAsync(string accountNumber, string pin);
+    Task<NCBankAccountOpenResult?> GetOrCreateNCCharacterBankAccountAsync(int profileId, long openingBalance);
+    Task<NCBankAccountOpenResult> GetOrCreateNCDepartmentBankAccountAsync(string departmentId, long openingBalance);
+    Task<NCBankAccountData?> GetNCBankAccountByNumberAsync(string number);
+    Task<NCBankAccountData?> GetNCBankAccountAsync(int accountId);
+    Task ApplyNCBankEntriesAsync(IReadOnlyList<NCBankEntry> entries);
+    Task<Dictionary<string, int>> GetNCBankFeeRatesAsync();
+    Task SetNCBankFeeRateAsync(string category, int basisPoints);
+    Task<List<NCBankSalaryData>> GetNCBankSalariesAsync();
+    Task SetNCBankSalaryAsync(string departmentId, string jobId, int amount);
 }
 
 public sealed partial class ServerDbManager
 {
-    public Task<NCBankCredentialData?> GetOrCreateNCBankCredentialAsync(
-        NCCharacterId characterId,
-        string accountPrefix,
-        int pinDigits)
+    public Task<NCBankAccountOpenResult?> GetOrCreateNCCharacterBankAccountAsync(int profileId, long openingBalance)
     {
         DbWriteOpsMetric.Inc();
-        return RunDbCommand(() => _db.GetOrCreateNCBankCredentialAsync(
-            characterId,
-            accountPrefix,
-            pinDigits));
+        return RunDbCommand(() => _db.GetOrCreateNCCharacterBankAccountAsync(profileId, openingBalance));
     }
 
-    public Task<NCBankCredentialData?> GetNCBankCredentialAsync(NCCharacterId characterId)
+    public Task<NCBankAccountOpenResult> GetOrCreateNCDepartmentBankAccountAsync(string departmentId, long openingBalance)
     {
-        DbReadOpsMetric.Inc();
-        return RunDbCommand(() => _db.GetNCBankCredentialAsync(characterId));
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetOrCreateNCDepartmentBankAccountAsync(departmentId, openingBalance));
     }
 
-    public Task<NCBankCredentialData?> AuthenticateNCBankCredentialAsync(string accountNumber, string pin)
+    public Task<NCBankAccountData?> GetNCBankAccountByNumberAsync(string number)
     {
         DbReadOpsMetric.Inc();
-        return RunDbCommand(() => _db.AuthenticateNCBankCredentialAsync(accountNumber, pin));
+        return RunDbCommand(() => _db.GetNCBankAccountByNumberAsync(number));
+    }
+
+    public Task<NCBankAccountData?> GetNCBankAccountAsync(int accountId)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetNCBankAccountAsync(accountId));
+    }
+
+    public Task ApplyNCBankEntriesAsync(IReadOnlyList<NCBankEntry> entries)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.ApplyNCBankEntriesAsync(entries));
+    }
+
+
+    public Task<Dictionary<string, int>> GetNCBankFeeRatesAsync()
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetNCBankFeeRatesAsync());
+    }
+
+    public Task SetNCBankFeeRateAsync(string category, int basisPoints)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.SetNCBankFeeRateAsync(category, basisPoints));
+    }
+
+    public Task<List<NCBankSalaryData>> GetNCBankSalariesAsync()
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.GetNCBankSalariesAsync());
+    }
+
+    public Task SetNCBankSalaryAsync(string departmentId, string jobId, int amount)
+    {
+        DbWriteOpsMetric.Inc();
+        return RunDbCommand(() => _db.SetNCBankSalaryAsync(departmentId, jobId, amount));
     }
 }
 
 public abstract partial class ServerDbBase
 {
-    public async Task<NCBankCredentialData?> GetOrCreateNCBankCredentialAsync(
-        NCCharacterId characterId,
-        string accountPrefix,
-        int pinDigits)
+    private const string NCBankNumberPrefix = "NC";
+
+    public async Task<NCBankAccountOpenResult?> GetOrCreateNCCharacterBankAccountAsync(int profileId, long openingBalance)
     {
-        if (!characterId.IsValid)
-            return null;
-
         await using var db = await GetDb();
-        var existing = await db.DbContext.NCCharacterBankAccounts
-            .SingleOrDefaultAsync(account => account.ProfileId == characterId.Value);
+        var existing = await db.DbContext.NCBankAccounts.AsNoTracking()
+            .SingleOrDefaultAsync(account => account.ProfileId == profileId);
         if (existing != null)
-            return ToData(existing);
+            return new NCBankAccountOpenResult(ToData(existing), false);
 
-        if (!await db.DbContext.Profile.AnyAsync(profile => profile.Id == characterId.Value))
+        if (!await db.DbContext.Profile.AnyAsync(profile => profile.Id == profileId))
             return null;
 
-        var normalizedPrefix = accountPrefix.Trim().ToUpperInvariant();
-        if (normalizedPrefix.Length == 0)
-            return null;
+        var created = await CreateNCBankAccountAsync(db.DbContext, profileId, null, openingBalance);
+        return new NCBankAccountOpenResult(created, true);
+    }
 
-        normalizedPrefix = normalizedPrefix[..Math.Min(normalizedPrefix.Length, 13)];
-        var digits = Math.Clamp(pinDigits, 4, 8);
-        var pinUpperBound = checked((int) Math.Pow(10, digits));
-        string accountNumber;
+    public async Task<NCBankAccountOpenResult> GetOrCreateNCDepartmentBankAccountAsync(string departmentId, long openingBalance)
+    {
+        await using var db = await GetDb();
+        var existing = await db.DbContext.NCBankAccounts.AsNoTracking()
+            .SingleOrDefaultAsync(account => account.DepartmentId == departmentId);
+        if (existing != null)
+            return new NCBankAccountOpenResult(ToData(existing), false);
+
+        var created = await CreateNCBankAccountAsync(db.DbContext, null, departmentId, openingBalance);
+        return new NCBankAccountOpenResult(created, true);
+    }
+
+    private static async Task<NCBankAccountData> CreateNCBankAccountAsync(
+        ServerDbContext context,
+        int? profileId,
+        string? departmentId,
+        long openingBalance)
+    {
+        string number;
         do
         {
-            accountNumber = $"{normalizedPrefix}-{RandomNumberGenerator.GetInt32(100000, 1000000)}";
+            number = $"{NCBankNumberPrefix}-{RandomNumberGenerator.GetInt32(100000, 1000000)}";
         }
-        while (await db.DbContext.NCCharacterBankAccounts.AnyAsync(account => account.AccountNumber == accountNumber));
+        while (await context.NCBankAccounts.AnyAsync(account => account.Number == number));
 
-        var account = new NCCharacterBankAccount
+        var now = DateTime.UtcNow;
+        var account = new NCBankAccount
         {
-            ProfileId = characterId.Value,
-            AccountNumber = accountNumber.ToUpperInvariant(),
-            Pin = RandomNumberGenerator.GetInt32(pinUpperBound / 10, pinUpperBound).ToString(),
-            // NC: This historical column is deliberately inert. Financial authority lives in the common ledger.
-            Balance = 0,
-            UpdatedAt = DateTime.UtcNow,
+            Number = number,
+            ProfileId = profileId,
+            DepartmentId = departmentId,
+            Balance = openingBalance,
+            CreatedAt = now,
         };
+        context.NCBankAccounts.Add(account);
+        await context.SaveChangesAsync();
 
-        db.DbContext.NCCharacterBankAccounts.Add(account);
-        await db.DbContext.SaveChangesAsync();
+
         return ToData(account);
     }
 
-    public async Task<NCBankCredentialData?> GetNCBankCredentialAsync(NCCharacterId characterId)
+    public async Task<NCBankAccountData?> GetNCBankAccountByNumberAsync(string number)
     {
-        if (!characterId.IsValid)
-            return null;
-
+        var normalized = number.Trim().ToUpperInvariant();
         await using var db = await GetDb();
-        var account = await db.DbContext.NCCharacterBankAccounts
-            .AsNoTracking()
-            .SingleOrDefaultAsync(value => value.ProfileId == characterId.Value);
+        var account = await db.DbContext.NCBankAccounts.AsNoTracking()
+            .SingleOrDefaultAsync(value => value.Number == normalized);
         return account == null ? null : ToData(account);
     }
 
-    public async Task<NCBankCredentialData?> AuthenticateNCBankCredentialAsync(string accountNumber, string pin)
+    public async Task<NCBankAccountData?> GetNCBankAccountAsync(int accountId)
     {
-        var normalizedAccount = accountNumber.Trim().ToUpperInvariant();
-        var normalizedPin = pin.Trim();
-        if (normalizedAccount.Length == 0 || normalizedPin.Length == 0)
-            return null;
-
         await using var db = await GetDb();
-        var account = await db.DbContext.NCCharacterBankAccounts
-            .AsNoTracking()
-            .SingleOrDefaultAsync(value =>
-                value.AccountNumber == normalizedAccount &&
-                value.Pin == normalizedPin);
+        var account = await db.DbContext.NCBankAccounts.AsNoTracking()
+            .SingleOrDefaultAsync(value => value.Id == accountId);
         return account == null ? null : ToData(account);
     }
 
-    private static NCBankCredentialData ToData(NCCharacterBankAccount account)
+    public async Task ApplyNCBankEntriesAsync(IReadOnlyList<NCBankEntry> entries)
     {
-        return new NCBankCredentialData(
-            new NCCharacterId(account.ProfileId),
-            account.AccountNumber,
-            account.Pin);
+        if (entries.Count == 0)
+            return;
+
+        await using var db = await GetDb();
+        await using var transaction = await db.DbContext.Database.BeginTransactionAsync();
+        var ids = entries.Select(entry => entry.AccountId).Distinct().ToList();
+        var accounts = await db.DbContext.NCBankAccounts
+            .Where(account => ids.Contains(account.Id))
+            .ToDictionaryAsync(account => account.Id);
+
+        foreach (var entry in entries)
+        {
+            // An account deleted with its character since the change was made simply drops the change.
+            if (!accounts.TryGetValue(entry.AccountId, out var account))
+                continue;
+
+            account.Balance += entry.Amount;
+        }
+
+        await db.DbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
+    }
+
+
+    public async Task<Dictionary<string, int>> GetNCBankFeeRatesAsync()
+    {
+        await using var db = await GetDb();
+        return await db.DbContext.NCBankFeeRates.AsNoTracking()
+            .ToDictionaryAsync(rate => rate.Category, rate => rate.BasisPoints);
+    }
+
+    public async Task SetNCBankFeeRateAsync(string category, int basisPoints)
+    {
+        await using var db = await GetDb();
+        var rate = await db.DbContext.NCBankFeeRates.SingleOrDefaultAsync(value => value.Category == category);
+        if (rate == null)
+            db.DbContext.NCBankFeeRates.Add(new NCBankFeeRate { Category = category, BasisPoints = basisPoints });
+        else
+            rate.BasisPoints = basisPoints;
+
+        await db.DbContext.SaveChangesAsync();
+    }
+
+    public async Task<List<NCBankSalaryData>> GetNCBankSalariesAsync()
+    {
+        await using var db = await GetDb();
+        return await db.DbContext.NCBankSalaries.AsNoTracking()
+            .Select(salary => new NCBankSalaryData(salary.DepartmentId, salary.JobId, salary.Amount))
+            .ToListAsync();
+    }
+
+    public async Task SetNCBankSalaryAsync(string departmentId, string jobId, int amount)
+    {
+        await using var db = await GetDb();
+        var salary = await db.DbContext.NCBankSalaries
+            .SingleOrDefaultAsync(value => value.DepartmentId == departmentId && value.JobId == jobId);
+        if (salary == null)
+            db.DbContext.NCBankSalaries.Add(new NCBankSalary { DepartmentId = departmentId, JobId = jobId, Amount = amount });
+        else
+            salary.Amount = amount;
+
+        await db.DbContext.SaveChangesAsync();
+    }
+
+    private static NCBankAccountData ToData(NCBankAccount account)
+    {
+        return new NCBankAccountData(account.Id, account.Number, account.ProfileId, account.DepartmentId, account.Balance);
     }
 }

@@ -53,7 +53,10 @@ public sealed partial class NCHitLocationSystem : EntitySystem
             return true;
         }
 
-        if (impact.HasPhysicalHitPosition &&
+        // Automatic aim uses the anatomy weights (mostly chest, then abdomen). The contact point only decides
+        // where a called shot that missed its zone lands.
+        if (impact.TargetingMode != NCTargetingMode.Automatic &&
+            impact.HasPhysicalHitPosition &&
             TryResolveCollision(body, impact.TargetLocalHitPosition, out actualZone, out region))
         {
             source = NCHitLocationSource.Collision;

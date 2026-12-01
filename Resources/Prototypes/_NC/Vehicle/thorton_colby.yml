@@ -126,6 +126,25 @@
   inertia: 2300
   frontTowPoint: 0, 2
   rearTowPoint: 0, -2
+  seats:
+    # A child seat map replaces the parent's, so the front seats are repeated here.
+    driver:
+      name: nc-vehicle-seat-driver
+      position: -0.35, 0
+      exit: -1.4, 0
+      driver: true
+    passenger:
+      name: nc-vehicle-seat-passenger
+      position: 0.35, 0
+      exit: 1.4, 0
+    rear-left:
+      name: nc-vehicle-seat-passenger
+      position: -0.4, -0.6
+      exit: -1.4, -0.6
+    rear-right:
+      name: nc-vehicle-seat-passenger
+      position: 0.4, -0.6
+      exit: 1.4, -0.6
 
 - type: entity
   parent: NCToyotaSupra1996
