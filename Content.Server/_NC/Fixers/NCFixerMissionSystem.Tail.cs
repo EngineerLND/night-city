@@ -174,8 +174,9 @@ public sealed partial class NCFixerMissionSystem
         if (!TryComp<HTNComponent>(subject, out var htn))
             return;
 
-        // Stopping keeps the key and points it at where the subject stands: a plan made on a copy of the blackboard
-        // may still walk to it, and a key cleared under it would leave that walk without a target.
-        _npc.SetBlackboard(subject, NPCBlackboard.FollowTarget, to ?? Transform(subject).Coordinates, htn);
+        if (to is { } target)
+            _npc.SetBlackboard(subject, NPCBlackboard.FollowTarget, target, htn);
+        else
+            htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
     }
 }
