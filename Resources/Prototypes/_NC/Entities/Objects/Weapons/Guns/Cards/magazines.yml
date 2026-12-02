@@ -7,6 +7,8 @@
   name: Dai Lung Magnum magazine (11mm)
   description: The Dai Lung Magnum's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 8
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/DaiLungMagnumMag.rsi
     layers:
@@ -32,6 +34,8 @@
   name: Militech Dragon magazine (5.56mm)
   description: The Militech Dragon's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechDragon/mag.rsi
     layers:
@@ -57,6 +61,8 @@
   name: Chadran Arms Jungle Reaper magazine (5.56mm)
   description: The Chadran Arms Jungle Reaper's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/JungleReaper/mag.rsi
     layers:
@@ -157,6 +163,8 @@
   name: Militech Mini-Gat magazine (9x19mm)
   description: The Militech Mini-Gat's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 50
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/MiniGat/mag.rsi
     layers:
@@ -182,6 +190,8 @@
   name: Arasaka Minami 10 magazine (9x19mm)
   description: The Arasaka Minami 10's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 20
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/Minami10/mag.rsi
     layers:
@@ -207,6 +217,8 @@
   name: Federated Arms Tech-Assault III magazine (9x19mm)
   description: The Federated Arms Tech-Assault III's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 32
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/TechAssault3/mag.rsi
     layers:
@@ -232,6 +244,8 @@
   name: Sternmeyer SMG-21 magazine (11mm)
   description: The Sternmeyer SMG-21's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 25
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/SMG21/mag.rsi
     layers:
@@ -257,6 +271,8 @@
   name: Militech Viper magazine (11mm)
   description: The Militech Viper's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 25
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/MilitechViper/mag.rsi
     layers:
@@ -282,6 +298,8 @@
   name: Chadran Arms City Reaper magazine (11mm)
   description: The Chadran Arms City Reaper's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 20
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/CityReaper/mag.rsi
     layers:
@@ -307,6 +325,8 @@
   name: Tsunami Arms Helix magazine (5.56mm)
   description: The Tsunami Arms Helix's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 60
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiHelix/mag.rsi
     layers:
@@ -332,6 +352,8 @@
   name: Dai Lung CyberMag 15 magazine (9x19mm)
   description: The Dai Lung CyberMag 15's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 15
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/CyberMag15Mag.rsi
     layers:
@@ -357,6 +379,8 @@
   name: Armalite 44 magazine (9x19mm)
   description: The Armalite 44's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 15
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/Armalite44Mag.rsi
     layers:
@@ -382,6 +406,8 @@
   name: BudgetArms C-13 magazine (9x19mm)
   description: The BudgetArms C-13's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 13
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetC13Mag.rsi
     layers:
@@ -407,6 +433,8 @@
   name: Federated Arms X-22 magazine (11mm)
   description: The Federated Arms X-22's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 10
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/FedArmsX22Mag.rsi
     layers:
@@ -432,6 +460,8 @@
   name: Sternmeyer Type 35 magazine (11mm)
   description: The Sternmeyer Type 35's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 8
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/SternmeyerType35Mag.rsi
     layers:
@@ -457,6 +487,8 @@
   name: BudgetArms Auto 3 magazine (11mm)
   description: The BudgetArms Auto 3's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 7
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetAuto3Mag.rsi
     layers:
@@ -482,6 +514,8 @@
   name: Colt AMT Model 2000 magazine (12mm)
   description: The Colt AMT Model 2000's own magazine. It fits any gun that takes 12mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 7
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/ColtAMT2000Mag.rsi
     layers:
@@ -507,6 +541,8 @@
   name: Mustang Arms Whisper II magazine (12mm)
   description: The Mustang Arms Whisper II's own magazine. It fits any gun that takes 12mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 7
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/WhisperIIMag.rsi
     layers:
@@ -532,6 +568,8 @@
   name: Uzi Miniauto 9 magazine (9x19mm)
   description: The Uzi Miniauto 9's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 32
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/UziMiniauto9/mag.rsi
     layers:
@@ -557,6 +595,8 @@
   name: Federated Arms F3K magazine (9x19mm)
   description: The Federated Arms F3K's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/FedArmsF3K/mag.rsi
     layers:
@@ -582,6 +622,8 @@
   name: Armalite M20-45 magazine (9x19mm)
   description: The Armalite M20-45's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/ArmaliteM2045/mag.rsi
     layers:
@@ -607,6 +649,8 @@
   name: H&K MP-2013 magazine (11mm)
   description: The H&K MP-2013's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/HKMP2013/mag.rsi
     layers:
@@ -632,6 +676,8 @@
   name: Geind SMS-65 magazine (11mm)
   description: The Geind SMS-65's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/GeindSMS65/mag.rsi
     layers:
@@ -657,6 +703,8 @@
   name: Budget Arms RX-79 magazine (11mm)
   description: The Budget Arms RX-79's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 20
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/BudgetRX79/mag.rsi
     layers:
@@ -682,6 +730,8 @@
   name: Arasaka WAA Bullpup magazine (5.56mm)
   description: The Arasaka WAA Bullpup's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/mag.rsi
     layers:
@@ -707,6 +757,8 @@
   name: Militech M10-AF Lexington magazine (9x19mm)
   description: The Militech M10-AF Lexington's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 15
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/LexingtonMag.rsi
     layers:
@@ -732,6 +784,8 @@
   name: Militech M-76e Omaha magazine (9x19mm)
   description: The Militech M-76e Omaha's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 12
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/OmahaMag.rsi
     layers:
@@ -757,6 +811,8 @@
   name: Kang Tao A-22B Chao magazine (9x19mm)
   description: The Kang Tao A-22B Chao's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 17
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/KangTaoChaoMag.rsi
     layers:
@@ -782,6 +838,8 @@
   name: Arasaka JKE-X2 Kenshin magazine (11mm)
   description: The Arasaka JKE-X2 Kenshin's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 10
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/KenshinMag.rsi
     layers:
@@ -807,6 +865,8 @@
   name: Constitutional Arms Unity magazine (11mm)
   description: The Constitutional Arms Unity's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 9
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/UnityMag.rsi
     layers:
@@ -832,6 +892,8 @@
   name: Arasaka Tamayura magazine (11mm)
   description: The Arasaka Tamayura's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 8
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/TamayuraMag.rsi
     layers:
@@ -857,6 +919,8 @@
   name: Militech M251 Ajax magazine (5.56mm)
   description: The Militech M251 Ajax's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechAjax/mag.rsi
     layers:
@@ -957,6 +1021,8 @@
   name: Darra Polytechnic DR-12 magazine (9x19mm)
   description: The Darra Polytechnic DR-12's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 25
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/DarraDR12/mag.rsi
     layers:
@@ -982,6 +1048,8 @@
   name: Arasaka Shigure magazine (9x19mm)
   description: The Arasaka Shigure's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/ArasakaShigure/mag.rsi
     layers:
@@ -1007,6 +1075,8 @@
   name: Kang Tao G-58 Dian magazine (11mm)
   description: The Kang Tao G-58 Dian's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/KangTaoDian/mag.rsi
     layers:
@@ -1032,6 +1102,8 @@
   name: Darra Polytechnic DS1 magazine (11mm)
   description: The Darra Polytechnic DS1's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 25
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/DarraDS1/mag.rsi
     layers:
@@ -1057,6 +1129,8 @@
   name: Nova 757 Cityhunter magazine (11mm)
   description: The Nova 757 Cityhunter's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 10
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/CityhunterMag.rsi
     layers:
@@ -1082,6 +1156,8 @@
   name: Stolbovoy ST-5 magazine (5.56mm)
   description: The Stolbovoy ST-5's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 30
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Rifles/StolbovoyST5/mag.rsi
     layers:
@@ -1107,6 +1183,8 @@
   name: Magnum Opus Hellbringer magazine (12mm)
   description: The Magnum Opus Hellbringer's own magazine. It fits any gun that takes 12mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 5
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/Pistol/HellbringerMag.rsi
     layers:
@@ -1132,6 +1210,8 @@
   name: Malorian Arms Sub-Flechette Gun magazine (11mm)
   description: The Malorian Arms Sub-Flechette Gun's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 40
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/SubFlechette/mag.rsi
     layers:
@@ -1157,6 +1237,8 @@
   name: Mustang Arms ARS-5 magazine (11mm)
   description: The Mustang Arms ARS-5's own magazine. It fits any gun that takes 11mm magazines of this kind.
   components:
+  - type: BallisticAmmoProvider
+    capacity: 25
   - type: Sprite
     sprite: _NC/Objects/Weapons/Guns/SMG/MustangARS5/mag.rsi
     layers:

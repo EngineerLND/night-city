@@ -207,7 +207,7 @@
     tags: [ NCMagazine9x19Pistol ]
   - type: BallisticAmmoProvider
     proto: NCCartridge9x19
-    capacity: 12
+    capacity: 15
     whitelist:
       tags: [ NCCartridge9x19 ]
 
@@ -220,7 +220,7 @@
     tags: [ NCMagazine11mmPistol ]
   - type: BallisticAmmoProvider
     proto: NCCartridge11mm
-    capacity: 8
+    capacity: 10
     whitelist:
       tags: [ NCCartridge11mm ]
 
@@ -233,7 +233,7 @@
     tags: [ NCMagazine12mmPistol ]
   - type: BallisticAmmoProvider
     proto: NCCartridge12mm
-    capacity: 6
+    capacity: 7
     whitelist:
       tags: [ NCCartridge12mm ]
 
@@ -297,7 +297,7 @@
     tags: [ NCMagazine556Rifle ]
   - type: BallisticAmmoProvider
     proto: NCCartridge556
-    capacity: 25
+    capacity: 30
     whitelist:
       tags: [ NCCartridge556 ]
 
