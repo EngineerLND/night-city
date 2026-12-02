@@ -33,6 +33,12 @@ public sealed record NCPoliceRecordEventData(
 public partial interface IServerDbManager
 {
     Task<IReadOnlyList<NCPoliceRecordData>> SearchNCPoliceRecordsAsync(string query, int limit);
+
+    /// <summary>
+    /// The same character list as <see cref="SearchNCPoliceRecordsAsync"/>, names only: characters are not police
+    /// state, so the terminal still lists them from here while its records are kept in memory.
+    /// </summary>
+    Task<IReadOnlyList<NCCharacterPartyProjection>> SearchNCPoliceCharactersAsync(string query, int limit);
     Task<NCPoliceRecordData?> GetNCPoliceRecordAsync(NCCharacterId characterId);
     Task<IReadOnlyList<NCPoliceRecordEventData>> GetNCPoliceRecordHistoryAsync(NCCharacterId characterId, int limit);
     Task<NCPoliceRecordData?> SetNCPoliceStatusAsync(
@@ -50,6 +56,12 @@ public sealed partial class ServerDbManager
     {
         DbReadOpsMetric.Inc();
         return RunDbCommand(() => _db.SearchNCPoliceRecordsAsync(query, limit));
+    }
+
+    public Task<IReadOnlyList<NCCharacterPartyProjection>> SearchNCPoliceCharactersAsync(string query, int limit)
+    {
+        DbReadOpsMetric.Inc();
+        return RunDbCommand(() => _db.SearchNCPoliceCharactersAsync(query, limit));
     }
 
     public Task<NCPoliceRecordData?> GetNCPoliceRecordAsync(NCCharacterId characterId)
@@ -87,19 +99,8 @@ public abstract partial class ServerDbBase
 {
     public async Task<IReadOnlyList<NCPoliceRecordData>> SearchNCPoliceRecordsAsync(string query, int limit)
     {
-        var normalized = query.Trim().ToLowerInvariant();
         await using var db = await GetDb();
-        IQueryable<Profile> profileQuery = db.DbContext.Profile
-            .AsNoTracking();
-
-        // An empty query represents the city registry shown when the terminal opens.
-        if (normalized.Length > 0)
-            profileQuery = profileQuery.Where(profile => profile.CharacterName.ToLower().Contains(normalized));
-
-        var profiles = await profileQuery
-            .OrderBy(profile => profile.CharacterName)
-            .Take(Math.Clamp(limit, 1, 100))
-            .ToListAsync();
+        var profiles = await QueryNCPoliceProfiles(db.DbContext, query, limit).ToListAsync();
 
         var profileIds = profiles.Select(profile => profile.Id).ToList();
         var records = await db.DbContext.NCPoliceRecords
@@ -110,6 +111,29 @@ public abstract partial class ServerDbBase
         return profiles
             .Select(profile => ToData(profile, records.GetValueOrDefault(profile.Id)))
             .ToList();
+    }
+
+    public async Task<IReadOnlyList<NCCharacterPartyProjection>> SearchNCPoliceCharactersAsync(string query, int limit)
+    {
+        await using var db = await GetDb();
+        return await QueryNCPoliceProfiles(db.DbContext, query, limit)
+            .Select(profile => new NCCharacterPartyProjection(new NCCharacterId(profile.Id), profile.CharacterName))
+            .ToListAsync();
+    }
+
+    private static IQueryable<Profile> QueryNCPoliceProfiles(ServerDbContext context, string query, int limit)
+    {
+        var normalized = query.Trim().ToLowerInvariant();
+        IQueryable<Profile> profileQuery = context.Profile
+            .AsNoTracking();
+
+        // An empty query represents the city registry shown when the terminal opens.
+        if (normalized.Length > 0)
+            profileQuery = profileQuery.Where(profile => profile.CharacterName.ToLower().Contains(normalized));
+
+        return profileQuery
+            .OrderBy(profile => profile.CharacterName)
+            .Take(Math.Clamp(limit, 1, 100));
     }
 
     public async Task<NCPoliceRecordData?> GetNCPoliceRecordAsync(NCCharacterId characterId)

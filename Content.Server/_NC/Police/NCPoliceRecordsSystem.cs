@@ -8,6 +8,7 @@ using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server._NC.LivingCity.Police;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Shared._NC.Identity;
 using Content.Shared._NC.LivingCity.Police;
 using Content.Shared._NC.Persistence.Identity;
@@ -40,6 +41,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private NCPoliceFineRegistrySystem _fines = default!;
     [Dependency] private NCActiveWorldTimeSystem _clock = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IdentitySystem _identity = default!;
     [Dependency] private ISharedPlayerManager _players = default!;
     [Dependency] private PopupSystem _popup = default!;
@@ -52,9 +54,18 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
     private readonly Dictionary<NCCharacterId, StationRecordKey> _liveRecords = new();
     private readonly HashSet<NCCharacterId> _presentThisRound = new();
 
+    private NCPoliceDatabaseRecordStore _databaseStore = default!;
+    private NCPoliceMemoryRecordStore _memoryStore = default!;
+
+    /// <summary>The stored records while persistence is on; records that last only this round while it is off.</summary>
+    public INCPoliceRecordStore Store => _persistence.Enabled ? _databaseStore : _memoryStore;
+
     public override void Initialize()
     {
         base.Initialize();
+
+        _databaseStore = new NCPoliceDatabaseRecordStore(_database);
+        _memoryStore = new NCPoliceMemoryRecordStore(_database);
 
         SubscribeLocalEvent<NCPoliceRecordsConsoleComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<NCPoliceRecordsConsoleComponent, BoundUIClosedEvent>(OnUiClosed);
@@ -72,6 +83,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         SubscribeLocalEvent<NCPoliceRecordsConsoleComponent, NCPoliceSetFineStatusMessage>(OnSetFineStatus);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<NCPersistenceResetEvent>(OnPersistenceReset);
     }
 
     /// <summary>
@@ -92,7 +104,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
             return Task.FromResult<NCPoliceRecordData?>(null);
         }
 
-        return _database.SetNCPoliceStatusAsync(
+        return Store.SetStatusAsync(
             target,
             status,
             reason.Trim(),
@@ -200,7 +212,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         var actorName = _identity.GetIdentityShortInfo(user, uid) ?? MetaData(user).EntityName;
         try
         {
-            var record = await _database.SetNCPoliceStatusAsync(
+            var record = await Store.SetStatusAsync(
                 target,
                 args.Status,
                 reason,
@@ -228,7 +240,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            var policeCase = await _database.CreateNCPoliceCaseAsync(
+            var policeCase = await Store.CreateCaseAsync(
                 args.Title, args.Summary, subject, actorId, actorName);
             if (policeCase == null)
                 return;
@@ -263,7 +275,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            if (await _database.AddNCPoliceCaseSubjectAsync(
+            if (await Store.AddCaseSubjectAsync(
                     args.CaseId, subject, args.Role, actorId, actorName) == null)
                 return;
             await RefreshOpenViewsAsync();
@@ -286,7 +298,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            if (await _database.AddNCPoliceCaseEntryAsync(args.CaseId, text, actorId, actorName) == null)
+            if (await Store.AddCaseEntryAsync(args.CaseId, text, actorId, actorName) == null)
                 return;
             await RefreshOpenViewsAsync();
         }
@@ -308,7 +320,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            if (await _database.SetNCPoliceCaseStatusAsync(
+            if (await Store.SetCaseStatusAsync(
                     args.CaseId, args.Status, reason, actorId, actorName) == null)
                 return;
             await RefreshOpenViewsAsync();
@@ -332,7 +344,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            if (await _database.CreateNCPoliceWarrantAsync(
+            if (await Store.CreateWarrantAsync(
                     target, args.CaseId, args.Type, reason, actorId, actorName) == null)
                 return;
             await RefreshOpenViewsAsync();
@@ -356,7 +368,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            if (await _database.ResolveNCPoliceWarrantAsync(
+            if (await Store.ResolveWarrantAsync(
                     args.WarrantId, args.Status, reason, actorId, actorName) == null)
                 return;
             await RefreshOpenViewsAsync();
@@ -431,7 +443,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
 
         try
         {
-            var record = await _database.GetNCPoliceRecordAsync(characterId);
+            var record = await Store.GetRecordAsync(characterId);
             if (Deleted(args.Mob) || Deleted(args.Station) ||
                 !TryComp<StationRecordsComponent>(args.Station, out var stationRecords) ||
                 _stationRecords.GetRecordByName((args.Station, stationRecords), args.Profile.Name) is not { } recordId)
@@ -460,6 +472,12 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         _views.Clear();
         _liveRecords.Clear();
         _presentThisRound.Clear();
+    }
+
+    private void OnPersistenceReset(NCPersistenceResetEvent args)
+    {
+        // The records kept for a round without persistence go with it; the stored ones are read fresh on demand.
+        _memoryStore.Clear();
     }
 
     private bool CanUse(EntityUid console, EntityUid user)
@@ -507,7 +525,7 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         if (Deleted(uid) || Deleted(user) || !_views.TryGetValue((uid, user), out var view))
             return;
 
-        var results = await _database.SearchNCPoliceRecordsAsync(view.Query, component.SearchResultLimit);
+        var results = await Store.SearchRecordsAsync(view.Query, component.SearchResultLimit);
         view.ResultIds.Clear();
         foreach (var result in results)
             view.ResultIds.Add(result.CharacterId);
@@ -516,22 +534,22 @@ public sealed partial class NCPoliceRecordsSystem : EntitySystem
         IReadOnlyList<NCPoliceRecordEventData> history = Array.Empty<NCPoliceRecordEventData>();
         if (view.Selected is { } selectedId)
         {
-            selected = await _database.GetNCPoliceRecordAsync(selectedId);
-            history = await _database.GetNCPoliceRecordHistoryAsync(selectedId, component.HistoryLimit);
+            selected = await Store.GetRecordAsync(selectedId);
+            history = await Store.GetRecordHistoryAsync(selectedId, component.HistoryLimit);
         }
 
-        var cases = await _database.GetNCPoliceCasesAsync(component.CaseListLimit);
+        var cases = await Store.GetCasesAsync(component.CaseListLimit);
         view.CaseIds.Clear();
         foreach (var policeCase in cases)
             view.CaseIds.Add(policeCase.Id);
 
         NCPoliceCaseData? selectedCase = null;
         if (view.SelectedCaseId is { } selectedCaseId && view.CaseIds.Contains(selectedCaseId))
-            selectedCase = await _database.GetNCPoliceCaseAsync(selectedCaseId, component.CaseEntryLimit);
+            selectedCase = await Store.GetCaseAsync(selectedCaseId, component.CaseEntryLimit);
         else
             view.SelectedCaseId = null;
 
-        var warrants = await _database.GetNCPoliceWarrantsAsync(component.WarrantListLimit);
+        var warrants = await Store.GetWarrantsAsync(component.WarrantListLimit);
         view.WarrantIds.Clear();
         foreach (var warrant in warrants)
             view.WarrantIds.Add(warrant.Id);

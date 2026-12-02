@@ -7,6 +7,7 @@ using System.Text.Json;
 using Content.Server.Database;
 using Content.Server._NC.LivingCity.Identity;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Server._NC.Police;
 using Content.Shared._NC.LivingCity.CityServices;
 using Content.Shared._NC.LivingCity.Police;
@@ -39,7 +40,8 @@ public sealed record NCPoliceWantedMutationResult(
 
 /// <summary>
 /// Canonical wanted authority for both actor and character parties. Character records are projected into the legacy
-/// police terminal only after this aggregate commits successfully.
+/// police terminal only after this aggregate commits successfully. Nothing in the game issues wanted records now, so
+/// while persistence is off the registry is simply closed: reads find nothing and writes are rejected.
 /// </summary>
 public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
 {
@@ -58,11 +60,18 @@ public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
     [Dependency] private NCActiveWorldTimeSystem _clock = default!;
     [Dependency] private NCPartyResolverSystem _parties = default!;
     [Dependency] private NCPoliceRecordsSystem _legacyRecords = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     private readonly ConcurrentDictionary<NCPoliceWantedId, NCPoliceWantedRecord> _cache = [];
     private readonly SemaphoreSlim[] _gates = Enumerable.Range(0, 64).Select(_ => new SemaphoreSlim(1, 1)).ToArray();
 
     public int CachedCount => _cache.Count;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<NCPersistenceResetEvent>(_ => _cache.Clear());
+    }
 
     public static NCPoliceWantedId Identity(NCCityIncidentId incidentId, NCPartyRef subject)
     {
@@ -74,7 +83,7 @@ public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
 
     public async Task<NCPoliceWantedRecord?> GetAsync(NCPoliceWantedId wantedId, bool forceReload = false)
     {
-        if (!wantedId.IsValid)
+        if (!wantedId.IsValid || !_persistence.Enabled)
             return null;
         if (!forceReload && _cache.TryGetValue(wantedId, out var cached))
             return cached;
@@ -88,7 +97,7 @@ public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
         NCPartyRef? subject = null,
         bool activeOnly = false)
     {
-        if (limit is < 1 or > 200 || subject is { IsValid: false })
+        if (limit is < 1 or > 200 || subject is { IsValid: false } || !_persistence.Enabled)
             return [];
         var result = new List<NCPoliceWantedRecord>(limit);
         string? before = null;
@@ -135,6 +144,9 @@ public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
         {
             return Reject("The wanted request is invalid.");
         }
+
+        if (!_persistence.Enabled)
+            return Reject("Wanted records are not kept while persistence is off.");
 
         var subjectResolution = await _parties.ResolveAsync(subject, true);
         var issuerResolution = await _parties.ResolveAsync(issuedBy, true);
@@ -204,6 +216,9 @@ public sealed partial class NCPoliceWantedRegistrySystem : EntitySystem
         {
             return Reject("The wanted status request is invalid.");
         }
+
+        if (!_persistence.Enabled)
+            return Reject("Wanted records are not kept while persistence is off.");
 
         var gate = Gate(wantedId);
         await gate.WaitAsync();

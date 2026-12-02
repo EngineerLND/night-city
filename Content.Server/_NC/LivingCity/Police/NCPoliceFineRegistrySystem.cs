@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Server._NC.LivingCity.Identity;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Shared._NC.LivingCity.Police;
 using Content.Shared._NC.Persistence.Identity;
 using Content.Shared._NC.Persistence.Time;
@@ -41,6 +42,7 @@ public sealed record NCPoliceFineMutationResult(
 
 /// <summary>
 /// Canonical fine authority. Fine state uses active-world time. Paying fines returns with the new economy.
+/// While persistence is off the fines of the round live only in the cache, which is then the whole registry.
 /// </summary>
 public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
 {
@@ -62,16 +64,26 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private NCActiveWorldTimeSystem _clock = default!;
     [Dependency] private NCPartyResolverSystem _parties = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     private readonly ConcurrentDictionary<NCPoliceFineId, NCPoliceFineRecord> _cache = [];
     private readonly SemaphoreSlim[] _gates = CreateGates();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        // Stored fines are read again on demand; fines of a round without persistence are gone for good.
+        SubscribeLocalEvent<NCPersistenceResetEvent>(_ => _cache.Clear());
+    }
 
     public async Task<NCPoliceFineRecord?> GetAsync(NCPoliceFineId fineId, bool forceReload = false)
     {
         if (!fineId.IsValid)
             return null;
-        if (!forceReload && _cache.TryGetValue(fineId, out var cached))
+        if ((!forceReload || !_persistence.Enabled) && _cache.TryGetValue(fineId, out var cached))
             return cached;
+        if (!_persistence.Enabled)
+            return null;
 
         var stored = await _database.GetNCAggregateSnapshotAsync(AggregateType, Key(fineId));
         var record = Deserialize(stored, fineId);
@@ -88,6 +100,8 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
     {
         if (limit is < 1 or > 200 || target is { IsValid: false })
             return [];
+        if (!_persistence.Enabled)
+            return GetMemoryPage(limit, target);
 
         var result = new List<NCPoliceFineRecord>(limit);
         string? before = null;
@@ -177,6 +191,13 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
             eventId);
         var commandId = Guid.NewGuid();
         var receipt = new FineReceipt(snapshot, 1, epoch, now);
+        if (!_persistence.Enabled)
+        {
+            var issued = ApplyInMemory(receipt);
+            RaiseLocalEvent(new NCPoliceFineIssuedEvent(amount));
+            return issued;
+        }
+
         var persisted = await _database.ApplyNCPersistentMutationAsync(new NCPersistentMutationRequest(
             commandId,
             "living-city.police-fine.create",
@@ -243,6 +264,9 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
             };
             var commandId = Guid.NewGuid();
             var receipt = new FineReceipt(next, current.AggregateVersion + 1, epoch, now);
+            if (!_persistence.Enabled)
+                return ApplyInMemory(receipt);
+
             var persisted = await _database.ApplyNCPersistentMutationAsync(new NCPersistentMutationRequest(
                 commandId,
                 "living-city.police-fine.set-status",
@@ -276,6 +300,37 @@ public sealed partial class NCPoliceFineRegistrySystem : EntitySystem
         return snapshot.Status == NCPoliceFineStatus.Issued && snapshot.DueAt <= now
             ? NCPoliceFineStatus.Overdue
             : snapshot.Status;
+    }
+
+    /// <summary>
+    /// Commits a change while persistence is off: the cache takes it the way a stored snapshot would, with the version
+    /// the database would have given it, and nothing goes to the store or the outbox.
+    /// </summary>
+    private NCPoliceFineMutationResult ApplyInMemory(FineReceipt submitted)
+    {
+        var record = CacheNewest(new NCPoliceFineRecord(
+            submitted.Snapshot,
+            submitted.AggregateVersion,
+            submitted.SessionEpoch,
+            submitted.PersistedAt));
+        return new(NCPoliceFineMutationStatus.Applied, record, null);
+    }
+
+    /// <summary>
+    /// The page the database would give: fines in descending order of their stored key (newest first, as ids are
+    /// time-ordered), and a target filter that looks at no more snapshots than the database pages would.
+    /// </summary>
+    private IReadOnlyList<NCPoliceFineRecord> GetMemoryPage(int limit, NCPartyRef? target)
+    {
+        var ordered = _cache.Values.OrderByDescending(value => Key(value.Snapshot.FineId), StringComparer.Ordinal);
+        if (target is not { } owner)
+            return ordered.Take(limit).ToList();
+
+        return ordered
+            .Take(MaximumFilteredPages * PersistencePageSize)
+            .Where(value => value.Snapshot.Target == owner)
+            .Take(limit)
+            .ToList();
     }
 
     private NCPoliceFineMutationResult ApplySingle(NCPersistentMutationResult result, FineReceipt submitted)

@@ -4,7 +4,9 @@ using System;
 using System.Linq;
 using System.Threading;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._NC.Bank;
+using Content.Server._NC.LivingCity.Time;
 using Content.Server._NC.Persistence;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -43,10 +45,11 @@ public sealed class NCPersistenceSwitchTest : GameTest
         var ticker = Server.System<GameTicker>();
         var mode = Server.System<NCPersistenceModeSystem>();
         var bank = Server.System<NCBankSystem>();
+        var clock = Server.System<NCActiveWorldTimeSystem>();
 
         await OverrideCVar(Side.Server, NCCVars.PersistenceEnabled, false);
         await Server.WaitPost(() => ticker.StartRound());
-        await PoolManager.WaitUntil(Server, () => bank.Ready);
+        await PoolManager.WaitUntil(Server, () => bank.Ready && clock.TryGetCurrentTime(out _, out _));
         await Server.WaitAssertion(() =>
         {
             Assert.That(mode.Enabled, Is.False);
@@ -57,7 +60,7 @@ public sealed class NCPersistenceSwitchTest : GameTest
         await Server.WaitPost(() => ticker.RestartRound());
         await OverrideCVar(Side.Server, NCCVars.PersistenceEnabled, true);
         await Server.WaitPost(() => ticker.StartRound());
-        await PoolManager.WaitUntil(Server, () => bank.Ready);
+        await PoolManager.WaitUntil(Server, () => bank.Ready && clock.TryGetCurrentTime(out _, out _));
         await Server.WaitAssertion(() =>
         {
             Assert.That(mode.Enabled, Is.True);
