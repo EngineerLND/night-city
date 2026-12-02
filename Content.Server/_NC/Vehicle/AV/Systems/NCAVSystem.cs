@@ -625,7 +625,7 @@ public sealed partial class NCAVSystem : EntitySystem
             {
                 Land(ent, body);
             }
-            else if (!HasAnySupport(grid) && CanEnterAdjacentLevel(grid, -1))
+            else if (!HasAnySupport(grid) && CanEnterAdjacentLevel(grid, -1, wreck: ent.Comp.Falling))
             {
                 ent.Comp.Height = HeightEpsilon;
                 ent.Comp.LandingBlocked = false;
@@ -655,7 +655,7 @@ public sealed partial class NCAVSystem : EntitySystem
         if (!TryComp<NCAVComponent>(uid, out var av) ||
             !av.Airborne ||
             !_gridQuery.TryComp(uid, out var grid) ||
-            !CanEnterAdjacentLevel((uid, grid), offset) ||
+            !CanEnterAdjacentLevel((uid, grid), offset, wreck: av.Falling) ||
             !_gridMotion.TryStart(uid, offset, TimeSpan.FromSeconds(LevelTransitionTime)))
         {
             // Failed: hold height at the boundary instead of slipping through it.
@@ -687,7 +687,7 @@ public sealed partial class NCAVSystem : EntitySystem
             return;
         }
         var carried = _carriedVelocity.Remove(uid, out var way) ? way : default;
-        if (!CanEnterAdjacentLevel((uid, grid), offset) || !_gridMotion.TryComplete(uid))
+        if (!CanEnterAdjacentLevel((uid, grid), offset, wreck: av.Falling) || !_gridMotion.TryComplete(uid))
         {
             _gridMotion.Cancel(uid);
             av.VerticalVelocity = 0f;
@@ -828,7 +828,13 @@ public sealed partial class NCAVSystem : EntitySystem
     /// enters, the AV hovers just under its ceiling or just over its floor, so only walls, windows, doors and other
     /// AVs are in its way.
     /// </summary>
-    internal bool CanEnterAdjacentLevel(Entity<MapGridComponent> avGrid, int offset)
+    /// <summary>
+    /// Whether the AV can move into the level above or below: climbing needs open sky over every tile, descending
+    /// needs open air under every tile of this level and no wall, window or door in the way on the level below.
+    /// A falling <paramref name="wreck"/> going down is not held up by walls: it comes down through them and smashes
+    /// them when it hits; only another AV under it or a floor on this level stops it.
+    /// </summary>
+    internal bool CanEnterAdjacentLevel(Entity<MapGridComponent> avGrid, int offset, bool wreck = false)
     {
         var currentMap = Transform(avGrid).MapUid;
         if (currentMap is null ||
@@ -858,7 +864,7 @@ public sealed partial class NCAVSystem : EntitySystem
                 if (!_maps.TryGetTileRef(candidate, candidate.Comp, world, out var targetTile) || targetTile.Tile.IsEmpty)
                     continue;
 
-                if (offset > 0 || HasTallObstacle(candidate, targetTile.GridIndices))
+                if (offset > 0 || !wreck && HasTallObstacle(candidate, targetTile.GridIndices))
                     return false;
             }
         }
