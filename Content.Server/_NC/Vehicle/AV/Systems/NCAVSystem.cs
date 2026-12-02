@@ -152,6 +152,7 @@ public sealed partial class NCAVSystem : EntitySystem
         UpdateAudio();
         UpdateMechanics();
         UpdateBurnouts();
+        UpdatePilotViews();
     }
 
     /// <summary>Updates the vertical input for a pilot only when their console belongs to an AV grid.</summary>
