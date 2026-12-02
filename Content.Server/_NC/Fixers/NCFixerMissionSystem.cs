@@ -818,7 +818,8 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
-        // The whole crew earns the reputation and a fresh pool drawn with it; the money goes to the leader.
+        // The whole crew earns the reputation and a fresh pool drawn with it. A transfer goes to the leader's account;
+        // cash in person goes to whichever crew member collects it.
         // A job against the people who hold the objective costs the crew standing with them.
         if (mission.Kind is NCFixerMissionKind.Retrieval or NCFixerMissionKind.Sabotage or
                 NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating or NCFixerMissionKind.Recon &&
@@ -1088,11 +1089,14 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
         UpdateUi(ent);
     }
 
-    /// <summary>Pays an in-person reward when the taker comes back to the fixer who gave the job.</summary>
+    /// <summary>
+    /// Pays an in-person reward to whoever of the crew comes back to the fixer who gave the job first; the crew
+    /// sorts the money out between themselves.
+    /// </summary>
     public bool TryCollectPayment(Entity<NCFixerComponent> ent, EntityUid user)
     {
         if (!_reputation.TryGetProfile(user, out var profileId) ||
-            !_active.TryGetValue(profileId, out var active) ||
+            !TryGetMission(profileId, out var active) ||
             active.Fixer != ent.Comp.Fixer ||
             active.Status != NCFixerMissionStatus.AwaitingPayment ||
             !_prototypes.TryIndex(active.Mission, out var mission))

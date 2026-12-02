@@ -93,7 +93,7 @@ public sealed partial class NCFixerWindow : FancyWindow
 
         AbandonButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.Active;
         AbandonButton.Text = Loc.GetString(active.Leader ? "nc-fixer-abandon" : "nc-fixer-crew-leave");
-        CollectButton.Visible = state.ActiveHere && active.Leader && active.Status == NCFixerMissionStatus.AwaitingPayment;
+        CollectButton.Visible = state.ActiveHere && active.Status == NCFixerMissionStatus.AwaitingPayment;
     }
 
     /// <summary>The crew of the current job, players the leader can invite, and invitations into other crews.</summary>
