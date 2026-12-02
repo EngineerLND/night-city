@@ -1,0 +1,77 @@
+- files:
+  - arasakashigure.ogg
+  - arasakawaa.ogg
+  - arasakawssa.ogg
+  - armalite44.ogg
+  - armalitem2045.ogg
+  - budgetauto3.ogg
+  - budgetc13.ogg
+  - budgetrx79.ogg
+  - cityhunter.ogg
+  - cityreaper.ogg
+  - coltamt2000.ogg
+  - constm2038.ogg
+  - cowboyu56.ogg
+  - cybermag15.ogg
+  - dailungmagnum.ogg
+  - darradr12.ogg
+  - darradr5.ogg
+  - darrads1.ogg
+  - db2testera.ogg
+  - fedarmsf3k.ogg
+  - fedarmsx22.ogg
+  - geindsms65.ogg
+  - hellbringer.ogg
+  - hkmp2013.ogg
+  - homedefender.ogg
+  - hurricane.ogg
+  - junglereaper.ogg
+  - kangtaochao.ogg
+  - kangtaodian.ogg
+  - kenshin.ogg
+  - lexington.ogg
+  - militechajax.ogg
+  - militechbulldog.ogg
+  - militechdragon.ogg
+  - militechviper.ogg
+  - minami10.ogg
+  - minigat.ogg
+  - minigrenade.ogg
+  - multiammopistol.ogg
+  - mustangars5.ogg
+  - nekomata.ogg
+  - nomad357.ogg
+  - omaha.ogg
+  - overture.ogg
+  - rapidassault.ogg
+  - smg21.ogg
+  - snipestar.ogg
+  - sternmeyertype35.ogg
+  - stolbovoyst5.ogg
+  - subflechette.ogg
+  - tamayura.ogg
+  - techassault3.ogg
+  - techtronikagrad.ogg
+  - tsunamiashura.ogg
+  - tsunamihelix.ogg
+  - towatypeg.ogg
+  - tsunamitype18.ogg
+  - unity.ogg
+  - uziminiauto9.ogg
+  - whisperii.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Layered and re-pitched for Night City 2045 from the CEV-Eris and CM-SS13 gunshot, cocking and bolt recordings and the freesound DeltaCode machine-gun shot in Resources/Audio/Weapons/Guns"
+  source: "https://github.com/discordia-space/CEV-Eris/tree/01f7518e0f8177734a6579aba2bbf76024aa96c4/sound/weapons/guns"
+
+- files:
+  - flamethrower.ogg
+  - kendachidragon.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Layered for Night City 2045 from \"Cardboard burning 2\" by raremess (CC0, freesound), the /tg/station fireball and the burning loop in Resources/Audio"
+  source: "https://github.com/tgstation/tgstation/commit/906fb0682bab6a0975b45036001c54f021f58ae7"
+
+- files:
+  - microwaver.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Layered and re-pitched for Night City 2045 from the laser shots in Resources/Audio/Weapons/Guns/Gunshots and the burning loop in Resources/Audio/Effects"
+  source: "https://github.com/space-wizards/space-station-14"
