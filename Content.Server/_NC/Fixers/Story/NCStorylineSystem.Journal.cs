@@ -128,7 +128,7 @@ public sealed partial class NCStorylineSystem
                     if (!_prototypes.TryIndex(option.Mission, out var mission))
                         continue;
 
-                    ways.Add(new NCStoryJournalOption(mission.Fixer, option.Choice, _missions.DescribeFixer(mission.Fixer)));
+                    ways.Add(new NCStoryJournalOption(mission.Fixer, _missions.DescribeFixer(mission.Fixer)));
                 }
             }
 

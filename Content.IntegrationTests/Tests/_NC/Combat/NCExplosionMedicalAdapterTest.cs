@@ -105,7 +105,7 @@ public sealed class NCExplosionMedicalAdapterTest : GameTest
             armor,
             "NCArmorSectionLightArmorjackBody",
             out var currentSp), Is.True);
-        Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(10)));
+        Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(21)));
     }
 
     [Test]

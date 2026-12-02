@@ -19,26 +19,26 @@
 - type: ncArmorRepairProfile
   id: NCArmorRepairFabricField
   acceptedCapabilities: [ ArmorFabric ]
-  repairPerUse: 2
+  repairPerUse: 4
   maximumRepairFraction: 0.75
 
 - type: ncArmorRepairProfile
   id: NCArmorRepairPlateField
   acceptedCapabilities: [ ArmorPlate ]
-  repairPerUse: 1
+  repairPerUse: 2
   maximumRepairFraction: 0.75
 
 - type: ncArmorRepairProfile
   id: NCArmorRepairCompositeField
   acceptedCapabilities: [ ArmorComposite ]
-  repairPerUse: 1
+  repairPerUse: 2
   maximumRepairFraction: 0.75
 
 - type: ncArmorSection
   id: NCArmorSectionKevlarBody
   displayName: nc-armor-section-kevlar-body
   coveredZones: [ NCZoneChest, NCZoneAbdomen, NCZoneGroin ]
-  maxSp: 7
+  maxSp: 14
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: body
@@ -55,7 +55,7 @@
   - NCZoneArmRight
   - NCZoneLegLeft
   - NCZoneLegRight
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: body
@@ -65,7 +65,7 @@
   id: NCArmorSectionPlateCarrierTorso
   displayName: nc-armor-section-plate-carrier
   coveredZones: [ NCZoneChest, NCZoneAbdomen ]
-  maxSp: 13
+  maxSp: 26
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: torsoPlate
@@ -76,7 +76,7 @@
   id: NCArmorSectionCombatHelmet
   displayName: nc-armor-section-combat-helmet
   coveredZones: [ NCZoneHead ]
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: head
@@ -87,7 +87,7 @@
   id: NCArmorSectionClosedHelmet
   displayName: nc-armor-section-closed-helmet
   coveredZones: [ NCZoneHead, NCZoneEyes, NCZoneMouth ]
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: head
@@ -113,7 +113,7 @@
   - NCZoneLegRight
   - NCZoneFootLeft
   - NCZoneFootRight
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: subdermal
@@ -122,7 +122,7 @@
   id: NCArmorSectionTraumaArmoredTorso
   displayName: nc-armor-section-trauma-armored-torso
   coveredZones: [ NCZoneChest, NCZoneAbdomen, NCZoneGroin ]
-  maxSp: 16
+  maxSp: 32
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: torsoPlate
@@ -133,7 +133,7 @@
   id: NCArmorSectionTraumaArmoredLimbs
   displayName: nc-armor-section-trauma-armored-limbs
   coveredZones: [ NCZoneArmLeft, NCZoneArmRight, NCZoneLegLeft, NCZoneLegRight ]
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: body
@@ -143,7 +143,7 @@
   id: NCArmorSectionTraumaArmoredHelmet
   displayName: nc-armor-section-trauma-armored-helmet
   coveredZones: [ NCZoneHead ]
-  maxSp: 16
+  maxSp: 32
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: head
@@ -154,7 +154,7 @@
   id: NCArmorSectionTraumaMedChest
   displayName: nc-armor-section-trauma-med-chest
   coveredZones: [ NCZoneChest ]
-  maxSp: 16
+  maxSp: 32
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: chest
@@ -170,7 +170,7 @@
   - NCZoneArmRight
   - NCZoneLegLeft
   - NCZoneLegRight
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: body
@@ -181,7 +181,7 @@
   id: NCArmorSectionCarapaceTorso
   displayName: nc-armor-section-carapace-torso
   coveredZones: [ NCZoneChest, NCZoneAbdomen, NCZoneGroin ]
-  maxSp: 15
+  maxSp: 30
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce, Blast ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: torsoPlate
@@ -193,7 +193,7 @@
   id: NCArmorSectionCardboardBody
   displayName: nc-armor-section-cardboard-body
   coveredZones: [ NCZoneChest, NCZoneAbdomen ]
-  maxSp: 2
+  maxSp: 4
   applicableDamageClasses: [ Ballistic, Blunt, Slash, Pierce ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: body

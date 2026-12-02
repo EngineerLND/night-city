@@ -31,11 +31,11 @@ public sealed partial class NCAVEmpEmitterComponent : Component
 
     /// <summary>Horizontal reach of the lock and the pulse, in tiles.</summary>
     [DataField]
-    public float Range = 30f;
+    public float Range = 50f;
 
     /// <summary>How many Z-levels above its own the emitter reaches.</summary>
     [DataField]
-    public int LevelsAbove = 3;
+    public int LevelsAbove = 4;
 
     /// <summary>Time from the lock to the pulse.</summary>
     [DataField]

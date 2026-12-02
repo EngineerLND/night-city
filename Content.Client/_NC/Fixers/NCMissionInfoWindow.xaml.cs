@@ -156,7 +156,6 @@ public sealed partial class NCMissionInfoWindow : FancyWindow
                     foreach (var option in entry.Options)
                     {
                         AddStoryLine(Loc.GetString("nc-story-journal-choice-option",
-                            ("choice", option.Choice is { } choice ? Loc.GetString(choice) : FixerName(option.Fixer)),
                             ("fixer", FixerName(option.Fixer)),
                             ("place", StoryPlace(option.Place))));
                     }

@@ -2,6 +2,7 @@
 
 using Content.Server._NC.Bank;
 using Content.Shared._NC.Fixers;
+using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 
 namespace Content.Server._NC.Fixers;
@@ -70,13 +71,22 @@ public sealed partial class NCFixerMissionSystem
             Complete(active, mission);
     }
 
-    /// <summary>Whether any defender of the mission has turned on someone.</summary>
-    private bool AnyGuardHostile(ActiveMission active)
+    /// <summary>
+    /// Whether the job's people have turned on its crew. Someone else they fight (a stranger who kept a gun out, a
+    /// passer-by they distrust) is no fault of the crew and does not end the job.
+    /// </summary>
+    private bool AnyGuardHostileToCrew(ActiveMission active)
     {
         foreach (var uid in active.Spawned)
         {
-            if (TryComp<NCMissionGuardComponent>(uid, out var guard) && guard.Hostile.Count > 0)
-                return true;
+            if (!TryComp<NCMissionGuardComponent>(uid, out var guard) || guard.Hostile.Count == 0)
+                continue;
+
+            foreach (var mind in Minds(active))
+            {
+                if (CompOrNull<MindComponent>(mind)?.OwnedEntity is { } body && guard.Hostile.Contains(body))
+                    return true;
+            }
         }
 
         return false;

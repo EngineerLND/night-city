@@ -740,7 +740,7 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             return;
         }
 
-        if ((mission.FailOnHostile || mission.Kind == NCFixerMissionKind.Talk) && AnyGuardHostile(active))
+        if ((mission.FailOnHostile || mission.Kind == NCFixerMissionKind.Talk) && AnyGuardHostileToCrew(active))
         {
             Fail(active, mission, Loc.GetString("nc-fixer-mission-hostile", ("mission", Loc.GetString(mission.Name))));
             return;

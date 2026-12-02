@@ -184,6 +184,17 @@ public sealed partial class NCAVComponent : Component
     [ViewVariables]
     public bool FallThroughLevels;
 
+    /// <summary>Share of the air drag a wreck with no lift at all still feels: it keeps its way much longer.</summary>
+    [DataField]
+    public float FallDragFactor = 0.3f;
+
+    /// <summary>
+    /// Speed the hull lurches to when its lift goes, along its way or, from a hover, any way at all, in tiles per
+    /// second. A faster AV keeps its own speed.
+    /// </summary>
+    [DataField]
+    public float FallLurchSpeed = 3f;
+
     /// <summary>Yaw a falling AV spins up to with no lift at all, in radians per second.</summary>
     [DataField]
     public float FallSpinRate = 2.4f;
@@ -240,7 +251,7 @@ public sealed partial class NCAVComponent : Component
     /// <summary>Stall warning heard aboard while the AV is falling.</summary>
     [DataField]
     public SoundSpecifier StallAlarmSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_stall_alarm.ogg",
-        AudioParams.Default.WithVolume(-4f).WithMaxDistance(10f).WithLoop(true));
+        AudioParams.Default.WithVolume(-1f).WithMaxDistance(20f).WithLoop(true));
 
     /// <summary>Sparks and smoke drawn on each piece of electronics an EMP burns out.</summary>
     [DataField]

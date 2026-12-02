@@ -475,6 +475,7 @@ nc-conversation-verb = Поговорить
 nc-conversation-rapport = Впечатление: {$rapport} из {$goal}
 nc-conversation-no-money = Для этого на счёте нужно {$cost} эдди.
 nc-conversation-challenge = Кто-то выходит драться с тобой!
+nc-conversation-challenge-arena = Противник выходит на арену. Иди туда и дерись!
 nc-conversation-choice-cost = {$text} ({$cost} эдди)
 nc-conversation-choice-challenge = {$text} (драка)
 nc-conversation-status-challenge = Идёт драка. Разговор ждёт, чем она кончится.

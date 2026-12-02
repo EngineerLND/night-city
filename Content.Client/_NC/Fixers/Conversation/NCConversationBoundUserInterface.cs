@@ -17,10 +17,10 @@ public sealed class NCConversationBoundUserInterface(EntityUid owner, Enum uiKey
         _window.SetPartner(Owner);
     }
 
-    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    protected override void UpdateState(BoundUserInterfaceState state)
     {
-        base.ReceiveMessage(message);
-        if (message is NCConversationUpdateMessage update)
-            _window?.UpdateState(update);
+        base.UpdateState(state);
+        if (state is NCConversationState conversation)
+            _window?.UpdateState(conversation);
     }
 }

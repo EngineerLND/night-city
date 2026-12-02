@@ -78,7 +78,7 @@
   id: NCSkinweaveTorsoSurface
   displayName: nc-dermal-profile-skinweave
   coveredZones: [ NCZoneChest, NCZoneAbdomen, NCZoneGroin ]
-  maxSp: 7
+  maxSp: 14
   applicableDamageClasses: [ Ballistic, Slash, Pierce, Blunt ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: torso
@@ -177,7 +177,7 @@
   - NCZoneLegRight
   - NCZoneFootLeft
   - NCZoneFootRight
-  maxSp: 11
+  maxSp: 22
   applicableDamageClasses: [ Ballistic, Slash, Pierce, Blunt ]
   conditionProfile: NCArmorConditionStandard
   ablationGroup: subdermal

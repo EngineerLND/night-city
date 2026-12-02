@@ -6,6 +6,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared._NC.Factions;
 using Content.Server._NC.Combat.Damage;
 using Content.Shared._NC.Fixers;
+using Content.Shared._NC.Fixers.Conversation;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
@@ -29,7 +30,9 @@ namespace Content.Server._NC.Fixers;
 /// Guards treat people by their standing with the guards' faction (<see cref="NCFactionStandingSystem"/>):
 /// allies and friends pass, even armed; a neutral person drawing a weapon is warned and attacked if they keep it out
 /// or come close; wary guards warn anyone walking up and attack drawn weapons at once; hostile people are attacked on
-/// sight. The crew of the job a group defends is at best wary, and aggressive groups attack anyone short of a
+/// sight. The crew of the job a group defends is at best wary, unless the group is the other side of a talk or an
+/// escorted recon: there the crew comes to talk, so it is treated by its standing but at worst as neutral (only a
+/// drawn weapon worries them), and only a hostile standing starts a fight. Aggressive groups attack anyone short of a
 /// friend. Hurting anyone or anything of the group, or taking a mission item in view of a guard, turns the whole
 /// group hostile to that person; allies who are attacked near a guard are defended. A group is a mission's
 /// defenders, or (with a negative id) people standing at a place or walking a patrol without one.
@@ -75,8 +78,18 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
         var attitude = _standing.TryGetFaction(guard, out var faction)
             ? _standing.GetAttitude(person, faction.ID)
             : NCFactionAttitude.Wary;
-        if (_missions.IsCrew(guard.Comp.Mission, person) && attitude > NCFactionAttitude.Wary)
-            attitude = NCFactionAttitude.Wary;
+        if (_missions.IsCrew(guard.Comp.Mission, person))
+        {
+            // The crew came to talk and has to walk right up to them: only a drawn weapon worries them, and only a
+            // hostile standing starts a fight, even with an aggressive group.
+            if (_missions.IsCounterpart(guard.Comp.Mission))
+                return attitude == NCFactionAttitude.Wary ? NCFactionAttitude.Neutral : attitude;
+
+            // The crew came against this group.
+            if (attitude > NCFactionAttitude.Wary)
+                attitude = NCFactionAttitude.Wary;
+        }
+
         if (guard.Comp.Aggressive && attitude <= NCFactionAttitude.Neutral)
             attitude = NCFactionAttitude.Hostile;
         return attitude;
@@ -163,7 +176,8 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
                     continue;
                 }
 
-                var armed = HoldsWeapon(player);
+                // A fight in the pit the talk set up is with fists or blades; a gun still worries them.
+                var armed = HoldsWeapon(player, melee: !InChallenge(guard.Mission, player));
                 var close = _examine.InRangeUnOccluded(guardUid, player, guard.CloseRange);
                 switch (GetAttitude((guardUid, guard), player))
                 {
@@ -290,11 +304,27 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
             Alarm(guard.Mission, player);
     }
 
-    private bool HoldsWeapon(EntityUid player)
+    private bool HoldsWeapon(EntityUid player, bool melee = true)
     {
         foreach (var held in _hands.EnumerateHeld(player))
         {
-            if (HasComp<GunComponent>(held) || HasComp<MeleeWeaponComponent>(held))
+            if (HasComp<GunComponent>(held) || melee && HasComp<MeleeWeaponComponent>(held))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether the player is fighting a challenge the talk partner of this group set up, like a bout in the pit for
+    /// Ripper: the group watches the fight instead of minding the weapon.
+    /// </summary>
+    private bool InChallenge(int mission, EntityUid player)
+    {
+        var query = EntityQueryEnumerator<NCConversationComponent, NCMissionGuardComponent>();
+        while (query.MoveNext(out _, out var conversation, out var guard))
+        {
+            if (guard.Mission == mission && conversation.Challenger == player && conversation.Opponent != null)
                 return true;
         }
 
@@ -305,15 +335,26 @@ public sealed partial class NCMissionGuardSystem : EntitySystem
     private void OnHit(Entity<NCMissionEntityComponent> ent, ref NCCombatImpactConfirmedEvent args)
     {
         if (args.Instigator != ent.Owner &&
-            TryComp<MindContainerComponent>(args.Instigator, out var mind) && mind.HasMind)
+            TryComp<MindContainerComponent>(args.Instigator, out var mind) && mind.HasMind &&
+            !IsStrayBlow(ent, args.Instigator))
             Alarm(ent.Comp.Mission, args.Instigator);
     }
 
     private void OnDamaged(Entity<NCMissionEntityComponent> ent, ref DamageDealtEvent args)
     {
         if (args.Origin is { } origin && origin != ent.Owner &&
-            TryComp<MindContainerComponent>(origin, out var mind) && mind.HasMind)
+            TryComp<MindContainerComponent>(origin, out var mind) && mind.HasMind &&
+            !IsStrayBlow(ent, origin))
             Alarm(ent.Comp.Mission, origin);
+    }
+
+    /// <summary>
+    /// A blow the challenger lands on the crowd during a bout the talk set up is a stray one: it does not turn the
+    /// group on them. Hitting the partner they talk to still does.
+    /// </summary>
+    private bool IsStrayBlow(Entity<NCMissionEntityComponent> hit, EntityUid attacker)
+    {
+        return !HasComp<NCConversationComponent>(hit) && InChallenge(hit.Comp.Mission, attacker);
     }
 
     /// <summary>Taking a mission item in front of a guard is theft.</summary>

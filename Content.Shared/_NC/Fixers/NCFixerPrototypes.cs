@@ -81,6 +81,9 @@ public enum NCMissionMarkerKind : byte
 
     /// <summary>Where a mission dresses the place: prisoners, evidence, loot, a hatch, a vault terminal.</summary>
     Prop,
+
+    /// <summary>Where a fighter a talk calls out steps in, like the pit at the Redline; without one, they come to the table.</summary>
+    Arena,
 }
 
 /// <summary>

@@ -64,7 +64,10 @@ public sealed partial class NCAVSystem
             ent.Comp.FallThroughLevels = false;
         }
         else if (!_fallSpin.ContainsKey(ent))
+        {
             _fallSpin[ent] = _random.Prob(0.5f) ? 1f : -1f;
+            Lurch(ent);
+        }
 
         if (ent.Comp.Falling == falling)
             return;
@@ -91,6 +94,25 @@ public sealed partial class NCAVSystem
 
         var fromHeight = MathF.Sqrt(2f * Math.Max(av.FallAcceleration, 0f) * av.FallDistance);
         return Math.Max(speed, Math.Min(fromHeight, Math.Max(av.MaxFallSpeed, av.MaxVerticalSpeed)));
+    }
+
+    /// <summary>
+    /// The moment the lift goes the hull lurches on: along its way if it was moving, any way at all from a hover, and
+    /// from then on the wreck is carried by that way while it falls.
+    /// </summary>
+    private void Lurch(Entity<NCAVComponent> ent)
+    {
+        if (!_physicsQuery.TryComp(ent, out var body))
+            return;
+
+        var velocity = body.LinearVelocity;
+        var speed = velocity.Length();
+        var lurch = Math.Max(ent.Comp.FallLurchSpeed, 0f);
+        if (speed >= lurch)
+            return;
+
+        var direction = speed > 0.1f ? velocity / speed : _random.NextAngle().ToVec();
+        _physics.SetLinearVelocity(ent, direction * lurch, body: body);
     }
 
     /// <summary>Yaw a falling AV is pushed towards; the less lift it has, the faster it spins.</summary>

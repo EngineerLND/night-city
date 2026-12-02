@@ -475,6 +475,7 @@ nc-conversation-verb = Talk
 nc-conversation-rapport = Impression: {$rapport} of {$goal}
 nc-conversation-no-money = You need {$cost} eb on your account for that.
 nc-conversation-challenge = Somebody steps up to fight you!
+nc-conversation-challenge-arena = Your opponent steps into the pit. Get in there and fight!
 nc-conversation-choice-cost = {$text} ({$cost} eb)
 nc-conversation-choice-challenge = {$text} (a fight)
 nc-conversation-status-challenge = The fight is on. The talk waits for its outcome.

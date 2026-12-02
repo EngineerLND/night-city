@@ -398,7 +398,7 @@
       - text: nc-case-scene-morgue-4
   - id: depot
     title: nc-story-case-chapter-depot
-    delay: 600
+    delay: 300
     options:
     - mission: NCPDCaseDepot
       next: witness
@@ -417,18 +417,18 @@
     options:
     - mission: NCPDCaseWitness
       next: shop
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-case-scene-witness-1
       - text: nc-case-scene-witness-2
   - id: shop
     title: nc-story-case-chapter-shop
     start: Call
-    delay: 600
+    delay: 300
     options:
     - mission: NCPDCaseShop
       next: tail
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-case-scene-shop-1
       - text: nc-case-scene-shop-2
@@ -441,7 +441,7 @@
     options:
     - mission: NCPDCaseTail
       next: netrunner
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-case-scene-tail-1
       - text: nc-case-scene-tail-2
@@ -450,18 +450,18 @@
   - id: netrunner
     title: nc-story-case-chapter-netrunner
     start: Call
-    delay: 600
+    delay: 300
     options:
     - mission: NCPDCaseNetrunner
       next: diner
-      retryDelay: 600
+      retryDelay: 300
       scene:
       - text: nc-case-scene-netrunner-1
       - text: nc-case-scene-netrunner-2
       - text: nc-case-scene-netrunner-3
   - id: diner
     title: nc-story-case-chapter-diner
-    delay: 900
+    delay: 300
     options:
     - mission: NCPDCaseCoverUp
       choice: nc-story-case-choice-cover-up

@@ -15,7 +15,7 @@ public sealed partial class NCAVEmpWaveComponent : Component
 {
     /// <summary>How far the wave front travels, in tiles.</summary>
     [DataField, AutoNetworkedField]
-    public float Radius = 30f;
+    public float Radius = 50f;
 
     /// <summary>How long the front takes to reach <see cref="Radius"/>, in seconds.</summary>
     [DataField, AutoNetworkedField]

@@ -3,7 +3,7 @@
 # SPDX-FileComment: Community Funding Additional Permission applies; see COMMUNITY-FUNDING-PERMISSION.md.
 
 # Portable anti-AV EMP emitter: bolt it down, load a massive battery and switch it on. It locks onto any AV flying
-# within 30 tiles (on its level or up to three above), charges and burns out the AV's electronics, so it falls.
+# within 50 tiles (on its level or up to four above), charges and burns out the AV's electronics, so it falls.
 # Every pulse spends the battery. Sold on the black market and printed at the weapon fabricator.
 
 - type: Tag

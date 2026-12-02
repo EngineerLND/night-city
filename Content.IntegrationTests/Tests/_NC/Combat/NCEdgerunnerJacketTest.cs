@@ -47,7 +47,7 @@ public sealed class NCEdgerunnerJacketTest : GameTest
             Assert.That(_inventory.TryEquip(human, jacket, "outerClothing"), Is.True, id);
 
             var request = new NCArmorResolveRequest(human, Chest, NCArmorDamageClass.Ballistic, 20, 1);
-            Assert.That(_armor.ResolveBound(request).EffectiveSp, Is.EqualTo(FixedPoint2.New(7)), id);
+            Assert.That(_armor.ResolveBound(request).EffectiveSp, Is.EqualTo(FixedPoint2.New(14)), id);
         }
     }
 
@@ -82,9 +82,9 @@ public sealed class NCEdgerunnerJacketTest : GameTest
         Assert.That(_inventory.TryEquip(human, Spawn("NCClothingOuterJacketEdgerunnerRed"), "outerClothing"), Is.True);
         Assert.That(_inventory.TryEquip(human, Spawn("ClothingOuterArmorBasic"), "armor"), Is.True);
 
-        // Kevlar 7 over the armorjack 11.
+        // Kevlar 14 over the armorjack 22.
         var request = new NCArmorResolveRequest(human, Chest, NCArmorDamageClass.Ballistic, 20, 1);
-        Assert.That(_armor.ResolveBound(request).EffectiveSp, Is.EqualTo(FixedPoint2.New(18)));
+        Assert.That(_armor.ResolveBound(request).EffectiveSp, Is.EqualTo(FixedPoint2.New(36)));
     }
 
     private EntityUid Spawn(string prototype)

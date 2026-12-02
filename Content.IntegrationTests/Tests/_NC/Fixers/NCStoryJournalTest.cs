@@ -142,7 +142,7 @@ public sealed class NCStoryJournalTest : GameTest
             Assert.That(taken.Id, Is.EqualTo("NCTestStoryBeatingVlad"));
             Assert.That(stories.BuildJournal(profile).Single().Step, Is.EqualTo(NCStoryStep.Working));
 
-            // The next chapter is a choice: both ways and both fixers are named.
+            // The next chapter is a choice: both fixers are named, but not what each way is.
             Assert.That(stories.TrySetChapter(profile, "NCTestStory", "fork"), Is.True);
             var choice = stories.BuildJournal(profile).Single();
             Assert.Multiple(() =>
@@ -150,7 +150,6 @@ public sealed class NCStoryJournalTest : GameTest
                 Assert.That(choice.Step, Is.EqualTo(NCStoryStep.Choice));
                 Assert.That(choice.Options.Select(option => option.Fixer.Id),
                     Is.EquivalentTo(new[] { "NCFixerVlad", "NCFixerTabitha" }));
-                Assert.That(choice.Options.All(option => option.Choice != null), Is.True);
                 Assert.That(choice.Busy, Is.True, "The job still running is called out.");
             });
         });

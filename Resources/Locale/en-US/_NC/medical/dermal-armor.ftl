@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 nc-dermal-slot-torso = Torso dermal armor
-nc-dermal-profile-skinweave = Skinweave (torso, SP 7)
-nc-dermal-profile-subdermal = Subdermal armor (full body, SP 11)
+nc-dermal-profile-skinweave = Skinweave (torso, SP 14)
+nc-dermal-profile-subdermal = Subdermal armor (full body, SP 22)
 nc-dermal-step-dermalchest = Distribute protection across the chest
 nc-dermal-step-dermalabdomen = Distribute protection across the abdomen
 nc-dermal-step-dermalgroin = Distribute protection across the groin
@@ -26,7 +26,7 @@ ent-NCImplantSkinweaveTorsoUnprepared = Skinweave torso implant
 ent-NCImplantSubdermalArmorTorsoUnprepared = subdermal armor
 guide-entry-nc-dermal = Dermal armor: manufacture and surgery
 nc-guide-dermal-1 = [head=1]Dermal armor[/head]
-    Skinweave provides SP 7 to the chest, abdomen and groin. Subdermal plates provide SP 11 to all body zones, including the head, eyes, mouth, arms, hands, legs and feet. One torso bay accepts either implant. Neither requires a battery or neural link; EMP does not disable them.
+    Skinweave provides SP 14 to the chest, abdomen and groin. Subdermal plates provide SP 22 to all body zones, including the head, eyes, mouth, arms, hands, legs and feet. One torso bay accepts either implant. Neither requires a battery or neural link; EMP does not disable them.
 nc-guide-dermal-2 = [head=2]Manufacture[/head]
     Skinweave and subdermal armor kits are printed on the implant fabricator from steel, plastic and cloth. Printing gives an unprepared implant. Before installing it, finish factory preparation on a cyberware bench with a sterile wrap.
 nc-guide-dermal-3 = [head=2]Installation[/head]

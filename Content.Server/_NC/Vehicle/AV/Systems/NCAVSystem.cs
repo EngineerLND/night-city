@@ -57,6 +57,7 @@ public sealed partial class NCAVSystem : EntitySystem
     private readonly Dictionary<EntityUid, Vector2> _planarInput = [];
     private readonly Dictionary<EntityUid, float> _angularInput = [];
     private readonly Dictionary<EntityUid, int> _pendingTransitions = [];
+    private readonly Dictionary<EntityUid, (Vector2 Linear, float Angular)> _carriedVelocity = [];
     private readonly List<(EntityUid Uid, int Offset)> _transitionScratch = [];
     private readonly HashSet<Entity<PhysicsComponent>> _obstacleQuery = [];
     private readonly HashSet<EntityUid> _currentObstacles = [];
@@ -104,6 +105,7 @@ public sealed partial class NCAVSystem : EntitySystem
         _planarInput.Remove(ent);
         _angularInput.Remove(ent);
         _pendingTransitions.Remove(ent);
+        _carriedVelocity.Remove(ent);
         _fallSpin.Remove(ent);
     }
 
@@ -345,12 +347,15 @@ public sealed partial class NCAVSystem : EntitySystem
             planarInput.Y * thrust * (planarInput.Y < 0 ? comp.ReverseFactor : 1f));
         // Drag balances full forward thrust exactly at the top speed.
         var dragCoefficient = Math.Max(comp.PlanarAcceleration, 0.01f) / (maxSpeed * maxSpeed);
+        // A wreck without lift keeps its way much longer: it drops through the air instead of flying against it.
+        dragCoefficient *= 1f - (1f - Math.Clamp(comp.FallDragFactor, 0f, 1f)) * deficit;
         var speed = localVelocity.Length();
         var drag = speed > 0f ? -localVelocity * (dragCoefficient * speed) : Vector2.Zero;
         var nextLocalVelocity = localVelocity + (localThrust + drag) * deltaTime;
         // Side slip turns into the heading the faster the AV flies forward.
         var grip = (stabilised ? comp.SideSlipDamping : comp.SideSlipDamping * 0.3f) * Math.Clamp(MathF.Abs(nextLocalVelocity.Y) / maxSpeed + 0.25f, 0f, 1f);
-        if (planarInput.X == 0f)
+        // A falling wreck has no lift to bite into the air: it keeps its line while it spins.
+        if (planarInput.X == 0f && deficit <= 0f)
         {
             var slip = nextLocalVelocity.X * Math.Min(1f, grip * deltaTime);
             nextLocalVelocity.X -= slip;
@@ -664,9 +669,11 @@ public sealed partial class NCAVSystem : EntitySystem
             return;
         }
 
-        // The grid is unsimulated between maps; it must not drift there unchecked.
+        // The grid is unsimulated between maps; it must not drift there unchecked. Its way is kept for the level
+        // it comes out on.
         if (_physicsQuery.TryComp(uid, out var body))
         {
+            _carriedVelocity[uid] = (body.LinearVelocity, body.AngularVelocity);
             _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
             _physics.SetAngularVelocity(uid, 0f, body: body);
         }
@@ -679,6 +686,7 @@ public sealed partial class NCAVSystem : EntitySystem
             _gridMotion.Cancel(uid);
             return;
         }
+        var carried = _carriedVelocity.Remove(uid, out var way) ? way : default;
         if (!CanEnterAdjacentLevel((uid, grid), offset) || !_gridMotion.TryComplete(uid))
         {
             _gridMotion.Cancel(uid);
@@ -699,6 +707,13 @@ public sealed partial class NCAVSystem : EntitySystem
 
         av.LandingBlocked = false;
         Dirty(uid, av);
+
+        // It comes out on the new level still on its way.
+        if (_physicsQuery.TryComp(uid, out var body))
+        {
+            _physics.SetLinearVelocity(uid, carried.Linear, body: body);
+            _physics.SetAngularVelocity(uid, carried.Angular, body: body);
+        }
     }
 
     private void Land(Entity<NCAVComponent> ent, PhysicsComponent body)

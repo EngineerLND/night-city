@@ -93,8 +93,8 @@ public sealed class NCArmorGameplayRolloutTest : GameTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(Resolve(human, Chest).EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
-            Assert.That(Resolve(human, ArmLeft).EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
+            Assert.That(Resolve(human, Chest).EffectiveSp, Is.EqualTo(FixedPoint2.New(22)));
+            Assert.That(Resolve(human, ArmLeft).EffectiveSp, Is.EqualTo(FixedPoint2.New(22)));
             Assert.That(Resolve(human, Head).HasArmor, Is.False);
             Assert.That(Resolve(human, HandLeft).HasArmor, Is.False);
             Assert.That(Resolve(human, FootLeft).HasArmor, Is.False);
@@ -223,9 +223,9 @@ public sealed class NCArmorGameplayRolloutTest : GameTest
         var charges = SEntMan.GetComponent<LimitedChargesComponent>(kit);
         Assert.Multiple(() =>
         {
-            Assert.That(result.CurrentSp, Is.EqualTo(FixedPoint2.New(8.25f)));
+            Assert.That(result.CurrentSp, Is.EqualTo(FixedPoint2.New(16.5f)));
             Assert.That(_armor.TryGetCurrentSp(vest, ArmorjackSection, out var current), Is.True);
-            Assert.That(current, Is.EqualTo(FixedPoint2.New(8.25f)));
+            Assert.That(current, Is.EqualTo(FixedPoint2.New(16.5f)));
             Assert.That(_charges.GetCurrentCharges((kit, charges, null)), Is.Zero);
             Assert.That(_repair.TryRepairNow(tool, user, vest).Outcome,
                 Is.EqualTo(NCArmorRepairOutcome.Depleted));

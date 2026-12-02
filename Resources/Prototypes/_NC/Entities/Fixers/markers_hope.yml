@@ -311,3 +311,15 @@
   - type: NCMissionMarker
     kind: Prop
     owner: AshcroftMaze
+
+# The pit where a fighter Ripper calls out steps in; without it the bout is fought at his table.
+- type: entity
+  parent: NCMissionMarkerBase
+  id: NCMissionMarkerArenaRedlineBar
+  suffix: Arena, RedlineBar
+  components:
+  - type: Sprite
+    state: arena
+  - type: NCMissionMarker
+    kind: Arena
+    owner: RedlineBar

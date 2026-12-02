@@ -34,7 +34,7 @@ public sealed class NCDermalArmorTest
     }
 
     [Test]
-    public void WornArmorAndImplantAddUpAndOnlyPenetratedLayersAblate()
+    public void WornArmorAndImplantAddUpAndEveryLayerTheHitReachesAblates()
     {
         // Layers add up: a hit loses damage on the worn armor first and then on the implant under it.
         NCArmorSectionSnapshot[] layers =
@@ -48,15 +48,17 @@ public sealed class NCDermalArmorTest
         Assert.That(result.PostArmorDamage, Is.EqualTo(FixedPoint2.New(7)));
         Assert.That(Worn(result), Is.EquivalentTo(new[] { 1, 2 }), "A hit through both layers wears both.");
 
-        // The implant stops what the worn armor let through, so only the worn armor wears.
+        // The implant stops what the worn armor let through: the worn armor it went through and the implant that
+        // caught it both wear.
         var caught = NCArmorRules.Resolve(request with { RawDamage = 15 }, layers);
         Assert.That(caught.Stopped, Is.True);
-        Assert.That(Worn(caught), Is.EquivalentTo(new[] { 2 }));
+        Assert.That(Worn(caught), Is.EquivalentTo(new[] { 1, 2 }));
 
+        // The worn armor alone holds: it wears, the implant under it is not touched.
         var stopped = NCArmorRules.Resolve(request with { RawDamage = 10 }, layers);
         Assert.That(stopped.Stopped, Is.True);
-        Assert.That(stopped.AblationApplied, Is.Zero);
-        Assert.That(Worn(stopped), Is.Empty);
+        Assert.That(stopped.AblationApplied, Is.EqualTo(1));
+        Assert.That(Worn(stopped), Is.EquivalentTo(new[] { 2 }));
     }
 
     private static int[] Worn(NCArmorResolution result)
