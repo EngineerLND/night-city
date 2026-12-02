@@ -36,7 +36,7 @@
     head: NCSixthStreetCombatHelmet
     back: NCSixthStreetPatrolBackpack
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponSMGShingen
 
 - type: startingGear
   id: NCSixthStreetVeteranGear
@@ -52,7 +52,7 @@
     head: NCSixthStreetVeteranBeret
     belt: NCSixthStreetUtilityBelt
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponSMGShingen
 
 - type: startingGear
   id: NCSixthStreetScoutGear

@@ -71,7 +71,7 @@
   parent: NCEventArasakaMilitechPuppetBase
   id: NCEventProxyAssault
   name: proxy security assault operative
-  description: A rifleman from a deniable security company.
+  description: A gunman from a deniable security company.
   components:
   - type: Loadout
     prototypes: [ NCEventProxyAssaultGear ]
@@ -251,15 +251,15 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine556Rifle
-    - NCMagazine556Rifle
-    - NCMagazine556Rifle
-    - NCMagazine556Rifle
+    - NCMagazine11mmSMG
+    - NCMagazine11mmSMG
+    - NCMagazine11mmSMG
+    - NCMagazine11mmSMG
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolFederalX9
   inhand:
-  - NCWeaponRifleNowaki
+  - NCWeaponSMGShingen
 
 - type: startingGear
   id: NCEventProxyBreacherGear
@@ -294,15 +294,15 @@
     armor: ClothingOuterArmorNWN
   storage:
     back:
-    - NCMagazine762Sniper
-    - NCMagazine762Sniper
-    - NCMagazine762Sniper
-    - NCMagazine762Sniper
+    - NCMagazine9x19SMG
+    - NCMagazine9x19SMG
+    - NCMagazine9x19SMG
+    - NCMagazine9x19SMG
     - RadioHandheldSecurity
     belt:
     - NCWeaponPistolP35
   inhand:
-  - NCWeaponRifleNomadSniper
+  - NCWeaponSMGSaratoga
 
 - type: startingGear
   id: NCEventProxyFieldMedicGear

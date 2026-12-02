@@ -37,7 +37,7 @@
   parent: NCMobRipperCrewBase
   id: NCMobDiggerGuard
   name: digger guard
-  description: A digger who lived long enough to get armour plates and a rifle. Still scared, but of different things.
+  description: A digger who lived long enough to get armour plates and a real gun. Still scared, but of different things.
   components:
   - type: RandomHumanoidAppearance
     randomizeName: false

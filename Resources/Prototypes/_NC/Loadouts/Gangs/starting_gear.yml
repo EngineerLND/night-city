@@ -46,7 +46,7 @@
     mask: NCGangMaelstromMask
     shoes: ClothingShoesBootsJack
   inhand:
-  - NCWeaponPistolBoomerBuster
+  - NCWeaponPistolAvenger
 
 - type: startingGear
   id: NCGangMaelstromEnforcerGear
@@ -237,7 +237,7 @@
     gloves: NCMilitechCombatGloves
     armor: NCMilitechArmoredVest
   inhand:
-  - NCWeaponRifleCopperhead
+  - NCWeaponSMGSaratoga
 
 - type: startingGear
   id: NCSecurityBiotechnicaGuardGear
@@ -510,7 +510,7 @@
     outerClothing: ClothingOuterArmorBasicSlim
     eyes: ClothingEyesGlassesSunglasses
   inhand:
-  - NCWeaponPistolOverlord
+  - NCWeaponPistolMarkIII
 
 - type: startingGear
   id: NCArasakaRemnantCommanderGear
