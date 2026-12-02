@@ -59,7 +59,7 @@ public sealed class NCCombatTraumaDeliveryTest : GameTest
         Assert.That(_inventory.TryEquip(body, armor, "armor"), Is.True);
 
         ProtoId<DamageTypePrototype> piercingId = "Piercing";
-        var damage = new DamageSpecifier(_prototypes.Index(piercingId), 15);
+        var damage = new DamageSpecifier(_prototypes.Index(piercingId), 26);
         var impact = new NCResolvedCombatImpact(
             new NCActionResolutionId(Guid.Parse("8e47721c-8e1e-4fb4-bf3c-a450de8ac240")),
             0,
@@ -90,11 +90,11 @@ public sealed class NCCombatTraumaDeliveryTest : GameTest
             Assert.That(first.Applied, Is.True);
             Assert.That(first.ActualZone.Id, Is.EqualTo("NCZoneChest"));
             Assert.That(first.LocationSource, Is.EqualTo(NCHitLocationSource.Selected));
-            Assert.That(first.Armor.EffectiveSp, Is.EqualTo(FixedPoint2.New(11)));
+            Assert.That(first.Armor.EffectiveSp, Is.EqualTo(FixedPoint2.New(22)));
             Assert.That(first.Armor.PostArmorDamage, Is.EqualTo(FixedPoint2.New(4)));
             Assert.That(wounds.Wounds, Has.Count.EqualTo(1));
             Assert.That(_armor.TryGetCurrentSp(armor, "NCArmorSectionLightArmorjackBody", out var currentSp), Is.True);
-            Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(21)));
         });
 
         // A duplicate action key is owned by medicine but cannot create a second wound or ablate twice.
@@ -104,7 +104,7 @@ public sealed class NCCombatTraumaDeliveryTest : GameTest
             Assert.That(duplicate.Applied, Is.False);
             Assert.That(wounds.Wounds, Has.Count.EqualTo(1));
             Assert.That(_armor.TryGetCurrentSp(armor, "NCArmorSectionLightArmorjackBody", out var currentSp), Is.True);
-            Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(10)));
+            Assert.That(currentSp, Is.EqualTo(FixedPoint2.New(21)));
         });
 
 #pragma warning disable CS0618 // Compatibility HP is observed only to prove NC delivery did not mutate it.

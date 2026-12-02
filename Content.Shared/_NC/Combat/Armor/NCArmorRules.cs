@@ -23,7 +23,7 @@ public static class NCArmorRules
     /// <summary>
     /// Resolves already filtered sections as consecutive layers: the hit loses damage on each layer in turn, so
     /// the SPs of up to <see cref="MaxCountedLayers"/> strongest layers add up. The bullet passes the layers from
-    /// the outside in: every layer it goes through is ablated, and the layer that stops it is not.
+    /// the outside in: every layer it goes through is ablated, and so is the layer that stops it.
     /// </summary>
     public static NCArmorResolution Resolve(
         in NCArmorResolveRequest request,
@@ -69,8 +69,9 @@ public static class NCArmorRules
             : FixedPoint2.Max(FixedPoint2.Zero, rawDamage - effectiveSp);
         var ablation = Math.Max(0, request.AblationAmount);
 
-        // Walk the layers from the outside in. A layer the bullet goes through is ablated; the layer where the
-        // protection gathered so far is enough stops it, and nothing beneath is touched.
+        // Walk the layers from the outside in. A layer the bullet goes through is ablated, and so is the layer where
+        // the protection gathered so far is enough to stop it: a stopped hit still wears the armor that caught it.
+        // Nothing beneath that layer is touched.
         var pierced = new HashSet<NCArmorSectionHandle>();
         var passed = new List<FixedPoint2>();
         NCArmorSectionHandle? stoppingSection = null;
@@ -96,13 +97,16 @@ public static class NCArmorRules
             .Select(section => (NCArmorSectionHandle?) section.Handle)
             .FirstOrDefault();
         var effectiveSection = stopped ? stoppingSection ?? strongest : strongest;
-        var ablationApplied = ablation > 0 && pierced.Count > 0 ? ablation : 0;
+        var worn = new HashSet<NCArmorSectionHandle>(pierced);
+        if (stoppingSection is { } stopper)
+            worn.Add(stopper);
+        var ablationApplied = ablation > 0 && worn.Count > 0 ? ablation : 0;
 
         var resolvedSections = new NCArmorSectionResolution[participating.Count];
         for (var i = 0; i < participating.Count; i++)
         {
             var section = participating[i];
-            var currentAfter = ablationApplied > 0 && pierced.Contains(section.Handle)
+            var currentAfter = ablationApplied > 0 && worn.Contains(section.Handle)
                 ? FixedPoint2.Max(FixedPoint2.Zero, section.CurrentSp - ablationApplied)
                 : section.CurrentSp;
 
