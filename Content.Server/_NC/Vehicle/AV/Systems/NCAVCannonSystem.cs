@@ -9,6 +9,8 @@ using Content.Shared._NC.Vehicle.AV.Systems;
 using Content.Shared._NC.ZLevels.Core.Components;
 using Content.Shared._NC.ZLevels.Core.EntitySystems;
 using Content.Shared.Access.Systems;
+using Content.Shared.Camera;
+using Content.Shared.Movement.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -40,6 +42,8 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private AccessReaderSystem _access = default!;
     [Dependency] private NCSharedZLevelsSystem _zLevels = default!;
+    [Dependency] private SharedEyeSystem _eye = default!;
+    [Dependency] private SharedContentEyeSystem _contentEye = default!;
 
     private readonly List<(TimeSpan At, MapCoordinates Where, EntityUid? Cause, EntityUid Console)> _shells = new();
     private TimeSpan _nextCheck;
@@ -51,6 +55,7 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         SubscribeLocalEvent<NCAVCannonComponent, InteractUsingEvent>(OnConsoleInteractUsing);
         SubscribeLocalEvent<NCAVCannonComponent, ExaminedEvent>(OnConsoleExamined);
         SubscribeLocalEvent<NCAVCannonComponent, ComponentShutdown>(OnConsoleShutdown);
+        SubscribeLocalEvent<NCAVGunnerViewComponent, GetEyePvsScaleEvent>(OnGunnerPvsScale);
     }
 
     public override void Update(float frameTime)
@@ -130,12 +135,60 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         Dirty(controls, grip);
         ent.Comp.Gunner = user;
         ent.Comp.HeldControls = controls;
+        StartGunnerView(ent, user, controls);
         Popup.PopupEntity(Loc.GetString("nc-av-cannon-taken", ("ammo", ent.Comp.Ammo)), ent, user);
         return true;
     }
 
+    /// <summary>
+    /// The gunner looks at the AV from outside: the cabin walls stop hiding what is around it, the view zooms out and
+    /// loads that much further, and the hull is drawn closed over the cabin.
+    /// </summary>
+    private void StartGunnerView(Entity<NCAVCannonComponent> ent, EntityUid gunner, EntityUid controls)
+    {
+        var view = EnsureComp<NCAVGunnerViewComponent>(gunner);
+        view.Grid = Transform(ent).GridUid;
+        view.Controls = controls;
+        view.HadFov = !TryComp<EyeComponent>(gunner, out var eye) || eye.DrawFov;
+        Dirty(gunner, view);
+
+        _eye.SetDrawFov(gunner, false, eye);
+        _contentEye.SetZoom(gunner, ent.Comp.ViewZoom, ignoreLimits: true);
+        _contentEye.UpdatePvsScale(gunner);
+    }
+
+    private void StopGunnerView(EntityUid gunner)
+    {
+        if (TerminatingOrDeleted(gunner) || !TryComp<NCAVGunnerViewComponent>(gunner, out var view))
+            return;
+
+        _eye.SetDrawFov(gunner, view.HadFov);
+        RemComp(gunner, view);
+        _contentEye.ResetZoom(gunner);
+        _contentEye.UpdatePvsScale(gunner);
+    }
+
+    private void OnGunnerPvsScale(Entity<NCAVGunnerViewComponent> ent, ref GetEyePvsScaleEvent args)
+    {
+        if (ent.Comp.Grid is not { } grid)
+            return;
+
+        var cannons = EntityQueryEnumerator<NCAVCannonComponent, TransformComponent>();
+        while (cannons.MoveNext(out _, out var cannon, out var xform))
+        {
+            if (cannon.Gunner == ent.Owner && xform.GridUid == grid)
+            {
+                args.Scale += MathF.Max(0f, MathF.Max(cannon.ViewZoom.X, cannon.ViewZoom.Y) - 1f);
+                return;
+            }
+        }
+    }
+
     private void Release(Entity<NCAVCannonComponent> ent)
     {
+        if (ent.Comp.Gunner is { } gunner)
+            StopGunnerView(gunner);
+
         if (ent.Comp.HeldControls is { } held && !TerminatingOrDeleted(held))
             QueueDel(held);
 
@@ -173,11 +226,14 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
             cannon.Gunner != gunner)
             return;
 
-        TryFire((console, cannon), gunner, _transform.ToMapCoordinates(target), controls.Comp.LevelBelow);
+        TryFire((console, cannon), gunner, _transform.ToMapCoordinates(target), controls.Comp.Level);
     }
 
-    /// <summary>Sends one shell from the muzzle toward a point, on this level or the level below.</summary>
-    public bool TryFire(Entity<NCAVCannonComponent> ent, EntityUid? gunner, MapCoordinates target, bool levelBelow)
+    /// <summary>
+    /// Sends one shell from the muzzle toward a point: across this level (<paramref name="level"/> 0), down to the
+    /// level below (-1) or up to the level above (+1).
+    /// </summary>
+    public bool TryFire(Entity<NCAVCannonComponent> ent, EntityUid? gunner, MapCoordinates target, int level)
     {
         if (Transform(ent).GridUid is not { } grid)
             return false;
@@ -204,12 +260,9 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
         distance = Math.Min(distance, ent.Comp.Range);
         var aim = muzzle + direction * distance;
 
-        ent.Comp.Ammo--;
-        _audio.PlayPvs(ent.Comp.FireSound, new EntityCoordinates(grid, ent.Comp.Muzzle));
-
         MapCoordinates impact;
         float flight;
-        if (!levelBelow)
+        if (level == 0)
         {
             // Across the level: the first wall, vehicle or body on the line catches the shell; the AV's own hull does not.
             var hit = _physics.IntersectRayWithPredicate(gridXform.MapID,
@@ -220,6 +273,18 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
             var reach = hit.HitEntity.IsValid() ? hit.Distance : distance;
             impact = new MapCoordinates(muzzle + direction * reach, gridXform.MapID);
             flight = reach / Math.Max(ent.Comp.ShellSpeed, 1f);
+        }
+        else if (level > 0)
+        {
+            // Up: the shell climbs through the open sky over the AV and bursts on whatever is at the click above.
+            impact = new MapCoordinates(aim, gridXform.MapID);
+            if (gridXform.MapUid is { } mapUid && TryComp<NCZMapComponent>(mapUid, out var zMap) &&
+                _zLevels.TryMapOffset((mapUid, zMap), 1, out var above))
+            {
+                impact = new MapCoordinates(aim, Transform(above).MapID);
+            }
+
+            flight = distance / Math.Max(ent.Comp.ShellSpeed, 1f) + ent.Comp.DropTime;
         }
         else
         {
@@ -235,9 +300,30 @@ public sealed partial class NCAVCannonSystem : SharedNCAVCannonSystem
             flight = distance / Math.Max(ent.Comp.ShellSpeed, 1f) + ent.Comp.DropTime;
         }
 
+        // The gun never bursts a shell next to its own AV: on this level that would hit the hull and everyone aboard.
+        if (impact.MapId == gridXform.MapID && NearHull((grid, gridXform), impact.Position, ent.Comp.SafeDistance))
+        {
+            if (gunner != null)
+                Popup.PopupEntity(Loc.GetString("nc-av-cannon-too-close"), ent, gunner.Value);
+            return false;
+        }
+
+        ent.Comp.Ammo--;
+        _audio.PlayPvs(ent.Comp.FireSound, new EntityCoordinates(grid, ent.Comp.Muzzle));
+
         SpawnTracer(ent, muzzle, aim, gridXform.MapID, Math.Min(flight, (aim - muzzle).Length() / Math.Max(ent.Comp.ShellSpeed, 1f)));
         _shells.Add((_timing.CurTime + TimeSpan.FromSeconds(flight), impact, gunner, ent));
         return true;
+    }
+
+    /// <summary>Whether a world point lies on the AV's hull or within <paramref name="margin"/> tiles of it.</summary>
+    private bool NearHull(Entity<TransformComponent> grid, Vector2 position, float margin)
+    {
+        if (!TryComp<MapGridComponent>(grid, out var gridComp))
+            return false;
+
+        var local = Vector2.Transform(position, _transform.GetInvWorldMatrix(grid.Comp));
+        return gridComp.LocalAABB.Enlarged(margin).Contains(local);
     }
 
     private bool HasFloor(EntityUid av, Vector2 position, MapId mapId)

@@ -372,7 +372,7 @@
   id: NCAVCannonControls
   categories: [ HideSpawnMenu ]
   name: cannon controls
-  description: The grip and trigger of the AV's nose cannon. Use it in hand to switch between this level and the one below.
+  description: The grip and trigger of the AV's nose cannon. Use it in hand to look and aim at this level, the one below or the one above.
   components:
   - type: Sprite
     sprite: Objects/Devices/signaller.rsi

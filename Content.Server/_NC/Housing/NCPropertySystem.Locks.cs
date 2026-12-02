@@ -4,6 +4,8 @@
 
 using Content.Shared._NC.Housing;
 using Content.Shared.DoAfter;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -25,6 +27,7 @@ public sealed partial class NCPropertySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedDoorSystem _doors = default!;
 
     private static readonly SoundSpecifier LockSound = new SoundPathSpecifier("/Audio/Machines/boltsdown.ogg");
     private static readonly SoundSpecifier UnlockSound = new SoundPathSpecifier("/Audio/Machines/boltsup.ogg");
@@ -53,6 +56,7 @@ public sealed partial class NCPropertySystem
             component.Locked = true;
             component.Broken = false;
             component.Blows = 0;
+            Dirty(door, component);
         }
     }
 
@@ -80,6 +84,7 @@ public sealed partial class NCPropertySystem
             return false;
 
         door.Comp.Locked = locked;
+        Dirty(door);
         _audio.PlayPvs(locked ? LockSound : UnlockSound, door, AudioParams.Default.WithVolume(-4f));
         _popup.PopupEntity(Loc.GetString(locked ? "nc-property-lock-locked" : "nc-property-lock-unlocked"), door, user);
         return true;
@@ -143,7 +148,7 @@ public sealed partial class NCPropertySystem
     /// <summary>Starts picking a locked door. False when there is nothing to pick or the attempt cannot start.</summary>
     public bool TryStartLockpick(EntityUid user, Entity<NCPropertyDoorComponent> door, Entity<NCLockpickComponent> pick)
     {
-        if (!door.Comp.Locked || door.Comp.Broken)
+        if (!IsSecured(door))
         {
             _popup.PopupEntity(Loc.GetString("nc-property-break-not-locked"), door, user);
             return false;
@@ -174,12 +179,14 @@ public sealed partial class NCPropertySystem
         }
 
         args.Handled = true;
-        if (!ent.Comp.Locked || ent.Comp.Broken)
+        if (!IsSecured(ent))
             return;
 
         if (_random.Prob(Math.Clamp(pick.SuccessChance, 0f, 1f)))
         {
             ent.Comp.Locked = false;
+            Dirty(ent);
+            ReleaseBolts(ent);
             _audio.PlayPvs(UnlockSound, ent, AudioParams.Default.WithVolume(-8f).WithMaxDistance(3f));
             _popup.PopupEntity(Loc.GetString("nc-property-lockpick-done"), ent, args.User);
             return;
@@ -198,7 +205,7 @@ public sealed partial class NCPropertySystem
     /// <summary>Starts ramming a locked door. False when the lock is already open or broken.</summary>
     public bool TryStartRam(EntityUid user, Entity<NCPropertyDoorComponent> door, Entity<NCDoorRamComponent> ram)
     {
-        if (!door.Comp.Locked || door.Comp.Broken)
+        if (!IsSecured(door))
         {
             _popup.PopupEntity(Loc.GetString("nc-property-break-not-locked"), door, user);
             return false;
@@ -236,8 +243,23 @@ public sealed partial class NCPropertySystem
 
         ent.Comp.Broken = true;
         ent.Comp.Locked = false;
+        Dirty(ent);
+        ReleaseBolts(ent);
         _audio.PlayPvs(ram.BreakSound, ent, AudioParams.Default.WithVolume(4f).WithMaxDistance(20f));
         _popup.PopupEntity(Loc.GetString("nc-property-ram-broken"), ent, PopupType.LargeCaution);
+    }
+
+    /// <summary>Whether a break-in has something to open: the property lock is shut or the airlock bolts are down.</summary>
+    private bool IsSecured(Entity<NCPropertyDoorComponent> door)
+    {
+        return door.Comp.Locked && !door.Comp.Broken || _doors.IsBolted(door);
+    }
+
+    /// <summary>A picked or rammed door gives up its bolts too.</summary>
+    private void ReleaseBolts(EntityUid door)
+    {
+        if (TryComp<DoorBoltComponent>(door, out var bolts))
+            _doors.TrySetBoltDown((door, bolts), false);
     }
 
     #endregion

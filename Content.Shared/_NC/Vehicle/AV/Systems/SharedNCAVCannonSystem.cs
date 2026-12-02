@@ -37,10 +37,21 @@ public abstract partial class SharedNCAVCannonSystem : EntitySystem
             return;
 
         args.Handled = true;
-        ent.Comp.LevelBelow = !ent.Comp.LevelBelow;
+        // Own level, then down, then up, then back to the own level.
+        ent.Comp.Level = ent.Comp.Level switch
+        {
+            0 => -1,
+            < 0 => 1,
+            _ => 0,
+        };
         Dirty(ent);
-        Popup.PopupClient(Loc.GetString(ent.Comp.LevelBelow ? "nc-av-cannon-mode-below" : "nc-av-cannon-mode-level"),
-            args.User, args.User);
+        var message = ent.Comp.Level switch
+        {
+            < 0 => "nc-av-cannon-mode-below",
+            > 0 => "nc-av-cannon-mode-above",
+            _ => "nc-av-cannon-mode-level",
+        };
+        Popup.PopupClient(Loc.GetString(message), args.User, args.User);
     }
 
     /// <summary>Fires the cannon of the controls' console at a point; only the server does anything.</summary>

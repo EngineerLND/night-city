@@ -60,6 +60,16 @@ public sealed partial class NCAVCannonComponent : Component
     [DataField]
     public float ExplosionMaxTile = 5f;
 
+    /// <summary>
+    /// No shell bursts on this level within this many tiles of the AV's own hull, so the burst never reaches it.
+    /// </summary>
+    [DataField]
+    public float SafeDistance = 3.5f;
+
+    /// <summary>How far the gunner's view zooms out while they hold the controls.</summary>
+    [DataField]
+    public Vector2 ViewZoom = new(1.8f, 1.8f);
+
     [DataField]
     public SoundSpecifier FireSound = new SoundPathSpecifier("/Audio/_NC/Vehicle/AV/av_cannon.ogg");
 

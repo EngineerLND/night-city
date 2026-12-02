@@ -36,7 +36,10 @@ public sealed partial class NCAVHullVisualSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
-        var aboard = _player.LocalEntity is { } local ? Transform(local).GridUid : null;
+        // The gunner sees the AV from outside: the hull stays closed over the cabin for them.
+        var aboard = _player.LocalEntity is { } local && !HasComp<NCAVGunnerViewComponent>(local)
+            ? Transform(local).GridUid
+            : null;
 
         var hulls = EntityQueryEnumerator<NCAVHullComponent, SpriteComponent, TransformComponent>();
         while (hulls.MoveNext(out var uid, out _, out var sprite, out var xform))

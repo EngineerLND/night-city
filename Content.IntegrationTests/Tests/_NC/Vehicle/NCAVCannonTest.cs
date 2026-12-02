@@ -100,8 +100,8 @@ public sealed class NCAVCannonTest : GameTest
             below = SEntMan.SpawnEntity("Table", new MapCoordinates(new Vector2(10.5f, 30.5f), _below));
             var cannons = Server.System<NCAVCannonSystem>();
             var cannon = (console, SEntMan.GetComponent<NCAVCannonComponent>(console));
-            Assert.That(cannons.TryFire(cannon, null, new MapCoordinates(new Vector2(10.5f, 17.5f), _map), false), Is.True);
-            Assert.That(cannons.TryFire(cannon, null, new MapCoordinates(new Vector2(10.5f, 30.5f), _map), true), Is.True);
+            Assert.That(cannons.TryFire(cannon, null, new MapCoordinates(new Vector2(10.5f, 17.5f), _map), 0), Is.True);
+            Assert.That(cannons.TryFire(cannon, null, new MapCoordinates(new Vector2(10.5f, 30.5f), _map), -1), Is.True);
             Assert.That(cannon.Item2.Ammo, Is.EqualTo(cannon.Item2.MaxAmmo - 2));
         });
         await Server.WaitRunTicks(120);

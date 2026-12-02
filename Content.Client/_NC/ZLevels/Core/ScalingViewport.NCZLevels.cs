@@ -145,7 +145,21 @@ public sealed partial class ScalingViewport
         }
         var baseMap = rider?.SourceMap ?? playerMap;
         var riderShift = rider == null ? 0f : GridMotionOffset(rider);
-        var lookUp = viewer.LookUp ? 1 : 0;
+
+        // NC: something (the AV gunner's sight) can move the view onto the level above or below.
+        var viewShift = 0;
+        if (rider == null)
+        {
+            var shiftEv = new NCGetZLevelViewShiftEvent();
+            _entityManager.EventBus.RaiseLocalEvent(player, ref shiftEv);
+            if (shiftEv.Shift != 0 && _zLevels.TryMapOffset(baseMap, shiftEv.Shift, out var shiftedMap))
+            {
+                baseMap = shiftedMap;
+                viewShift = shiftEv.Shift;
+            }
+        }
+
+        var lookUp = viewer.LookUp && viewShift == 0 ? 1 : 0;
 
         var lowestDepth = 0;
         for (var depth = 0; depth >= -NCSharedZLevelsSystem.MaxZLevelsBelowRendering; depth--)
@@ -179,7 +193,7 @@ public sealed partial class ScalingViewport
                 continue;
 
             IEye eye;
-            if (depth == 0 && rider == null)
+            if (depth == 0 && rider == null && viewShift == 0)
             {
                 eye = _fallbackEye;
             }
