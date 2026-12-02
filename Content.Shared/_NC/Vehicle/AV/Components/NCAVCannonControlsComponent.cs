@@ -15,7 +15,30 @@ public sealed partial class NCAVCannonControlsComponent : Component
     [AutoNetworkedField]
     public EntityUid? Console;
 
-    /// <summary>Shells go down to the level below instead of across this one.</summary>
+    /// <summary>
+    /// The level the gunner aims at and looks at, relative to the AV: 0 across its own level, -1 down to the level
+    /// below, +1 up to the level above.
+    /// </summary>
     [AutoNetworkedField]
-    public bool LevelBelow;
+    public int Level;
+}
+
+/// <summary>
+/// On whoever holds the cannon controls: they see the AV from outside, from above, with the cabin walls no longer in
+/// the way, zoomed out, and looking at the level the controls aim at.
+/// </summary>
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class NCAVGunnerViewComponent : Component
+{
+    /// <summary>The AV grid the gunner sits in; its hull is drawn closed for them.</summary>
+    [AutoNetworkedField]
+    public EntityUid? Grid;
+
+    /// <summary>The controls in the gunner's hand, which carry the aimed level.</summary>
+    [AutoNetworkedField]
+    public EntityUid? Controls;
+
+    /// <summary>Server only: whether the gunner's eye drew its field of view before they took the controls.</summary>
+    [ViewVariables]
+    public bool HadFov = true;
 }

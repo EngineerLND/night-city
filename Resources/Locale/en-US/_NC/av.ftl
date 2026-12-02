@@ -40,14 +40,16 @@ nc-av-console-percent = { $value }%
 nc-av-console-fans-value = { $working }/{ $total } · { $value }%
 
 nc-av-cannon-mode-level = Cannon: firing across this level.
-nc-av-cannon-mode-below = Cannon: firing down at the level below.
+nc-av-cannon-mode-below = Cannon: looking and firing down at the level below.
+nc-av-cannon-mode-above = Cannon: looking and firing up at the level above.
 nc-av-cannon-busy = Someone else is at the cannon.
 nc-av-cannon-denied = The gunner console does not accept you.
 nc-av-cannon-hands-full = Free a hand to take the cannon controls.
-nc-av-cannon-taken = You take the cannon controls ({ $ammo } shells). Enter combat mode to fire; use the controls in hand to aim at the level below.
+nc-av-cannon-taken = You take the cannon controls ({ $ammo } shells). Enter combat mode to fire; use the controls in hand to look and aim at the level below or above.
 nc-av-cannon-full = The cannon is already loaded.
 nc-av-cannon-reloaded = Cannon loaded: { $ammo } shells.
 nc-av-cannon-empty = The cannon is empty.
+nc-av-cannon-too-close = Too close to the AV: the shell would hit our own hull.
 nc-av-cannon-examine = The cannon has [color=yellow]{ $ammo }[/color] of { $max } shells.
 
 ent-NCAVEmpEmitter = anti-AV EMP emitter
