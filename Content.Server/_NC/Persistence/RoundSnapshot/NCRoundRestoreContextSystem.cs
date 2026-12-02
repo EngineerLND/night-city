@@ -16,6 +16,7 @@ public sealed partial class NCRoundRestoreContextSystem : EntitySystem
 {
     [Dependency] private IServerDbManager _database = default!;
     [Dependency] private ITaskManager _tasks = default!;
+    [Dependency] private NCPersistenceModeSystem _mode = default!;
     public NCRoundSnapshotManifestData? Manifest { get; private set; }
     public bool SelectionFailed { get; private set; }
     private bool _selected;
@@ -52,6 +53,11 @@ public sealed partial class NCRoundRestoreContextSystem : EntitySystem
         Manifest = null;
         SelectionFailed = false;
         _selected = true;
+
+        // Without persistence the round starts from the mapper baseline and fresh characters.
+        if (!_mode.Enabled)
+            return;
+
         try
         {
             var task = _database.GetLatestCommittedNCRoundSnapshotAsync();

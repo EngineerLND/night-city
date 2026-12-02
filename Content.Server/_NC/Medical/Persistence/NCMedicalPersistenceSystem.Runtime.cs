@@ -36,6 +36,7 @@ public sealed partial class NCMedicalPersistenceSystem
     [Dependency] private ISerializationManager _serialization = default!;
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private NCRoundRestoreContextSystem _restoreContext = default!;
+    [Dependency] private Content.Server._NC.Persistence.NCPersistenceModeSystem _persistenceMode = default!;
 
     private readonly Dictionary<EntityUid, PlayerBinding> _playerBindings = [];
     private readonly Dictionary<EntityUid, PlayerBinding> _disconnectedMedicalBodies = [];
@@ -104,14 +105,17 @@ public sealed partial class NCMedicalPersistenceSystem
         try
         {
             var ownerId = characterId.Value.ToString(CultureInfo.InvariantCulture);
-            var sections = _restoreContext.Manifest is { } manifest
+            // Without persistence the character starts with a fresh body.
+            var sections = !_persistenceMode.Enabled
+                ? []
+                : _restoreContext.Manifest is { } manifest
                 ? await _database.GetNCRoundSnapshotSectionsAsync(manifest.SnapshotId,
                     RoundSnapshotSectionType, RoundSnapshotOwnerType, ownerId)
                 : await _database.GetLatestNCRoundSnapshotSectionsAsync(
                     RoundSnapshotSectionType, RoundSnapshotOwnerType, ownerId);
             var section = sections is [{ ChunkIndex: 0 }] ? sections[0] : null;
             stored = section == null
-                ? await _database.GetNCMedicalSnapshotAsync(characterId)
+                ? _persistenceMode.Enabled ? await _database.GetNCMedicalSnapshotAsync(characterId) : null
                 : new NCMedicalStoredSnapshotData(
                     characterId,
                     (ushort) section.FormatVersion,

@@ -5,6 +5,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._NC.Identity;
+using Content.Server._NC.Persistence;
 using Content.Server.Afk;
 using Content.Server.Database;
 using Content.Server.EUI;
@@ -40,6 +41,7 @@ public sealed partial class NCSkillSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private EuiManager _eui = default!;
     [Dependency] private ITaskManager _tasks = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     private readonly Dictionary<NCCharacterId, Progress> _characters = new();
     private readonly Dictionary<EntityUid, Progress> _bodies = new();
@@ -55,6 +57,7 @@ public sealed partial class NCSkillSystem : EntitySystem
         SubscribeLocalEvent<PlayerDetachedEvent>(OnDetached);
         SubscribeLocalEvent<GameRunLevelChangedEvent>(OnRunLevelChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<NCPersistenceResetEvent>(OnPersistenceReset);
         SubscribeLocalEvent<NCSkillPermissionsComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<NCSkillPermissionsComponent, NCPhysiologyChangedEvent>(OnPhysiologyChanged);
         SubscribeLocalEvent<NCRequiredSkillComponent, ShotAttemptedEvent>(OnShootAttempt);
@@ -103,12 +106,22 @@ public sealed partial class NCSkillSystem : EntitySystem
         UpdatePermissions(progress);
     }
 
+    private void OnPersistenceReset(NCPersistenceResetEvent args)
+    {
+        // Progress kept from earlier rounds belongs to the other mode, or to characters that were wiped.
+        _characters.Clear();
+        _bodies.Clear();
+    }
+
     private async Task LoadProgress(Progress progress)
     {
         progress.Loading = true;
         try
         {
-            var saved = await _database.GetNCSkillProgressAsync(progress.Id);
+            // Without persistence the character starts without learned skills or played time.
+            var saved = _persistence.Enabled
+                ? await _database.GetNCSkillProgressAsync(progress.Id)
+                : new NCSkillProgressData(0, [], 0, null);
             progress.ActiveTicks += saved.ActiveTicks;
             progress.SavedTicks = saved.ActiveTicks;
             progress.Learned.UnionWith(saved.Learned);
@@ -366,7 +379,9 @@ public sealed partial class NCSkillSystem : EntitySystem
 
         try
         {
-            if (!await _database.SaveNCSkillProgressAsync(progress.Id, snapshot) || progress.Dead)
+            // Without persistence progress lives in memory for the round; "saving" only moves the saved marks.
+            if (_persistence.Enabled && !await _database.SaveNCSkillProgressAsync(progress.Id, snapshot) ||
+                progress.Dead)
                 return false;
 
             progress.SavedTicks = snapshot.ActiveTicks;

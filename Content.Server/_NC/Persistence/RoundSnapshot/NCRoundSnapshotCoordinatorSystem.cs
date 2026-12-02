@@ -31,6 +31,7 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private NCCityMapDeltaSnapshotSystem _cityDelta = default!;
+    [Dependency] private NCPersistenceModeSystem _mode = default!;
 
     private NCSessionEpoch _capturedEpoch;
     private Task _pendingCommit = Task.CompletedTask;
@@ -56,6 +57,10 @@ public sealed partial class NCRoundSnapshotCoordinatorSystem : EntitySystem
 
     private void OnSessionClosing(NCActiveWorldSessionClosingEvent args)
     {
+        // Nothing of a round without persistence is kept. A wipe waiting for the round end runs after this commit.
+        if (!_mode.Enabled)
+            return;
+
         if (_capturedEpoch == args.Epoch)
         {
             args.AddPendingWrite(_pendingCommit);

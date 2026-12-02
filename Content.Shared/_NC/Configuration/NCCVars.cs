@@ -28,6 +28,14 @@ public sealed class NCCVars : CVars
     public static readonly CVarDef<string> NeuralApiKey =
         CVarDef.Create("nc_neural.api_key", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
 
+    /// <summary>
+    /// Whether characters and the city carry over between rounds. Off, nothing is read from or written to the
+    /// persistent store: every round starts fresh and the stored data waits untouched until it is turned back on.
+    /// Read at each round start.
+    /// </summary>
+    public static readonly CVarDef<bool> PersistenceEnabled =
+        CVarDef.Create("nc_persistence.enabled", true, CVar.SERVERONLY);
+
     /// <summary>Maximum number of Living City persistence operations executing against storage at once.</summary>
     public static readonly CVarDef<int> PersistenceMaximumConcurrentOperations =
         CVarDef.Create("nc_persistence.maximum_concurrent_operations", 16, CVar.SERVERONLY);

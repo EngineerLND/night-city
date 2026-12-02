@@ -4,6 +4,7 @@
 
 using System.Collections.Concurrent;
 using System.Text.Json;
+using Content.Server._NC.Persistence;
 using Content.Server.Database;
 using Content.Shared._NC.LivingCity.CityServices;
 using Content.Shared._NC.Persistence.Identity;
@@ -28,11 +29,18 @@ public sealed partial class NCHumanityRegistrySystem : EntitySystem
     };
 
     [Dependency] private IServerDbManager _database = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
     private readonly ConcurrentDictionary<NCActorId, NCHumanityRecord> _cache = [];
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<NCPersistenceResetEvent>(_ => _cache.Clear());
+    }
 
     public async Task<NCHumanityRecord?> GetAsync(NCActorId actorId, bool forceReload = false)
     {
-        if (!actorId.IsValid)
+        if (!actorId.IsValid || !_persistence.Enabled)
             return null;
         if (!forceReload && _cache.TryGetValue(actorId, out var cached))
             return cached;

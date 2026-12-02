@@ -34,6 +34,7 @@ public sealed partial class NCPersistentOutboxDispatcherSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     private readonly Dictionary<string, NCPersistentOutboxHandler> _handlers = [];
     private readonly List<Task> _backgroundOperations = [];
@@ -86,8 +87,9 @@ public sealed partial class NCPersistentOutboxDispatcherSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        // Messages left by rounds with persistence wait for the next such round.
         if (!_active || _policy == null || _fetchInFlight || _deliveriesInFlight != 0 ||
-            _timing.CurTime < _nextFetchAt)
+            _timing.CurTime < _nextFetchAt || !_persistence.Enabled)
         {
             return;
         }

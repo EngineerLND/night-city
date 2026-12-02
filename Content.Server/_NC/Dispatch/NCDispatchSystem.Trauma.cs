@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Server._NC.Bank;
 using Content.Server._NC.Identity;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Shared._NC.Dispatch;
 using Content.Shared._NC.Persistence.Time;
 using Content.Shared.GameTicking;
@@ -28,6 +29,8 @@ public sealed partial class NCDispatchSystem
     /// <summary>A character's plan. A null deadline starts counting once active world time is available.</summary>
     private sealed record TraumaSubscription(ProtoId<NCTraumaPlanPrototype> Plan, NCActiveWorldTime? PaidUntil);
 
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
+
     private readonly Dictionary<int, TraumaSubscription> _plans = new();
     private TimeSpan _nextPlanExpiryCheck;
 
@@ -35,6 +38,7 @@ public sealed partial class NCDispatchSystem
     {
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChanged);
+        SubscribeLocalEvent<NCPersistenceResetEvent>(_ => _plans.Clear());
     }
 
     private async void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
@@ -43,6 +47,10 @@ public sealed partial class NCDispatchSystem
             return;
 
         var profileId = characterId.Value;
+        // Without persistence nobody starts the round with a plan.
+        if (!_persistence.Enabled)
+            return;
+
         try
         {
             var stored = await _db.GetNCTraumaSubscriptionAsync(profileId);
@@ -211,6 +219,9 @@ public sealed partial class NCDispatchSystem
 
     private async void PersistPlan(int profileId, string? plan, long paidUntil)
     {
+        if (!_persistence.Enabled)
+            return;
+
         try
         {
             await _db.SetNCTraumaSubscriptionAsync(profileId, plan, paidUntil);

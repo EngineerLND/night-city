@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 using Content.Server._NC.Identity;
+using Content.Server._NC.Persistence;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
 using Content.Shared._NC.Fixers;
@@ -18,6 +19,7 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
     public const int MaximumReputation = 1000;
 
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedMindSystem _minds = default!;
@@ -30,6 +32,7 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _roundDelta.Clear());
+        SubscribeLocalEvent<NCPersistenceResetEvent>(_ => _reputation.Clear());
     }
 
     /// <summary>How much each character's reputation changed this round.</summary>
@@ -45,7 +48,8 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
 
         try
         {
-            var value = await _db.GetNCStreetReputationAsync(characterId.Value);
+            // Without persistence the character starts with no street reputation.
+            var value = _persistence.Enabled ? await _db.GetNCStreetReputationAsync(characterId.Value) : 0;
             _reputation.TryAdd(characterId.Value, value);
         }
         catch (Exception exception)
@@ -116,6 +120,9 @@ public sealed partial class NCStreetReputationSystem : EntitySystem
 
     private async void Persist(int profileId, int value)
     {
+        if (!_persistence.Enabled)
+            return;
+
         try
         {
             await _db.SetNCStreetReputationAsync(profileId, value);

@@ -3,6 +3,7 @@
 using System.Linq;
 using Content.Server._NC.Fixers;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Server.Database;
 using Content.Server.Preferences.Managers;
 using Content.Shared._NC.Factions;
@@ -34,6 +35,7 @@ public sealed partial class NCFactionStandingSystem : EntitySystem
     private static readonly TimeSpan MirrorInterval = TimeSpan.FromSeconds(30);
 
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -114,7 +116,8 @@ public sealed partial class NCFactionStandingSystem : EntitySystem
         List<NCFactionStandingRecord> rows;
         try
         {
-            rows = await _db.GetNCFactionStandingsAsync(characterId.Value);
+            // Without persistence the character starts from the default standings.
+            rows = _persistence.Enabled ? await _db.GetNCFactionStandingsAsync(characterId.Value) : [];
         }
         catch (Exception exception)
         {
@@ -332,6 +335,9 @@ public sealed partial class NCFactionStandingSystem : EntitySystem
 
     private async void Persist(int profileId, string faction, int value, long ticks)
     {
+        if (!_persistence.Enabled)
+            return;
+
         try
         {
             await _db.SetNCFactionStandingAsync(profileId, faction, value, ticks);

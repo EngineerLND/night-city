@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._NC.Identity;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
@@ -21,6 +22,7 @@ using Content.Shared.Roles.Jobs;
 using Robust.Server.Player;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server._NC.Bank;
 
@@ -66,6 +68,8 @@ public sealed partial class NCBankSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private StackSystem _stacks = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     private readonly Dictionary<int, NCBankAccountRecord> _accounts = new();
     private readonly Dictionary<int, NCBankAccountRecord> _byProfile = new();
@@ -81,6 +85,9 @@ public sealed partial class NCBankSystem : EntitySystem
     private readonly Dictionary<(int Account, NCBankTransactionKind Kind), (int Count, long Sum)> _tallies = new();
     private Task _writeTask = Task.CompletedTask;
     private TimeSpan _sincePayday;
+
+    /// <summary>Ids of accounts kept only in memory while persistence is off; negative so they never meet stored ones.</summary>
+    private int _nextLocalId = -1;
 
     public NCBankConfigurationPrototype Configuration { get; private set; } = default!;
 
@@ -102,6 +109,7 @@ public sealed partial class NCBankSystem : EntitySystem
         });
         // The world session close waits for queued bank writes, both at round end and at server shutdown.
         SubscribeLocalEvent<NCActiveWorldSessionClosingEvent>(args => args.AddPendingWrite(FlushAsync()));
+        SubscribeLocalEvent<NCPersistenceResetEvent>(OnPersistenceReset);
 
         RebuildPrototypes();
         LoadAsync();
@@ -148,10 +156,22 @@ public sealed partial class NCBankSystem : EntitySystem
         }
     }
 
+    private void OnPersistenceReset(NCPersistenceResetEvent args)
+    {
+        // Queued changes still belong to stored accounts; whatever the new mode, the cached accounts go.
+        _accounts.Clear();
+        _byProfile.Clear();
+        _byDepartment.Clear();
+        _byNumber.Clear();
+        Ready = false;
+        LoadAsync();
+    }
+
     private async void LoadAsync()
     {
         try
         {
+            // Fee rates and salaries are the admins' settings, not the players' state, and stay stored either way.
             foreach (var (category, basisPoints) in await _db.GetNCBankFeeRatesAsync())
                 _feeRates[category] = basisPoints;
 
@@ -160,6 +180,12 @@ public sealed partial class NCBankSystem : EntitySystem
 
             foreach (var department in _prototypes.EnumeratePrototypes<NCBankDepartmentPrototype>())
             {
+                if (!_persistence.Enabled)
+                {
+                    OpenLocal(null, department.ID, department.OpeningBalance);
+                    continue;
+                }
+
                 var opened = await _db.GetOrCreateNCDepartmentBankAccountAsync(department.ID, department.OpeningBalance);
                 Cache(opened.Account);
             }
@@ -191,6 +217,19 @@ public sealed partial class NCBankSystem : EntitySystem
         return account;
     }
 
+    /// <summary>An account that lives only in memory for this round, used while persistence is off.</summary>
+    private NCBankAccountRecord OpenLocal(int? profileId, ProtoId<NCBankDepartmentPrototype>? department, long balance)
+    {
+        string number;
+        do
+        {
+            number = $"NC-{_random.Next(100000, 1000000)}";
+        }
+        while (_byNumber.ContainsKey(number));
+
+        return Cache(new NCBankAccountData(_nextLocalId--, number, profileId, department?.Id, balance));
+    }
+
     public bool TryGetDepartmentAccount(ProtoId<NCBankDepartmentPrototype> department, out NCBankAccountRecord account)
     {
         return _byDepartment.TryGetValue(department, out account!);
@@ -214,6 +253,9 @@ public sealed partial class NCBankSystem : EntitySystem
 
         if (_byNumber.TryGetValue(normalized, out var cached))
             return cached;
+
+        if (!_persistence.Enabled)
+            return null;
 
         var data = await _db.GetNCBankAccountByNumberAsync(normalized);
         return data == null ? null : Cache(data);
@@ -252,6 +294,20 @@ public sealed partial class NCBankSystem : EntitySystem
         var session = args.Player;
         try
         {
+            if (!_persistence.Enabled)
+            {
+                // Without persistence the character opens a fresh account the first time it spawns this round.
+                var created = !_byProfile.TryGetValue(profileId, out var local);
+                local ??= OpenLocal(profileId, null, Configuration.CharacterOpeningBalance);
+                if (created && !Deleted(mob))
+                    GiveCash(mob, Configuration.CharacterOpeningCash);
+
+                _chat.DispatchServerMessage(session, Loc.GetString("nc-bank-spawn-account",
+                    ("number", local.Number),
+                    ("balance", local.Balance)));
+                return;
+            }
+
             var opened = await _db.GetOrCreateNCCharacterBankAccountAsync(profileId, Configuration.CharacterOpeningBalance);
             if (opened == null)
                 return;
@@ -611,7 +667,8 @@ public sealed partial class NCBankSystem : EntitySystem
         if (amount != 0)
         {
             account.Balance += amount;
-            _pending.Add(new NCBankEntry(account.Id, amount));
+            if (account.Id > 0)
+                _pending.Add(new NCBankEntry(account.Id, amount));
         }
 
         if (!_history.TryGetValue(account.Id, out var lines))

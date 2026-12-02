@@ -4,6 +4,7 @@ using System.Linq;
 using Content.Server._NC.Bank;
 using Content.Server._NC.City.Atlas;
 using Content.Server._NC.LivingCity.Time;
+using Content.Server._NC.Persistence;
 using Content.Server.Chat.Managers;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -83,6 +84,7 @@ public sealed partial class NCPropertySystem : EntitySystem
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
     [Dependency] private IServerDbManager _db = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;
@@ -131,6 +133,7 @@ public sealed partial class NCPropertySystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<NCPersistenceResetEvent>(OnPersistenceReset);
         SubscribeLocalEvent<NCPropertyDoorComponent, BeforeDoorOpenedEvent>(OnBeforeDoorOpened);
         SubscribeLocalEvent<NCPropertyCardComponent, ExaminedEvent>(OnCardExamined);
         InitializeLocks();
@@ -150,8 +153,22 @@ public sealed partial class NCPropertySystem : EntitySystem
             lease.Warned = false;
     }
 
+    private void OnPersistenceReset(NCPersistenceResetEvent args)
+    {
+        _leases.Clear();
+        _leasesLoaded = false;
+        LoadLeases();
+    }
+
     private async void LoadLeases()
     {
+        // Without persistence every property starts the round vacant.
+        if (!_persistence.Enabled)
+        {
+            _leasesLoaded = true;
+            return;
+        }
+
         try
         {
             foreach (var row in await _db.GetNCPropertiesAsync())
@@ -516,6 +533,9 @@ public sealed partial class NCPropertySystem : EntitySystem
 
     private async void Save(NCPropertyLease lease)
     {
+        if (!_persistence.Enabled)
+            return;
+
         try
         {
             await _db.SetNCPropertyAsync(new NCPropertyData(

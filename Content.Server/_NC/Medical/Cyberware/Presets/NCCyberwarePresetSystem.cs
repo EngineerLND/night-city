@@ -2,6 +2,7 @@
 
 using Content.Server._NC.Medical.Cyberware.AutoInstall;
 using Content.Server._NC.Medical.Persistence;
+using Content.Server._NC.Persistence;
 using Content.Server.Database;
 using Content.Shared._NC.Medical.Cyberware;
 using Content.Shared._NC.Medical.Cyberware.Presets;
@@ -21,6 +22,7 @@ public sealed partial class NCCyberwarePresetSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private NCCyberwareAutoInstallSystem _install = default!;
+    [Dependency] private NCPersistenceModeSystem _persistence = default!;
 
     public override void Initialize()
     {
@@ -40,7 +42,8 @@ public sealed partial class NCCyberwarePresetSystem : EntitySystem
         bool granted;
         try
         {
-            granted = await _db.HasNCCyberwarePresetGrantAsync(profile, preset.Id);
+            // Without persistence every round starts with a fresh body, so the preset is fitted every round.
+            granted = _persistence.Enabled && await _db.HasNCCyberwarePresetGrantAsync(profile, preset.Id);
         }
         catch (Exception exception)
         {
@@ -53,7 +56,7 @@ public sealed partial class NCCyberwarePresetSystem : EntitySystem
 
         _tasks.RunOnMainThread(() =>
         {
-            if (TerminatingOrDeleted(body) || !TryApplyPreset(body, preset))
+            if (TerminatingOrDeleted(body) || !TryApplyPreset(body, preset) || !_persistence.Enabled)
                 return;
 
             _ = RecordGrant(profile, preset);
