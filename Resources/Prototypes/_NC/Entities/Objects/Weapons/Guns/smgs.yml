@@ -105,5 +105,6 @@
     zeroVisible: true
   - type: Appearance
   - type: Gun
+    fireRate: 7.2
     soundGunshot:
       path: /Audio/_NC/Weapons/Guns/Gunshots/smgshingen.ogg
