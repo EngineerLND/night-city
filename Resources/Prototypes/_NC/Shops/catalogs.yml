@@ -1510,6 +1510,7 @@
     stock: 6
 
 # Building materials by the stack. Prices stay well above what pawn buyers pay for loose sheets.
+
 - type: ncShopCatalog
   id: NCShopMaterials
   name: nc-shop-materials
@@ -1626,18 +1627,6 @@
     category: NCShopCatHandguns
     price: 1100
     stock: 2
-  - item: NCWeaponPistolSuperChief
-    category: NCShopCatHandguns
-    price: 1200
-    stock: 2
-  - item: NCWeaponPistolBoomerBuster
-    category: NCShopCatHandguns
-    price: 1300
-    stock: 1
-  - item: NCWeaponPistolOverlord
-    category: NCShopCatHandguns
-    price: 1400
-    stock: 1
   - item: NCMagazine9x19Pistol
     category: NCShopCatMagazines
     price: 60
@@ -1646,10 +1635,6 @@
     category: NCShopCatMagazines
     price: 80
     stock: 6
-  - item: NCMagazine12mmPistol
-    category: NCShopCatMagazines
-    price: 100
-    stock: 4
   - item: NCBox9x19
     category: NCShopCatAmmo
     price: 150
@@ -1658,10 +1643,111 @@
     category: NCShopCatAmmo
     price: 180
     stock: 4
-  - item: NCBox12mm
-    category: NCShopCatAmmo
-    price: 220
-    stock: 3
+  # 9x19mm and 11mm handguns from the Cyberpunk RED weapon cards and their magazines
+  - item: NCWeaponPistolDaiLungMagnum
+    category: NCShopCatHandguns
+    price: 550
+    stock: 2
+  - item: NCMagazineDaiLungMagnum
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolCyberMag15
+    category: NCShopCatHandguns
+    price: 550
+    stock: 2
+  - item: NCMagazineCyberMag15
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolArmalite44
+    category: NCShopCatHandguns
+    price: 750
+    stock: 2
+  - item: NCMagazineArmalite44
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolBudgetC13
+    category: NCShopCatHandguns
+    price: 450
+    stock: 2
+  - item: NCMagazineBudgetC13
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolFedArmsX22
+    category: NCShopCatHandguns
+    price: 750
+    stock: 2
+  - item: NCMagazineFedArmsX22
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolSternmeyerType35
+    category: NCShopCatHandguns
+    price: 1100
+    stock: 2
+  - item: NCMagazineSternmeyerType35
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolBudgetAuto3
+    category: NCShopCatHandguns
+    price: 550
+    stock: 2
+  - item: NCMagazineBudgetAuto3
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolLexington
+    category: NCShopCatHandguns
+    price: 550
+    stock: 2
+  - item: NCMagazineLexington
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolOmaha
+    category: NCShopCatHandguns
+    price: 750
+    stock: 2
+  - item: NCMagazineOmaha
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolKangTaoChao
+    category: NCShopCatHandguns
+    price: 450
+    stock: 2
+  - item: NCMagazineKangTaoChao
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolKenshin
+    category: NCShopCatHandguns
+    price: 750
+    stock: 2
+  - item: NCMagazineKenshin
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolUnity
+    category: NCShopCatHandguns
+    price: 1100
+    stock: 2
+  - item: NCMagazineUnity
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolTamayura
+    category: NCShopCatHandguns
+    price: 550
+    stock: 2
+  - item: NCMagazineTamayura
+    category: NCShopCatMagazines
+    price: 70
+    stock: 4
 
 - type: ncShopCatalog
   id: NCShopImplants
@@ -1726,6 +1812,7 @@
 
 # Black market: off-the-books pharmacology, production gear, heavier guns, combat chrome and a forged ID.
 # Prices sit well above what the city's pawn buyers pay for the same goods.
+
 - type: ncShopCatalog
   id: NCShopBlackMarket
   name: nc-shop-black-market
@@ -1973,3 +2060,372 @@
     category: NCShopCatGear
     price: 3000
     stock: 1
+  # 12mm handguns, long guns, exotics and launchers (most from the Cyberpunk RED weapon cards), their magazines and 40mm grenades
+  - item: NCWeaponPistolSuperChief
+    category: NCShopCatWeapons
+    price: 1200
+    stock: 2
+  - item: NCWeaponPistolBoomerBuster
+    category: NCShopCatWeapons
+    price: 1300
+    stock: 1
+  - item: NCWeaponPistolOverlord
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 1
+  - item: NCMagazine12mmPistol
+    category: NCShopCatAmmo
+    price: 100
+    stock: 4
+  - item: NCBox12mm
+    category: NCShopCatAmmo
+    price: 220
+    stock: 3
+  - item: NCWeaponRifleMilitechDragon
+    category: NCShopCatWeapons
+    price: 4000
+    stock: 1
+  - item: NCMagazineMilitechDragon
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponRifleJungleReaper
+    category: NCShopCatWeapons
+    price: 2600
+    stock: 1
+  - item: NCMagazineJungleReaper
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponShotgunRapidAssault
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCWeaponShotgunMilitechBulldog
+    category: NCShopCatWeapons
+    price: 3000
+    stock: 1
+  - item: NCMagazineMilitechBulldog
+    category: NCShopCatAmmo
+    price: 160
+    stock: 4
+  - item: NCWeaponShotgunHomeDefender
+    category: NCShopCatWeapons
+    price: 1500
+    stock: 2
+  - item: NCWeaponRifleArasakaWSSA
+    category: NCShopCatWeapons
+    price: 4600
+    stock: 1
+  - item: NCMagazineArasakaWSSA
+    category: NCShopCatAmmo
+    price: 200
+    stock: 4
+  - item: NCWeaponRifleSnipeStar
+    category: NCShopCatWeapons
+    price: 2800
+    stock: 1
+  - item: NCMagazineSnipeStar
+    category: NCShopCatAmmo
+    price: 200
+    stock: 4
+  - item: NCWeaponSMGMiniGat
+    category: NCShopCatWeapons
+    price: 1700
+    stock: 2
+  - item: NCMagazineMiniGat
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGMinami10
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCMagazineMinami10
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGTechAssault3
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineTechAssault3
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGSMG21
+    category: NCShopCatWeapons
+    price: 1700
+    stock: 2
+  - item: NCMagazineSMG21
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGMilitechViper
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCMagazineMilitechViper
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGCityReaper
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineCityReaper
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponRifleTsunamiHelix
+    category: NCShopCatWeapons
+    price: 11200
+    stock: 1
+  - item: NCMagazineTsunamiHelix
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponFlamerFlamethrower
+    category: NCShopCatWeapons
+    price: 4000
+    stock: 1
+  - item: NCWeaponShotgunHurricane
+    category: NCShopCatWeapons
+    price: 8800
+    stock: 1
+  - item: NCWeaponPistolColtAMT2000
+    category: NCShopCatWeapons
+    price: 750
+    stock: 2
+  - item: NCMagazineColtAMT2000
+    category: NCShopCatAmmo
+    price: 70
+    stock: 4
+  - item: NCWeaponPistolNomad357
+    category: NCShopCatWeapons
+    price: 1100
+    stock: 2
+  - item: NCWeaponPistolWhisperII
+    category: NCShopCatWeapons
+    price: 550
+    stock: 2
+  - item: NCMagazineWhisperII
+    category: NCShopCatAmmo
+    price: 70
+    stock: 4
+  - item: NCWeaponSMGUziMiniauto9
+    category: NCShopCatWeapons
+    price: 1700
+    stock: 2
+  - item: NCMagazineUziMiniauto9
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGFedArmsF3K
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCMagazineFedArmsF3K
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGArmaliteM2045
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineArmaliteM2045
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGHKMP2013
+    category: NCShopCatWeapons
+    price: 1700
+    stock: 2
+  - item: NCMagazineHKMP2013
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGGeindSMS65
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCMagazineGeindSMS65
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGBudgetRX79
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineBudgetRX79
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponRifleArasakaWAA
+    category: NCShopCatWeapons
+    price: 6400
+    stock: 1
+  - item: NCMagazineArasakaWAA
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponFlamerKendachiDragon
+    category: NCShopCatWeapons
+    price: 8000
+    stock: 1
+  - item: NCWeaponPistolMultiAmmoPistol
+    category: NCShopCatWeapons
+    price: 1750
+    stock: 2
+  - item: NCWeaponPistolOverture
+    category: NCShopCatWeapons
+    price: 1100
+    stock: 2
+  - item: NCWeaponPistolDarraDR5
+    category: NCShopCatWeapons
+    price: 550
+    stock: 2
+  - item: NCWeaponRifleMilitechAjax
+    category: NCShopCatWeapons
+    price: 3200
+    stock: 1
+  - item: NCMagazineMilitechAjax
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponShotgunConstM2038
+    category: NCShopCatWeapons
+    price: 1500
+    stock: 2
+  - item: NCWeaponRifleNekomata
+    category: NCShopCatWeapons
+    price: 3600
+    stock: 1
+  - item: NCMagazineNekomata
+    category: NCShopCatAmmo
+    price: 200
+    stock: 4
+  - item: NCWeaponRifleTechtronikaGrad
+    category: NCShopCatWeapons
+    price: 4600
+    stock: 1
+  - item: NCMagazineTechtronikaGrad
+    category: NCShopCatAmmo
+    price: 200
+    stock: 4
+  - item: NCWeaponRifleTsunamiAshura
+    category: NCShopCatWeapons
+    price: 2800
+    stock: 1
+  - item: NCMagazineTsunamiAshura
+    category: NCShopCatAmmo
+    price: 200
+    stock: 4
+  - item: NCWeaponSMGDarraDR12
+    category: NCShopCatWeapons
+    price: 2200
+    stock: 1
+  - item: NCMagazineDarraDR12
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGArasakaShigure
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineArasakaShigure
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGKangTaoDian
+    category: NCShopCatWeapons
+    price: 1700
+    stock: 2
+  - item: NCMagazineKangTaoDian
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGDarraDS1
+    category: NCShopCatWeapons
+    price: 1400
+    stock: 2
+  - item: NCMagazineDarraDS1
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponPistolCityhunter
+    category: NCShopCatWeapons
+    price: 2400
+    stock: 1
+  - item: NCMagazineCityhunter
+    category: NCShopCatAmmo
+    price: 70
+    stock: 4
+  - item: NCWeaponRifleStolbovoyST5
+    category: NCShopCatWeapons
+    price: 4150
+    stock: 1
+  - item: NCMagazineStolbovoyST5
+    category: NCShopCatAmmo
+    price: 190
+    stock: 4
+  - item: NCWeaponPistolHellbringer
+    category: NCShopCatWeapons
+    price: 2400
+    stock: 1
+  - item: NCMagazineHellbringer
+    category: NCShopCatAmmo
+    price: 70
+    stock: 4
+  - item: NCWeaponSMGSubFlechette
+    category: NCShopCatWeapons
+    price: 8800
+    stock: 1
+  - item: NCMagazineSubFlechette
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponSMGMustangARS5
+    category: NCShopCatWeapons
+    price: 4500
+    stock: 1
+  - item: NCMagazineMustangARS5
+    category: NCShopCatAmmo
+    price: 130
+    stock: 4
+  - item: NCWeaponLauncherMiniGrenade
+    category: NCShopCatWeapons
+    price: 6000
+    stock: 1
+  - item: NCWeaponLauncherTsunamiType18
+    category: NCShopCatWeapons
+    price: 8000
+    stock: 1
+  - item: NCWeaponLauncherTowaTypeG
+    category: NCShopCatWeapons
+    price: 4000
+    stock: 1
+  - item: NCWeaponLauncherCowboyU56
+    category: NCShopCatWeapons
+    price: 19200
+    stock: 1
+  - item: NCWeaponShotgunDB2Testera
+    category: NCShopCatWeapons
+    price: 3000
+    stock: 1
+  - item: NCWeaponPistolMicrowaver
+    category: NCShopCatWeapons
+    price: 1750
+    stock: 2
+  - item: GrenadeFrag
+    category: NCShopCatAmmo
+    price: 700
+    stock: 4
+  - item: GrenadeBlast
+    category: NCShopCatAmmo
+    price: 900
+    stock: 3
+  - item: GrenadeFlash
+    category: NCShopCatAmmo
+    price: 400
+    stock: 4

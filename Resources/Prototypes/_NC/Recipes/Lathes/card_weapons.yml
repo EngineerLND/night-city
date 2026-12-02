@@ -1,0 +1,715 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Guns from the Cyberpunk RED weapon cards. Exotic ones are never printed: they are bought or found.
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolDaiLungMagnum
+  result: NCWeaponPistolDaiLungMagnum
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleMilitechDragon
+  result: NCWeaponRifleMilitechDragon
+  materials:
+    Steel: 2000
+    Plastic: 700
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleJungleReaper
+  result: NCWeaponRifleJungleReaper
+  materials:
+    Steel: 2000
+    Plastic: 700
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponShotgunRapidAssault
+  result: NCWeaponShotgunRapidAssault
+  materials:
+    Steel: 1800
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponShotgunMilitechBulldog
+  result: NCWeaponShotgunMilitechBulldog
+  materials:
+    Steel: 1800
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponShotgunHomeDefender
+  result: NCWeaponShotgunHomeDefender
+  materials:
+    Steel: 1800
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleArasakaWSSA
+  result: NCWeaponRifleArasakaWSSA
+  materials:
+    Steel: 2400
+    Plastic: 600
+    Silver: 150
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleSnipeStar
+  result: NCWeaponRifleSnipeStar
+  materials:
+    Steel: 2400
+    Plastic: 600
+    Silver: 150
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGMiniGat
+  result: NCWeaponSMGMiniGat
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGMinami10
+  result: NCWeaponSMGMinami10
+  materials:
+    Steel: 1600
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGTechAssault3
+  result: NCWeaponSMGTechAssault3
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGSMG21
+  result: NCWeaponSMGSMG21
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGMilitechViper
+  result: NCWeaponSMGMilitechViper
+  materials:
+    Steel: 1600
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGCityReaper
+  result: NCWeaponSMGCityReaper
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponFlamerFlamethrower
+  result: NCWeaponFlamerFlamethrower
+  materials:
+    Steel: 2000
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolCyberMag15
+  result: NCWeaponPistolCyberMag15
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolArmalite44
+  result: NCWeaponPistolArmalite44
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolBudgetC13
+  result: NCWeaponPistolBudgetC13
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolFedArmsX22
+  result: NCWeaponPistolFedArmsX22
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolSternmeyerType35
+  result: NCWeaponPistolSternmeyerType35
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolBudgetAuto3
+  result: NCWeaponPistolBudgetAuto3
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolColtAMT2000
+  result: NCWeaponPistolColtAMT2000
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolNomad357
+  result: NCWeaponPistolNomad357
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolWhisperII
+  result: NCWeaponPistolWhisperII
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGUziMiniauto9
+  result: NCWeaponSMGUziMiniauto9
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGFedArmsF3K
+  result: NCWeaponSMGFedArmsF3K
+  materials:
+    Steel: 1600
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGArmaliteM2045
+  result: NCWeaponSMGArmaliteM2045
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGHKMP2013
+  result: NCWeaponSMGHKMP2013
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGGeindSMS65
+  result: NCWeaponSMGGeindSMS65
+  materials:
+    Steel: 1600
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGBudgetRX79
+  result: NCWeaponSMGBudgetRX79
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolLexington
+  result: NCWeaponPistolLexington
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolOmaha
+  result: NCWeaponPistolOmaha
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolKangTaoChao
+  result: NCWeaponPistolKangTaoChao
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolKenshin
+  result: NCWeaponPistolKenshin
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolUnity
+  result: NCWeaponPistolUnity
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolTamayura
+  result: NCWeaponPistolTamayura
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolOverture
+  result: NCWeaponPistolOverture
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeSidearm
+  id: NCWeaponPistolDarraDR5
+  result: NCWeaponPistolDarraDR5
+  materials:
+    Steel: 1000
+    Plastic: 500
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleMilitechAjax
+  result: NCWeaponRifleMilitechAjax
+  materials:
+    Steel: 2000
+    Plastic: 700
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponShotgunConstM2038
+  result: NCWeaponShotgunConstM2038
+  materials:
+    Steel: 1800
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleNekomata
+  result: NCWeaponRifleNekomata
+  materials:
+    Steel: 2400
+    Plastic: 600
+    Silver: 150
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleTechtronikaGrad
+  result: NCWeaponRifleTechtronikaGrad
+  materials:
+    Steel: 2400
+    Plastic: 600
+    Silver: 150
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponRifleTsunamiAshura
+  result: NCWeaponRifleTsunamiAshura
+  materials:
+    Steel: 2400
+    Plastic: 600
+    Silver: 150
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGDarraDR12
+  result: NCWeaponSMGDarraDR12
+  materials:
+    Steel: 1600
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGArasakaShigure
+  result: NCWeaponSMGArasakaShigure
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGKangTaoDian
+  result: NCWeaponSMGKangTaoDian
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponSMGDarraDS1
+  result: NCWeaponSMGDarraDS1
+  materials:
+    Steel: 1600
+    Plastic: 600
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponLauncherMiniGrenade
+  result: NCWeaponLauncherMiniGrenade
+  materials:
+    Steel: 3000
+    Plastic: 800
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponLauncherTsunamiType18
+  result: NCWeaponLauncherTsunamiType18
+  materials:
+    Steel: 3000
+    Plastic: 800
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponLauncherTowaTypeG
+  result: NCWeaponLauncherTowaTypeG
+  materials:
+    Steel: 3000
+    Plastic: 800
+    Gold: 200
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: NCWeaponShotgunDB2Testera
+  result: NCWeaponShotgunDB2Testera
+  materials:
+    Steel: 1800
+    Plastic: 600
+    Gold: 100
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineDaiLungMagnum
+  result: NCMagazineDaiLungMagnum
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMilitechDragon
+  result: NCMagazineMilitechDragon
+  materials:
+    Steel: 520
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineJungleReaper
+  result: NCMagazineJungleReaper
+  materials:
+    Steel: 520
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMilitechBulldog
+  result: NCMagazineMilitechBulldog
+  materials:
+    Steel: 400
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineArasakaWSSA
+  result: NCMagazineArasakaWSSA
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineSnipeStar
+  result: NCMagazineSnipeStar
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMiniGat
+  result: NCMagazineMiniGat
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMinami10
+  result: NCMagazineMinami10
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineTechAssault3
+  result: NCMagazineTechAssault3
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineSMG21
+  result: NCMagazineSMG21
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMilitechViper
+  result: NCMagazineMilitechViper
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineCityReaper
+  result: NCMagazineCityReaper
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineCyberMag15
+  result: NCMagazineCyberMag15
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineArmalite44
+  result: NCMagazineArmalite44
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineBudgetC13
+  result: NCMagazineBudgetC13
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineFedArmsX22
+  result: NCMagazineFedArmsX22
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineSternmeyerType35
+  result: NCMagazineSternmeyerType35
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineBudgetAuto3
+  result: NCMagazineBudgetAuto3
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineColtAMT2000
+  result: NCMagazineColtAMT2000
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineWhisperII
+  result: NCMagazineWhisperII
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineUziMiniauto9
+  result: NCMagazineUziMiniauto9
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineFedArmsF3K
+  result: NCMagazineFedArmsF3K
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineArmaliteM2045
+  result: NCMagazineArmaliteM2045
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineHKMP2013
+  result: NCMagazineHKMP2013
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineGeindSMS65
+  result: NCMagazineGeindSMS65
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineBudgetRX79
+  result: NCMagazineBudgetRX79
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineLexington
+  result: NCMagazineLexington
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineOmaha
+  result: NCMagazineOmaha
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineKangTaoChao
+  result: NCMagazineKangTaoChao
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineKenshin
+  result: NCMagazineKenshin
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineUnity
+  result: NCMagazineUnity
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineTamayura
+  result: NCMagazineTamayura
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineMilitechAjax
+  result: NCMagazineMilitechAjax
+  materials:
+    Steel: 520
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineNekomata
+  result: NCMagazineNekomata
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineTechtronikaGrad
+  result: NCMagazineTechtronikaGrad
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineTsunamiAshura
+  result: NCMagazineTsunamiAshura
+  materials:
+    Steel: 300
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineDarraDR12
+  result: NCMagazineDarraDR12
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineArasakaShigure
+  result: NCMagazineArasakaShigure
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineKangTaoDian
+  result: NCMagazineKangTaoDian
+  materials:
+    Steel: 330
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: NCMagazineDarraDS1
+  result: NCMagazineDarraDS1
+  materials:
+    Steel: 330

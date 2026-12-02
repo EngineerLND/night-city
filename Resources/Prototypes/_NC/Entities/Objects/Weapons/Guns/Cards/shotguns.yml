@@ -1,0 +1,165 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunTube
+  id: NCWeaponShotgunRapidAssault
+  name: Arasaka Rapid Assault
+  description: An Arasaka pump shotgun with twin magazine tubes and a foregrip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/RapidAssault/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/RapidAssault/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/RapidAssault/tiny.rsi
+  - type: Gun
+    fireRate: 0.8
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/rapidassault.ogg
+  - type: BallisticAmmoProvider
+    capacity: 8
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunBox
+  id: NCWeaponShotgunMilitechBulldog
+  name: Militech Bulldog
+  description: A Militech automatic 12 gauge fed from a box magazine. Turns doors into confetti.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/MilitechBulldog/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/MilitechBulldog/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/MilitechBulldog/tiny.rsi
+  - type: Gun
+    fireRate: 3.3
+    selectedMode: FullAuto
+    availableModes: [ SemiAuto, FullAuto ]
+    cameraRecoilScalar: 2.5
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/militechbulldog.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMilitechBulldog
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunTube
+  id: NCWeaponShotgunHomeDefender
+  name: GunMart Home Defender
+  description: GunMart's budget 12 gauge for the hallway behind your front door.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/HomeDefender/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/HomeDefender/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/HomeDefender/tiny.rsi
+  - type: Gun
+    fireRate: 0.72
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/homedefender.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunTube
+  id: NCWeaponShotgunHurricane
+  name: Constitutional Arms Hurricane
+  description: A Constitutional Arms double-barrelled 12 gauge bullpup that can fire twice in a heartbeat.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/Hurricane/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/Hurricane/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/Hurricane/tiny.rsi
+  - type: Gun
+    fireRate: 2.75
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/hurricane.ogg
+  - type: BallisticAmmoProvider
+    capacity: 8
+  - type: StaticPrice
+    price: 4400
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunTube
+  id: NCWeaponShotgunConstM2038
+  name: Constitutional Arms M2038
+  description: A Constitutional Arms pump-action 12 gauge with a skeleton stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/ConstM2038/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/ConstM2038/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/ConstM2038/tiny.rsi
+  - type: Gun
+    fireRate: 0.72
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/constm2038.ogg
+  - type: BallisticAmmoProvider
+    capacity: 5
+  - type: StaticPrice
+    price: 750
+
+- type: entity
+  parent: NCBaseWeaponCardShotgunTube
+  id: NCWeaponShotgunDB2Testera
+  name: Rostovic DB-2 Testera
+  description: A Rostovic double-barrelled 12 gauge with glowing red indicators.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/DB2Testera/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/DB2Testera/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/DB2Testera/tiny.rsi
+  - type: Gun
+    fireRate: 3.3
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/db2testera.ogg
+  - type: BallisticAmmoProvider
+    capacity: 2
+  - type: StaticPrice
+    price: 1500

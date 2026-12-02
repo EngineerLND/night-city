@@ -1,0 +1,1177 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Each magazine-fed card gun comes with its own magazine; it fits every gun of its calibre class.
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineDaiLungMagnum
+  name: Dai Lung Magnum magazine (11mm)
+  description: The Dai Lung Magnum's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/DaiLungMagnumMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineMilitechDragon
+  name: Militech Dragon magazine (5.56mm)
+  description: The Militech Dragon's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechDragon/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineJungleReaper
+  name: Chadran Arms Jungle Reaper magazine (5.56mm)
+  description: The Chadran Arms Jungle Reaper's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/JungleReaper/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine12GaugeCrusher
+  id: NCMagazineMilitechBulldog
+  name: Militech Bulldog magazine (12 gauge)
+  description: The Militech Bulldog's own magazine. It fits any gun that takes 12 gauge magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Shotguns/MilitechBulldog/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine762Sniper
+  id: NCMagazineArasakaWSSA
+  name: Arasaka WSSA Sniper magazine (7.62mm)
+  description: The Arasaka WSSA Sniper's own magazine. It fits any gun that takes 7.62mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWSSA/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine762Sniper
+  id: NCMagazineSnipeStar
+  name: GunMart Snipe-Star magazine (7.62mm)
+  description: The GunMart Snipe-Star's own magazine. It fits any gun that takes 7.62mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/SnipeStar/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineMiniGat
+  name: Militech Mini-Gat magazine (9x19mm)
+  description: The Militech Mini-Gat's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MiniGat/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineMinami10
+  name: Arasaka Minami 10 magazine (9x19mm)
+  description: The Arasaka Minami 10's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/Minami10/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineTechAssault3
+  name: Federated Arms Tech-Assault III magazine (9x19mm)
+  description: The Federated Arms Tech-Assault III's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/TechAssault3/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineSMG21
+  name: Sternmeyer SMG-21 magazine (11mm)
+  description: The Sternmeyer SMG-21's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/SMG21/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineMilitechViper
+  name: Militech Viper magazine (11mm)
+  description: The Militech Viper's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MilitechViper/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineCityReaper
+  name: Chadran Arms City Reaper magazine (11mm)
+  description: The Chadran Arms City Reaper's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/CityReaper/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineTsunamiHelix
+  name: Tsunami Arms Helix magazine (5.56mm)
+  description: The Tsunami Arms Helix's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiHelix/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineCyberMag15
+  name: Dai Lung CyberMag 15 magazine (9x19mm)
+  description: The Dai Lung CyberMag 15's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/CyberMag15Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineArmalite44
+  name: Armalite 44 magazine (9x19mm)
+  description: The Armalite 44's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Armalite44Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineBudgetC13
+  name: BudgetArms C-13 magazine (9x19mm)
+  description: The BudgetArms C-13's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetC13Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineFedArmsX22
+  name: Federated Arms X-22 magazine (11mm)
+  description: The Federated Arms X-22's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/FedArmsX22Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineSternmeyerType35
+  name: Sternmeyer Type 35 magazine (11mm)
+  description: The Sternmeyer Type 35's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/SternmeyerType35Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineBudgetAuto3
+  name: BudgetArms Auto 3 magazine (11mm)
+  description: The BudgetArms Auto 3's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetAuto3Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine12mmPistol
+  id: NCMagazineColtAMT2000
+  name: Colt AMT Model 2000 magazine (12mm)
+  description: The Colt AMT Model 2000's own magazine. It fits any gun that takes 12mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/ColtAMT2000Mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine12mmPistol
+  id: NCMagazineWhisperII
+  name: Mustang Arms Whisper II magazine (12mm)
+  description: The Mustang Arms Whisper II's own magazine. It fits any gun that takes 12mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/WhisperIIMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineUziMiniauto9
+  name: Uzi Miniauto 9 magazine (9x19mm)
+  description: The Uzi Miniauto 9's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/UziMiniauto9/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineFedArmsF3K
+  name: Federated Arms F3K magazine (9x19mm)
+  description: The Federated Arms F3K's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/FedArmsF3K/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineArmaliteM2045
+  name: Armalite M20-45 magazine (9x19mm)
+  description: The Armalite M20-45's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArmaliteM2045/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineHKMP2013
+  name: H&K MP-2013 magazine (11mm)
+  description: The H&K MP-2013's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/HKMP2013/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineGeindSMS65
+  name: Geind SMS-65 magazine (11mm)
+  description: The Geind SMS-65's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/GeindSMS65/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineBudgetRX79
+  name: Budget Arms RX-79 magazine (11mm)
+  description: The Budget Arms RX-79's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/BudgetRX79/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineArasakaWAA
+  name: Arasaka WAA Bullpup magazine (5.56mm)
+  description: The Arasaka WAA Bullpup's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineLexington
+  name: Militech M10-AF Lexington magazine (9x19mm)
+  description: The Militech M10-AF Lexington's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/LexingtonMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineOmaha
+  name: Militech M-76e Omaha magazine (9x19mm)
+  description: The Militech M-76e Omaha's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/OmahaMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19Pistol
+  id: NCMagazineKangTaoChao
+  name: Kang Tao A-22B Chao magazine (9x19mm)
+  description: The Kang Tao A-22B Chao's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/KangTaoChaoMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineKenshin
+  name: Arasaka JKE-X2 Kenshin magazine (11mm)
+  description: The Arasaka JKE-X2 Kenshin's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/KenshinMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineUnity
+  name: Constitutional Arms Unity magazine (11mm)
+  description: The Constitutional Arms Unity's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/UnityMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineTamayura
+  name: Arasaka Tamayura magazine (11mm)
+  description: The Arasaka Tamayura's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/TamayuraMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineMilitechAjax
+  name: Militech M251 Ajax magazine (5.56mm)
+  description: The Militech M251 Ajax's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechAjax/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine762Sniper
+  id: NCMagazineNekomata
+  name: Tsunami Nekomata magazine (7.62mm)
+  description: The Tsunami Nekomata's own magazine. It fits any gun that takes 7.62mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/Nekomata/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine762Sniper
+  id: NCMagazineTechtronikaGrad
+  name: Techtronika SPT32 Grad magazine (7.62mm)
+  description: The Techtronika SPT32 Grad's own magazine. It fits any gun that takes 7.62mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TechtronikaGrad/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine762Sniper
+  id: NCMagazineTsunamiAshura
+  name: Tsunami Ashura magazine (7.62mm)
+  description: The Tsunami Ashura's own magazine. It fits any gun that takes 7.62mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiAshura/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineDarraDR12
+  name: Darra Polytechnic DR-12 magazine (9x19mm)
+  description: The Darra Polytechnic DR-12's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDR12/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine9x19SMG
+  id: NCMagazineArasakaShigure
+  name: Arasaka Shigure magazine (9x19mm)
+  description: The Arasaka Shigure's own magazine. It fits any gun that takes 9x19mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArasakaShigure/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineKangTaoDian
+  name: Kang Tao G-58 Dian magazine (11mm)
+  description: The Kang Tao G-58 Dian's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/KangTaoDian/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineDarraDS1
+  name: Darra Polytechnic DS1 magazine (11mm)
+  description: The Darra Polytechnic DS1's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDS1/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmPistol
+  id: NCMagazineCityhunter
+  name: Nova 757 Cityhunter magazine (11mm)
+  description: The Nova 757 Cityhunter's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/CityhunterMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine556Rifle
+  id: NCMagazineStolbovoyST5
+  name: Stolbovoy ST-5 magazine (5.56mm)
+  description: The Stolbovoy ST-5's own magazine. It fits any gun that takes 5.56mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/StolbovoyST5/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine12mmPistol
+  id: NCMagazineHellbringer
+  name: Magnum Opus Hellbringer magazine (12mm)
+  description: The Magnum Opus Hellbringer's own magazine. It fits any gun that takes 12mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/HellbringerMag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineSubFlechette
+  name: Malorian Arms Sub-Flechette Gun magazine (11mm)
+  description: The Malorian Arms Sub-Flechette Gun's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/SubFlechette/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag
+
+- type: entity
+  parent: NCMagazine11mmSMG
+  id: NCMagazineMustangARS5
+  name: Mustang Arms ARS-5 magazine (11mm)
+  description: The Mustang Arms ARS-5's own magazine. It fits any gun that takes 11mm magazines of this kind.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MustangARS5/mag.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-1
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: false
+  - type: Appearance
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-mag
+      right:
+      - state: inhand-right-mag

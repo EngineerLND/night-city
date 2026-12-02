@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: NCBaseWeaponCardFlamerHeavy
+  id: NCWeaponFlamerFlamethrower
+  name: flamethrower
+  description: A fuel-fed flamethrower. Fill the tank with welding fuel and keep it away from your face.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/Flamethrower/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Launchers/Flamethrower/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/Flamethrower/tiny.rsi
+  - type: Gun
+    fireRate: 6.0
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/flamethrower.ogg
+  - type: StaticPrice
+    price: 2000
+
+- type: entity
+  parent: NCBaseWeaponCardFlamer
+  id: NCWeaponFlamerKendachiDragon
+  name: Kendachi Dragon
+  description: A Kendachi pistol flamethrower fed from a gas canister. Fuel it with welding fuel.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/KendachiDragon.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/KendachiDragon.rsi
+    slots:
+    - Belt
+    - suitStorage
+  - type: Item
+    size: Normal
+  - type: Gun
+    fireRate: 6.6
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/kendachidragon.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: Solution
+    solution:
+      maxVol: 60
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 60
+  - type: StaticPrice
+    price: 4000
+
+- type: entity
+  parent: NCBaseWeaponCardGrenadeLauncher
+  id: NCWeaponLauncherMiniGrenade
+  name: Militech Mini-Grenade
+  description: A tan Militech six-shot revolving grenade launcher.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/MiniGrenade/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Launchers/MiniGrenade/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/MiniGrenade/tiny.rsi
+  - type: Gun
+    fireRate: 1.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/minigrenade.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: StaticPrice
+    price: 3000
+
+- type: entity
+  parent: NCBaseWeaponCardGrenadeLauncher
+  id: NCWeaponLauncherTsunamiType18
+  name: Tsunami Arms Type-18
+  description: A black Tsunami Arms six-shot revolving grenade launcher with a red dot.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TsunamiType18/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TsunamiType18/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TsunamiType18/tiny.rsi
+  - type: Gun
+    fireRate: 1.1
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/tsunamitype18.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: StaticPrice
+    price: 4000
+
+- type: entity
+  parent: NCBaseWeaponCardGrenadeLauncher
+  id: NCWeaponLauncherTowaTypeG
+  name: Towa Manufacturing Type-G
+  description: A single-shot Towa grenade launcher with a wooden stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TowaTypeG/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TowaTypeG/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/TowaTypeG/tiny.rsi
+  - type: Gun
+    fireRate: 0.9
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/towatypeg.ogg
+  - type: BallisticAmmoProvider
+    capacity: 1
+  - type: StaticPrice
+    price: 2000
+
+- type: entity
+  parent: NCBaseWeaponCardGrenadeLauncher
+  id: NCWeaponLauncherCowboyU56
+  name: Militech Cowboy U-56
+  description: Militech's heavy six-shot revolving grenade launcher with a big sight.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Launchers/CowboyU56/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Launchers/CowboyU56/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Launchers/CowboyU56/tiny.rsi
+  - type: Gun
+    fireRate: 1.1
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/cowboyu56.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+  - type: StaticPrice
+    price: 9600

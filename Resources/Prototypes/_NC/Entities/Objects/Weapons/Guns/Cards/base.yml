@@ -1,0 +1,206 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# Bases for the guns from the Cyberpunk RED weapon cards that no earlier Night City gun covered.
+- type: entity
+  abstract: true
+  parent: BaseWeaponRifle
+  id: NCBaseWeaponCardSniper762
+  components:
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 0.65
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    minAngle: 0.1
+    maxAngle: 2
+    angleIncrease: 3
+    angleDecay: 5
+    cameraRecoilScalar: 3
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NCMagazine762Sniper
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags: [ NCMagazine762Sniper ]
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        priority: 1
+        whitelist:
+          tags: [ NCCartridge762 ]
+
+- type: entity
+  abstract: true
+  parent: BaseWeaponRevolver
+  id: NCBaseWeaponCardRevolver12
+  components:
+  - type: Gun
+    fireRate: 1.5
+    cameraRecoilScalar: 2
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+  - type: RevolverAmmoProvider
+    whitelist:
+      tags: [ NCCartridge12mm ]
+    proto: NCCartridge12mm
+    capacity: 6
+    chambers: [ true, true, true, true, true, true ]
+    ammoSlots: [ null, null, null, null, null, null ]
+
+- type: entity
+  abstract: true
+  parent: [ BaseWeaponShotgun, BaseGunWieldable ]
+  id: NCBaseWeaponCardShotgunTube
+  components:
+  - type: GunRequiresWield
+  - type: Gun
+    cameraRecoilScalar: 3
+    angleIncrease: 5
+  - type: GunSpreadModifier
+    spread: 0.8
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags: [ NCShell12Gauge ]
+    proto: NCShell12Gauge
+    capacity: 6
+
+- type: entity
+  abstract: true
+  parent: WeaponShotgunBulldog
+  id: NCBaseWeaponCardShotgunBox
+  components:
+  - type: Gun
+    fireRate: 1.5
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    cameraRecoilScalar: 2.5
+    angleIncrease: 4
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: NCMagazine12GaugeCrusher
+        priority: 2
+        whitelist:
+          tags: [ NCMagazine12GaugeCrusher ]
+        whitelistFailPopup: gun-magazine-whitelist-fail
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+
+# Grenade launchers take the 40mm grenades of the upstream launchers and start empty.
+- type: entity
+  abstract: true
+  parent: BaseWeaponLauncher
+  id: NCBaseWeaponCardGrenadeLauncher
+  components:
+  - type: Item
+    size: Huge
+    shape:
+    - 0,0,4,2
+  - type: Clothing
+    slots:
+    - Back
+    - suitStorage
+  - type: AmmoCounter
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 1
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    cameraRecoilScalar: 2
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - Grenade
+    capacity: 6
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+
+# Flamethrowers spray welding fuel from their tank as short burning jets that set targets alight.
+- type: entity
+  abstract: true
+  parent: [ SolutionGun, BaseItem ]
+  id: NCBaseWeaponCardFlamer
+  components:
+  - type: Item
+    size: Large
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - Back
+    - suitStorage
+  - type: AmmoCounter
+  - type: Gun
+    fireRate: 6
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+    minAngle: 4
+    maxAngle: 12
+  - type: SolutionAmmoProvider
+    solutionId: chamber
+    proto: NCFlameJet
+    fireCost: 4
+  - type: Solution
+    solution:
+      maxVol: 150
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 150
+  - type: SolutionItemStatus
+    solution: chamber
+  - type: RefillableSolution
+    solution: chamber
+  - type: DrainableSolution
+    solution: chamber
+  - type: ExaminableSolution
+    solution: chamber
+
+- type: entity
+  abstract: true
+  parent: [ NCBaseWeaponCardFlamer, BaseGunWieldable ]
+  id: NCBaseWeaponCardFlamerHeavy
+  components:
+  - type: GunRequiresWield
+
+- type: entity
+  parent: BulletWaterShot
+  id: NCFlameJet
+  name: burning fuel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: fireball
+      shader: unshaded
+      map: [ "enum.VaporVisualLayers.Base" ]
+  - type: Projectile
+    damage:
+      types:
+        Heat: 6
+  - type: IgniteOnCollide
+    fireStacks: 1
+  - type: TimedDespawn
+    lifetime: 0.35
+  - type: PointLight
+    color: "#E25822"
+    radius: 1.5
+    energy: 3
+
+# A microwave emitter: a rechargeable battery gun with a heat beam.
+- type: entity
+  abstract: true
+  parent: BaseWeaponBatterySmall
+  id: NCBaseWeaponCardMicrowave
+  components:
+  - type: NCRequiredSkill
+    skill: NCPistols
+  - type: Gun
+    fireRate: 1.5
+  - type: BatteryAmmoProvider
+    proto: RedMediumLaser
+    fireCost: 125

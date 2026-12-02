@@ -21,6 +21,57 @@
   - NCWeaponRifleNomadSniper
   - NCWeaponShotgunCrusher
   - NCWeaponShotgunCarnage
+  - NCWeaponPistolDaiLungMagnum
+  - NCWeaponRifleMilitechDragon
+  - NCWeaponRifleJungleReaper
+  - NCWeaponShotgunRapidAssault
+  - NCWeaponShotgunMilitechBulldog
+  - NCWeaponShotgunHomeDefender
+  - NCWeaponRifleArasakaWSSA
+  - NCWeaponRifleSnipeStar
+  - NCWeaponSMGMiniGat
+  - NCWeaponSMGMinami10
+  - NCWeaponSMGTechAssault3
+  - NCWeaponSMGSMG21
+  - NCWeaponSMGMilitechViper
+  - NCWeaponSMGCityReaper
+  - NCWeaponFlamerFlamethrower
+  - NCWeaponPistolCyberMag15
+  - NCWeaponPistolArmalite44
+  - NCWeaponPistolBudgetC13
+  - NCWeaponPistolFedArmsX22
+  - NCWeaponPistolSternmeyerType35
+  - NCWeaponPistolBudgetAuto3
+  - NCWeaponPistolColtAMT2000
+  - NCWeaponPistolNomad357
+  - NCWeaponPistolWhisperII
+  - NCWeaponSMGUziMiniauto9
+  - NCWeaponSMGFedArmsF3K
+  - NCWeaponSMGArmaliteM2045
+  - NCWeaponSMGHKMP2013
+  - NCWeaponSMGGeindSMS65
+  - NCWeaponSMGBudgetRX79
+  - NCWeaponPistolLexington
+  - NCWeaponPistolOmaha
+  - NCWeaponPistolKangTaoChao
+  - NCWeaponPistolKenshin
+  - NCWeaponPistolUnity
+  - NCWeaponPistolTamayura
+  - NCWeaponPistolOverture
+  - NCWeaponPistolDarraDR5
+  - NCWeaponRifleMilitechAjax
+  - NCWeaponShotgunConstM2038
+  - NCWeaponRifleNekomata
+  - NCWeaponRifleTechtronikaGrad
+  - NCWeaponRifleTsunamiAshura
+  - NCWeaponSMGDarraDR12
+  - NCWeaponSMGArasakaShigure
+  - NCWeaponSMGKangTaoDian
+  - NCWeaponSMGDarraDS1
+  - NCWeaponLauncherMiniGrenade
+  - NCWeaponLauncherTsunamiType18
+  - NCWeaponLauncherTowaTypeG
+  - NCWeaponShotgunDB2Testera
 
 - type: latheRecipePack
   id: NCWeaponBoardsStatic

@@ -1,0 +1,658 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolDaiLungMagnum
+  name: Dai Lung Magnum
+  description: A long-slide 11mm street pistol. Loud, heavy and not as accurate as it looks.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/DaiLungMagnum.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/DaiLungMagnum.rsi
+  - type: Gun
+    fireRate: 2.7
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/dailungmagnum.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineDaiLungMagnum
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolCyberMag15
+  name: Dai Lung CyberMag 15
+  description: A chrome Dai Lung 9x19mm pistol, cheap and loud about it.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/CyberMag15.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/CyberMag15.rsi
+  - type: Gun
+    fireRate: 4.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/cybermag15.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineCyberMag15
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolArmalite44
+  name: Armalite 44
+  description: A refined Armalite 9x19mm pistol with a chrome magazine.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Armalite44.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Armalite44.rsi
+  - type: Gun
+    fireRate: 4.4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/armalite44.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineArmalite44
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 375
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolBudgetC13
+  name: BudgetArms C-13
+  description: BudgetArms' cheapest 9x19mm pistol. It goes bang most of the time.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetC13.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetC13.rsi
+  - type: Gun
+    fireRate: 3.6
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/budgetc13.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineBudgetC13
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 225
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolFedArmsX22
+  name: Federated Arms X-22
+  description: A blued Federated Arms 11mm service pistol.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/FedArmsX22.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/FedArmsX22.rsi
+  - type: Gun
+    fireRate: 3.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/fedarmsx22.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineFedArmsX22
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 375
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolSternmeyerType35
+  name: Sternmeyer Type 35
+  description: A massive Sternmeyer 11mm pistol with a steel slide.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/SternmeyerType35.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/SternmeyerType35.rsi
+  - type: Gun
+    fireRate: 3.3
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/sternmeyertype35.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineSternmeyerType35
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolBudgetAuto3
+  name: BudgetArms Auto 3
+  description: A rust-brown BudgetArms 11mm pistol with wooden grips.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetAuto3.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/BudgetAuto3.rsi
+  - type: Gun
+    fireRate: 2.7
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/budgetauto3.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineBudgetAuto3
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponPistol12mm
+  id: NCWeaponPistolColtAMT2000
+  name: Colt AMT Model 2000
+  description: A Colt AMT 12mm hand cannon in grey and black.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/ColtAMT2000.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/ColtAMT2000.rsi
+  - type: Gun
+    fireRate: 2.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/coltamt2000.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineColtAMT2000
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 375
+
+- type: entity
+  parent: NCBaseWeaponCardRevolver12
+  id: NCWeaponPistolNomad357
+  name: Nomad .357 Magnum Autoloader
+  description: A long-barrelled 12mm Nomad revolver with a wooden grip and a lanyard ring.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Nomad357.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Nomad357.rsi
+  - type: Gun
+    fireRate: 1.65
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/nomad357.ogg
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ true, true, true, true, true, true ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: NCBaseWeaponPistol12mm
+  id: NCWeaponPistolWhisperII
+  name: Mustang Arms Whisper II
+  description: A Mustang Arms 12mm pistol with a built-in suppressor. Quiet, by 12mm standards.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/WhisperII.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/WhisperII.rsi
+  - type: Gun
+    fireRate: 1.8
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/whisperii.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineWhisperII
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponCardRevolver12
+  id: NCWeaponPistolMultiAmmoPistol
+  name: Constitutional Arms Multi-Ammo Pistol
+  description: A blued Constitutional Arms five-shot 12mm revolver.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/MultiAmmoPistol.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/MultiAmmoPistol.rsi
+  - type: Gun
+    fireRate: 1.65
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/multiammopistol.ogg
+  - type: RevolverAmmoProvider
+    capacity: 5
+    chambers: [ true, true, true, true, true ]
+    ammoSlots: [ null, null, null, null, null ]
+  - type: StaticPrice
+    price: 875
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolLexington
+  name: Militech M10-AF Lexington
+  description: Militech's 9x19mm Lexington in camo with gold furniture. Every punk's first gun.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Lexington.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Lexington.rsi
+  - type: Gun
+    fireRate: 4.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/lexington.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineLexington
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolOmaha
+  name: Militech M-76e Omaha
+  description: An engraved Militech 9x19mm pistol with a compensator.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Omaha.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Omaha.rsi
+  - type: Gun
+    fireRate: 4.4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/omaha.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineOmaha
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 375
+
+- type: entity
+  parent: NCBaseWeaponPistol9x19
+  id: NCWeaponPistolKangTaoChao
+  name: Kang Tao A-22B Chao
+  description: A small black Kang Tao 9x19mm pistol with an exposed barrel.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/KangTaoChao.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/KangTaoChao.rsi
+  - type: Gun
+    fireRate: 3.6
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/kangtaochao.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineKangTaoChao
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 225
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolKenshin
+  name: Arasaka JKE-X2 Kenshin
+  description: A crimson Arasaka 11mm pistol with an under-barrel light.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Kenshin.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Kenshin.rsi
+  - type: Gun
+    fireRate: 3.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/kenshin.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineKenshin
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 375
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolUnity
+  name: Constitutional Arms Unity
+  description: A long-slide Constitutional Arms 11mm pistol with violet accents.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Unity.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Unity.rsi
+  - type: Gun
+    fireRate: 3.3
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/unity.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineUnity
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolTamayura
+  name: Arasaka Tamayura
+  description: A boxy Arasaka 11mm pistol for corporate guards on a budget.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Tamayura.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Tamayura.rsi
+  - type: Gun
+    fireRate: 2.7
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/tamayura.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineTamayura
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponCardRevolver12
+  id: NCWeaponPistolOverture
+  name: Malorian Arms Overture
+  description: Malorian Arms' 12mm revolver with a heavy cut-out lug under the barrel.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Overture.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Overture.rsi
+  - type: Gun
+    fireRate: 1.65
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/overture.ogg
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ true, true, true, true, true, true ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StaticPrice
+    price: 550
+
+- type: entity
+  parent: NCBaseWeaponCardRevolver12
+  id: NCWeaponPistolDarraDR5
+  name: Darra Polytechnic DR-5
+  description: A snub-nosed Darra 12mm revolver with an oversized chrome cylinder.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/DarraDR5.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/DarraDR5.rsi
+  - type: Gun
+    fireRate: 1.35
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/darradr5.ogg
+  - type: RevolverAmmoProvider
+    capacity: 6
+    chambers: [ true, true, true, true, true, true ]
+    ammoSlots: [ null, null, null, null, null, null ]
+  - type: StaticPrice
+    price: 275
+
+- type: entity
+  parent: NCBaseWeaponPistol11mm
+  id: NCWeaponPistolCityhunter
+  name: Nova 757 Cityhunter
+  description: A white Nova 11mm pistol with a heavy chrome barrel housing.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Cityhunter.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Cityhunter.rsi
+  - type: Gun
+    fireRate: 3.3
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/cityhunter.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineCityhunter
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: NCBaseWeaponPistol12mm
+  id: NCWeaponPistolHellbringer
+  name: Magnum Opus Hellbringer
+  description: Magnum Opus's green 12mm hand cannon with a wooden grip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Hellbringer.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Hellbringer.rsi
+  - type: Gun
+    fireRate: 2.2
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/hellbringer.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineHellbringer
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1200
+
+- type: entity
+  parent: NCBaseWeaponCardMicrowave
+  id: NCWeaponPistolMicrowaver
+  name: Microwaver
+  description: An orange microwave emitter pistol that cooks what it points at. It recharges.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Microwaver.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Pistol/Microwaver.rsi
+  - type: Gun
+    fireRate: 1.65
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/microwaver.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 875

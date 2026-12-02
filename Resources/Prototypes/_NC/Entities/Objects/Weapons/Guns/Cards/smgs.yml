@@ -1,0 +1,612 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGMiniGat
+  name: Militech Mini-Gat
+  description: A Militech 9x19mm submachine gun with a rotating barrel cluster.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MiniGat/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/MiniGat/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/MiniGat/tiny.rsi
+  - type: Gun
+    fireRate: 8.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/minigat.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMiniGat
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGMinami10
+  name: Arasaka Minami 10
+  description: A sleek Arasaka 9x19mm machine pistol with a folding stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/Minami10/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/Minami10/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/Minami10/tiny.rsi
+  - type: Gun
+    fireRate: 8.8
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/minami10.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMinami10
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGTechAssault3
+  name: Federated Arms Tech-Assault III
+  description: A boxy Federated Arms 9x19mm bullet hose with a wire stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/TechAssault3/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/TechAssault3/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/TechAssault3/tiny.rsi
+  - type: Gun
+    fireRate: 7.2
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/techassault3.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineTechAssault3
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGSMG21
+  name: Sternmeyer SMG-21
+  description: A Sternmeyer 11mm submachine gun with an integral stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/SMG21/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/SMG21/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/SMG21/tiny.rsi
+  - type: Gun
+    fireRate: 7.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/smg21.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineSMG21
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGMilitechViper
+  name: Militech Viper
+  description: Militech's 11mm heavy SMG whose recoil system keeps the muzzle down.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MilitechViper/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/MilitechViper/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/MilitechViper/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/militechviper.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMilitechViper
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGCityReaper
+  name: Chadran Arms City Reaper
+  description: A Chadran Arms 11mm machine pistol for when there is no time to aim.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/CityReaper/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/CityReaper/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/CityReaper/tiny.rsi
+  - type: Gun
+    fireRate: 6.3
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/cityreaper.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineCityReaper
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGUziMiniauto9
+  name: Uzi Miniauto 9
+  description: A tan 9x19mm Uzi with a long wire stock and a foregrip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/UziMiniauto9/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/UziMiniauto9/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/UziMiniauto9/tiny.rsi
+  - type: Gun
+    fireRate: 8.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/uziminiauto9.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineUziMiniauto9
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGFedArmsF3K
+  name: Federated Arms F3K
+  description: A Federated Arms 9x19mm submachine gun with a curved magazine and foregrip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/FedArmsF3K/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/FedArmsF3K/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/FedArmsF3K/tiny.rsi
+  - type: Gun
+    fireRate: 8.8
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/fedarmsf3k.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineFedArmsF3K
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGArmaliteM2045
+  name: Armalite M20-45
+  description: A rusty Armalite 9x19mm grease gun with a wire stock.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArmaliteM2045/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArmaliteM2045/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArmaliteM2045/tiny.rsi
+  - type: Gun
+    fireRate: 7.2
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/armalitem2045.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineArmaliteM2045
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGHKMP2013
+  name: H&K MP-2013
+  description: A compact H&K 11mm submachine gun with a foregrip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/HKMP2013/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/HKMP2013/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/HKMP2013/tiny.rsi
+  - type: Gun
+    fireRate: 7.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/hkmp2013.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineHKMP2013
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGGeindSMS65
+  name: Geind SMS-65
+  description: A sleek silver Geind 11mm submachine gun.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/GeindSMS65/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/GeindSMS65/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/GeindSMS65/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/geindsms65.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineGeindSMS65
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGBudgetRX79
+  name: Budget Arms RX-79
+  description: A green Budget Arms 11mm submachine gun with cooling fins along the top.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/BudgetRX79/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/BudgetRX79/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/BudgetRX79/tiny.rsi
+  - type: Gun
+    fireRate: 6.3
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/budgetrx79.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineBudgetRX79
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGDarraDR12
+  name: Darra Polytechnic DR-12
+  description: A Darra 9x19mm submachine gun with a brass magazine in front of its tan grip.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDR12/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDR12/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDR12/tiny.rsi
+  - type: Gun
+    fireRate: 8.8
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/darradr12.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineDarraDR12
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1100
+
+- type: entity
+  parent: NCBaseWeaponSMG9x19
+  id: NCWeaponSMGArasakaShigure
+  name: Arasaka Shigure
+  description: A plain black Arasaka 9x19mm submachine gun.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArasakaShigure/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArasakaShigure/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/ArasakaShigure/tiny.rsi
+  - type: Gun
+    fireRate: 7.2
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/arasakashigure.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineArasakaShigure
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGKangTaoDian
+  name: Kang Tao G-58 Dian
+  description: A maroon Kang Tao 11mm submachine gun with a red dot.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/KangTaoDian/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/KangTaoDian/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/KangTaoDian/tiny.rsi
+  - type: Gun
+    fireRate: 7.0
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/kangtaodian.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineKangTaoDian
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 850
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGDarraDS1
+  name: Darra Polytechnic DS1
+  description: A camouflaged Darra 11mm submachine gun with a curved magazine.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDS1/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDS1/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/DarraDS1/tiny.rsi
+  - type: Gun
+    fireRate: 6.3
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/darrads1.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineDarraDS1
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 700
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGSubFlechette
+  name: Malorian Arms Sub-Flechette Gun
+  description: A white Malorian Arms 11mm flechette submachine gun.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/SubFlechette/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/SubFlechette/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/SubFlechette/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/subflechette.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineSubFlechette
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 4400
+
+- type: entity
+  parent: NCBaseWeaponSMG11mm
+  id: NCWeaponSMGMustangARS5
+  name: Mustang Arms ARS-5
+  description: A camouflaged Mustang Arms 11mm assault SMG with an under-barrel tube.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/SMG/MustangARS5/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/SMG/MustangARS5/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/SMG/MustangARS5/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/mustangars5.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMustangARS5
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 2250

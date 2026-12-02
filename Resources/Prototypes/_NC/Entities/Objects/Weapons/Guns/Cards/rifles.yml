@@ -1,0 +1,389 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleMilitechDragon
+  name: Militech Dragon
+  description: A Militech bullpup assault rifle in 5.56mm, compact and dead steady.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechDragon/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechDragon/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechDragon/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    burstFireRate: 9
+    shotsPerBurst: 3
+    selectedMode: Burst
+    availableModes: [ SemiAuto, Burst, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/militechdragon.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMilitechDragon
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 2000
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleJungleReaper
+  name: Chadran Arms Jungle Reaper
+  description: A Chadran Arms 5.56mm rifle in olive drab with a carry handle. Rattles, but fires.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/JungleReaper/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/JungleReaper/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/JungleReaper/tiny.rsi
+  - type: Gun
+    fireRate: 6.3
+    angleIncrease: 4
+    selectedMode: FullAuto
+    availableModes: [ SemiAuto, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/junglereaper.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineJungleReaper
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1300
+
+- type: entity
+  parent: NCBaseWeaponCardSniper762
+  id: NCWeaponRifleArasakaWSSA
+  name: Arasaka WSSA Sniper
+  description: Arasaka's 7.62mm anti-materiel sniper rifle with a bipod and a double-baffle brake.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWSSA/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWSSA/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWSSA/tiny.rsi
+  - type: Gun
+    fireRate: 0.72
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/arasakawssa.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineArasakaWSSA
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 2300
+
+- type: entity
+  parent: NCBaseWeaponCardSniper762
+  id: NCWeaponRifleSnipeStar
+  name: GunMart Snipe-Star
+  description: A GunMart hunting rifle in 7.62mm with a cheap scope bolted on top.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/SnipeStar/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/SnipeStar/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/SnipeStar/tiny.rsi
+  - type: Gun
+    fireRate: 0.59
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/snipestar.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineSnipeStar
+  - type: StaticPrice
+    price: 1400
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleTsunamiHelix
+  name: Tsunami Arms Helix
+  description: A Tsunami Arms rotary 5.56mm gun that only knows how to fire long bursts.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiHelix/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiHelix/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiHelix/tiny.rsi
+  - type: Gun
+    fireRate: 12
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+    angleIncrease: 3
+    cameraRecoilScalar: 1.8
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/tsunamihelix.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineTsunamiHelix
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 5600
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleArasakaWAA
+  name: Arasaka WAA Bullpup
+  description: An Arasaka 5.56mm bullpup with a red dot, built for smart munitions.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/ArasakaWAA/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    burstFireRate: 9
+    shotsPerBurst: 3
+    selectedMode: Burst
+    availableModes: [ SemiAuto, Burst, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/arasakawaa.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineArasakaWAA
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 3200
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleMilitechAjax
+  name: Militech M251 Ajax
+  description: Militech's 5.56mm assault rifle with a skeleton stock and a curved magazine.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechAjax/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechAjax/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/MilitechAjax/tiny.rsi
+  - type: Gun
+    fireRate: 7.0
+    selectedMode: FullAuto
+    availableModes: [ SemiAuto, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/militechajax.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineMilitechAjax
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1600
+
+- type: entity
+  parent: NCBaseWeaponCardSniper762
+  id: NCWeaponRifleNekomata
+  name: Tsunami Nekomata
+  description: A Tsunami 7.62mm precision rifle with copper trim and a big scope.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/Nekomata/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/Nekomata/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/Nekomata/tiny.rsi
+  - type: Gun
+    fireRate: 0.65
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/nekomata.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineNekomata
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1800
+
+- type: entity
+  parent: NCBaseWeaponCardSniper762
+  id: NCWeaponRifleTechtronikaGrad
+  name: Techtronika SPT32 Grad
+  description: Techtronika's long 7.62mm sniper rifle with a scope and bipod.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TechtronikaGrad/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TechtronikaGrad/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TechtronikaGrad/tiny.rsi
+  - type: Gun
+    fireRate: 0.72
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/techtronikagrad.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineTechtronikaGrad
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 2300
+
+- type: entity
+  parent: NCBaseWeaponCardSniper762
+  id: NCWeaponRifleTsunamiAshura
+  name: Tsunami Ashura
+  description: A Tsunami 7.62mm rifle with a red scope and a wobbly bipod.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiAshura/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiAshura/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/TsunamiAshura/tiny.rsi
+  - type: Gun
+    fireRate: 0.59
+    angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/tsunamiashura.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineTsunamiAshura
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1400
+
+- type: entity
+  parent: NCBaseWeaponRifle556
+  id: NCWeaponRifleStolbovoyST5
+  name: Stolbovoy ST-5
+  description: A Stolbovoy 5.56mm bullpup with a tan handguard. Takes odd ammunition.
+  components:
+  - type: Sprite
+    sprite: _NC/Objects/Weapons/Guns/Rifles/StolbovoyST5/big.rsi
+    scale: "0.7, 0.7"
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+  - type: Item
+    sprite: _NC/Objects/Weapons/Guns/Rifles/StolbovoyST5/tiny.rsi
+  - type: Clothing
+    sprite: _NC/Objects/Weapons/Guns/Rifles/StolbovoyST5/tiny.rsi
+  - type: Gun
+    fireRate: 7.7
+    selectedMode: FullAuto
+    availableModes: [ SemiAuto, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/stolbovoyst5.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        startingItem: NCMagazineStolbovoyST5
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 2075
