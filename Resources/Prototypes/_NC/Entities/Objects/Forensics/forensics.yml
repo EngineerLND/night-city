@@ -47,6 +47,13 @@
   - type: Item
     shape:
     - 0,0,1,1
+  - type: Storage
+    maxItemSize: Large
+    grid:
+    - 0,0,5,3
+    whitelist:
+      components:
+      - NCEvidenceBag
   - type: EntityTableContainerFill
     containers:
       storagebase:
