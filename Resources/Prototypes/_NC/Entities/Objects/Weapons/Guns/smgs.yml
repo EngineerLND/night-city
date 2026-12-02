@@ -78,6 +78,9 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/smgsaratoga.ogg
 
 - type: entity
   id: NCWeaponSMGShingen
@@ -101,3 +104,6 @@
     steps: 1
     zeroVisible: true
   - type: Appearance
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/smgshingen.ogg

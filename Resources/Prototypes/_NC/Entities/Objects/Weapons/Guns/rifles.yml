@@ -55,6 +55,8 @@
     selectedMode: Burst
     availableModes: [ SemiAuto, Burst ]
     cameraRecoilScalar: 1.5
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/riflenowaki.ogg
 
 - type: entity
   id: NCWeaponRifleArasakaPrototype
@@ -80,6 +82,8 @@
     availableModes: [ SemiAuto, FullAuto ]
     angleIncrease: 2.5
     cameraRecoilScalar: 1.7
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/riflearasakaprototype.ogg
 
 - type: entity
   id: NCWeaponRifleCopperhead
@@ -103,6 +107,8 @@
     fireRate: 7
     selectedMode: FullAuto
     availableModes: [ SemiAuto, FullAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/riflecopperhead.ogg
 
 - type: entity
   id: NCWeaponRifleNomadSniper
@@ -132,7 +138,7 @@
     angleDecay: 5
     cameraRecoilScalar: 3
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      path: /Audio/_NC/Weapons/Guns/Gunshots/riflenomadsniper.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -179,6 +185,8 @@
     availableModes: [ SemiAuto, FullAuto ]
     angleIncrease: 2
     cameraRecoilScalar: 1.4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/rifleronin.ogg
   - type: ItemSlots
     slots:
       gun_magazine:

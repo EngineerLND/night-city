@@ -28,6 +28,8 @@
     availableModes: [ SemiAuto ]
     cameraRecoilScalar: 2.5
     angleIncrease: 4
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/shotguncrusher.ogg
   - type: ItemSlots
     slots:
       gun_magazine:
@@ -62,6 +64,8 @@
     fireRate: 0.8
     cameraRecoilScalar: 3
     angleIncrease: 5
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/shotguncarnage.ogg
   - type: GunSpreadModifier
     spread: 0.8
   - type: BallisticAmmoProvider

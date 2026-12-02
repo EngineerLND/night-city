@@ -93,6 +93,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/Dai_Lung_Streetmaster.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/Dai_Lung_Streetmaster.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolstreetmaster.ogg
 
 - type: entity
   id: NCWeaponPistolCheesemaker
@@ -104,6 +107,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/Fed_Arms_Cheesemaker.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/Fed_Arms_Cheesemaker.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolcheesemaker.ogg
 
 - type: entity
   id: NCWeaponPistolHelloCutie
@@ -115,6 +121,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/hello_cutie.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/hello_cutie.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolhellocutie.ogg
 
 - type: entity
   id: NCWeaponPistolP35
@@ -126,6 +135,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/Sternmeyer_P35.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/Sternmeyer_P35.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolp35.ogg
 
 - type: entity
   id: NCWeaponPistolFederalX9
@@ -137,6 +149,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/federal_hand_x9.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/federal_hand_x9.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolfederalx9.ogg
 
 - type: entity
   id: NCWeaponPistolAvenger
@@ -148,6 +163,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/militech_avenger.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/militech_avenger.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolavenger.ogg
 
 - type: entity
   id: NCWeaponPistolMarkIII
@@ -159,6 +177,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/mustang_arms_markIII.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/mustang_arms_markIII.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolmarkiii.ogg
 
 - type: entity
   id: NCWeaponPistolOverlord
@@ -170,6 +191,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/overlord.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/overlord.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistoloverlord.ogg
 
 - type: entity
   id: NCWeaponPistolBoomerBuster
@@ -184,6 +208,9 @@
     sprite: _NC/Objects/Weapons/Guns/Pistol/Militech_Boomer_Buster/tiny.rsi
   - type: Clothing
     sprite: _NC/Objects/Weapons/Guns/Pistol/Militech_Boomer_Buster/tiny.rsi
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolboomerbuster.ogg
 
 - type: entity
   id: NCWeaponPistolMallorian
@@ -229,6 +256,9 @@
         priority: 1
         whitelist:
           tags: [ NCCartridge12mm ]
+  - type: Gun
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolmallorian.ogg
 
 - type: entity
   id: NCWeaponPistolBurya
@@ -255,7 +285,7 @@
     selectedMode: SemiAuto
     availableModes: [ SemiAuto ]
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolburya.ogg
   - type: GunWieldBonus
     minAngle: -0.5
     maxAngle: -3
@@ -299,6 +329,8 @@
     cameraRecoilScalar: 2
     selectedMode: SemiAuto
     availableModes: [ SemiAuto ]
+    soundGunshot:
+      path: /Audio/_NC/Weapons/Guns/Gunshots/pistolsuperchief.ogg
   - type: RevolverAmmoProvider
     whitelist:
       tags: [ NCCartridge12mm ]

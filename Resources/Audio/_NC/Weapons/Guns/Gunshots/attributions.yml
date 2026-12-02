@@ -75,3 +75,29 @@
   license: "CC-BY-SA-3.0"
   copyright: "Layered and re-pitched for Night City 2045 from the laser shots in Resources/Audio/Weapons/Guns/Gunshots and the burning loop in Resources/Audio/Effects"
   source: "https://github.com/space-wizards/space-station-14"
+
+- files:
+  - pistolavenger.ogg
+  - pistolboomerbuster.ogg
+  - pistolburya.ogg
+  - pistolcheesemaker.ogg
+  - pistolfederalx9.ogg
+  - pistolhellocutie.ogg
+  - pistolmallorian.ogg
+  - pistolmarkiii.ogg
+  - pistoloverlord.ogg
+  - pistolp35.ogg
+  - pistolstreetmaster.ogg
+  - pistolsuperchief.ogg
+  - riflearasakaprototype.ogg
+  - riflecopperhead.ogg
+  - riflenomadsniper.ogg
+  - riflenowaki.ogg
+  - rifleronin.ogg
+  - shotguncarnage.ogg
+  - shotguncrusher.ogg
+  - smgsaratoga.ogg
+  - smgshingen.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Layered and re-pitched for Night City 2045 from the CEV-Eris and CM-SS13 gunshot, cocking and bolt recordings and the freesound DeltaCode machine-gun shot in Resources/Audio/Weapons/Guns"
+  source: "https://github.com/discordia-space/CEV-Eris/tree/01f7518e0f8177734a6579aba2bbf76024aa96c4/sound/weapons/guns"
