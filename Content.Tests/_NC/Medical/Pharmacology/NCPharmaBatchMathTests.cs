@@ -522,7 +522,7 @@ public sealed class NCPharmaBatchMathTests
         Assert.That(report.Failed, Is.EqualTo(NCPharmaQcTests.None));
     }
 
-    private static NCDrugProfilePrototype Core(string feedstock, string? alternate = null, float share = 0.5f)
+    private static NCDrugProfilePrototype Core(string feedstock, string alternate = null, float share = 0.5f)
     {
         var alternates = new Dictionary<ProtoId<NCPharmaFeedstockPrototype>, float>();
         if (alternate != null)
