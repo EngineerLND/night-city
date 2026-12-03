@@ -54,6 +54,8 @@ nc-bank-kind-rent = Аренда
 nc-bank-kind-purchase = Покупка
 nc-bank-kind-service-payment = Оплата услуги
 nc-bank-kind-service-refund = Возврат за услугу
+nc-bank-kind-cleanup-bonus = Премия за уборку
+nc-bank-kind-cleanup-income = Доход от уборки
 nc-bank-kind-unknown = Операция
 
 nc-bank-atm-title = Банкомат Банка Найт-Сити

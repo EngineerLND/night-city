@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+- type: entity
+  parent: BaseComputer
+  id: NCCleanupDepotTerminal
+  suffix: Zhirafa
+  components:
+  - type: NCCleanupDepot
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _NC/Structures/Machines/Corporations/sales_console.rsi
+      state: zhirafa
+    - map: [ "computerLayerKeys" ]
+      state: generic_keys
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: PointLight
+    color: "#D8A650"
+  - type: ActivatableUI
+    key: enum.NCCleanupUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.NCCleanupUiKey.Key:
+        type: NCCleanupBoundUserInterface
+
+- type: entity
+  parent: BaseCargoPallet
+  id: NCCleanupPallet
+  components:
+  - type: NCCleanupPallet
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Sprite
+    drawdepth: FloorTiles
+    layers:
+    - sprite: Structures/catwalk.rsi
+      state: catwalk_preview
+    - sprite: Structures/catwalk.rsi
+      state: catwalk_preview
+      color: "#D8A65055"

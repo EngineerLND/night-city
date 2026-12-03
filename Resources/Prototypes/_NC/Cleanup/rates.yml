@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
+# What the Zhirafa cleaning service pays. Every item handed in at a depot and every `puddleUnitVolume` of dirt
+# mopped off the floor is worth `pricePerItem`; `bonusShare` of it goes to the worker, the rest to the department budget.
+- type: ncCleanupRates
+  id: NCCleanupDefault
+  department: Zhirafa
+  pricePerItem: 5
+  bonusShare: 0.3
+  puddleUnitVolume: 10

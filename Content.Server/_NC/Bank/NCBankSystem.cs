@@ -531,6 +531,35 @@ public sealed partial class NCBankSystem : EntitySystem
         return true;
     }
 
+    /// <summary>
+    /// Pays for cleaning work: <paramref name="bonusShare"/> of the total goes to the worker's own account as a bonus
+    /// and the rest to the department budget. No bank fee applies.
+    /// </summary>
+    /// <returns>True when paid. Nothing is paid when the department has no account.</returns>
+    public bool TryPayCleanup(
+        ProtoId<NCBankDepartmentPrototype> department,
+        EntityUid worker,
+        NCBankAccountRecord workerAccount,
+        long total,
+        float bonusShare,
+        string note,
+        out long bonus)
+    {
+        bonus = 0;
+        if (total <= 0 ||
+            !_byDepartment.TryGetValue(department, out var departmentAccount))
+        {
+            return false;
+        }
+
+        bonus = (long) Math.Round(total * Math.Clamp(bonusShare, 0f, 1f), MidpointRounding.AwayFromZero);
+        Apply(workerAccount, NCBankTransactionKind.CleanupBonus, bonus, 0, null, note);
+        Apply(departmentAccount, NCBankTransactionKind.CleanupIncome, total - bonus, 0, null, note);
+        _adminLog.Add(LogType.NCBank, LogImpact.Low,
+            $"{ToPrettyString(worker):worker} cleaned up ({note}): {bonus} bonus to {workerAccount.Number}, {total - bonus} to {departmentAccount.Number}");
+        return true;
+    }
+
     /// <summary>The loaded account of a character, by profile.</summary>
     public bool TryGetProfileAccount(int profileId, out NCBankAccountRecord account)
     {

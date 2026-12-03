@@ -42,6 +42,8 @@ public static class NCBankFormat
             NCBankTransactionKind.Purchase => "nc-bank-kind-purchase",
             NCBankTransactionKind.ServicePayment => "nc-bank-kind-service-payment",
             NCBankTransactionKind.ServiceRefund => "nc-bank-kind-service-refund",
+            NCBankTransactionKind.CleanupBonus => "nc-bank-kind-cleanup-bonus",
+            NCBankTransactionKind.CleanupIncome => "nc-bank-kind-cleanup-income",
             _ => "nc-bank-kind-unknown",
         });
     }
@@ -77,6 +79,11 @@ public static class NCBankFormat
                  prototypes.TryIndex<NCFixerMissionPrototype>(note, out var mission))
         {
             note = Loc.GetString(mission.Name);
+        }
+
+        else if (line.Kind is NCBankTransactionKind.CleanupBonus or NCBankTransactionKind.CleanupIncome)
+        {
+            note = Loc.GetString(note == "mop" ? "nc-cleanup-note-mop" : "nc-cleanup-note-depot");
         }
 
         var text = Loc.GetString("nc-bank-history-line",

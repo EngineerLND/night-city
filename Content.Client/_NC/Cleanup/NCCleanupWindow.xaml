@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      x:Class="Content.Client._NC.Cleanup.NCCleanupWindow"
+                      Title="{Loc 'nc-cleanup-title'}"
+                      SetSize="420 300"
+                      MinSize="360 260">
+    <BoxContainer Margin="10" Orientation="Vertical" SeparationOverride="8">
+        <Label Text="{Loc 'nc-cleanup-hint'}" FontColorOverride="#888888" />
+        <Label Name="WarningLabel" FontColorOverride="#FFD66B" Visible="False" />
+        <PanelContainer StyleClasses="AngleRect" VerticalExpand="True">
+            <BoxContainer Margin="8" Orientation="Vertical" SeparationOverride="6">
+                <Label Name="ItemsLabel" StyleClasses="LabelHeading" />
+                <Label Name="TotalLabel" />
+                <Label Name="BonusLabel" FontColorOverride="#9FE3A5" />
+                <Label Name="BudgetLabel" FontColorOverride="#E3C59F" />
+            </BoxContainer>
+        </PanelContainer>
+        <Button Name="SendButton" Text="{Loc 'nc-cleanup-send'}" />
+    </BoxContainer>
+</controls:FancyWindow>

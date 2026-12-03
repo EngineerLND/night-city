@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._NC.Cleanup; // NC
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -344,6 +345,11 @@ public abstract partial class SharedAbsorbentSystem : EntitySystem
         }
 
         SolutionContainer.AddSolution(absorberSoln, puddleSplit);
+
+        // NC-Edit-Start: the cleaning service pays for the dirt taken off the floor.
+        var ncMopped = new NCPuddleMoppedEvent(user, target, puddleSplit.Volume);
+        RaiseLocalEvent(ref ncMopped);
+        // NC-Edit-End
 
         _audio.PlayPredicted(absorber.PickupSound, isRemoved ? absorbEnt : target, user);
 
