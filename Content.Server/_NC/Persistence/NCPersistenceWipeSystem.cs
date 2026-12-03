@@ -28,7 +28,7 @@ public enum NCPersistenceWipeScope : byte
 /// Admin wipes of the persistent store. In the lobby a wipe happens at once; during a round it waits for the round to
 /// end and runs after the round's snapshot is committed, before the next round starts.
 /// </summary>
-public sealed class NCPersistenceWipeSystem : EntitySystem
+public sealed partial class NCPersistenceWipeSystem : EntitySystem
 {
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IServerPreferencesManager _preferences = default!;

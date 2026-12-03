@@ -14,7 +14,7 @@ namespace Content.Server._NC.Persistence;
 /// its own mode. Off, systems neither read nor write their stored state: each round starts as if
 /// nobody had played before, and the stored data stays as it was for when persistence is turned back on.
 /// </summary>
-public sealed class NCPersistenceModeSystem : EntitySystem
+public sealed partial class NCPersistenceModeSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
 

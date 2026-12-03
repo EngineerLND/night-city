@@ -11,7 +11,7 @@ namespace Content.Server._NC.Persistence;
 /// the round end, <c>ncwipe</c> alone to see what is waiting and whether persistence is on.
 /// </summary>
 [AdminCommand(AdminFlags.Host)]
-public sealed class NCWipeCommand : LocalizedEntityCommands
+public sealed partial class NCWipeCommand : LocalizedEntityCommands
 {
     private const string Confirm = "confirm";
 
