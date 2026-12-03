@@ -9,17 +9,19 @@
   playTimeTracker: NCJobMilitechNetrunner
   supervisors: nc-job-supervisors-militech-command
   weight: 60
+  salary: 450
+  setPreference: false
   startingGear: MilitechNetrunnerGear
-  icon: NCJobIconMilitechNetrunner
+  icon: JobIconMilitechNetrunner
   accessGroups: [ MilitechBasic ]
   access: [ Militech_Tech, Militech_General ]
 
 - type: startingGear
   id: MilitechNetrunnerGear
   equipment:
-    jumpsuit: NCMilitechNetrunnerJumpsuit
-    back: NCMilitechBackpack
-    shoes: NCMilitechBoots
+    jumpsuit: ClothingUniformMilitech
+    back: ClothingBackpackScience
+    shoes: ClothingShoesColorBlack
     eyes: ClothingEyesGlasses
     id: MilitechNetrunnerPDA
     ears: ClothingHeadsetEngineering
@@ -30,38 +32,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconMilitechNetrunner
+  id: JobIconMilitechNetrunner
   icon:
-    sprite: /Textures/_NC/Interface/Misc/job_icons_extra.rsi
-    state: militech_netrunner
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: militech_other
   jobName: job-name-militech-netrunner
 
 - type: entity
-  parent: IDCardStandard
-  id: MilitechNetrunnerIDCard
-  name: Militech netrunner ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#8A8C91"
-    - state: stripe_bottom
-      color: "#5B5E64"
-    - sprite: _NC/Interface/Misc/job_icons_extra.rsi
-      offset: -0.09375, 0.0625
-      state: militech_netrunner
-  - type: PresetIdCard
-    job: MilitechNetrunner
-
-# Keeps the department tools of the SciencePDA it replaces.
-- type: entity
-  parent: SciencePDA
+  parent: BaseSecurityPDA
   id: MilitechNetrunnerPDA
   name: Militech netrunner PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Warm to the touch. Probably fine.
   components:
   - type: Pda
     id: MilitechNetrunnerIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-security
   - type: PdaBorderColor
-    borderColor: "#8A8C91"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-security

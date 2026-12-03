@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaOperativeLead
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 80
+  salary: 350
+  setPreference: false
   startingGear: BiotechnicaOperativeLeadGear
-  icon: NCJobIconBiotechnicaOperativeLead
+  icon: JobIconBiotechnicaOperativeLead
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_HeadOfDepartment, Biotech_Operative, Biotech_General ]
 
@@ -36,38 +38,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaOperativeLead
+  id: JobIconBiotechnicaOperativeLead
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
-    state: biotech_oficer
+    state: biotech_operative_lead
   jobName: job-name-biotechnica-operative-lead
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaOperativeLeadIDCard
-  name: Biotechnica operations lead ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_oficer
-  - type: PresetIdCard
-    job: BiotechnicaOperativeLead
-
-# Keeps the department tools of the WardenPDA it replaces.
-- type: entity
-  parent: WardenPDA
+  parent: BaseSecurityPDA
   id: BiotechnicaOperativeLeadPDA
-  name: Biotechnica operations lead PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  name: security PDA
+  description: Carries more authority than its cracked screen suggests.
   components:
   - type: Pda
     id: BiotechnicaOperativeLeadIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-security
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-security

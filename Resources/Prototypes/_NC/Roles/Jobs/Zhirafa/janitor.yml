@@ -10,7 +10,7 @@
   supervisors: nc-job-supervisors-zhirafa-management
   weight: 10
   startingGear: ZhirafaJanitorGear
-  icon: NCJobIconZhirafaJanitor
+  icon: JobIconZhirafaJanitor
   accessGroups: [ ZhirafaBasic ]
 
 - type: startingGear
@@ -29,38 +29,26 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconZhirafaJanitor
+  id: JobIconZhirafaJanitor
   icon:
-    sprite: /Textures/_NC/Interface/Misc/job_icons_extra.rsi
-    state: zhirafa_sanitation
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: zhirafa
   jobName: job-name-zhirafa-janitor
 
 - type: entity
-  parent: IDCardStandard
-  id: ZhirafaJanitorIDCard
-  name: Zhirafa sanitation worker ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#D8A650"
-    - state: stripe_bottom
-      color: "#B07F2E"
-    - sprite: _NC/Interface/Misc/job_icons_extra.rsi
-      offset: -0.09375, 0.0625
-      state: zhirafa_sanitation
-  - type: PresetIdCard
-    job: ZhirafaJanitor
-
-# Keeps the department tools of the JanitorPDA it replaces.
-- type: entity
-  parent: JanitorPDA
+  parent: BasePDA
   id: ZhirafaJanitorPDA
-  name: Zhirafa sanitation worker PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  name: Zhirafa janitor PDA
+  description: Smells like bleach. The corporate kind, mostly.
   components:
   - type: Pda
     id: ZhirafaJanitorIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-janitor
   - type: PdaBorderColor
-    borderColor: "#D8A650"
+    borderColor: "#5D2D56"
+  - type: Icon
+    state: pda-janitor

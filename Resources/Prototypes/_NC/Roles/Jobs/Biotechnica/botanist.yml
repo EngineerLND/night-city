@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaBotanist
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 10
+  salary: 150
+  setPreference: false
   startingGear: BiotechnicaBotanistGear
-  icon: NCJobIconBiotechnicaBotanist
+  icon: JobIconBiotechnicaBotanist
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_Botany, Biotech_General ]
 
@@ -37,38 +39,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaBotanist
+  id: JobIconBiotechnicaBotanist
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
     state: biotech_agrariy
   jobName: job-name-biotechnica-botanist
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaBotanistIDCard
-  name: Biotechnica agronomist ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_agrariy
-  - type: PresetIdCard
-    job: BiotechnicaBotanist
-
-# Keeps the department tools of the BotanistPDA it replaces.
-- type: entity
-  parent: BotanistPDA
+  parent: BasePDA
   id: BiotechnicaBotanistPDA
-  name: Biotechnica agronomist PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  name: botanist PDA
+  description: Has an earthy scent.
   components:
   - type: Pda
     id: BiotechnicaBotanistIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-hydro
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#44843c"
+    accentVColor: "#00cc35"
+  - type: Icon
+    state: pda-hydro

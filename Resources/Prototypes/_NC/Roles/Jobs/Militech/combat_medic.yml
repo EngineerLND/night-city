@@ -9,17 +9,19 @@
   playTimeTracker: NCJobMilitechCombatMedic
   supervisors: nc-job-supervisors-militech-command
   weight: 60
+  salary: 250
+  setPreference: false
   startingGear: MilitechCombatMedicGear
-  icon: NCJobIconMilitechCombatMedic
+  icon: JobIconMilitechCombatMedic
   accessGroups: [ MilitechBasic ]
   access: [ Militech_Operative, Militech_Medical, Militech_General ]
 
 - type: startingGear
   id: MilitechCombatMedicGear
   equipment:
-    jumpsuit: NCMilitechMedicalJumpsuit
-    back: NCMilitechBackpack
-    shoes: NCMilitechBoots
+    jumpsuit: ClothingUniformMilitech
+    back: ClothingBackpackMedical
+    shoes: ClothingShoesBootsJack
     eyes: ClothingEyesHudMedical
     mask: ClothingMaskSterile
     gloves: NCMilitechMedicalGloves
@@ -34,38 +36,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconMilitechCombatMedic
+  id: JobIconMilitechCombatMedic
   icon:
-    sprite: /Textures/_NC/Interface/Misc/job_icons_extra.rsi
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
     state: militech_medic
   jobName: job-name-militech-combat-medic
 
 - type: entity
-  parent: IDCardStandard
-  id: MilitechCombatMedicIDCard
-  name: Militech combat medic ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#8A8C91"
-    - state: stripe_bottom
-      color: "#5B5E64"
-    - sprite: _NC/Interface/Misc/job_icons_extra.rsi
-      offset: -0.09375, 0.0625
-      state: militech_medic
-  - type: PresetIdCard
-    job: MilitechCombatMedic
-
-# Keeps the department tools of the ParamedicPDA it replaces.
-- type: entity
-  parent: ParamedicPDA
+  parent: BaseSecurityPDA
   id: MilitechCombatMedicPDA
   name: Militech combat medic PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Rugged and well-worn.
   components:
   - type: Pda
     id: MilitechCombatMedicIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-medical
   - type: PdaBorderColor
-    borderColor: "#8A8C91"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-medical

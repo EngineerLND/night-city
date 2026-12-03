@@ -10,7 +10,7 @@
   supervisors: nc-job-supervisors-militech-command
   weight: 55
   startingGear: MilitechRiggerGear
-  icon: NCJobIconMilitechRigger
+  icon: JobIconMilitechRigger
   accessGroups: [ MilitechBasic ]
   access: [ Militech_Tech, Militech_General ]
 
@@ -33,38 +33,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconMilitechRigger
+  id: JobIconMilitechRigger
   icon:
-    sprite: /Textures/_NC/Interface/Misc/job_icons_extra.rsi
-    state: militech_rigger
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: militech_other
   jobName: job-name-militech-rigger
 
 - type: entity
-  parent: IDCardStandard
-  id: MilitechRiggerIDCard
-  name: Militech rigger ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#8A8C91"
-    - state: stripe_bottom
-      color: "#5B5E64"
-    - sprite: _NC/Interface/Misc/job_icons_extra.rsi
-      offset: -0.09375, 0.0625
-      state: militech_rigger
-  - type: PresetIdCard
-    job: MilitechRigger
-
-# Keeps the department tools of the EngineerPDA it replaces.
-- type: entity
-  parent: EngineerPDA
+  parent: BasePDA
   id: MilitechRiggerPDA
   name: Militech rigger PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Smells like coolant and questionable repairs.
   components:
   - type: Pda
     id: MilitechRiggerIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#8A8C91"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-engineer

@@ -10,7 +10,7 @@
   supervisors: nc-job-supervisors-militech-command
   weight: 80
   startingGear: MilitechOperativeLeadGear
-  icon: NCJobIconMilitechOperativeLead
+  icon: JobIconMilitechOperativeLead
   accessGroups: [ MilitechBasic ]
   access: [ Militech_Command, Militech_Operative, Militech_Armory, Militech_General ]
 
@@ -36,38 +36,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconMilitechOperativeLead
+  id: JobIconMilitechOperativeLead
   icon:
-    sprite: /Textures/_NC/Interface/Misc/job_icons_extra.rsi
-    state: militech_lead
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: militech_operative_lead
   jobName: job-name-militech-operative-lead
 
 - type: entity
-  parent: IDCardStandard
-  id: MilitechOperativeLeadIDCard
-  name: Militech operations lead ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#8A8C91"
-    - state: stripe_bottom
-      color: "#5B5E64"
-    - sprite: _NC/Interface/Misc/job_icons_extra.rsi
-      offset: -0.09375, 0.0625
-      state: militech_lead
-  - type: PresetIdCard
-    job: MilitechOperativeLead
-
-# Keeps the department tools of the WardenPDA it replaces.
-- type: entity
-  parent: WardenPDA
+  parent: BaseSecurityPDA
   id: MilitechOperativeLeadPDA
   name: Militech operations lead PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Rugged and well-worn.
   components:
   - type: Pda
     id: MilitechOperativeLeadIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-security
   - type: PdaBorderColor
-    borderColor: "#8A8C91"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-security

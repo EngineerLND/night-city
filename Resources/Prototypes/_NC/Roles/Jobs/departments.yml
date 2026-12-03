@@ -94,3 +94,17 @@
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
     state: biotech
+
+- type: jobIcon
+  parent: JobIcon
+  id: NCDepartmentIconMilitech
+  icon:
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: militech
+
+- type: jobIcon
+  parent: JobIcon
+  id: NCDepartmentIconZhirafa
+  icon:
+    sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
+    state: Janitor
