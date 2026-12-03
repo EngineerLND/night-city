@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaRigger
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 55
+  salary: 300
+  setPreference: false
   startingGear: BiotechnicaRiggerGear
-  icon: NCJobIconBiotechnicaRigger
+  icon: JobIconBiotechnicaRigger
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_Tech, Biotech_General ]
 
@@ -33,38 +35,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaRigger
+  id: JobIconBiotechnicaRigger
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
-    state: biotech_teh
+    state: biotech
   jobName: job-name-biotechnica-rigger
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaRiggerIDCard
-  name: Biotechnica rigger ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_teh
-  - type: PresetIdCard
-    job: BiotechnicaRigger
-
-# Keeps the department tools of the EngineerPDA it replaces.
-- type: entity
-  parent: EngineerPDA
+  parent: BasePDA
   id: BiotechnicaRiggerPDA
   name: Biotechnica rigger PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Smells like coolant and questionable repairs.
   components:
   - type: Pda
     id: BiotechnicaRiggerIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-engineer

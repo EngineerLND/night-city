@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaParamedic
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 60
+  salary: 150
+  setPreference: false
   startingGear: BiotechnicaParamedicGear
-  icon: NCJobIconBiotechnicaParamedic
+  icon: JobIconBiotechnicaParamedic
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_MedTech, Biotech_Operative, Biotech_General ]
 
@@ -35,38 +37,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaParamedic
+  id: JobIconBiotechnicaParamedic
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
-    state: biotech_zaparamedick
+    state: biotech_paramedic
   jobName: job-name-biotechnica-paramedic
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaParamedicIDCard
-  name: Biotechnica paramedic ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_zaparamedick
-  - type: PresetIdCard
-    job: BiotechnicaParamedic
-
-# Keeps the department tools of the ParamedicPDA it replaces.
-- type: entity
-  parent: ParamedicPDA
+  parent: BaseMedicalPDA
   id: BiotechnicaParamedicPDA
-  name: Biotechnica paramedic PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  name: paramedic PDA
+  description: Someone already wiped the blood off. Mostly.
   components:
   - type: Pda
     id: BiotechnicaParamedicIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-paramedic
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#d7d7d0"
+    accentVColor: "#2a4b5b"
+  - type: Icon
+    state: pda-paramedic

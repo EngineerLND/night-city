@@ -38,31 +38,20 @@
     - MedTekCartridge
 
 - type: entity
-  parent: IDCardStandard
-  id: TraumaTeamParamedicIDCard
-  name: Trauma Team paramedic ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#4FB9D7"
-    - state: stripe_bottom
-      color: "#2F8FAD"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: trauma-paramed
-  - type: PresetIdCard
-    job: TraumaTeamParamedic
-
-# Keeps the department tools of the ParamedicPDA it replaces.
-- type: entity
-  parent: ParamedicPDA
+  parent: BaseMedicalPDA
   id: TraumaTeamParamedicPDA
   name: Trauma Team paramedic PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Shiny and sterile. Mostly. Someone wiped the blood off in a hurry.
   components:
   - type: Pda
     id: TraumaTeamParamedicIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-paramedic
   - type: PdaBorderColor
-    borderColor: "#4FB9D7"
+    borderColor: "#d7d7d0"
+    accentVColor: "#2a4b5b"
+  - type: Icon
+    state: pda-paramedic

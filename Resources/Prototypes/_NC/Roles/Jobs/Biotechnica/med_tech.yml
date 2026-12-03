@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaMedTech
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 55
+  salary: 200
+  setPreference: false
   startingGear: BiotechnicaMedTechGear
-  icon: NCJobIconBiotechnicaMedTech
+  icon: JobIconBiotechnicaMedTech
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_MedTech, Biotech_General ]
 
@@ -34,38 +36,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaMedTech
+  id: JobIconBiotechnicaMedTech
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
-    state: biotech_medteh
+    state: biotech_medtech
   jobName: job-name-biotechnica-med-tech
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaMedTechIDCard
-  name: Biotechnica medtech ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_medteh
-  - type: PresetIdCard
-    job: BiotechnicaMedTech
-
-# Keeps the department tools of the MedicalPDA it replaces.
-- type: entity
-  parent: MedicalPDA
+  parent: BasePDA
   id: BiotechnicaMedTechPDA
-  name: Biotechnica medtech PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  name: science PDA
+  description: Smells faintly of disinfectant and bad ideas.
   components:
   - type: Pda
     id: BiotechnicaMedTechIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-science
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#d7d7d0"
+    accentVColor: "#8900c9"
+  - type: Icon
+    state: pda-science

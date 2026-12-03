@@ -9,8 +9,10 @@
   playTimeTracker: NCJobBiotechnicaTech
   supervisors: nc-job-supervisors-biotechnica-management
   weight: 50
+  salary: 200
+  setPreference: false
   startingGear: BiotechnicaTechGear
-  icon: NCJobIconBiotechnicaTech
+  icon: JobIconBiotechnicaTech
   accessGroups: [ BiotechBasic ]
   access: [ Biotech_Tech, Biotech_General ]
 
@@ -33,38 +35,27 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: NCJobIconBiotechnicaTech
+  id: JobIconBiotechnicaTech
   icon:
     sprite: /Textures/_NC/Interface/Misc/job_icons.rsi
-    state: biotech_teh
+    state: biotech_engineer
   jobName: job-name-biotechnica-tech
 
 - type: entity
-  parent: IDCardStandard
-  id: BiotechnicaTechIDCard
-  name: Biotechnica technician ID
-  components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#6DB15C"
-    - state: stripe_bottom
-      color: "#4A8A3B"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: biotech_teh
-  - type: PresetIdCard
-    job: BiotechnicaTech
-
-# Keeps the department tools of the EngineerPDA it replaces.
-- type: entity
-  parent: EngineerPDA
+  parent: BasePDA
   id: BiotechnicaTechPDA
   name: Biotechnica technician PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Half the buttons are labeled in marker.
   components:
   - type: Pda
     id: BiotechnicaTechIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-engineer
   - type: PdaBorderColor
-    borderColor: "#6DB15C"
+    borderColor: "#949137"
+    accentVColor: "#A32D26"
+  - type: Icon
+    state: pda-engineer

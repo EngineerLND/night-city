@@ -26,8 +26,10 @@
     ears: ClothingHeadsetSecurity
     belt: ClothingBeltSecurity
     armor: ClothingOuterArmorBulletproof
+    neck: NCPDWarrantCard
   storage:
     back:
+    - NCPDWarrantCardBrown
     - WantedListCartridge
     - NCDoorRam
     - NCEvidenceBag
@@ -49,20 +51,10 @@
   jobName: job-name-ncpd-lieutenant
 
 - type: entity
-  parent: IDCardStandard
-  id: NCPDLieutenantIDCard
-  name: NCPD lieutenant ID
+  parent: NCPDAccessCardBase
+  id: NCPDLieutenantAccesCard
+  name: NCPD lieutenant acces card
   components:
-  - type: Sprite
-    layers:
-    - state: default
-    - state: stripe_top
-      color: "#4777C8"
-    - state: stripe_bottom
-      color: "#2F5C9E"
-    - sprite: _NC/Interface/Misc/job_icons.rsi
-      offset: -0.09375, 0.0625
-      state: ncpd_Letenant
   - type: PresetIdCard
     job: NCPDLieutenant
 
@@ -70,10 +62,10 @@
   parent: BaseSecurityPDA
   id: NCPDLieutenantPDA
   name: NCPD lieutenant PDA
-  description: A rugged department terminal tied to its owner's persistent position.
+  description: Scuffed from years of paperwork and riots.
   components:
   - type: Pda
-    id: NCPDLieutenantIDCard
+    id: NCPDLieutenantAccesCard
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
