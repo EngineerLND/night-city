@@ -32,6 +32,7 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
     [Dependency] private NCBankSystem _bank = default!;
     [Dependency] private NCStreetReputationSystem _reputation = default!;
     [Dependency] private NCStorylineSystem _stories = default!;
+    [Dependency] private NCFixerMissionSystem _missions = default!;
 
     private TimeSpan _nextCheck;
 
@@ -93,7 +94,9 @@ public sealed partial class NCMissionBonusSystem : EntitySystem
     private void Award(Entity<NCMissionBonusComponent> ent)
     {
         var bonus = ent.Comp;
-        if (bonus.Reward > 0)
+        // While the job runs the bonus waits with its reward for whoever collects it; earned later, it is wired to the
+        // leader.
+        if (bonus.Reward > 0 && !_missions.TryAddBonus(bonus.Leader, bonus.Reward))
             _bank.TryPayFixer(bonus.Leader, bonus.Reward, $"bonus:{MetaData(ent).EntityPrototype?.ID}");
 
         foreach (var profile in bonus.Crew)

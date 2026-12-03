@@ -77,7 +77,9 @@ public sealed class NCFixerCrewPaymentTest : GameTest
         {
             Assert.That(missions.TryGetActiveMission(mateProfile, out _, out var status), Is.True);
             Assert.That(status, Is.EqualTo(NCFixerMissionStatus.AwaitingPayment));
+            Assert.That(missions.TryAddBonus(leaderProfile, 50), Is.True, "A bonus waits with the unpaid reward.");
             Assert.That(missions.TryCollectPayment(fixer, mate), Is.True, "The crew member collects the money.");
+            Assert.That(missions.TryAddBonus(leaderProfile, 50), Is.False, "Once paid, the job takes no more bonuses.");
             Assert.That(missions.TryGetActiveMission(leaderProfile, out _, out _), Is.False);
             Assert.That(missions.TryCollectPayment(fixer, leader), Is.False, "The reward is paid only once.");
         });

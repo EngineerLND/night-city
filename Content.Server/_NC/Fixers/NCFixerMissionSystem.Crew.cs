@@ -13,7 +13,7 @@ namespace Content.Server._NC.Fixers;
 /// Crews: the player who takes a job is its leader and can bring up to three others in. The leader invites a
 /// player standing at the same fixer; the invited player joins from their own fixer window. Every member works
 /// the job, sees it on the map and in the job window, and gains or loses street reputation with it; the money
-/// goes to the leader alone, who shares it or not. Each member who joins brings more defenders to every place
+/// goes to whoever of the crew collects it at the fixer. Each member who joins brings more defenders to every place
 /// the job guards. Members leave at the fixer; the leader abandoning the job ends it for the whole crew.
 /// </summary>
 public sealed partial class NCFixerMissionSystem

@@ -7,11 +7,12 @@ nc-fixer-mission-taken = Job taken: {$mission}.
 nc-fixer-mission-expired = Time is up: {$mission} failed.
 nc-fixer-mission-item-lost = The goods are gone: {$mission} failed.
 nc-fixer-mission-abandoned = You dropped the job: {$mission}.
-nc-fixer-mission-paid-transfer = {$mission} done. {$reward} €$ wired to your account.
+nc-fixer-mission-collect-transfer = {$mission} done. The fixer wires the money to whoever of the crew comes to collect it.
 nc-fixer-mission-paid-drop = {$mission} done. {$reward} €$ are waiting in the dead drop.
 nc-fixer-mission-come-back = {$mission} done. Come back to the fixer for your money; anyone on the crew can collect it.
 nc-fixer-drop-taken = The drop takes the goods.
 nc-fixer-paid-in-person = The fixer counts out {$reward} €$.
+nc-fixer-paid-transfer = The fixer wires {$reward} €$ to your account.
 nc-fixer-map-objective = Job
 nc-fixer-map-drop = Dead drop
 

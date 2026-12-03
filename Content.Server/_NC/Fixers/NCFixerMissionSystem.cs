@@ -108,6 +108,9 @@ public sealed partial class NCFixerMissionSystem : EntitySystem
         public readonly HashSet<EntityUid> ReconVisited = new();
         public string? LaunderTarget;
         public long Laundered;
+
+        /// <summary>Side objective bonuses earned while the job runs, paid out with its reward.</summary>
+        public long BonusOwed;
         public readonly List<EntityUid> Spawned = new();
 
         /// <summary>The body currently carrying this mission's window and action.</summary>
@@ -818,8 +821,8 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
     private void Complete(ActiveMission active, NCFixerMissionPrototype mission)
     {
-        // The whole crew earns the reputation and a fresh pool drawn with it. A transfer goes to the leader's account;
-        // cash in person goes to whichever crew member collects it.
+        // The whole crew earns the reputation and a fresh pool drawn with it. Whoever of the crew collects the reward at
+        // the fixer gets it, in cash or by transfer to their own account, so a dead leader does not take the money along.
         // A job against the people who hold the objective costs the crew standing with them.
         if (mission.Kind is NCFixerMissionKind.Retrieval or NCFixerMissionKind.Sabotage or
                 NCFixerMissionKind.Elimination or NCFixerMissionKind.Beating or NCFixerMissionKind.Recon &&
@@ -839,36 +842,33 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
 
         var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
         var name = Loc.GetString(mission.Name);
-
-        if (payment == NCFixerPayment.Transfer && _bank.TryPayFixer(active.ProfileId, mission.Reward, mission.ID))
-        {
-            Notify(active, Loc.GetString("nc-fixer-mission-paid-transfer", ("mission", name), ("reward", mission.Reward)));
-            Finish(active);
-            return;
-        }
+        var reward = mission.Reward + active.BonusOwed;
 
         var fixer = _prototypes.Index(active.Fixer);
         if (payment == NCFixerPayment.Employer && fixer.Employer is { } employer &&
-            _bank.TryPayContract(employer, fixer.EmployerCorporation ?? employer, mission.Reward, fixer.EmployerShare, mission.ID, null))
+            _bank.TryPayContract(employer, fixer.EmployerCorporation ?? employer, reward, fixer.EmployerShare, mission.ID, null))
         {
-            Notify(active, Loc.GetString("nc-fixer-mission-paid-employer", ("mission", name), ("reward", mission.Reward)));
+            Notify(active, Loc.GetString("nc-fixer-mission-paid-employer", ("mission", name), ("reward", reward)));
             Finish(active);
             return;
         }
 
         if (payment == NCFixerPayment.DeadDrop && FindFixerDrop(active.Fixer) is { } drop)
         {
-            var cash = _bank.SpawnCash(Transform(drop).Coordinates, (int) mission.Reward);
+            var cash = _bank.SpawnCash(Transform(drop).Coordinates, (int) reward);
             if (!_entityStorage.Insert(cash, drop))
                 _transform.SetCoordinates(cash, Transform(drop).Coordinates);
-            Notify(active, Loc.GetString("nc-fixer-mission-paid-drop", ("mission", name), ("reward", mission.Reward)));
+            Notify(active, Loc.GetString("nc-fixer-mission-paid-drop", ("mission", name), ("reward", reward)));
             Finish(active);
             return;
         }
 
-        // In person, or the other ways were not possible: the fixer pays when the taker comes back.
+        // In person and by transfer, or when the other ways were not possible: the fixer pays whoever of the crew
+        // comes back for it.
         active.Status = NCFixerMissionStatus.AwaitingPayment;
-        Notify(active, Loc.GetString("nc-fixer-mission-come-back", ("mission", name)));
+        Notify(active, Loc.GetString(payment == NCFixerPayment.Transfer
+            ? "nc-fixer-mission-collect-transfer"
+            : "nc-fixer-mission-come-back", ("mission", name)));
         Cleanup(active);
         SyncMissionInfo(active);
     }
@@ -1090,8 +1090,9 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
     }
 
     /// <summary>
-    /// Pays an in-person reward to whoever of the crew comes back to the fixer who gave the job first; the crew
-    /// sorts the money out between themselves.
+    /// Pays the reward, with the bonuses earned on the way, to whoever of the crew comes back to the fixer who gave
+    /// the job first: by transfer to their own account from a fixer who pays that way, else in cash. The crew sorts
+    /// the money out between themselves.
     /// </summary>
     public bool TryCollectPayment(Entity<NCFixerComponent> ent, EntityUid user)
     {
@@ -1104,9 +1105,32 @@ else if (mission.Kind == NCFixerMissionKind.Laundering)
             return false;
         }
 
-        _bank.GiveCashTo(user, (int) mission.Reward);
-        _popup.PopupEntity(Loc.GetString("nc-fixer-paid-in-person", ("reward", mission.Reward)), ent, user);
+        var reward = mission.Reward + active.BonusOwed;
+        var payment = mission.Payment ?? _prototypes.Index(active.Fixer).Payment;
+        if (payment == NCFixerPayment.Transfer && _bank.TryPayFixer(profileId, reward, mission.ID))
+        {
+            _popup.PopupEntity(Loc.GetString("nc-fixer-paid-transfer", ("reward", reward)), ent, user);
+        }
+        else
+        {
+            _bank.GiveCashTo(user, (int) reward);
+            _popup.PopupEntity(Loc.GetString("nc-fixer-paid-in-person", ("reward", reward)), ent, user);
+        }
+
         Finish(active);
+        return true;
+    }
+
+    /// <summary>
+    /// Adds a side objective's bonus to the reward of the leader's running job, so it goes to whoever collects the
+    /// reward. False when that job is over.
+    /// </summary>
+    public bool TryAddBonus(int leaderProfile, long amount)
+    {
+        if (amount <= 0 || !_active.TryGetValue(leaderProfile, out var active))
+            return false;
+
+        active.BonusOwed += amount;
         return true;
     }
 
