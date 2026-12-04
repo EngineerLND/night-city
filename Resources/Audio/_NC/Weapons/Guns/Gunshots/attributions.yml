@@ -1,4 +1,69 @@
 - files:
+  - arasakashigure.ogg
+  - arasakawaa.ogg
+  - arasakawssa.ogg
+  - armalite44.ogg
+  - armalitem2045.ogg
+  - budgetauto3.ogg
+  - budgetc13.ogg
+  - budgetrx79.ogg
+  - cityhunter.ogg
+  - cityreaper.ogg
+  - coltamt2000.ogg
+  - constm2038.ogg
+  - cowboyu56.ogg
+  - cybermag15.ogg
+  - dailungmagnum.ogg
+  - darradr12.ogg
+  - darradr5.ogg
+  - darrads1.ogg
+  - db2testera.ogg
+  - fedarmsf3k.ogg
+  - fedarmsx22.ogg
+  - geindsms65.ogg
+  - hellbringer.ogg
+  - hkmp2013.ogg
+  - homedefender.ogg
+  - hurricane.ogg
+  - junglereaper.ogg
+  - kangtaochao.ogg
+  - kangtaodian.ogg
+  - kenshin.ogg
+  - lexington.ogg
+  - militechajax.ogg
+  - militechbulldog.ogg
+  - militechdragon.ogg
+  - militechviper.ogg
+  - minami10.ogg
+  - minigat.ogg
+  - minigrenade.ogg
+  - multiammopistol.ogg
+  - mustangars5.ogg
+  - nekomata.ogg
+  - nomad357.ogg
+  - omaha.ogg
+  - overture.ogg
+  - rapidassault.ogg
+  - smg21.ogg
+  - snipestar.ogg
+  - sternmeyertype35.ogg
+  - stolbovoyst5.ogg
+  - subflechette.ogg
+  - tamayura.ogg
+  - techassault3.ogg
+  - techtronikagrad.ogg
+  - tsunamiashura.ogg
+  - tsunamihelix.ogg
+  - towatypeg.ogg
+  - tsunamitype18.ogg
+  - unity.ogg
+  - uziminiauto9.ogg
+  - whisperii.ogg
+  license: "CC-BY-SA-3.0"
+  copyright: "Layered and re-pitched for Night City 2045 from the CEV-Eris and CM-SS13 gunshot, cocking and bolt recordings and the freesound DeltaCode machine-gun shot in Resources/Audio/Weapons/Guns"
+  source: "https://github.com/discordia-space/CEV-Eris/tree/01f7518e0f8177734a6579aba2bbf76024aa96c4/sound/weapons/guns"
+
+- files:
   - flamethrower.ogg
   - kendachidragon.ogg
   license: "CC-BY-SA-3.0"
@@ -12,372 +77,27 @@
   source: "https://github.com/space-wizards/space-station-14"
 
 - files:
-  - fedarmsf3k.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/Gunshot.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/8086109b2dbf8d1d98aec106a07d86b65fe63e1b/sound/weapons/Gunshot.ogg"
-
-- files:
-  - hellbringer.ogg
-  - pistolsuperchief.ogg
-  license: "CC-BY-4.0"
-  copyright: "Taken from Pixabay and converted to mono by kleinerstation13 (Github) (content license at https://pixabay.com/service/license-summary/). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_44mag.ogg"
-  source: "https://pixabay.com/sound-effects/film-special-effects-revovler-sound-328431/"
-
-- files:
-  - geindsms65.ogg
-  - unity.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/michorvath/sounds/427592/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_88m4_v7.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/6e21e9e5b88b44c7402c2f984f16cc36116b07b0/sound/weapons/gun_88m4_v7.ogg"
-
-- files:
-  - coltamt2000.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/712310/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_DE50.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_DE50.ogg"
-
-- files:
-  - militechdragon.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_ar10.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/eb11a226994fb140fb0f713dd05525a0f8b3b3ae/sound/weapons/gun_ar10.ogg"
-
-- files:
-  - budgetauto3.ogg
-  - pistolmarkiii.ogg
-  license: "CC0-1.0"
-  copyright: "Created by morganpurkis (freesound), modified by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_basira.ogg"
-  source: "https://freesound.org/people/morganpurkis/sounds/391847/"
-
-- files:
-  - snipestar.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_boltaction.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_boltaction.ogg"
-
-- files:
-  - pistoloverlord.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 samples from https://freesound.org/people/vabadus/sounds/151070/ and https://freesound.org/people/areniporgen/sounds/712310/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_boomslang_fire.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/41a9b4198368b478eb611f74e810142d2761aa10/sound/weapons/gun_boomslang_fire.ogg"
-
-- files:
-  - junglereaper.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_carbine.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/28bf8164895c60155d482b9e435c3e728c6f090f/sound/weapons/gun_carbine.ogg"
-
-- files:
-  - nomad357.ogg
-  - overture.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_cmb_1.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_cmb_1.ogg"
-
-- files:
-  - pistolmallorian.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_cmb_2.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_cmb_2.ogg"
-
-- files:
-  - multiammopistol.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_cmb_rattle.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_cmb_rattle.ogg"
-
-- files:
-  - arasakawaa.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_cr16.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/5db92c87812e21fa7f9343758e96f49ef1e01c3f/sound/weapons/gun_m16.ogg"
-
-- files:
-  - militechajax.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/hyperix6/sounds/676588/ by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_cr16a5.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/5db92c87812e21fa7f9343758e96f49ef1e01c3f/sound/weapons/gun_m16.ogg"
-
-- files:
-  - kangtaochao.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_es4.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/master/sound/weapons/gun_es4.ogg"
-
-- files:
   - pistolavenger.ogg
-  - sternmeyertype35.ogg
-  license: "CC0-1.0"
-  copyright: "Taken from USC Optical Sound Effects Library. Mixed with CC0-1.0 samples from https://freesound.org/people/Shark_Anthony/sounds/683175/ and https://freesound.org/people/areniporgen/sounds/734062/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_kt42.ogg"
-  source: "https://archive.org/details/SSE_Library_GUNS/PISTOL/GUNPis_big+revolver+shots_CS_USC.wav"
-
-- files:
-  - riflecopperhead.ogg
-  license: "CC0-1.0"
-  copyright: "Taken and modified from FilipKZhong. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_l90.ogg"
-  source: "https://github.com/FilipKZhong/Surviv.io-Sounds/blob/master/Surviv.io%20GS/mk12_01.mp3"
-
-- files:
-  - arasakashigure.ogg
-  - techassault3.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m10_auto_pistol.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/44751f0cc11332a5ba4f05ef91b2d72a0b08082b/sound/weapons/gun_m10_auto_pistol.ogg"
-
-- files:
-  - cityreaper.ogg
-  - darrads1.ogg
-  - tamayura.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m10_auto_pistol2.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/44751f0cc11332a5ba4f05ef91b2d72a0b08082b/sound/weapons/gun_m10_auto_pistol2.ogg"
-
-- files:
-  - cityhunter.ogg
-  - dailungmagnum.ogg
-  - mustangars5.ogg
-  license: "CC0-1.0"
-  copyright: "Created by nioczkus (freesound), modified by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1911.ogg"
-  source: "https://freesound.org/people/nioczkus/sounds/346537/"
-
-- files:
-  - fedarmsx22.ogg
-  - pistolfederalx9.ogg
-  - smgshingen.ogg
-  license: "CC0-1.0"
-  copyright: "Created by nioczkus (freesound), modified by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1911c.ogg"
-  source: "https://freesound.org/people/nioczkus/sounds/395789/"
-
-- files:
-  - cybermag15.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1984_1.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_m4a3_1.ogg"
-
-- files:
-  - armalite44.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1984_2.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_m4a3_2.ogg"
-
-- files:
-  - budgetc13.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1984_3.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_m4a3_3.ogg"
-
-- files:
-  - lexington.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1984_4.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_m4a3_4.ogg"
-
-- files:
-  - omaha.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m1984_5.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_m4a3_5.ogg"
-
-- files:
-  - rifleronin.ogg
-  license: "CC0-1.0"
-  copyright: "Created by morganpurkis (freesound), modified by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m20a.ogg"
-  source: "https://freesound.org/people/morganpurkis/sounds/392226/"
-
-- files:
-  - tsunamiashura.ogg
-  license: "CC0-1.0"
-  copyright: "Created by pgi (freesound), modified by kleinerstation13 (Github). Mixed with CC0-1.0 samples from https://freesound.org/people/qubodup/sounds/854701/ and https://freesound.org/people/areniporgen/sounds/698984/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m2c2.ogg"
-  source: "https://freesound.org/people/pgi/sounds/257962/"
-
-- files:
-  - pistolhellocutie.ogg
-  license: "CC0-1.0"
-  copyright: "Taken and modified from freesound.org. Mixed with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/702225/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m54c_1.ogg"
-  source: "https://freesound.org/people/SuperPhat/sounds/417686/"
-
-- files:
-  - pistolp35.ogg
-  license: "CC0-1.0"
-  copyright: "Taken and modified from freesound.org. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m54c_2.ogg"
-  source: "https://freesound.org/people/SuperPhat/sounds/417686/"
-
-- files:
-  - tsunamihelix.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/ninebilly/sounds/520934/ and https://freesound.org/people/moosegravy/sounds/435407/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m60.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_m60.ogg"
-
-- files:
-  - pistolstreetmaster.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/734061/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_m63.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/553029b58d42439bef45e30a593bdcf370d99f9a/sound/weapons/gun_m39.ogg"
-
-- files:
-  - stolbovoyst5.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. gun_mar50 created from gun_mar40 by mixing with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/702225/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_mar40.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_mar40.ogg"
-
-- files:
-  - hkmp2013.ogg
-  - kenshin.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/johanwestling/sounds/377787/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_mk80.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/20829c1ee1c4718f6a3413555921b4f6c760d4bf/sound/weapons/gun_vp78_v2.ogg"
-
-- files:
-  - techtronikagrad.ogg
-  license: "CC-BY-4.0"
-  copyright: "Taken and modified from soundsnap/freesound, Pixabay usage terms at https://pixabay.com/service/terms/. Mixed with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/698984/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_ml66a.ogg"
-  source: "https://pixabay.com/sound-effects/battle-rifle-42734/"
-
-- files:
-  - db2testera.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_mou53.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_mou53.ogg"
-
-- files:
-  - budgetrx79.ogg
-  - militechviper.ogg
-  - smg21.ogg
-  license: "CC-BY-4.0"
-  copyright: "Taken from Pixabay and modified by kleinerstation13 (Github) (content license at https://pixabay.com/service/license-summary/). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_mp27.ogg"
-  source: "https://pixabay.com/sound-effects/film-special-effects-9mm-pistol-shoot-short-reverb-7152/"
-
-- files:
-  - militechbulldog.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. gun_shotgun_small_alt modified from gun_shotgun_automatic by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_automatic.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/07455a5f3986b610e7ccdc3096cad1d914fca2f9/sound/weapons/gun_shotgun_automatic.ogg"
-
-- files:
-  - hurricane.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_heavy.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/789a362bc55d2d6331bc89699bb4f9f792695853/sound/weapons/gun_shotgun_heavy.ogg"
-
-- files:
-  - constm2038.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Modified by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_small.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_shotgun_small.ogg"
-
-- files:
-  - shotguncarnage.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. gun_shotgun_small_alt modified from gun_shotgun_automatic by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_small_alt.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/07455a5f3986b610e7ccdc3096cad1d914fca2f9/sound/weapons/gun_shotgun_automatic.ogg"
-
-- files:
-  - rapidassault.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_tactical_1.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_shotgun_tactical_1.ogg"
-
-- files:
-  - homedefender.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_tactical_3.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/32730c731936c6737668ead7bde83a6cf296010f/sound/weapons/gun_shotgun_tactical_3.ogg"
-
-- files:
-  - shotguncrusher.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_shotgun_u7.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/a3b7bc4f4388bf291ccfeceac7d471961c224b45/sound/weapons/gun_shotgun_u7.ogg"
-
-- files:
-  - whisperii.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_silenced_shot1.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/97365cd3721e668f87a7b180f5bd47e8d976e451/sound/weapons/gun_silenced_shot1.ogg"
-
-- files:
-  - arasakawssa.ogg
-  - riflenomadsniper.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_sniper.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/8086109b2dbf8d1d98aec106a07d86b65fe63e1b/sound/weapons/gun_sniper.ogg"
-
-- files:
-  - pistolburya.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_sniper_heavy.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/8086109b2dbf8d1d98aec106a07d86b65fe63e1b/sound/weapons/sniper_heavy.ogg"
-
-- files:
-  - kangtaodian.ogg
-  - smgsaratoga.ogg
-  - uziminiauto9.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_type64.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/553029b58d42439bef45e30a593bdcf370d99f9a/sound/weapons/smg_heavy.ogg"
-
-- files:
-  - riflenowaki.ogg
-  license: "CC-BY-4.0"
-  copyright: "Taken and modified from Pixabay, Pixabay usage terms at https://pixabay.com/service/terms/. Mixed with CC0-1.0 samples from https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855842/ and https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855841/ by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_type71.ogg"
-  source: "https://pixabay.com/sound-effects/single-gunshot-43-79835"
-
-- files:
-  - riflearasakaprototype.ogg
-  license: "CC-BY-4.0"
-  copyright: "Taken and modified from Pixabay, Pixabay usage terms at https://pixabay.com/service/terms/. Mixed with CC0-1.0 samples from https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855842/ and https://freesound.org/people/ser%C3%B8ut%C5%8Dnin--depriv%C9%99d/sounds/855841/ by kleinerstation13 (Github). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_type71_2.ogg"
-  source: "https://pixabay.com/sound-effects/single-gunshot-43-79835"
-
-- files:
-  - pistolcheesemaker.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/acidsnowflake/sounds/402791/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_type77.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/48e570bd697f2476e28d89cd255d0539a5228228/sound/weapons/gun_ak4047.ogg"
-
-- files:
-  - nekomata.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_type88.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/553029b58d42439bef45e30a593bdcf370d99f9a/sound/weapons/gun_mg.ogg"
-
-- files:
-  - cowboyu56.ogg
-  - minigrenade.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_ugl.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/8086109b2dbf8d1d98aec106a07d86b65fe63e1b/sound/weapons/gun_m92_attachable.ogg"
-
-- files:
-  - armalitem2045.ogg
-  - minigat.ogg
-  - subflechette.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/hyperix6/sounds/676588/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/gun_uzi.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/c61de09c61ec2be27f4da34fcde9d0c3fbef7453/sound/weapons/gun_uzi.ogg"
-
-- files:
-  - towatypeg.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/m5_shoot.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/b72dc18a26d2f4b5072d2b65145d6130036e0755/sound/weapons/gun_rocketlauncher.ogg"
-
-- files:
-  - tsunamitype18.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/m79_shoot.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/a3b7bc4f4388bf291ccfeceac7d471961c224b45/sound/weapons/handling/m79_shoot.ogg"
-
-- files:
-  - darradr5.ogg
   - pistolboomerbuster.ogg
+  - pistolburya.ogg
+  - pistolcheesemaker.ogg
+  - pistolfederalx9.ogg
+  - pistolhellocutie.ogg
+  - pistolmallorian.ogg
+  - pistolmarkiii.ogg
+  - pistoloverlord.ogg
+  - pistolp35.ogg
+  - pistolstreetmaster.ogg
+  - pistolsuperchief.ogg
+  - riflearasakaprototype.ogg
+  - riflecopperhead.ogg
+  - riflenomadsniper.ogg
+  - riflenowaki.ogg
+  - rifleronin.ogg
+  - shotguncarnage.ogg
+  - shotguncrusher.ogg
+  - smgsaratoga.ogg
+  - smgshingen.ogg
   license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/mateba_2006m.ogg"
-  source: "https://github.com/Blundir/cmss13/blob/6ace80f348505c85d18ec67d06017436200b13ad/sound/weapons/gun_mateba_2006m.ogg"
-
-- files:
-  - darradr12.ogg
-  - minami10.ogg
-  license: "CC-BY-SA-3.0"
-  copyright: "Taken from cmss13. Mixed with CC0-1.0 sample from https://freesound.org/people/areniporgen/sounds/740896/ by Serithi (discord). Trimmed and faded for Night City 2045 from RMC-14 Resources/Audio/_RMC14/Weapons/Guns/Gunshots/pdw90_shot.ogg"
-  source: "https://github.com/cmss13-devs/cmss13/blob/789a362bc55d2d6331bc89699bb4f9f792695853/sound/weapons/p90.ogg"
+  copyright: "Layered and re-pitched for Night City 2045 from the CEV-Eris and CM-SS13 gunshot, cocking and bolt recordings and the freesound DeltaCode machine-gun shot in Resources/Audio/Weapons/Guns"
+  source: "https://github.com/discordia-space/CEV-Eris/tree/01f7518e0f8177734a6579aba2bbf76024aa96c4/sound/weapons/guns"
