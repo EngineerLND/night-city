@@ -97,7 +97,7 @@ public sealed class NCPharmaTwoSourceTest : GameTest
         var station = SEntMan.SpawnEntity("NCPharmaSynthesizerClinical", at);
         var entity = (station, SComp<NCPharmaSynthesizerComponent>(station));
         const string syntheticBlood = "NCPharmaFormulaSyntheticBlood";
-        Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>("NCDrugSyntheticOxygenCarrier")),
+        Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>(new ProtoId<NCDrugProfilePrototype>("NCDrugSyntheticOxygenCarrier"))),
             Is.EqualTo(3));
 
         var murky = Fill(at, "NCFeedstockHemato", 30f, 0.9f, 0.02f);

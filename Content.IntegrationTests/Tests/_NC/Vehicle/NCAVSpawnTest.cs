@@ -22,7 +22,7 @@ public sealed class NCAVSpawnTest : GameTest
     [TestCase("NCAVTraumaTeam", "TraumaTeamOperativeIDCard")]
     [TestCase("NCAVMilitech", "MilitechOperativeIDCard")]
     [TestCase("NCAVCivilian", null)]
-    public async Task SpawnerPutsAReadyAvWithShuttersForItsCrew(string spawner, string? card)
+    public async Task SpawnerPutsAReadyAvWithShuttersForItsCrew(string spawner, string card)
     {
         EntityUid spawnerUid = default;
         MapId map = default;

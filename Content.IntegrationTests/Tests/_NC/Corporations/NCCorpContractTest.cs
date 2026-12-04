@@ -68,7 +68,7 @@ public sealed class NCCorpContractTest : GameTest
             Assert.That(contracts.TrySetOpenContract("Militech", slot, "NCContractMilitechSaratoga"), Is.True);
             Assert.That(contracts.TrySetOpenContract("Militech", slot, "NCContractBiotechnicaBread"), Is.False,
                 "A contract of another corporation cannot be opened.");
-            var contract = SProtoMan.Index<NCCorpContractPrototype>("NCContractMilitechSaratoga");
+            var contract = SProtoMan.Index<NCCorpContractPrototype>(new ProtoId<NCCorpContractPrototype>("NCContractMilitechSaratoga"));
 
             // An outsider cannot fulfil it.
             var outsider = SEntMan.SpawnEntity(null, coords);

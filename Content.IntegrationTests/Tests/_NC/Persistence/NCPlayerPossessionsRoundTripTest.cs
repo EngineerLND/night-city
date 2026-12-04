@@ -40,7 +40,7 @@ public sealed class NCPlayerPossessionsRoundTripTest : GameTest
     [TestCase(MapId, "NCMedicalDoctorGear")]
     [TestCase(MapId, "ZhirafaJanitorGear")]
     [TestCase(CityMap, null)]
-    public async Task HeldItemSurvivesTheRoundBoundary(string map, string? gear)
+    public async Task HeldItemSurvivesTheRoundBoundary(string map, string gear)
     {
         var pair = Pair;
         var server = pair.Server;

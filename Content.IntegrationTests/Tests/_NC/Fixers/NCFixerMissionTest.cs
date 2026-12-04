@@ -102,7 +102,7 @@ public sealed class NCFixerMissionTest : GameTest
                 Assert.That(story.Chapters, Is.Not.Empty, story.ID);
                 var ids = story.Chapters.Select(chapter => chapter.Id).ToList();
                 Assert.That(ids, Is.Unique, story.ID);
-                var employers = new HashSet<string?>();
+                var employers = new HashSet<string>();
                 foreach (var chapter in story.Chapters)
                 {
                     Assert.That(chapter.Options, Is.Not.Empty, $"{story.ID}/{chapter.Id}");

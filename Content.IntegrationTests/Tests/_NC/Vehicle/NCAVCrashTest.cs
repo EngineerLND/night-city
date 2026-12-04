@@ -18,6 +18,7 @@ using Robust.Shared.Maths;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Vehicle;
 
@@ -148,7 +149,7 @@ public sealed class NCAVCrashTest : GameTest
             var damageable = Server.System<DamageableSystem>();
             var fans = Children<NCAVLifterComponent>(av);
             var before = fans.Sum(f => damageable.GetTotalDamage(f).Float());
-            var blunt = new DamageSpecifier(Server.ProtoMan.Index<DamageTypePrototype>("Blunt"), FixedPoint2.New(40));
+            var blunt = new DamageSpecifier(Server.ProtoMan.Index<DamageTypePrototype>(new ProtoId<DamageTypePrototype>("Blunt")), FixedPoint2.New(40));
             // Several hits, so the fuel tank's small share cannot swallow all of them.
             for (var i = 0; i < 6; i++)
                 damageable.TryChangeDamage(plating[i % plating.Count], blunt, ignoreResistances: true);

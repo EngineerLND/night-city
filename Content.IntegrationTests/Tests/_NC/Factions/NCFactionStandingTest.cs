@@ -23,6 +23,11 @@ namespace Content.IntegrationTests.Tests._NC.Factions;
 [TestFixture]
 public sealed class NCFactionStandingTest : GameTest
 {
+    private static readonly string Valentinos = "NCValentinos";
+    private static readonly string SixthStreet = "NCSixthStreet";
+    private static readonly string BiotechnicaSecurity = "NCBiotechnicaSecurity";
+    private static readonly string MilitechSecurity = "NCMilitechSecurity";
+
     public override PoolSettings PoolSettings => new() { Connected = false, Dirty = true };
 
     private MapCoordinates _origin;
@@ -153,7 +158,7 @@ public sealed class NCFactionStandingTest : GameTest
             }
         }
 
-        Assert.That(npcFactions.IsFactionHostile("NCValentinos", "NCSixthStreet"), Is.True);
-        Assert.That(npcFactions.IsFactionHostile("NCBiotechnicaSecurity", "NCMilitechSecurity"), Is.False);
+        Assert.That(npcFactions.IsFactionHostile(Valentinos, SixthStreet), Is.True);
+        Assert.That(npcFactions.IsFactionHostile(BiotechnicaSecurity, MilitechSecurity), Is.False);
     }
 }

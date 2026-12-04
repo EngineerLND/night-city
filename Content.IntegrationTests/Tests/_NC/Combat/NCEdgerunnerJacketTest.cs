@@ -87,7 +87,7 @@ public sealed class NCEdgerunnerJacketTest : GameTest
         Assert.That(_armor.ResolveBound(request).EffectiveSp, Is.EqualTo(FixedPoint2.New(36)));
     }
 
-    private EntityUid Spawn(string prototype)
+    private new EntityUid Spawn(string prototype)
     {
         _maps.CreateMap(out var map);
         return SEntMan.SpawnEntity(prototype, new MapCoordinates(Vector2.Zero, map));

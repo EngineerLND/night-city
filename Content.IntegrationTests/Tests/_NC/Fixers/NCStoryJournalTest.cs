@@ -181,7 +181,7 @@ public sealed class NCStoryJournalTest : GameTest
             var coords = map.GridCoords;
             SEntMan.SpawnEntity("NCFixerOlivia", coords);
 
-            EntityUid Spawn(int profile, string? job)
+            EntityUid Spawn(int profile, string job)
             {
                 var body = SEntMan.SpawnEntity("MobHuman", coords);
                 SEntMan.EnsureComponent<MindContainerComponent>(body);

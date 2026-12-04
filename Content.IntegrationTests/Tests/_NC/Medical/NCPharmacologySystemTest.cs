@@ -145,7 +145,7 @@ public sealed class NCPharmacologySystemTest : GameTest
             Assert.That(enhancement.MovementSpeed, Is.GreaterThan(1.15f));
             Assert.That(enhancement.IncomingTrauma, Is.LessThan(0.9f));
             Assert.That(_pharmacology.GetEffects(user).HumanityLossPerSecond, Is.GreaterThan(0f), "and eats humanity");
-            Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>("NCDrugBlackLace")),
+            Assert.That(NCPharmaComplexity.ResolveTier(_prototypes.Index<NCDrugProfilePrototype>(new ProtoId<NCDrugProfilePrototype>("NCDrugBlackLace"))),
                 Is.EqualTo(4));
         });
 

@@ -57,9 +57,9 @@ public sealed class NCPoliceRecordsMemoryTest : GameTest
         await PoolManager.WaitUntil(Server, () => clock.IsReady);
         Assert.That(mode.Enabled, Is.False);
 
-        NCPoliceRecordData? status = null;
-        NCPoliceCaseData? policeCase = null;
-        NCPoliceFineMutationResult? fine = null;
+        NCPoliceRecordData status = null;
+        NCPoliceCaseData policeCase = null;
+        NCPoliceFineMutationResult fine = null;
         await Server.WaitPost(async () =>
         {
             policeCase = await records.Store.CreateCaseAsync("Casings", "Shots near the diner.", suspect, officer,
@@ -79,11 +79,11 @@ public sealed class NCPoliceRecordsMemoryTest : GameTest
             Assert.That(fine!.Status, Is.EqualTo(NCPoliceFineMutationStatus.Applied));
         });
 
-        IReadOnlyList<NCPoliceCaseData>? cases = null;
-        IReadOnlyList<NCPoliceRecordEventData>? history = null;
-        IReadOnlyList<NCPoliceFineRecord>? page = null;
-        NCPoliceRecordData? found = null;
-        NCPoliceCaseData? withReport = null;
+        IReadOnlyList<NCPoliceCaseData> cases = null;
+        IReadOnlyList<NCPoliceRecordEventData> history = null;
+        IReadOnlyList<NCPoliceFineRecord> page = null;
+        NCPoliceRecordData found = null;
+        NCPoliceCaseData withReport = null;
         await Server.WaitPost(async () =>
         {
             withReport = await records.Store.AddCaseEntryAsync(policeCase!.Id, "Found casings.", officer, "Officer");
@@ -108,7 +108,7 @@ public sealed class NCPoliceRecordsMemoryTest : GameTest
             Assert.That(storedCases.Any(value => value.Title == "Casings"), Is.False);
         });
 
-        NCPoliceRecordData? afterReset = null;
+        NCPoliceRecordData afterReset = null;
         await Server.WaitPost(async () =>
         {
             mode.RaiseReset();

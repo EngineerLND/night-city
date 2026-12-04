@@ -13,6 +13,7 @@ using Robust.Shared.Maths;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Vehicle;
 
@@ -168,7 +169,7 @@ public sealed class NCAVFlightTest : GameTest
 
             var fan = Children<Content.Server._NC.Vehicle.AV.Components.NCAVLifterComponent>(av).First();
             var structural = new Content.Shared.Damage.DamageSpecifier(
-                Server.ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Structural"),
+                Server.ProtoMan.Index<Content.Shared.Damage.Prototypes.DamageTypePrototype>(new ProtoId<Content.Shared.Damage.Prototypes.DamageTypePrototype>("Structural")),
                 Content.Shared.FixedPoint.FixedPoint2.New(100));
             Server.System<Content.Shared.Damage.Systems.DamageableSystem>().TryChangeDamage(fan, structural, ignoreResistances: true);
         });

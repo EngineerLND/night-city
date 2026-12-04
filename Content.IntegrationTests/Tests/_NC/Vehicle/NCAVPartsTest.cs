@@ -29,7 +29,7 @@ public sealed class NCAVPartsTest : GameTest
     public async Task WeaponFabricatorPrintsPartsAndAmmo()
     {
         var protos = Server.ResolveDependency<IPrototypeManager>();
-        var fab = protos.Index<EntityPrototype>("NCWeaponFabricator");
+        var fab = protos.Index<EntityPrototype>(new ProtoId<EntityPrototype>("NCWeaponFabricator"));
         Assert.That(fab.TryGetComponent<LatheComponent>(out var lathe, SEntMan.ComponentFactory), Is.True);
         var recipes = lathe!.StaticPacks
             .SelectMany(p => protos.Index(p).Recipes)

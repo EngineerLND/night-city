@@ -68,7 +68,7 @@ public sealed class NCBankSystemTest : GameTest
         await PoolManager.WaitUntil(Server, () => overdrawn != null);
         Assert.That(overdrawn, Is.False, "An admin withdrawal cannot overdraw the account.");
 
-        NCBankAccountRecord? adjusted = null;
+        NCBankAccountRecord adjusted = null;
         await Server.WaitPost(async () => adjusted = await bank.TryAdminAdjustAsync(ncpd.Number, 500, "test grant", "admin"));
         await PoolManager.WaitUntil(Server, () => adjusted != null);
 

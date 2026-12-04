@@ -24,6 +24,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Timing;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Dispatch;
 
@@ -61,7 +62,7 @@ public sealed class NCDispatchTest : GameTest
         return map;
     }
 
-    private EntityUid SpawnPerson(EntityCoordinates coords, int profile, string? job = null)
+    private EntityUid SpawnPerson(EntityCoordinates coords, int profile, string job = null)
     {
         var minds = Server.System<SharedMindSystem>();
         var person = SEntMan.SpawnEntity("MobHuman", coords);
@@ -229,7 +230,7 @@ public sealed class NCDispatchTest : GameTest
             Assert.That(calls[0].Kind, Is.EqualTo(NCDispatchIncidentKind.Biomonitor));
             Assert.That(calls[0].Subject, Is.EqualTo(patient));
             Assert.That(calls[0].Plan?.Id, Is.EqualTo("Gold"));
-            Assert.That(calls[0].Deadline, Is.EqualTo(calls[0].Created + SProtoMan.Index<NCTraumaPlanPrototype>("Gold").ResponseTime));
+            Assert.That(calls[0].Deadline, Is.EqualTo(calls[0].Created + SProtoMan.Index<NCTraumaPlanPrototype>(new ProtoId<NCTraumaPlanPrototype>("Gold")).ResponseTime));
 
             mobState.ChangeMobState(patient, MobState.Dead);
             Assert.That(dispatch.GetIncidents().Count(i => i.Service == NCDispatchSystem.TraumaService), Is.EqualTo(1),

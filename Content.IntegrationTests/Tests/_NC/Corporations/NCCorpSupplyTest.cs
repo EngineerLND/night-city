@@ -12,6 +12,7 @@ using Content.Shared.Lock;
 using Content.Shared.Storage.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._NC.Corporations;
 
@@ -104,7 +105,7 @@ public sealed class NCCorpSupplyTest : GameTest
             Assert.That(supply.TryOrder(terminal, clerk, order, quiet: true), Is.False, "Only the head's access orders.");
             Assert.That(supply.TryOrder(terminal, head, order), Is.True);
 
-            var catalog = SProtoMan.Index<NCCorpSupplyCatalogPrototype>("Militech");
+            var catalog = SProtoMan.Index<NCCorpSupplyCatalogPrototype>(new ProtoId<NCCorpSupplyCatalogPrototype>("Militech"));
             Assert.That(account.Balance, Is.EqualTo(start - catalog.Entries[0].Price * 7), "Paid from the department account.");
             var placed = supply.GetOrders().Single();
             Assert.That(placed.Status, Is.EqualTo(NCCorpSupplyOrderStatus.Preparing));

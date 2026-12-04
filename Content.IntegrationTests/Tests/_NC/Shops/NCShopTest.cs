@@ -48,7 +48,7 @@ public sealed class NCShopTest : GameTest
     {
         await Client.WaitAssertion(() =>
         {
-            var catalog = CProtoMan.Index<NCShopCatalogPrototype>("NCShopClothing");
+            var catalog = CProtoMan.Index<NCShopCatalogPrototype>(new ProtoId<NCShopCatalogPrototype>("NCShopClothing"));
             var lines = catalog.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList();
             var window = new Content.Client._NC.Shops.NCShopWindow();
             window.UpdateState(new NCShopUiState(catalog.ID, true, 100000, lines));
@@ -59,7 +59,7 @@ public sealed class NCShopTest : GameTest
             Assert.That(window.Tabs.TabsVisible, Is.True);
 
             // A shop that sells one kind of thing shows no tab bar.
-            var materials = CProtoMan.Index<NCShopCatalogPrototype>("NCShopMaterials");
+            var materials = CProtoMan.Index<NCShopCatalogPrototype>(new ProtoId<NCShopCatalogPrototype>("NCShopMaterials"));
             window.UpdateState(new NCShopUiState(materials.ID, true, 100000,
                 materials.Entries.Select((entry, index) => new NCShopLine(index, entry.Item, entry.Price, entry.Stock)).ToList()));
             Assert.That(window.Tabs.ChildCount, Is.EqualTo(1));
@@ -124,7 +124,7 @@ public sealed class NCShopTest : GameTest
     {
         var prototypes = Server.ResolveDependency<IPrototypeManager>();
         var factory = Server.ResolveDependency<IComponentFactory>();
-        var catalog = prototypes.Index<NCShopCatalogPrototype>("NCShopFurniture");
+        var catalog = prototypes.Index<NCShopCatalogPrototype>(new ProtoId<NCShopCatalogPrototype>("NCShopFurniture"));
         foreach (var entry in catalog.Entries)
         {
             var item = prototypes.Index(entry.Item);

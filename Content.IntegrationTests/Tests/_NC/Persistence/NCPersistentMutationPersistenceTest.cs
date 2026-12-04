@@ -86,7 +86,7 @@ public sealed class NCPersistentMutationPersistenceTest : GameTest
             Assert.That(committed.Status, Is.EqualTo(NCRoundSnapshotCommitStatus.Committed));
             return id;
         }
-        async Task<string?> Payload(Guid snapshot, string type, string owner)
+        async Task<string> Payload(Guid snapshot, string type, string owner)
             => (await db.GetNCRoundSnapshotSectionsAsync(snapshot, type, "character", owner)).SingleOrDefault()?.Payload;
 
         var absent = await CreateCharacter();

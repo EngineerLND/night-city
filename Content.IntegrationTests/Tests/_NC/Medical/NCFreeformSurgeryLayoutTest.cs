@@ -78,7 +78,7 @@ public sealed class NCFreeformSurgeryLayoutTest : GameTest
     [RunOnSide(Side.Server)]
     public void EyesAndEarsAreDisclosedInTheHeadWindowAsOverlays()
     {
-        var profile = _prototypes.Index<NCFreeformSurgeryProfilePrototype>("NCHumanFreeformSurgery");
+        var profile = _prototypes.Index<NCFreeformSurgeryProfilePrototype>(new ProtoId<NCFreeformSurgeryProfilePrototype>("NCHumanFreeformSurgery"));
         var eyes = profile.Structures["Eyes"];
         var ears = profile.Structures["Ears"];
         Assert.Multiple(() =>
@@ -96,15 +96,15 @@ public sealed class NCFreeformSurgeryLayoutTest : GameTest
     [RunOnSide(Side.Server)]
     public void EyesAreOnePairedOrganAndCyberopticsReplaceBothEyes()
     {
-        var cyberEyes = _prototypes.Index<EntityPrototype>("NCCyberEyesStandard");
+        var cyberEyes = _prototypes.Index<EntityPrototype>(new ProtoId<EntityPrototype>("NCCyberEyesStandard"));
         Assert.That(cyberEyes.TryGetComponent<OrganComponent>(out var cyberOrgan, factory), Is.True);
         Assert.That(cyberOrgan!.Category?.Id, Is.EqualTo("Eyes"), "the paired implant takes the paired eye slot");
         Assert.That(cyberEyes.TryGetComponent<NCOrganFunctionComponent>(out var function, factory), Is.True);
         Assert.That(function!.BaseCapacity, Is.EqualTo(1f), "a pair of cybereyes gives the full vision");
 
-        Assert.That(_prototypes.HasIndex<EntityPrototype>("NCCyberEyeLeftStandard"), Is.False);
-        Assert.That(_prototypes.HasIndex<EntityPrototype>("NCOrganHumanEyesRight"), Is.False);
-        var human = _prototypes.Index<EntityPrototype>("MobHuman");
+        Assert.That(_prototypes.HasIndex<EntityPrototype>(new ProtoId<EntityPrototype>("NCCyberEyeLeftStandard")), Is.False);
+        Assert.That(_prototypes.HasIndex<EntityPrototype>(new ProtoId<EntityPrototype>("NCOrganHumanEyesRight")), Is.False);
+        var human = _prototypes.Index<EntityPrototype>(new ProtoId<EntityPrototype>("MobHuman"));
         Assert.That(human.TryGetComponent<InitialBodyComponent>(out var initial, factory), Is.True);
         var organs = initial!.Organs;
         Assert.That(organs.ContainsKey("Eyes"), Is.True);
